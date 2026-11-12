@@ -789,6 +789,47 @@ def run_validation_simulation(
         _m_eq.index = pd.to_datetime(_m_eq.index)
         _m_ret = _m_eq.resample("ME").last().pct_change().dropna() * 100
 
+        # ── Benchmark (Nifty 50) Alignment & Performance ──
+        _bench_equity = []
+        _bench_metrics = {}
+        try:
+            from benchmark import load_benchmark_data, compare_strategy_vs_benchmark
+            b_df = load_benchmark_data("NIFTY50")
+            p_dt_index = pd.to_datetime(portfolio_df.index)
+            b_aligned = b_df.reindex(p_dt_index).ffill().bfill()
+            b_col = "Adj Close" if "Adj Close" in b_aligned.columns else "Close"
+            b_prices = b_aligned[b_col].values
+            if len(b_prices) > 0 and b_prices[0] > 0:
+                _b_eq = (b_prices / b_prices[0]) * float(initial_capital)
+                _bench_equity = [round(float(x), 2) for x in _b_eq]
+
+                p_copy = portfolio_df.copy()
+                p_copy.index = p_dt_index
+                comp_res = compare_strategy_vs_benchmark(p_copy, b_df, benchmark_symbol="NIFTY50", initial_capital=float(initial_capital))
+                if comp_res.get("status") != "ERROR":
+                    strat_tot_ret = round(((_eq.iloc[-1] - float(initial_capital)) / float(initial_capital)) * 100.0, 2)
+                    bench_tot_ret = round(((_b_eq[-1] - float(initial_capital)) / float(initial_capital)) * 100.0, 2)
+                    _bench_metrics = {
+                        "benchmark_symbol": "NIFTY50",
+                        "benchmark_name": "NIFTY 50 Index",
+                        "strategy_cagr": round(float(comp_res.get("strategy_cagr", 0.0)) * 100.0, 2),
+                        "benchmark_cagr": round(float(comp_res.get("benchmark_cagr", 0.0)) * 100.0, 2),
+                        "strategy_total_return": strat_tot_ret,
+                        "benchmark_total_return": bench_tot_ret,
+                        "outperformance_cagr": round(float(comp_res.get("excess_return", 0.0)) * 100.0, 2),
+                        "strategy_sharpe": round(float(comp_res.get("strategy_sharpe", 0.0)), 2),
+                        "benchmark_sharpe": round(float(comp_res.get("benchmark_sharpe", 0.0)), 2),
+                        "strategy_max_dd": round(float(comp_res.get("strategy_max_drawdown", 0.0)) * 100.0, 2),
+                        "benchmark_max_dd": round(float(comp_res.get("benchmark_max_drawdown", 0.0)) * 100.0, 2),
+                        "beta": round(float(comp_res.get("beta", 1.0)), 3),
+                        "alpha": round(float(comp_res.get("excess_return", 0.0)) * 100.0, 2),
+                        "correlation": round(float(comp_res.get("correlation", 0.0)), 3),
+                        "information_ratio": round(float(comp_res.get("information_ratio", 0.0)), 3),
+                        "outperformance_verdict": comp_res.get("outperformance_verdict", "Engine vs NIFTY 50")
+                    }
+        except Exception as _b_err:
+            print(f"[Warning] Benchmark alignment error: {_b_err}")
+
         _series_data = {
             "dates": [str(d)[:10] for d in portfolio_df.index],
             "portfolio_values": [round(float(v), 2) for v in _eq],
@@ -798,6 +839,9 @@ def run_validation_simulation(
             "rolling_sharpe": [round(float(v), 2) if pd.notna(v) else 0.0 for v in _roll_sharpe],
             "monthly_labels": [str(p)[:7] for p in _m_ret.index],
             "monthly_returns": [round(float(v), 2) for v in _m_ret],
+            "benchmark_equity": _bench_equity,
+            "benchmark_name": "NIFTY 50",
+            "benchmark_metrics": _bench_metrics,
         }
     except Exception as _se:
         print(f"[Warning] series_data build error in signal_validation: {_se}")
@@ -847,4 +891,5 @@ def run_validation_simulation(
         "llm_narrative": narrative,
         "backtest_metrics_table": backtest_metrics_table,
         "charts": charts,
+        "benchmark_metrics": _bench_metrics,
     }
