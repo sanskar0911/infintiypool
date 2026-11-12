@@ -1531,6 +1531,20 @@ INDEX_HTML = """<!DOCTYPE html>
 
             <!-- LLM Validation Subtab (backtester1.py quantitative engine) -->
             <div id="info-llm-val" class="info-content hidden">
+                <!-- Manual Signal CSV Upload for LLM Validation -->
+                <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 0.6rem; padding: 1rem 1.4rem; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <div style="font-weight: 700; color: #60a5fa; font-size: 0.9rem; margin-bottom: 0.3rem;">📂 Manual Signal CSV Upload & AI Verification</div>
+                        <div style="font-size: 0.8rem; color: #94a3b8;">Upload any custom signal CSV (columns: Ticker, Date, Signal, Price) to run the institutional 20-rule AI verification audit and backtest engine.</div>
+                    </div>
+                    <div style="display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap;">
+                        <input type="file" id="llm-val-csv-file-input" accept=".csv" style="display:none;" onchange="llmValHandleCSVUpload(event)">
+                        <button class="btn-secondary" onclick="document.getElementById('llm-val-csv-file-input').click()" style="font-size:0.85rem; padding: 0.4rem 0.8rem; border-color: rgba(59, 130, 246, 0.4); color: #93c5fd;">📁 Browse CSV</button>
+                        <span id="llm-val-csv-file-label" style="font-size:0.82rem; color:#cbd5e1; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">No file selected</span>
+                        <button class="btn-primary" id="llm-val-run-csv-btn" onclick="llmValRunAuditFromUploadedCSV()" style="font-size:0.85rem; padding: 0.4rem 0.9rem; background: linear-gradient(135deg, #2563eb, #1d4ed8);" disabled>🛡️ Run AI Validation on CSV</button>
+                    </div>
+                </div>
+
                 <!-- Toolbar & Control Bar -->
                 <div class="llm-toolbar">
                     <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
@@ -1543,7 +1557,7 @@ INDEX_HTML = """<!DOCTYPE html>
                     </div>
                     <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
                         <label style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">Signal Source:</label>
-                        <select id="llm-val-source-select" style="padding: 0.35rem 0.6rem; font-size: 0.82rem;">
+                        <select id="llm-val-source-select" style="padding: 0.35rem 0.6rem; font-size: 0.82rem;" onchange="llmValOnSourceChange(this.value)">
                             <option value="latest_generated" selected>⚡ Latest Generated Signals (from Signal Generation)</option>
                             <option value="finalsignal.csv">finalsignal.csv (Validated Multi-Asset Strategy)</option>
                             <option value="signalsmain2.py.csv">signalsmain2.py.csv (Base Raw Signals)</option>
@@ -2617,9 +2631,11 @@ INDEX_HTML = """<!DOCTYPE html>
         const ragResponseContainer = document.getElementById('rag-response-container');
         const watchlistGrid = document.getElementById('watchlist-grid');
 
-        // Track CSV upload state for backtesting
+        // Track CSV upload state for backtesting and LLM validation
         let btUploadedCSVContent = null;
         let btUploadedCSVName = '';
+        let llmValUploadedCSVContent = null;
+        let llmValUploadedCSVName = '';
 
         // ECharts instances for signal gen page
         let sgEchartInstances = {};
@@ -3594,8 +3610,137 @@ INDEX_HTML = """<!DOCTYPE html>
                 if (lbl) lbl.innerText = `✓ ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
                 const runBtn2 = document.getElementById('bt-run-csv-btn');
                 if (runBtn2) runBtn2.disabled = false;
+
+                // Sync with LLM Validation
+                llmValUploadedCSVContent = btUploadedCSVContent;
+                llmValUploadedCSVName = btUploadedCSVName;
+                const valLbl = document.getElementById('llm-val-csv-file-label');
+                if (valLbl) valLbl.innerText = `✓ ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+                const valBtn = document.getElementById('llm-val-run-csv-btn');
+                if (valBtn) valBtn.disabled = false;
+                const srcSel = document.getElementById('llm-val-source-select');
+                if (srcSel) {
+                    let opt = srcSel.querySelector('option[value="uploaded_custom"]');
+                    if (!opt) {
+                        opt = document.createElement('option');
+                        opt.value = 'uploaded_custom';
+                        srcSel.insertBefore(opt, srcSel.firstChild);
+                    }
+                    opt.innerText = `📁 Uploaded: ${file.name}`;
+                    srcSel.value = 'uploaded_custom';
+                }
             };
             reader.readAsText(file);
+        }
+
+        function llmValHandleCSVUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            llmValUploadedCSVName = file.name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                llmValUploadedCSVContent = e.target.result;
+                const lbl = document.getElementById('llm-val-csv-file-label');
+                if (lbl) lbl.innerText = `✓ ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+                const runBtn = document.getElementById('llm-val-run-csv-btn');
+                if (runBtn) runBtn.disabled = false;
+
+                // Sync with normal Backtesting manual upload
+                btUploadedCSVContent = llmValUploadedCSVContent;
+                btUploadedCSVName = llmValUploadedCSVName;
+                const btLbl = document.getElementById('bt-csv-file-label');
+                if (btLbl) btLbl.innerText = `✓ ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+                const btBtn = document.getElementById('bt-run-csv-btn');
+                if (btBtn) btBtn.disabled = false;
+
+                // Add or select in dropdown
+                const srcSel = document.getElementById('llm-val-source-select');
+                if (srcSel) {
+                    let opt = srcSel.querySelector('option[value="uploaded_custom"]');
+                    if (!opt) {
+                        opt = document.createElement('option');
+                        opt.value = 'uploaded_custom';
+                        srcSel.insertBefore(opt, srcSel.firstChild);
+                    }
+                    opt.innerText = `📁 Uploaded: ${file.name}`;
+                    srcSel.value = 'uploaded_custom';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function llmValOnSourceChange(val) {
+            if (val === 'upload_prompt') {
+                const inp = document.getElementById('llm-val-csv-file-input');
+                if (inp) inp.click();
+            }
+        }
+
+        async function llmValRunAuditFromUploadedCSV() {
+            if (!llmValUploadedCSVContent || !llmValUploadedCSVName) {
+                alert('Please select a signal CSV file first.');
+                return;
+            }
+            const btn = document.getElementById('llm-val-run-csv-btn');
+            const origHtml = btn ? btn.innerHTML : '🛡️ Run AI Validation on CSV';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '⏳ Auditing CSV...';
+            }
+
+            try {
+                const capital = parseInt(document.getElementById('sg-capital')?.value || 10000000);
+                const posSize = parseInt(document.getElementById('sg-pos-size')?.value || 20) / 100.0;
+                const payload = {
+                    file: llmValUploadedCSVName,
+                    file_content: llmValUploadedCSVContent,
+                    capital: capital > 0 ? capital : 10000000,
+                    allocation: posSize > 0 ? posSize : 0.05,
+                    risk_free: 0.06,
+                    mode: 'long_only',
+                    model: 'gpt-4o-mini'
+                };
+                const resp = await fetch('/api/validate_signal', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await resp.json();
+                if (data.status === 'SUCCESS' && data.llm_audit) {
+                    renderLLMValidationTab(data.llm_audit, data.metrics);
+                    const engineBadge = document.getElementById('llm-val-engine-badge');
+                    if (engineBadge) {
+                        engineBadge.innerText = `Signal Source: ${llmValUploadedCSVName} (Uploaded) • ${data.llm_audit.engine || 'QUANTLAB'}`;
+                    }
+                    if (data.trades) renderTradeLog(data.trades);
+                    if (data.ai_analysis) renderAIAnalysis(data.ai_analysis);
+                    if (data.metrics) {
+                        const repPre = document.getElementById('report-text');
+                        if (repPre) {
+                            const m = data.metrics;
+                            let reportStr = `================================================================================\n`;
+                            reportStr += `QUANTLAB INSTITUTIONAL AUDIT & BACKTEST REPORT (CUSTOM UPLOAD)\n`;
+                            reportStr += `================================================================================\n`;
+                            reportStr += `Signal File              : ${llmValUploadedCSVName}\n`;
+                            reportStr += `Execution Timing         : SAME_BAR_CLOSE (completed bar close fill)\n`;
+                            reportStr += `Total Executed Orders    : ${data.trades ? data.trades.length : 0}\n`;
+                            reportStr += `Closed Round-Trip Trades : ${data.trade_count}\n`;
+                            reportStr += `Initial Capital          : ₹${parseFloat(m['Initial Capital'] || capital).toLocaleString('en-IN', {maximumFractionDigits:2})}\n`;
+                            repPre.innerText = reportStr;
+                        }
+                    }
+                } else {
+                    alert('Validation Error: ' + (data.message || data.error || 'Audit failed'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Execution Error: ' + err.message);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+            }
         }
 
         async function btRunBacktestFromCSV() {
@@ -3913,20 +4058,26 @@ INDEX_HTML = """<!DOCTYPE html>
                     const topGen = selectFile || window.sigGenLastGeneratedCSV || '';
                     let html = '';
                     
-                    if (topGen) {
+                    if (llmValUploadedCSVName && llmValUploadedCSVContent) {
+                        html += `<option value="uploaded_custom">📁 Uploaded: ${llmValUploadedCSVName}</option>`;
+                    }
+                    if (topGen && topGen !== llmValUploadedCSVName) {
                         html += `<option value="${topGen}">⚡ Latest Generated: ${topGen}</option>`;
                     }
 
                     data.files.forEach(f => {
-                        if (f.filename !== topGen) {
+                        if (f.filename !== topGen && f.filename !== llmValUploadedCSVName) {
                             const prefix = f.is_generated ? '⚡ Generated: ' : '';
                             html += `<option value="${f.filename}">${prefix}${f.filename}</option>`;
                         }
                     });
                     html += `<option value="current_sim">Current Simulation Trade Log</option>`;
+                    html += `<option value="upload_prompt">📁 Browse & Upload Custom CSV...</option>`;
                     srcSel.innerHTML = html;
 
-                    if (topGen) {
+                    if (llmValUploadedCSVName && llmValUploadedCSVContent) {
+                        srcSel.value = 'uploaded_custom';
+                    } else if (topGen) {
                         srcSel.value = topGen;
                     }
                 }
@@ -3965,6 +4116,15 @@ INDEX_HTML = """<!DOCTYPE html>
             const btn = document.getElementById('btn-run-llm-val');
             const srcSel = document.getElementById('llm-val-source-select');
             let selectedSource = explicitSource || (srcSel ? srcSel.value : 'latest_generated');
+            if (selectedSource === 'upload_prompt') {
+                const inp = document.getElementById('llm-val-csv-file-input');
+                if (inp) inp.click();
+                return;
+            }
+            if (selectedSource === 'uploaded_custom') {
+                await llmValRunAuditFromUploadedCSV();
+                return;
+            }
             if (selectedSource === 'latest_generated') {
                 selectedSource = window.sigGenLastGeneratedCSV || 'finalsignal.csv';
             }
@@ -3981,17 +4141,21 @@ INDEX_HTML = """<!DOCTYPE html>
                 } else {
                     const capital = parseInt(document.getElementById('sg-capital')?.value || 10000000);
                     const posSize = parseInt(document.getElementById('sg-pos-size')?.value || 20) / 100.0;
+                    const reqPayload = {
+                        file: selectedSource,
+                        capital: capital,
+                        allocation: posSize > 0 ? posSize : 0.05,
+                        risk_free: 0.06,
+                        mode: 'long_only',
+                        model: 'gpt-4o-mini'
+                    };
+                    if (selectedSource === llmValUploadedCSVName && llmValUploadedCSVContent) {
+                        reqPayload.file_content = llmValUploadedCSVContent;
+                    }
                     const resp = await fetch('/api/validate_signal', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            file: selectedSource,
-                            capital: capital,
-                            allocation: posSize > 0 ? posSize : 0.05,
-                            risk_free: 0.06,
-                            mode: 'long_only',
-                            model: 'gpt-4o-mini'
-                        })
+                        body: JSON.stringify(reqPayload)
                     });
                     const data = await resp.json();
                     if (data.status === 'SUCCESS' && data.llm_audit) {
@@ -5023,6 +5187,9 @@ INDEX_HTML = """<!DOCTYPE html>
         window.sigGenSendToBacktester = sigGenSendToBacktester;
         window.btRunBacktestFromCSV = btRunBacktestFromCSV;
         window.btHandleCSVUpload = btHandleCSVUpload;
+        window.llmValHandleCSVUpload = llmValHandleCSVUpload;
+        window.llmValRunAuditFromUploadedCSV = llmValRunAuditFromUploadedCSV;
+        window.llmValOnSourceChange = llmValOnSourceChange;
         window.executeBacktest = executeBacktest;
 
         // Immediate UI initialization
@@ -5108,7 +5275,7 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                         if fname.lower().endswith(".csv") and fname not in seen:
                             # Filter only signal files: starting with 'signals_' or containing 'signal'
                             lower_name = fname.lower()
-                            if ("signal" in lower_name or lower_name.startswith("signals_")) and not lower_name.startswith("daily_") and not lower_name.startswith("trade_") and not lower_name.startswith("engine_"):
+                            if (d.endswith("output") or "signal" in lower_name or lower_name.startswith("signals_")) and not lower_name.startswith("daily_") and not lower_name.startswith("trade_") and not lower_name.startswith("engine_"):
                                 fpath = os.path.join(d, fname)
                                 try:
                                     mtime = os.path.getmtime(fpath)
@@ -5415,9 +5582,18 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 
                 # If custom file content provided, save to scratch file
                 if file_content and (sig_file.endswith(".csv") or sig_file.endswith(".xlsx")):
-                    custom_path = os.path.join(SRC_DIR, "validation_signal", "output", sig_file)
+                    custom_name = os.path.basename(sig_file)
+                    out_dir = os.path.join(SRC_DIR, "validation_signal", "output")
+                    os.makedirs(out_dir, exist_ok=True)
+                    custom_path = os.path.join(out_dir, custom_name)
                     with open(custom_path, "w", encoding="utf-8") as f:
-                        f.write(file_content)
+                        if isinstance(file_content, str):
+                            f.write(file_content)
+                        elif isinstance(file_content, dict):
+                            import pandas as pd
+                            pd.DataFrame(file_content).to_csv(f, index=False)
+                        else:
+                            f.write(str(file_content))
                     sig_file = custom_path
                 else:
                     # Resolve file path - check reports/ dir and other known locations
