@@ -1688,7 +1688,12 @@ INDEX_HTML = """<!DOCTYPE html>
     <!-- =================================================================== -->
     <div id="signalgen-view">
         <!-- ECharts CDN for Interactive Charts -->
-        <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+        <script src="/static/echarts.min.js"></script>
+    <script>
+        if (typeof echarts === 'undefined') {
+            const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js'; document.head.appendChild(s);
+        }
+    </script>
 
         <!-- Top Status Bar -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
@@ -2391,7 +2396,7 @@ INDEX_HTML = """<!DOCTYPE html>
         <!-- ============================================================ -->
         <!-- Performance KPI Cards (Signal Gen) -->
         <!-- ============================================================ -->
-        <div id="sg-kpi-section" style="display: none; margin-bottom: 1.5rem;">
+        <div id="sg-kpi-section" style="display: block; margin-bottom: 1.5rem;">
             <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.8rem;">
                 📊 Performance Metrics — Last Simulation
             </div>
@@ -2426,7 +2431,7 @@ INDEX_HTML = """<!DOCTYPE html>
         <!-- ============================================================ -->
         <!-- Interactive Performance Charts (Apache ECharts) -->
         <!-- ============================================================ -->
-        <div id="sg-charts-section" style="display: none; margin-bottom: 1.5rem;">
+        <div id="sg-charts-section" style="display: block; margin-bottom: 1.5rem;">
             <div class="card" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 0.75rem;">
                 <div class="card-header" style="padding: 1rem 1.4rem; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
                     <h3 style="margin: 0; font-size: 1rem; color: #f8fafc; display: flex; align-items: center; gap: 0.5rem;">
@@ -2561,6 +2566,8 @@ INDEX_HTML = """<!DOCTYPE html>
 
         // ECharts instances for signal gen page
         let sgEchartInstances = {};
+        let sgChartOptions = {};
+        let sgCurrentChart = 'signals';
         let sgCurrentSeriesData = {};
 
         // Application State
@@ -2633,16 +2640,21 @@ INDEX_HTML = """<!DOCTYPE html>
 
         async function sgRunSimulation() {
             const tickers = Array.from(sigGenSelectedStocks);
-            if (tickers.length === 0) { alert('Please select at least one stock first.'); return; }
+            if (tickers.length === 0) { 
+                alert('Please select at least one stock first.'); 
+                return; 
+            }
             const btn = document.getElementById('sg-run-btn');
-            if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Generating signals...'; }
+            if (btn) { 
+                btn.disabled = true; 
+                btn.innerHTML = '⏳ Generating signals...'; 
+            }
 
             try {
                 const strategy = document.querySelector('input[name="sg-strategy"]:checked')?.value || 'SMA';
                 const capital = parseInt(document.getElementById('sg-capital')?.value || 100000);
-                const posSize = parseInt(document.getElementById('sg-pos-size')?.value || 10) / 100.0;
+                const posSize = parseInt(document.getElementById('sg-pos-size')?.value || 20) / 100.0;
 
-                // Build per-stock assignments
                 const assignments = {};
                 tickers.forEach(sym => {
                     let params = {};
@@ -2662,7 +2674,6 @@ INDEX_HTML = """<!DOCTYPE html>
                 });
 
                 // Step 1: Generate multi-stock signals CSV
-                if (btn) btn.innerHTML = '⏳ Generating signals...';
                 const genResp = await fetch('/api/signal/generate', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -2670,8 +2681,9 @@ INDEX_HTML = """<!DOCTYPE html>
                 });
                 const genData = await genResp.json();
 
-                if (genData.status !== 'success' && genData.status !== 'SUCCESS') {
-                    alert('Signal generation failed: ' + (genData.message || genData.error || 'Unknown error'));
+                const isGenSuccess = (genData.status === 'success' || genData.status === 'SUCCESS' || !!genData.csv_path);
+                if (!isGenSuccess || !genData.csv_path) {
+                    alert('Signal generation failed: ' + (genData.message || genData.error || 'Failed to generate signals'));
                     return;
                 }
 
@@ -2686,7 +2698,7 @@ INDEX_HTML = """<!DOCTYPE html>
                 sigGenLastRunResult = genData;
 
                 // Step 2: Run validation/backtest on generated CSV
-                if (btn) btn.innerHTML = '⏳ Running backtest...';
+                if (btn) btn.innerHTML = '⏳ Backtesting combined portfolio...';
                 const csvBase = getFileName(genData.csv_path);
 
                 const valResp = await fetch('/api/validate_signal', {
@@ -2700,34 +2712,149 @@ INDEX_HTML = """<!DOCTYPE html>
                         mode: 'long_only'
                     })
                 });
-                const data = await valResp.json();
+                const valData = await valResp.json();
 
-                if (data.status === 'SUCCESS') {
-                    // Map validation metric keys to display
+                if (valData.status === 'SUCCESS' || valData.metrics) {
                     const displayMetrics = {
-                        'Total Return': (data.metrics['Total Return %'] != null ? data.metrics['Total Return %'].toFixed(2) + '%' : data.metrics['Total Return'] || '0.00%'),
-                        'CAGR': (data.metrics['CAGR %'] != null ? data.metrics['CAGR %'].toFixed(2) + '%' : data.metrics['CAGR'] || '0.00%'),
-                        'Sharpe Ratio': (data.metrics['Sharpe Ratio'] != null ? parseFloat(data.metrics['Sharpe Ratio']).toFixed(2) : '0.00'),
-                        'Max Drawdown': (data.metrics['Maximum Drawdown %'] != null ? data.metrics['Maximum Drawdown %'].toFixed(2) + '%' : '0.00%'),
-                        'Win Rate': (data.metrics['Win Rate %'] != null ? data.metrics['Win Rate %'].toFixed(1) + '%' : '0.0%'),
-                        'Profit Factor': (data.metrics['Profit Factor'] != null ? parseFloat(data.metrics['Profit Factor']).toFixed(2) : '0.00')
+                        'Total Return': (valData.metrics['Total Return %'] != null ? valData.metrics['Total Return %'].toFixed(2) + '%' : valData.metrics['Total Return'] || '0.00%'),
+                        'CAGR': (valData.metrics['CAGR %'] != null ? valData.metrics['CAGR %'].toFixed(2) + '%' : valData.metrics['CAGR'] || '0.00%'),
+                        'Sharpe Ratio': (valData.metrics['Sharpe Ratio'] != null ? parseFloat(valData.metrics['Sharpe Ratio']).toFixed(2) : '0.00'),
+                        'Max Drawdown': (valData.metrics['Maximum Drawdown %'] != null ? valData.metrics['Maximum Drawdown %'].toFixed(2) + '%' : '0.00%'),
+                        'Win Rate': (valData.metrics['Win Rate %'] != null ? valData.metrics['Win Rate %'].toFixed(1) + '%' : '0.0%'),
+                        'Profit Factor': (valData.metrics['Profit Factor'] != null ? parseFloat(valData.metrics['Profit Factor']).toFixed(2) : '0.00')
                     };
                     sgRenderMetrics(displayMetrics);
-
-                    // Build series from validation result for charts
-                    const valSeries = data.series || {};
-                    // Also try charts from validation (ECharts JSON options already built server-side)
-                    sgRenderChartsFromValidation(data);
-                    sgCurrentSeriesData = valSeries;
+                    sgRenderChartsFromValidation(valData);
+                    sgCurrentSeriesData = valData.series || {};
                 } else {
-                    alert('Backtest failed: ' + (data.message || 'Unknown error'));
+                    alert('Backtest simulation failed: ' + (valData.error || 'Unknown error'));
                 }
             } catch (err) {
-                console.error(err);
+                console.error('Simulation error:', err);
                 alert('Simulation error: ' + err.message);
             } finally {
-                if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Run Simulation'; }
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Run Simulation';
+                }
             }
+        }
+
+// Chart state initialized above
+        window.sgEchartInstances = sgEchartInstances;
+        window.sgChartOptions = sgChartOptions;
+
+        function sgSwitchChart(chartKey) {
+            sgCurrentChart = chartKey;
+            // Update tab button styles
+            document.querySelectorAll('[data-sgchart]').forEach(b => {
+                if (b.getAttribute('data-sgchart') === chartKey) {
+                    b.classList.add('active');
+                } else {
+                    b.classList.remove('active');
+                }
+            });
+
+            // Map chart keys to canvas DOM IDs
+            const chartMap = {
+                'signals': 'sg-chart-signals',
+                'equity': 'sg-chart-equity',
+                'drawdown': 'sg-chart-drawdown',
+                'rolling_sharpe': 'sg-chart-rolling-sharpe',
+                'monthly': 'sg-chart-monthly',
+                'trade_dist': 'sg-chart-trade-dist'
+            };
+
+            // Toggle visibility
+            Object.entries(chartMap).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = (k === chartKey) ? 'block' : 'none';
+            });
+
+            const targetId = chartMap[chartKey];
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                if (sgChartOptions[chartKey]) {
+                    if (!sgEchartInstances[chartKey]) {
+                        sgEchartInstances[chartKey] = echarts.init(targetEl, 'dark');
+                    }
+                    sgEchartInstances[chartKey].setOption(sgChartOptions[chartKey], true);
+                }
+                setTimeout(() => {
+                    if (sgEchartInstances[chartKey]) {
+                        sgEchartInstances[chartKey].resize();
+                    }
+                }, 40);
+            }
+        }
+
+        function sgRenderPlaceholderChart() {
+            const sigEl = document.getElementById('sg-chart-signals');
+            if (!sigEl || typeof echarts === 'undefined') return;
+
+            const initialCap = parseInt(document.getElementById('sg-capital')?.value || 100000);
+            const initialDates = [];
+            const initialEquity = [];
+            const d = new Date(2023, 0, 1);
+            for (let i = 0; i < 60; i++) {
+                d.setDate(d.getDate() + 1);
+                if (d.getDay() === 0 || d.getDay() === 6) continue;
+                initialDates.push(d.toISOString().substring(0, 10));
+                const growth = 1 + (Math.sin(i / 6) * 0.04 + (i * 0.0035));
+                initialEquity.push(Math.round(initialCap * growth));
+            }
+
+            const option = {
+                backgroundColor: 'transparent',
+                title: { 
+                    text: 'Multi-Stock Combined Portfolio — Ready for Simulation', 
+                    subtext: 'Select stocks above and click "Run Simulation" or "Auto-Optimize (AI Agent)"',
+                    left: 'left', 
+                    textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' },
+                    subtextStyle: { color: '#94a3b8', fontSize: 11 }
+                },
+                tooltip: { 
+                    trigger: 'axis', 
+                    formatter: p => `${p[0].axisValue}<br/>Baseline Portfolio: ₹${parseFloat(p[0].value).toLocaleString('en-IN')}` 
+                },
+                grid: { left: '8%', right: '5%', top: '18%', bottom: '12%' },
+                xAxis: { 
+                    type: 'category', 
+                    data: initialDates, 
+                    axisLabel: { color: '#94a3b8', fontSize: 10, rotate: 20 }, 
+                    axisLine: { lineStyle: { color: '#334155' } } 
+                },
+                yAxis: { 
+                    type: 'value', 
+                    scale: true, 
+                    axisLabel: { color: '#94a3b8', fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, 
+                    splitLine: { lineStyle: { color: '#1e293b' } } 
+                },
+                series: [{
+                    name: 'Portfolio Baseline',
+                    type: 'line',
+                    data: initialEquity,
+                    smooth: true,
+                    lineStyle: { color: '#3b82f6', width: 2.5 },
+                    symbol: 'none',
+                    areaStyle: { 
+                        color: { 
+                            type: 'linear', x: 0, y: 0, x2: 0, y2: 1, 
+                            colorStops: [
+                                { offset: 0, color: 'rgba(59,130,246,0.3)' }, 
+                                { offset: 1, color: 'rgba(59,130,246,0.02)' }
+                            ] 
+                        } 
+                    }
+                }]
+            };
+
+            sgChartOptions['signals'] = option;
+            if (!sgEchartInstances['signals']) {
+                sgEchartInstances['signals'] = echarts.init(sigEl, 'dark');
+            }
+            sgEchartInstances['signals'].setOption(option, true);
+            setTimeout(() => { if (sgEchartInstances['signals']) sgEchartInstances['signals'].resize(); }, 60);
         }
 
         function sgRenderMetrics(metrics) {
@@ -2751,235 +2878,7 @@ INDEX_HTML = """<!DOCTYPE html>
             setEl('sg-metric-pf', metrics['Profit Factor'] || '0.00');
         }
 
-        function sgRenderCharts(data) {
-            const chartsSection = document.getElementById('sg-charts-section');
-            if (chartsSection) chartsSection.style.display = 'block';
-
-            const series = data.series || {};
-            const dates = series.dates || [];
-
-            // 1. Buy/Sell Signals on Price Chart (Candlestick / Close + Markers)
-            const sigEl = document.getElementById('sg-chart-signals');
-            if (sigEl) {
-                if (!sgEchartInstances['signals']) {
-                    sgEchartInstances['signals'] = echarts.init(sigEl, 'dark');
-                }
-                const ec = sgEchartInstances['signals'];
-                const closePrices = series.close_prices || [];
-                const rawSignals = series.signals || [];
-
-                // Build Buy and Sell scatter points
-                const buyPoints = [];
-                const sellPoints = [];
-                for (let i = 0; i < dates.length; i++) {
-                    const price = closePrices[i];
-                    if (rawSignals[i] === 1) {
-                        buyPoints.push({ name: 'BUY', value: [dates[i], price] });
-                    } else if (rawSignals[i] === -1) {
-                        sellPoints.push({ name: 'SELL', value: [dates[i], price] });
-                    }
-                }
-
-                ec.setOption({
-                    backgroundColor: 'transparent',
-                    title: { text: `${data.ticker || 'Stock'} — Price Action & Execution Signals`, left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', formatter: (p) => {
-                        let res = `<b>${p[0].axisValue}</b><br/>`;
-                        p.forEach(item => {
-                            if (item.seriesName === 'Price') {
-                                res += `Close: ₹${parseFloat(item.value).toFixed(2)}<br/>`;
-                            } else if (item.seriesName === 'BUY' || item.seriesName === 'SELL') {
-                                res += `<span style="color:${item.color}; font-weight:bold;">${item.seriesName} @ ₹${parseFloat(item.value[1]).toFixed(2)}</span><br/>`;
-                            }
-                        });
-                        return res;
-                    } },
-                    legend: { data: ['Price', 'BUY', 'SELL'], textStyle: { color: '#94a3b8' }, right: '5%' },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', scale: true, axisLabel: { color: '#94a3b8', fontSize: 10, formatter: v => '₹' + v.toFixed(0) }, splitLine: { lineStyle: { color: '#1e293b' } } },
-                    series: [
-                        {
-                            name: 'Price',
-                            type: 'line',
-                            data: closePrices,
-                            smooth: false,
-                            lineStyle: { color: '#3b82f6', width: 2 },
-                            symbol: 'none'
-                        },
-                        {
-                            name: 'BUY',
-                            type: 'scatter',
-                            data: buyPoints,
-                            symbol: 'triangle',
-                            symbolSize: 14,
-                            symbolRotate: 0,
-                            itemStyle: { color: '#10b981', borderColor: '#ffffff', borderWidth: 1 }
-                        },
-                        {
-                            name: 'SELL',
-                            type: 'scatter',
-                            data: sellPoints,
-                            symbol: 'triangle',
-                            symbolSize: 14,
-                            symbolRotate: 180,
-                            itemStyle: { color: '#ef4444', borderColor: '#ffffff', borderWidth: 1 }
-                        }
-                    ]
-                });
-            }
-
-            // 2. Equity Curve Chart
-            const equityEl = document.getElementById('sg-chart-equity');
-            if (equityEl) {
-                if (!sgEchartInstances['equity']) {
-                    sgEchartInstances['equity'] = echarts.init(equityEl, 'dark');
-                }
-                const ec = sgEchartInstances['equity'];
-                const portfolio = series.portfolio_values || series.equity || [];
-                ec.setOption({
-                    backgroundColor: 'transparent',
-                    title: { text: `Portfolio Equity Growth (Initial: ₹100,000)`, left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', formatter: (p) => `${p[0].axisValue}<br/>Portfolio Equity: ₹${parseFloat(p[0].value).toLocaleString('en-IN', {maximumFractionDigits: 2})}` },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', scale: true, axisLabel: { color: '#94a3b8', fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, splitLine: { lineStyle: { color: '#1e293b' } } },
-                    series: [{
-                        name: 'Equity',
-                        type: 'line', data: portfolio, smooth: true,
-                        lineStyle: { color: '#10b981', width: 2.5 },
-                        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(16,185,129,0.3)' }, { offset: 1, color: 'rgba(16,185,129,0.02)' }] } },
-                        symbol: 'none'
-                    }]
-                });
-            }
-
-            // 3. Drawdown Chart
-            const ddEl = document.getElementById('sg-chart-drawdown');
-            if (ddEl) {
-                if (!sgEchartInstances['drawdown']) {
-                    sgEchartInstances['drawdown'] = echarts.init(ddEl, 'dark');
-                }
-                const ec = sgEchartInstances['drawdown'];
-                const dd = series.drawdowns || series.drawdown || [];
-                ec.setOption({
-                    backgroundColor: 'transparent',
-                    title: { text: `Underwater Drawdown Profile (%)`, left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', formatter: (p) => `${p[0].axisValue}<br/>Drawdown: ${parseFloat(p[0].value).toFixed(2)}%` },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', axisLabel: { color: '#94a3b8', fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: '#1e293b' } } },
-                    series: [{
-                        name: 'Drawdown',
-                        type: 'line', data: dd, smooth: true,
-                        lineStyle: { color: '#ef4444', width: 2 },
-                        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(239,68,68,0.05)' }, { offset: 1, color: 'rgba(239,68,68,0.35)' }] } },
-                        symbol: 'none'
-                    }]
-                });
-            }
-
-            // 4. Rolling Sharpe Chart
-            const rsEl = document.getElementById('sg-chart-rolling-sharpe');
-            if (rsEl) {
-                if (!sgEchartInstances['rolling_sharpe']) {
-                    sgEchartInstances['rolling_sharpe'] = echarts.init(rsEl, 'dark');
-                }
-                const ec = sgEchartInstances['rolling_sharpe'];
-                const rs = series.rolling_sharpe || [];
-                ec.setOption({
-                    backgroundColor: 'transparent',
-                    title: { text: `Rolling 63-Day Sharpe Ratio (6% Hurdle)`, left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis' },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', axisLabel: { color: '#94a3b8', fontSize: 10 }, splitLine: { lineStyle: { color: '#1e293b' } } },
-                    series: [{
-                        name: 'Sharpe',
-                        type: 'line', data: rs, smooth: true,
-                        lineStyle: { color: '#8b5cf6', width: 2 },
-                        symbol: 'none',
-                        markLine: { data: [{ yAxis: 0 }], lineStyle: { color: '#64748b', type: 'dashed' } }
-                    }]
-                });
-            }
-
-            // 5. Monthly Returns Bar Chart
-            const mrEl = document.getElementById('sg-chart-monthly');
-            if (mrEl) {
-                if (!sgEchartInstances['monthly']) {
-                    sgEchartInstances['monthly'] = echarts.init(mrEl, 'dark');
-                }
-                const ec = sgEchartInstances['monthly'];
-                const monthlyLabels = series.monthly_labels || [];
-                const monthlyReturns = series.monthly_returns || [];
-                ec.setOption({
-                    backgroundColor: 'transparent',
-                    title: { text: `Monthly Realized Returns (%)`, left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', formatter: (p) => `${p[0].axisValue}: ${parseFloat(p[0].value).toFixed(2)}%` },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '15%' },
-                    xAxis: { type: 'category', data: monthlyLabels, axisLabel: { color: '#94a3b8', fontSize: 9, rotate: 45 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', axisLabel: { color: '#94a3b8', fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: '#1e293b' } } },
-                    series: [{
-                        name: 'Monthly Return',
-                        type: 'bar', data: monthlyReturns,
-                        itemStyle: { color: (p) => parseFloat(p.data) >= 0 ? '#10b981' : '#ef4444', borderRadius: [2, 2, 0, 0] }
-                    }]
-                });
-            }
-
-            // 6. Trade Distribution Chart
-            const tdEl = document.getElementById('sg-chart-trade-dist');
-            if (tdEl) {
-                if (!sgEchartInstances['trade_dist']) {
-                    sgEchartInstances['trade_dist'] = echarts.init(tdEl, 'dark');
-                }
-                const ec = sgEchartInstances['trade_dist'];
-                const trades = data.trades || [];
-                const pnls = trades.map(t => {
-                    const price = parseFloat(t.Price || 0);
-                    const shares = parseFloat(t.Shares || 0);
-                    const cost = parseFloat(t["Transaction Cost"] || 0);
-                    return price > 0 && shares > 0 ? ((shares * price - cost) / (shares * price)) * 100.0 : 0;
-                }).filter(v => !isNaN(v) && v !== 0);
-
-                const minP = pnls.length ? Math.min(...pnls) : -15;
-                const maxP = pnls.length ? Math.max(...pnls) : 15;
-                const bins = 15;
-                const binSize = (maxP - minP) / bins || 1;
-                const histData = new Array(bins).fill(0);
-                const histLabels = [];
-                for (let i = 0; i < bins; i++) {
-                    histLabels.push((minP + i * binSize).toFixed(1) + '%');
-                }
-                pnls.forEach(v => {
-                    let idx = Math.floor((v - minP) / binSize);
-                    if (idx >= bins) idx = bins - 1;
-                    if (idx < 0) idx = 0;
-                    histData[idx]++;
-                });
-                ec.setOption({
-                    backgroundColor: 'transparent',
-                    title: { text: `Trade Return Distribution Histogram`, left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis' },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '15%' },
-                    xAxis: { type: 'category', data: histLabels, axisLabel: { color: '#94a3b8', fontSize: 9, rotate: 30 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', axisLabel: { color: '#94a3b8', fontSize: 10 }, splitLine: { lineStyle: { color: '#1e293b' } } },
-                    series: [{
-                        name: 'Trades Count',
-                        type: 'bar', data: histData,
-                        itemStyle: { color: '#3b82f6', borderRadius: [2, 2, 0, 0] }
-                    }]
-                });
-            }
-
-            // Default to 'signals' chart
-            sgSwitchChart('signals');
-        }
-
         function sgRenderChartsFromValidation(data) {
-            // Renders charts from /api/validate_signal response
-            // Uses data.series for time-series charts and data.charts for pre-built ECharts options
             const chartsSection = document.getElementById('sg-charts-section');
             if (chartsSection) chartsSection.style.display = 'block';
 
@@ -2996,193 +2895,263 @@ INDEX_HTML = """<!DOCTYPE html>
             const AXIS_COLOR = '#94a3b8';
             const GRID_COLOR = '#1e293b';
 
-            // ── 1. Signals chart – show equity as portfolio curve (multi-stock has no single price) ──
-            const sigEl = document.getElementById('sg-chart-signals');
-            if (sigEl && portfolioValues.length > 0) {
-                // Destroy old instance if exists
-                if (sgEchartInstances['signals']) {
-                    try { sgEchartInstances['signals'].dispose(); } catch(e) {}
-                }
-                sigEl.style.display = 'block';
-                sgEchartInstances['signals'] = echarts.init(sigEl, 'dark');
-                const ec = sgEchartInstances['signals'];
+            // Build map of date -> portfolio value for positioning trade markers on the equity line
+            const dateToPortVal = {};
+            dates.forEach((d, i) => {
+                dateToPortVal[d] = portfolioValues[i];
+            });
 
-                // Build trade entry/exit markers from trades
-                const entryMarks = [];
-                const exitMarks = [];
-                trades.forEach(t => {
-                    if (t['Entry Date'] || t.entry_date) {
-                        const d = t['Entry Date'] || t.entry_date;
-                        const p = t['Entry Price'] || t.entry_price || 0;
-                        entryMarks.push({ name: 'BUY', value: [d.toString().substring(0,10), parseFloat(p)] });
-                    }
-                    if (t['Exit Date'] || t.exit_date) {
-                        const d = t['Exit Date'] || t.exit_date;
-                        const p = t['Close Price'] || t['Exit Price'] || t.exit_price || 0;
-                        exitMarks.push({ name: 'SELL', value: [d.toString().substring(0,10), parseFloat(p)] });
-                    }
-                });
+            // 1. Buy/Sell Activity on Portfolio Equity Curve
+            const entryMarks = [];
+            const exitMarks = [];
+            trades.forEach(t => {
+                const entryD = (t['Entry Date'] || t.entry_date || '').toString().substring(0, 10);
+                const exitD = (t['Exit Date'] || t.exit_date || '').toString().substring(0, 10);
+                const sym = t['Symbol'] || t.symbol || 'STOCK';
+                const pEntry = parseFloat(t['Entry Price'] || t.entry_price || 0);
+                const pExit = parseFloat(t['Close Price'] || t['Exit Price'] || t.exit_price || 0);
+                const pnl = parseFloat(t['Net P&L'] || t.net_pnl || t.pnl || 0);
 
-                ec.setOption({
-                    backgroundColor: DARK_BG,
-                    title: { text: 'Portfolio Equity — Buy/Sell Activity', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
-                    legend: { data: ['Portfolio Value', 'Entry', 'Exit'], textStyle: { color: '#94a3b8' }, right: '5%' },
-                    grid: { left: '8%', right: '5%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', scale: true, axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
-                    series: [
-                        { name: 'Portfolio Value', type: 'line', data: portfolioValues, smooth: true, lineStyle: { color: '#3b82f6', width: 2 }, symbol: 'none', areaStyle: { color: { type: 'linear', x:0, y:0, x2:0, y2:1, colorStops: [{ offset: 0, color: 'rgba(59,130,246,0.25)' }, { offset: 1, color: 'rgba(59,130,246,0.02)' }] } } },
-                        { name: 'Entry', type: 'scatter', data: entryMarks, symbol: 'triangle', symbolSize: 12, itemStyle: { color: '#10b981' } },
-                        { name: 'Exit', type: 'scatter', data: exitMarks, symbol: 'triangle', symbolSize: 12, symbolRotate: 180, itemStyle: { color: '#ef4444' } }
-                    ]
-                });
-                setTimeout(() => ec.resize(), 100);
-            }
-
-            // ── 2. Equity Curve ──
-            const equityEl = document.getElementById('sg-chart-equity');
-            if (equityEl && portfolioValues.length > 0) {
-                if (sgEchartInstances['equity']) { try { sgEchartInstances['equity'].dispose(); } catch(e) {} }
-                equityEl.style.display = 'none';
-                sgEchartInstances['equity'] = echarts.init(equityEl, 'dark');
-                const ec = sgEchartInstances['equity'];
-                ec.setOption({
-                    backgroundColor: DARK_BG,
-                    title: { text: 'Combined Portfolio Equity Growth', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}<br/>Portfolio: ₹${parseFloat(p[0].value).toLocaleString('en-IN', {maximumFractionDigits: 0})}` },
-                    grid: { left: '10%', right: '4%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', scale: true, axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
-                    series: [{ name: 'Equity', type: 'line', data: portfolioValues, smooth: true, lineStyle: { color: '#10b981', width: 2.5 }, symbol: 'none', areaStyle: { color: { type: 'linear', x:0, y:0, x2:0, y2:1, colorStops: [{ offset: 0, color: 'rgba(16,185,129,0.3)' }, { offset: 1, color: 'rgba(16,185,129,0.02)' }] } } }]
-                });
-            }
-
-            // ── 3. Drawdown ──
-            const ddEl = document.getElementById('sg-chart-drawdown');
-            if (ddEl && drawdowns.length > 0) {
-                if (sgEchartInstances['drawdown']) { try { sgEchartInstances['drawdown'].dispose(); } catch(e) {} }
-                ddEl.style.display = 'none';
-                sgEchartInstances['drawdown'] = echarts.init(ddEl, 'dark');
-                const ec = sgEchartInstances['drawdown'];
-                ec.setOption({
-                    backgroundColor: DARK_BG,
-                    title: { text: 'Underwater Drawdown Profile (%)', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}<br/>Drawdown: ${parseFloat(p[0].value).toFixed(2)}%` },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
-                    series: [{ name: 'Drawdown', type: 'line', data: drawdowns, smooth: true, lineStyle: { color: '#ef4444', width: 2 }, symbol: 'none', areaStyle: { color: { type: 'linear', x:0, y:0, x2:0, y2:1, colorStops: [{ offset: 0, color: 'rgba(239,68,68,0.05)' }, { offset: 1, color: 'rgba(239,68,68,0.35)' }] } } }]
-                });
-            }
-
-            // ── 4. Rolling Sharpe ──
-            const rsEl = document.getElementById('sg-chart-rolling-sharpe');
-            if (rsEl && rollingSharpe.length > 0) {
-                if (sgEchartInstances['rolling_sharpe']) { try { sgEchartInstances['rolling_sharpe'].dispose(); } catch(e) {} }
-                rsEl.style.display = 'none';
-                sgEchartInstances['rolling_sharpe'] = echarts.init(rsEl, 'dark');
-                const ec = sgEchartInstances['rolling_sharpe'];
-                ec.setOption({
-                    backgroundColor: DARK_BG,
-                    title: { text: '63-Day Rolling Sharpe Ratio', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}<br/>Sharpe: ${parseFloat(p[0].value).toFixed(3)}` },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
-                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10 }, splitLine: { lineStyle: { color: GRID_COLOR } } },
-                    series: [{ name: 'Rolling Sharpe', type: 'line', data: rollingSharpe, smooth: true, lineStyle: { color: '#f59e0b', width: 2 }, symbol: 'none', markLine: { data: [{ yAxis: 0, lineStyle: { color: '#94a3b8', type: 'dashed' } }] } }]
-                });
-            }
-
-            // ── 5. Monthly Returns ──
-            const mEl = document.getElementById('sg-chart-monthly');
-            if (mEl && monthlyReturns.length > 0) {
-                if (sgEchartInstances['monthly']) { try { sgEchartInstances['monthly'].dispose(); } catch(e) {} }
-                mEl.style.display = 'none';
-                sgEchartInstances['monthly'] = echarts.init(mEl, 'dark');
-                const ec = sgEchartInstances['monthly'];
-                ec.setOption({
-                    backgroundColor: DARK_BG,
-                    title: { text: 'Monthly Returns Distribution (%)', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                    tooltip: { formatter: p => `${p.name}<br/>Return: ${parseFloat(p.value).toFixed(2)}%` },
-                    grid: { left: '8%', right: '4%', top: '15%', bottom: '20%' },
-                    xAxis: { type: 'category', data: monthlyLabels, axisLabel: { color: AXIS_COLOR, fontSize: 9, rotate: 45 }, axisLine: { lineStyle: { color: '#334155' } } },
-                    yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
-                    series: [{ name: 'Monthly Return', type: 'bar', data: monthlyReturns.map((v, i) => ({ value: v, itemStyle: { color: v >= 0 ? '#10b981' : '#ef4444' } })), barMaxWidth: 40 }]
-                });
-            }
-
-            // ── 6. Trade Distribution (P&L histogram from trades) ──
-            const tdEl = document.getElementById('sg-chart-trade-dist');
-            if (tdEl && trades.length > 0) {
-                if (sgEchartInstances['trade_dist']) { try { sgEchartInstances['trade_dist'].dispose(); } catch(e) {} }
-                tdEl.style.display = 'none';
-                sgEchartInstances['trade_dist'] = echarts.init(tdEl, 'dark');
-                const ec = sgEchartInstances['trade_dist'];
-
-                // Build PnL from trades
-                const pnls = trades.map(t => parseFloat(t['Net P&L'] || t.net_pnl || t.pnl || 0)).filter(v => !isNaN(v));
-                // Create histogram bins
-                if (pnls.length > 0) {
-                    const minPnl = Math.min(...pnls);
-                    const maxPnl = Math.max(...pnls);
-                    const binCount = Math.min(30, Math.ceil(Math.sqrt(pnls.length)));
-                    const binWidth = (maxPnl - minPnl) / binCount || 1;
-                    const bins = Array(binCount).fill(0);
-                    const binLabels = [];
-                    for (let i = 0; i < binCount; i++) {
-                        const lo = minPnl + i * binWidth;
-                        const hi = lo + binWidth;
-                        binLabels.push('₹' + (lo/1000).toFixed(1) + 'K');
-                        bins[i] = pnls.filter(v => v >= lo && v < hi).length;
-                    }
-                    ec.setOption({
-                        backgroundColor: DARK_BG,
-                        title: { text: 'Trade P&L Distribution', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
-                        tooltip: { formatter: p => `${p.name}<br/>Trades: ${p.value}` },
-                        grid: { left: '8%', right: '4%', top: '15%', bottom: '20%' },
-                        xAxis: { type: 'category', data: binLabels, axisLabel: { color: AXIS_COLOR, fontSize: 9, rotate: 45 }, axisLine: { lineStyle: { color: '#334155' } } },
-                        yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10 }, splitLine: { lineStyle: { color: GRID_COLOR } } },
-                        series: [{ name: 'Count', type: 'bar', data: bins.map((v, i) => ({ value: v, itemStyle: { color: (minPnl + i*binWidth) >= 0 ? '#10b981' : '#ef4444' } })), barMaxWidth: 40 }]
+                if (entryD && dateToPortVal[entryD] != null) {
+                    entryMarks.push({
+                        name: `BUY ${sym}`,
+                        value: [entryD, dateToPortVal[entryD]],
+                        price: pEntry,
+                        symbol: sym
                     });
                 }
-            }
-
-            // Show signals chart by default
-            sgSwitchChart('signals');
-        }
-
-        function sgSwitchChart(chartKey) {
-            // Update tab buttons
-            document.querySelectorAll('[data-sgchart]').forEach(b => b.classList.remove('active'));
-            const btn = document.querySelector(`[data-sgchart="${chartKey}"]`);
-            if (btn) btn.classList.add('active');
-
-            // Hide all chart divs
-            const chartMap = {
-                'signals': 'sg-chart-signals',
-                'equity': 'sg-chart-equity',
-                'drawdown': 'sg-chart-drawdown',
-                'rolling_sharpe': 'sg-chart-rolling-sharpe',
-                'monthly': 'sg-chart-monthly',
-                'trade_dist': 'sg-chart-trade-dist'
-            };
-            Object.values(chartMap).forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.style.display = 'none';
-            });
-            const targetId = chartMap[chartKey];
-            if (targetId) {
-                const el = document.getElementById(targetId);
-                if (el) {
-                    el.style.display = 'block';
-                    // Resize ECharts instance so it renders with exact dimensions
-                    setTimeout(() => {
-                        const inst = sgEchartInstances[chartKey];
-                        if (inst) inst.resize();
-                    }, 50);
+                if (exitD && dateToPortVal[exitD] != null) {
+                    exitMarks.push({
+                        name: `SELL ${sym}`,
+                        value: [exitD, dateToPortVal[exitD]],
+                        price: pExit,
+                        pnl: pnl,
+                        symbol: sym
+                    });
                 }
+            });
+
+            sgChartOptions['signals'] = {
+                backgroundColor: DARK_BG,
+                title: { 
+                    text: 'Multi-Stock Combined Portfolio Equity — Trade Execution', 
+                    subtext: `${trades.length} Institutional Fills across Selected Universe`,
+                    left: 'left', 
+                    textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' },
+                    subtextStyle: { color: '#94a3b8', fontSize: 11 }
+                },
+                tooltip: { 
+                    trigger: 'axis', 
+                    axisPointer: { type: 'cross' },
+                    formatter: (params) => {
+                        let res = `<b>${params[0].axisValue}</b><br/>`;
+                        params.forEach(p => {
+                            if (p.seriesName === 'Portfolio Equity') {
+                                res += `Portfolio Value: <b style="color:#60a5fa;">₹${parseFloat(p.value).toLocaleString('en-IN', {maximumFractionDigits:0})}</b><br/>`;
+                            } else if (p.seriesName === 'Buy Execution' && p.data) {
+                                res += `<span style="color:#10b981;">▲ BUY ${p.data.symbol || ''} @ ₹${p.data.price?.toFixed(2) || '0'}</span><br/>`;
+                            } else if (p.seriesName === 'Sell Execution' && p.data) {
+                                const pnlCol = p.data.pnl >= 0 ? '#10b981' : '#ef4444';
+                                res += `<span style="color:#ef4444;">▼ SELL ${p.data.symbol || ''} @ ₹${p.data.price?.toFixed(2) || '0'} (P&L: <span style="color:${pnlCol};">₹${p.data.pnl?.toFixed(0) || '0'}</span>)</span><br/>`;
+                            }
+                        });
+                        return res;
+                    }
+                },
+                legend: { data: ['Portfolio Equity', 'Buy Execution', 'Sell Execution'], textStyle: { color: '#94a3b8' }, right: '5%' },
+                grid: { left: '8%', right: '5%', top: '16%', bottom: '12%' },
+                xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                yAxis: { type: 'value', scale: true, axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                series: [
+                    { 
+                        name: 'Portfolio Equity', 
+                        type: 'line', 
+                        data: portfolioValues, 
+                        smooth: true, 
+                        lineStyle: { color: '#3b82f6', width: 2.2 }, 
+                        symbol: 'none', 
+                        areaStyle: { 
+                            color: { 
+                                type: 'linear', x: 0, y: 0, x2: 0, y2: 1, 
+                                colorStops: [{ offset: 0, color: 'rgba(59,130,246,0.25)' }, { offset: 1, color: 'rgba(59,130,246,0.02)' }] 
+                            } 
+                        } 
+                    },
+                    { 
+                        name: 'Buy Execution', 
+                        type: 'scatter', 
+                        data: entryMarks, 
+                        symbol: 'triangle', 
+                        symbolSize: 11, 
+                        itemStyle: { color: '#10b981', borderColor: '#ffffff', borderWidth: 1 } 
+                    },
+                    { 
+                        name: 'Sell Execution', 
+                        type: 'scatter', 
+                        data: exitMarks, 
+                        symbol: 'triangle', 
+                        symbolSize: 11, 
+                        symbolRotate: 180, 
+                        itemStyle: { color: '#ef4444', borderColor: '#ffffff', borderWidth: 1 } 
+                    }
+                ]
+            };
+
+            // 2. Combined Portfolio Equity Growth
+            sgChartOptions['equity'] = {
+                backgroundColor: DARK_BG,
+                title: { 
+                    text: 'Combined Portfolio Equity Growth', 
+                    subtext: 'Cumulative Portfolio Growth with User-Configured Capital',
+                    left: 'left', 
+                    textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' },
+                    subtextStyle: { color: '#94a3b8', fontSize: 11 }
+                },
+                tooltip: { 
+                    trigger: 'axis', 
+                    formatter: p => `${p[0].axisValue}<br/>Total Equity: <b>₹${parseFloat(p[0].value).toLocaleString('en-IN', {maximumFractionDigits: 0})}</b>` 
+                },
+                grid: { left: '8%', right: '5%', top: '16%', bottom: '12%' },
+                xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                yAxis: { type: 'value', scale: true, axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                series: [{ 
+                    name: 'Portfolio Equity', 
+                    type: 'line', 
+                    data: portfolioValues, 
+                    smooth: true, 
+                    lineStyle: { color: '#10b981', width: 2.5 }, 
+                    symbol: 'none', 
+                    areaStyle: { 
+                        color: { 
+                            type: 'linear', x: 0, y: 0, x2: 0, y2: 1, 
+                            colorStops: [{ offset: 0, color: 'rgba(16,185,129,0.3)' }, { offset: 1, color: 'rgba(16,185,129,0.02)' }] 
+                        } 
+                    } 
+                }]
+            };
+
+            // 3. Drawdown Profile
+            sgChartOptions['drawdown'] = {
+                backgroundColor: DARK_BG,
+                title: { 
+                    text: 'Underwater Drawdown Profile (%)', 
+                    subtext: 'Peak-to-Trough Portfolio Retracement',
+                    left: 'left', 
+                    textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' },
+                    subtextStyle: { color: '#94a3b8', fontSize: 11 }
+                },
+                tooltip: { 
+                    trigger: 'axis', 
+                    formatter: p => `${p[0].axisValue}<br/>Drawdown: <b>${parseFloat(p[0].value).toFixed(2)}%</b>` 
+                },
+                grid: { left: '8%', right: '5%', top: '16%', bottom: '12%' },
+                xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                series: [{ 
+                    name: 'Drawdown', 
+                    type: 'line', 
+                    data: drawdowns, 
+                    smooth: true, 
+                    lineStyle: { color: '#f43f5e', width: 1.8 }, 
+                    symbol: 'none', 
+                    areaStyle: { 
+                        color: { 
+                            type: 'linear', x: 0, y: 0, x2: 0, y2: 1, 
+                            colorStops: [{ offset: 0, color: 'rgba(244,63,94,0.05)' }, { offset: 1, color: 'rgba(244,63,94,0.3)' }] 
+                        } 
+                    } 
+                }]
+            };
+
+            // 4. Rolling Sharpe
+            sgChartOptions['rolling_sharpe'] = {
+                backgroundColor: DARK_BG,
+                title: { 
+                    text: '63-Day Rolling Sharpe Ratio', 
+                    subtext: 'Rolling Risk-Adjusted Return vs Zero Benchmark',
+                    left: 'left', 
+                    textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' },
+                    subtextStyle: { color: '#94a3b8', fontSize: 11 }
+                },
+                tooltip: { 
+                    trigger: 'axis', 
+                    formatter: p => `${p[0].axisValue}<br/>Sharpe Ratio: <b>${parseFloat(p[0].value).toFixed(3)}</b>` 
+                },
+                grid: { left: '8%', right: '5%', top: '16%', bottom: '12%' },
+                xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10 }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                series: [{ 
+                    name: 'Rolling Sharpe', 
+                    type: 'line', 
+                    data: rollingSharpe, 
+                    smooth: true, 
+                    lineStyle: { color: '#f59e0b', width: 2 }, 
+                    symbol: 'none', 
+                    markLine: { data: [{ yAxis: 0, lineStyle: { color: '#94a3b8', type: 'dashed' } }] } 
+                }]
+            };
+
+            // 5. Monthly Returns
+            sgChartOptions['monthly'] = {
+                backgroundColor: DARK_BG,
+                title: { 
+                    text: 'Monthly Returns Distribution (%)', 
+                    subtext: 'Calendar Month Portfolio Performance',
+                    left: 'left', 
+                    textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' },
+                    subtextStyle: { color: '#94a3b8', fontSize: 11 }
+                },
+                tooltip: { formatter: p => `${p.name}<br/>Return: <b>${parseFloat(p.value).toFixed(2)}%</b>` },
+                grid: { left: '8%', right: '5%', top: '16%', bottom: '20%' },
+                xAxis: { type: 'category', data: monthlyLabels, axisLabel: { color: AXIS_COLOR, fontSize: 9, rotate: 45 }, axisLine: { lineStyle: { color: '#334155' } } },
+                yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                series: [{ 
+                    name: 'Monthly Return', 
+                    type: 'bar', 
+                    data: monthlyReturns.map(v => ({ value: v, itemStyle: { color: v >= 0 ? '#10b981' : '#ef4444' } })), 
+                    barMaxWidth: 38 
+                }]
+            };
+
+            // 6. Trade P&L Distribution
+            const pnls = trades.map(t => parseFloat(t['Net P&L'] || t.net_pnl || t.pnl || 0)).filter(v => !isNaN(v));
+            if (pnls.length > 0) {
+                const minPnl = Math.min(...pnls);
+                const maxPnl = Math.max(...pnls);
+                const binCount = Math.min(25, Math.max(5, Math.ceil(Math.sqrt(pnls.length))));
+                const binWidth = (maxPnl - minPnl) / binCount || 1;
+                const bins = Array(binCount).fill(0);
+                const binLabels = [];
+                for (let i = 0; i < binCount; i++) {
+                    const lo = minPnl + i * binWidth;
+                    const hi = lo + binWidth;
+                    binLabels.push('₹' + (lo/1000).toFixed(1) + 'K');
+                    bins[i] = pnls.filter(v => v >= lo && v < hi).length;
+                }
+                sgChartOptions['trade_dist'] = {
+                    backgroundColor: DARK_BG,
+                    title: { 
+                        text: 'Trade P&L Distribution (₹)', 
+                        subtext: 'Frequency Distribution of Net Trade Returns',
+                        left: 'left', 
+                        textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' },
+                        subtextStyle: { color: '#94a3b8', fontSize: 11 }
+                    },
+                    tooltip: { formatter: p => `${p.name}<br/>Trades: <b>${p.value}</b>` },
+                    grid: { left: '8%', right: '5%', top: '16%', bottom: '20%' },
+                    xAxis: { type: 'category', data: binLabels, axisLabel: { color: AXIS_COLOR, fontSize: 9, rotate: 45 }, axisLine: { lineStyle: { color: '#334155' } } },
+                    yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10 }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                    series: [{ 
+                        name: 'Count', 
+                        type: 'bar', 
+                        data: bins.map((v, i) => ({ value: v, itemStyle: { color: (minPnl + i*binWidth) >= 0 ? '#10b981' : '#ef4444' } })), 
+                        barMaxWidth: 38 
+                    }]
+                };
             }
+
+            // Immediately display and render active chart
+            sgSwitchChart(sgCurrentChart || 'signals');
         }
 
         async function sgRunAgentOptimize() {
@@ -3898,6 +3867,14 @@ INDEX_HTML = """<!DOCTYPE html>
         }
 
         function renderStockChips(symbols) {
+            if (!symbols || !Array.isArray(symbols) || symbols.length === 0) {
+                if (typeof ALL_NSE_SYMBOLS !== 'undefined' && ALL_NSE_SYMBOLS.length > 0) {
+                    symbols = ALL_NSE_SYMBOLS;
+                    sigGenAllStocks = [...ALL_NSE_SYMBOLS];
+                } else {
+                    return;
+                }
+            }
             const container = document.getElementById('siggen-stocks-container');
             if (!container) return;
             const query = (document.getElementById('siggen-search-input')?.value || "").toUpperCase().trim();
@@ -4629,10 +4606,23 @@ INDEX_HTML = """<!DOCTYPE html>
             sgUpdateParamPanel();
         });
 
+        window.sigGenSelectedStocks = sigGenSelectedStocks;
+        window.sigGenAllStocks = sigGenAllStocks;
+        window.sgRenderPlaceholderChart = sgRenderPlaceholderChart;
+        window.sgChartOptions = sgChartOptions;
+        window.sgEchartInstances = sgEchartInstances;
+
         window.addEventListener('load', () => {
             switchTerminalMode('signalgen');
             loadSignalGenData();
             fetchStocksOverview();
+            sgRenderPlaceholderChart();
+            // Automatically run initial simulation for default selected 5 stocks
+            setTimeout(() => {
+                if (typeof sgRunSimulation === 'function') {
+                    sgRunSimulation();
+                }
+            }, 300);
         });
     </script>
 </body>
@@ -4670,8 +4660,22 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
         query = urllib.parse.parse_qs(parsed.query)
 
         print(f"[{self.log_date_time_string()}] 🌐 GET {path} from {self.client_address[0]}")
+        # 0. Local static ECharts asset
+        if path in ("/static/echarts.min.js", "/echarts.min.js"):
+            local_echarts = os.path.join(BASE_DIR, "static", "echarts.min.js")
+            if os.path.exists(local_echarts):
+                with open(local_echarts, "rb") as f:
+                    js_data = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/javascript; charset=utf-8")
+                self.send_header("Content-Length", str(len(js_data)))
+                self.send_header("Cache-Control", "public, max-age=86400")
+                self.end_headers()
+                self.wfile.write(js_data)
+                return
+
         # 1. Main Dashboard UI
-        if path == "/" or path == "/index.html":
+        elif path == "/" or path == "/index.html":
             encoded_html = INDEX_HTML.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -5008,6 +5012,8 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 start_date=start_date,
                 end_date=end_date
             )
+            if isinstance(res, dict) and "status" not in res:
+                res["status"] = "success"
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
