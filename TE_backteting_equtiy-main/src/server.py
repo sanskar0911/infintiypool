@@ -1544,7 +1544,8 @@ INDEX_HTML = """<!DOCTYPE html>
                     <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
                         <label style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">Signal Source:</label>
                         <select id="llm-val-source-select" style="padding: 0.35rem 0.6rem; font-size: 0.82rem;">
-                            <option value="finalsignal.csv" selected>finalsignal.csv (Validated Multi-Asset Strategy)</option>
+                            <option value="latest_generated" selected>⚡ Latest Generated Signals (from Signal Generation)</option>
+                            <option value="finalsignal.csv">finalsignal.csv (Validated Multi-Asset Strategy)</option>
                             <option value="signalsmain2.py.csv">signalsmain2.py.csv (Base Raw Signals)</option>
                             <option value="current_sim">Current Simulation Trade Log</option>
                         </select>
@@ -2397,8 +2398,13 @@ INDEX_HTML = """<!DOCTYPE html>
         <!-- Performance KPI Cards (Signal Gen) -->
         <!-- ============================================================ -->
         <div id="sg-kpi-section" style="display: block; margin-bottom: 1.5rem;">
-            <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.8rem;">
-                📊 Performance Metrics — Last Simulation
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;">
+                <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary);">
+                    📊 Performance Metrics — Last Simulation
+                </div>
+                <button class="btn-secondary" onclick="sigGenSendToLLMValidation()" style="font-size: 0.76rem; padding: 0.3rem 0.7rem; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); color: #a5b4fc; border-radius: 0.35rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    🛡️ Audit Signals with LLM ➔
+                </button>
             </div>
             <div class="metrics-grid">
                 <div class="metric-card">
@@ -2536,6 +2542,9 @@ INDEX_HTML = """<!DOCTYPE html>
                             </a>
                             <button class="btn-primary" onclick="sigGenSendToBacktester()" style="background: linear-gradient(135deg, #059669, #10b981);">
                                 ⚡ Send to Backtester ➔
+                            </button>
+                            <button class="btn-primary" onclick="sigGenSendToLLMValidation()" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); display: flex; align-items: center; gap: 0.4rem;">
+                                🛡️ Send to LLM Validation ➔
                             </button>
                         </div>
                     </div>
@@ -2726,6 +2735,13 @@ INDEX_HTML = """<!DOCTYPE html>
                     sgRenderMetrics(displayMetrics);
                     sgRenderChartsFromValidation(valData);
                     sgCurrentSeriesData = valData.series || {};
+
+                    // Sync generated signal CSV with LLM Validation audit
+                    window.sigGenLastGeneratedCSV = csvBase;
+                    if (valData.llm_audit) {
+                        renderLLMValidationTab(valData.llm_audit, valData.metrics);
+                    }
+                    refreshLLMSignalSources(csvBase);
                 } else {
                     alert('Backtest simulation failed: ' + (valData.error || 'Unknown error'));
                 }
@@ -3552,26 +3568,106 @@ INDEX_HTML = """<!DOCTYPE html>
             }
         }
 
-        async function triggerLLMValidationFromSubtab() {
+        function switchInfoTab(tabName) {
+            document.querySelectorAll('[data-info]').forEach(b => {
+                if (b.getAttribute('data-info') === tabName) {
+                    b.classList.add('active');
+                } else {
+                    b.classList.remove('active');
+                }
+            });
+            activeInfoTab = tabName;
+            document.querySelectorAll('.info-content').forEach(c => c.classList.add('hidden'));
+            const pane = document.getElementById(`info-${tabName}`);
+            if (pane) pane.classList.remove('hidden');
+        }
+
+        async function refreshLLMSignalSources(selectFile) {
+            const srcSel = document.getElementById('llm-val-source-select');
+            if (!srcSel) return;
+
+            try {
+                const res = await fetch('/api/signals/list');
+                const data = await res.json();
+                if (data.status === 'success' && data.files && data.files.length > 0) {
+                    const topGen = selectFile || window.sigGenLastGeneratedCSV || '';
+                    let html = '';
+                    
+                    if (topGen) {
+                        html += `<option value="${topGen}">⚡ Latest Generated: ${topGen}</option>`;
+                    }
+
+                    data.files.forEach(f => {
+                        if (f.filename !== topGen) {
+                            const prefix = f.is_generated ? '⚡ Generated: ' : '';
+                            html += `<option value="${f.filename}">${prefix}${f.filename}</option>`;
+                        }
+                    });
+                    html += `<option value="current_sim">Current Simulation Trade Log</option>`;
+                    srcSel.innerHTML = html;
+
+                    if (topGen) {
+                        srcSel.value = topGen;
+                    }
+                }
+            } catch (err) {
+                console.warn('Could not refresh signal sources:', err);
+            }
+        }
+
+        async function sigGenSendToLLMValidation() {
+            let csvBase = window.sigGenLastGeneratedCSV;
+            if (!csvBase && window.sigGenLastRunResult && window.sigGenLastRunResult.csv_path) {
+                csvBase = getFileName(window.sigGenLastRunResult.csv_path);
+            }
+            if (!csvBase) {
+                alert("Generating signals first before running LLM validation...");
+                await sgRunSimulation();
+                csvBase = window.sigGenLastGeneratedCSV;
+            }
+            if (!csvBase) {
+                alert("Please generate signals or run simulation first.");
+                return;
+            }
+
+            // Switch to backtesting mode & LLM validation tab
+            switchTerminalMode('backtest');
+            switchInfoTab('llm-val');
+            await refreshLLMSignalSources(csvBase);
+            const srcSel = document.getElementById('llm-val-source-select');
+            if (srcSel) srcSel.value = csvBase;
+
+            // Immediately run LLM quantitative validation audit
+            await triggerLLMValidationFromSubtab(csvBase);
+        }
+
+        async function triggerLLMValidationFromSubtab(explicitSource) {
             const btn = document.getElementById('btn-run-llm-val');
             const srcSel = document.getElementById('llm-val-source-select');
-            const selectedSource = srcSel ? srcSel.value : 'finalsignal.csv';
+            let selectedSource = explicitSource || (srcSel ? srcSel.value : 'latest_generated');
+            if (selectedSource === 'latest_generated') {
+                selectedSource = window.sigGenLastGeneratedCSV || 'finalsignal.csv';
+            }
 
-            const origHtml = btn.innerHTML;
-            btn.innerHTML = `⏳ Auditing...`;
-            btn.disabled = true;
+            const origHtml = btn ? btn.innerHTML : '⚡ Run AI Validation';
+            if (btn) {
+                btn.innerHTML = `⏳ Auditing ${selectedSource}...`;
+                btn.disabled = true;
+            }
 
             try {
                 if (selectedSource === 'current_sim') {
                     await executeBacktest();
                 } else {
+                    const capital = parseInt(document.getElementById('sg-capital')?.value || 10000000);
+                    const posSize = parseInt(document.getElementById('sg-pos-size')?.value || 20) / 100.0;
                     const resp = await fetch('/api/validate_signal', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             file: selectedSource,
-                            capital: 10000000.0,
-                            allocation: 0.05,
+                            capital: capital,
+                            allocation: posSize > 0 ? posSize : 0.05,
                             risk_free: 0.06,
                             mode: 'long_only',
                             model: 'gpt-4o-mini'
@@ -3580,16 +3676,22 @@ INDEX_HTML = """<!DOCTYPE html>
                     const data = await resp.json();
                     if (data.status === 'SUCCESS' && data.llm_audit) {
                         renderLLMValidationTab(data.llm_audit, data.metrics);
+                        const engineBadge = document.getElementById('llm-val-engine-badge');
+                        if (engineBadge) {
+                            engineBadge.innerText = `Signal Source: ${selectedSource} • ${data.llm_audit.engine || 'QUANTLAB'}`;
+                        }
                     } else {
-                        alert('Validation Error: ' + (data.message || 'Audit failed'));
+                        alert('Validation Error: ' + (data.message || data.error || 'Audit failed'));
                     }
                 }
             } catch (err) {
                 console.error(err);
                 alert('Execution Error: ' + err.message);
             } finally {
-                btn.innerHTML = origHtml;
-                btn.disabled = false;
+                if (btn) {
+                    btn.innerHTML = origHtml;
+                    btn.disabled = false;
+                }
             }
         }
 
@@ -4076,6 +4178,12 @@ INDEX_HTML = """<!DOCTYPE html>
                     const auditBase = getFileName(res.audit_path);
                     dlAuditBtn.href = `/api/signal/download?file=${auditBase}`;
                     dlAuditBtn.download = auditBase;
+                }
+
+                if (res.csv_path) {
+                    const csvBase = getFileName(res.csv_path);
+                    window.sigGenLastGeneratedCSV = csvBase;
+                    refreshLLMSignalSources(csvBase);
                 }
             } catch (err) {
                 console.error("Signal generation error:", err);
@@ -4611,12 +4719,17 @@ INDEX_HTML = """<!DOCTYPE html>
         window.sgRenderPlaceholderChart = sgRenderPlaceholderChart;
         window.sgChartOptions = sgChartOptions;
         window.sgEchartInstances = sgEchartInstances;
+        window.switchInfoTab = switchInfoTab;
+        window.refreshLLMSignalSources = refreshLLMSignalSources;
+        window.sigGenSendToLLMValidation = sigGenSendToLLMValidation;
+        window.triggerLLMValidationFromSubtab = triggerLLMValidationFromSubtab;
 
         window.addEventListener('load', () => {
             switchTerminalMode('signalgen');
             loadSignalGenData();
             fetchStocksOverview();
             sgRenderPlaceholderChart();
+            refreshLLMSignalSources();
             // Automatically run initial simulation for default selected 5 stocks
             setTimeout(() => {
                 if (typeof sgRunSimulation === 'function') {
@@ -4660,8 +4773,46 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
         query = urllib.parse.parse_qs(parsed.query)
 
         print(f"[{self.log_date_time_string()}] 🌐 GET {path} from {self.client_address[0]}")
+        # List all generated signal CSV files for LLM Validation & Backtesting
+        if path == "/api/signals/list":
+            files = []
+            seen = set()
+            search_dirs = [
+                os.path.join(BASE_DIR, "reports"),
+                os.path.join(SRC_DIR, "validation_signal", "output"),
+                os.path.join(BASE_DIR, "results")
+            ]
+            for d in search_dirs:
+                if os.path.exists(d):
+                    for fname in os.listdir(d):
+                        if fname.lower().endswith(".csv") and fname not in seen:
+                            # Filter only signal files: starting with 'signals_' or containing 'signal'
+                            lower_name = fname.lower()
+                            if ("signal" in lower_name or lower_name.startswith("signals_")) and not lower_name.startswith("daily_") and not lower_name.startswith("trade_") and not lower_name.startswith("engine_"):
+                                fpath = os.path.join(d, fname)
+                                try:
+                                    mtime = os.path.getmtime(fpath)
+                                    size = os.path.getsize(fpath)
+                                    is_gen = "signals_" in fname
+                                    files.append({
+                                        "filename": fname,
+                                        "mtime": mtime,
+                                        "size": size,
+                                        "is_generated": is_gen,
+                                        "label": f"⚡ Generated: {fname}" if is_gen else fname
+                                    })
+                                    seen.add(fname)
+                                except Exception:
+                                    pass
+            files.sort(key=lambda x: x["mtime"], reverse=True)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({"status": "success", "files": files}).encode("utf-8"))
+            return
+
         # 0. Local static ECharts asset
-        if path in ("/static/echarts.min.js", "/echarts.min.js"):
+        elif path in ("/static/echarts.min.js", "/echarts.min.js"):
             local_echarts = os.path.join(BASE_DIR, "static", "echarts.min.js")
             if os.path.exists(local_echarts):
                 with open(local_echarts, "rb") as f:
