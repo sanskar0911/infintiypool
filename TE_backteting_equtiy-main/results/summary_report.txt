@@ -4,12 +4,12 @@ FINAL STRATEGY FACT SHEET — SHANKH / DECUPLE INTERNSHIP 2026-27 (TE1)
 
 1. STRATEGY SPECIFICATIONS & METADATA
 --------------------------------------------------------------------------------
-Strategy Name         : SMA Crossover Strategy
-Stock Ticker / Universe: INFY
+Strategy Name         : RSI Mean-Reversion
+Stock Ticker / Universe: RELIANCE
 Hypothesis            : Quantitative momentum / trend following strategy
 Date Range            : 2020-01-01 to 2024-12-31
 Initial Capital        : INR 100,000.00
-Final Portfolio Value  : INR 99,635.13
+Final Portfolio Value  : INR 88,771.78
 
 2. EXECUTION & PORTFOLIO RULES
 --------------------------------------------------------------------------------
@@ -22,28 +22,28 @@ Stop Loss / Take Profit: SL 5.0% | TP 10.0%
 
 3. PERFORMANCE & RETURN METRICS
 --------------------------------------------------------------------------------
-Total Return          : -0.36%
-CAGR (Compound Ann)   : -0.07%
+Total Return          : -11.23%
+CAGR (Compound Ann)   : -2.35%
 Annualized Volatility : 0.00%
-Sharpe Ratio (Rf=0)   : 0.0069
-Sortino Ratio (Rf=0)  : 0.0099
-Maximum Drawdown (MDD): -3.21%
+Sharpe Ratio (Rf=0)   : -0.9278
+Sortino Ratio (Rf=0)  : -1.2658
+Maximum Drawdown (MDD): -11.66%
 
 4. TRADING & EXPOSURE STATISTICS
 --------------------------------------------------------------------------------
 Total Executed Trades : 0
-Trade Win Rate        : 36.36%
+Trade Win Rate        : 26.92%
 Annual Portfolio Turnover: 0.00%
-Market Time Exposure  : 0.16%
+Market Time Exposure  : 4.86%
 
 5. BENCHMARK COMPARISON (NIFTY50)
 --------------------------------------------------------------------------------
-Strategy CAGR vs Benchmark: -0.07% vs 16.10%
-Excess Annual Return   : -16.17%
-Strategy Sharpe vs Bench  : 0.01 vs 0.84
-Portfolio Beta        : 0.00
-Correlation with Bench: 0.01
-Information Ratio     : -0.77
+Strategy CAGR vs Benchmark: -2.35% vs 16.10%
+Excess Annual Return   : -18.45%
+Strategy Sharpe vs Bench  : -0.93 vs 0.84
+Portfolio Beta        : 0.02
+Correlation with Bench: 0.20
+Information Ratio     : -0.91
 
 6. OUT-OF-SAMPLE VALIDATION & ROBUSTNESS
 --------------------------------------------------------------------------------

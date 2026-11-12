@@ -135,3 +135,4 @@ def get_data_status() -> dict:
         "nse500_dir_exists": os.path.isdir(NSE500_DIR),
         "nse500_dir": NSE500_DIR
     }
+

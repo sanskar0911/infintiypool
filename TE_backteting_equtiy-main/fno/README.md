@@ -8,3 +8,4 @@ Future capabilities planned:
 - Multi-leg strategy builder (Straddle, Strangle, Iron Condor, etc.)
 - Futures basis & roll management
 - F&O specific risk & margin modelling (SPAN + Exposure)
+

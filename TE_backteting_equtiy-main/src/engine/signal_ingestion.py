@@ -62,13 +62,18 @@ def load_and_standardize_signals(file_input: Any) -> pd.DataFrame:
         file_path = str(file_input)
         p = Path(file_path)
         if not p.exists():
-            # Check in validation/, src/validation_signal/, or root
+            # Check in reports/, validation/, src/validation_signal/, or root
+            project_root = Path(__file__).resolve().parent.parent.parent
             alt_candidates = [
+                project_root / "reports" / p.name,
+                Path("reports") / p.name,
                 Path("validation") / p.name,
                 Path("src/validation_signal") / p.name,
                 Path("..") / "validation" / p.name,
+                Path("..") / "reports" / p.name,
                 Path(__file__).resolve().parent.parent / "validation_signal" / p.name,
-                Path(__file__).resolve().parent.parent.parent / "validation" / p.name
+                Path(__file__).resolve().parent.parent.parent / "validation" / p.name,
+                Path(__file__).resolve().parent.parent / "validation_signal" / "output" / p.name,
             ]
             for c in alt_candidates:
                 if c.exists():

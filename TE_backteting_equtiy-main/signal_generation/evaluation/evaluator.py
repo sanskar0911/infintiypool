@@ -188,3 +188,4 @@ def evaluate_stock(symbol: str, df: pd.DataFrame) -> List[Dict[str, Any]]:
             })
 
     return results
+

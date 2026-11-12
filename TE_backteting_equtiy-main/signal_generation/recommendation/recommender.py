@@ -50,3 +50,4 @@ def recommend(symbol: str, df: pd.DataFrame, evaluation_results: Optional[List[D
         "reason": f"Optimal out-of-sample score ({best['score']:.4f}) balancing Sharpe, CAGR, Drawdown, and Win Rate",
         "all_results": evaluation_results
     }
+

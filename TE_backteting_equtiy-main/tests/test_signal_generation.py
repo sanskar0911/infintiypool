@@ -173,3 +173,4 @@ def test_export_multi_stock(synthetic_ohlcv, tmp_path):
     assert os.path.isfile(res["audit_path"])
     df = pd.read_csv(res["csv_path"])
     assert list(df.columns) == SIGNAL_COLUMNS
+

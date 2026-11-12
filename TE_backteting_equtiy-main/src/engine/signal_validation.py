@@ -706,6 +706,31 @@ def run_validation_simulation(
     charts = generate_validation_charts(portfolio_df, trade_log_df, RESULTS_DIR)
     export_validation_csvs(metrics, trade_log_df, portfolio_df, audit_df, RESULTS_DIR)
 
+    # Standardize trade log records for UI consumption
+    trade_records = []
+    if trade_log_df is not None and not trade_log_df.empty:
+        tldf_reset = trade_log_df.reset_index()
+        for _, row in tldf_reset.iterrows():
+            side_str = str(row.get("BUY/SELL", row.get("Type", "BUY")))
+            if "BUY" in side_str.upper():
+                trade_type = "BUY"
+            elif "SELL" in side_str.upper():
+                trade_type = "SELL"
+            else:
+                trade_type = side_str
+
+            date_val = str(row.get("Date", ""))
+            trade_records.append({
+                "Date": date_val,
+                "Symbol": str(row.get("Symbol", "")),
+                "Type": trade_type,
+                "Price": float(row.get("Price", row.get("Execution Price", 0.0))),
+                "Shares": int(row.get("Shares", row.get("Quantity", 0))),
+                "Value": float(row.get("Value", row.get("Gross Value", 0.0))),
+                "Transaction Cost": float(row.get("Transaction Cost", row.get("Commission", 0.0))),
+                "Remaining Cash": float(row.get("Remaining Cash", row.get("Cash After", row.get("Cash", 0.0))))
+            })
+
     # 6. Assemble LLM audit payload in the shape the UI consumes
     llm_metrics_table = audit_res.get("llm_metrics_table", [])
     passed = int(audit_res.get("passed_checks", 20))
@@ -715,9 +740,29 @@ def run_validation_simulation(
     llm_checklist = audit_res.get("checklist", [])
     engine_label = audit_res.get("engine", f"QUANTLAB v1.1 Autonomous Quantitative Auditor ({openai_model})")
 
+    # 7. Generate AI Strategy Insights for Backtesting Tab
+    from llm.analyzer import LLMStrategyAnalyzer
+    analyzer = LLMStrategyAnalyzer(api_key=openai_api_key)
+    ai_metrics_input = {
+        "Total Return": float(metrics.get("Total Return Raw", metrics.get("Total Return %", 0.0))) / 100.0 if abs(float(metrics.get("Total Return Raw", metrics.get("Total Return %", 0.0)))) > 1.0 else float(metrics.get("Total Return Raw", metrics.get("Total Return %", 0.0))),
+        "CAGR": float(metrics.get("CAGR Raw", metrics.get("CAGR %", 0.0))) / 100.0 if abs(float(metrics.get("CAGR Raw", metrics.get("CAGR %", 0.0)))) > 1.0 else float(metrics.get("CAGR Raw", metrics.get("CAGR %", 0.0))),
+        "Annual Volatility": float(metrics.get("Annual Volatility %", 0.15)) / 100.0,
+        "Sharpe Ratio": float(metrics.get("Sharpe Ratio Raw", metrics.get("Sharpe Ratio", 0.0))),
+        "Sortino Ratio": float(metrics.get("Sortino Ratio Raw", metrics.get("Sortino Ratio", 0.0))),
+        "Calmar Ratio": float(metrics.get("Calmar Ratio Raw", metrics.get("Calmar Ratio", 0.0))),
+        "Maximum Drawdown": abs(float(metrics.get("Maximum Drawdown % Raw", metrics.get("Maximum Drawdown %", 0.0)))) / 100.0 if abs(float(metrics.get("Maximum Drawdown % Raw", metrics.get("Maximum Drawdown %", 0.0)))) > 1.0 else abs(float(metrics.get("Maximum Drawdown % Raw", metrics.get("Maximum Drawdown %", 0.0)))),
+        "Win Rate": float(metrics.get("Win Rate Raw", metrics.get("Win Rate %", 0.0))) / 100.0 if abs(float(metrics.get("Win Rate Raw", metrics.get("Win Rate %", 0.0)))) > 1.0 else float(metrics.get("Win Rate Raw", metrics.get("Win Rate %", 0.0))),
+        "Profit Factor": float(metrics.get("Profit Factor Raw", metrics.get("Profit Factor", 0.0))),
+        "Average Holding Period": float(metrics.get("Average Holding Period Raw", metrics.get("Average Holding Period (Days)", 0.0))),
+        "Number of Trades": int(total_closed)
+    }
+    ai_analysis = analyzer.analyze_performance(ai_metrics_input, ticker=file_name, strategy="Signal File Quantitative Model")
+
     return {
         "status": "SUCCESS",
         "metrics": metrics,
+        "trades": trade_records,
+        "ai_analysis": ai_analysis,
         "validation_meta": {
             "file_name": file_name,
             "total_rows": total_rows,
