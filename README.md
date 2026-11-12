@@ -151,6 +151,3 @@ print(f"Max Drawdown: {result.max_drawdown:.2%}")
 
 ---
 
-## 📜 License
-
-This project is open-source under the [MIT License](LICENSE).
