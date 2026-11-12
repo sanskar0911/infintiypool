@@ -80,7 +80,7 @@ class BacktestConfig:
     """
     initial_capital: float = 10000000.0
     position_size: float = 0.05
-    sizing_basis: str = "equity"
+    sizing_basis: str = "cash"
     slippage_bps: float = 5.0           # 0.05% adverse per side
     brokerage_bps: float = 3.0          # 0.03% baseline per side
     commission_bps: Optional[float] = None # Backward compatibility alias
@@ -94,7 +94,7 @@ class BacktestConfig:
     allow_short_selling: bool = False
     stop_loss: Optional[float] = None
     take_profit: Optional[float] = None
-    risk_free_rate: float = 0.0
+    risk_free_rate: float = 0.06
     annualization_days: int = 252
     terminal_force_close: bool = True
     price_column: str = "Close"

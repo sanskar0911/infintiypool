@@ -459,5 +459,5 @@
       "LLM Quantitative Note": "Validated: Terminal portfolio equity = Initial Capital + Net P&L (\u20b910,000,000 + \u20b94,78,274.69)."
     }
   ],
-  "narrative": "Note: Cloud/local LLM returned: Google Gemini (gemini-flash-latest): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head. Quantitative Auditor generated independent mathematical verification."
+  "narrative": "Note: Cloud/local LLM returned: Google Gemini (gemini-flash-latest): Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]. Quantitative Auditor generated independent mathematical verification."
 }

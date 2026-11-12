@@ -239,6 +239,7 @@ def run_signal_file_backtest(
 
     # Active held positions map: stock -> {qty, entry_px, trade_idx, ...}
     open_trades: Dict[str, Dict[str, Any]] = {}
+    completed_trades: List[Dict[str, Any]] = []
     all_dates = sorted(list(set(ev[0] for ev in events)))
     daily_history = []
 
@@ -311,6 +312,26 @@ def run_signal_file_backtest(
                 order_status="FILLED",
                 reason="Signal Exit"
             )
+
+            completed_trades.append({
+                "trade_id": f"T{len(completed_trades)+1:04d}",
+                "stock": stock,
+                "entry_date": trade_info["entry_date"],
+                "exit_date": current_date,
+                "entry_price": trade_info.get("ref_entry_price", trade_info["entry_price"]),
+                "entry_fill_price": trade_info["entry_price"],
+                "exit_price": ref_price,
+                "exit_fill_price": fill_price,
+                "quantity": sell_qty,
+                "buy_costs": trade_info.get("buy_costs", 0.0),
+                "sell_costs": cost_info["total_cost"],
+                "transaction_costs": trade_info.get("buy_costs", 0.0) + cost_info["total_cost"],
+                "buy_debit": trade_info.get("buy_debit", sell_qty * trade_info["entry_price"]),
+                "net_proceeds": net_proceeds,
+                "gross_pnl": (ref_price - trade_info.get("ref_entry_price", trade_info["entry_price"])) * sell_qty,
+                "pnl": realized_pnl,
+                "duration_days": max(0, (pd.Timestamp(current_date) - pd.Timestamp(trade_info["entry_date"])).days),
+            })
 
             del open_trades[stock]
 
@@ -418,8 +439,11 @@ def run_signal_file_backtest(
             open_trades[stock] = {
                 "quantity": buy_qty,
                 "entry_price": fill_price,
+                "ref_entry_price": ref_price,
                 "entry_date": current_date,
-                "trade_idx": trade_idx
+                "trade_idx": trade_idx,
+                "buy_debit": total_debit,
+                "buy_costs": cost_info["total_cost"]
             }
 
         # ----------------------------------------------------------------------
@@ -480,6 +504,29 @@ def run_signal_file_backtest(
                 reason="Terminal Liquidation"
             )
 
+            if stock in open_trades:
+                trade_info = open_trades[stock]
+                completed_trades.append({
+                    "trade_id": f"T{len(completed_trades)+1:04d}",
+                    "stock": stock,
+                    "entry_date": trade_info["entry_date"],
+                    "exit_date": final_date,
+                    "entry_price": trade_info.get("ref_entry_price", trade_info["entry_price"]),
+                    "entry_fill_price": trade_info["entry_price"],
+                    "exit_price": final_ref_price,
+                    "exit_fill_price": fill_price,
+                    "quantity": pos.quantity,
+                    "buy_costs": trade_info.get("buy_costs", 0.0),
+                    "sell_costs": cost_info["total_cost"],
+                    "transaction_costs": trade_info.get("buy_costs", 0.0) + cost_info["total_cost"],
+                    "buy_debit": trade_info.get("buy_debit", pos.quantity * trade_info["entry_price"]),
+                    "net_proceeds": net_proceeds,
+                    "gross_pnl": (final_ref_price - trade_info.get("ref_entry_price", trade_info["entry_price"])) * pos.quantity,
+                    "pnl": realized_pnl,
+                    "duration_days": max(0, (pd.Timestamp(final_date) - pd.Timestamp(trade_info["entry_date"])).days),
+                })
+                del open_trades[stock]
+
         if daily_history:
             daily_history[-1] = portfolio_mgr.snapshot(final_date)
 
@@ -490,6 +537,13 @@ def run_signal_file_backtest(
         portfolio_df["Portfolio Return"] = portfolio_df["Portfolio Value"].pct_change().fillna(0.0)
 
     trade_log_df = trade_logger.to_dataframe()
+    trades_df = pd.DataFrame(completed_trades)
+    if not trades_df.empty:
+        trades_df = trades_df.sort_values(by=["exit_date", "stock"]).reset_index(drop=True)
+        trades_df["trade_id"] = [f"T{i+1:04d}" for i in range(len(trades_df))]
+        trades_df["cumulative_profit_loss"] = trades_df["pnl"].cumsum()
+        trades_df["equity"] = cfg.initial_capital + trades_df["cumulative_profit_loss"]
+        trades_df["cumulative_return_pct"] = (trades_df["cumulative_profit_loss"] / cfg.initial_capital) * 100.0
 
     # Calculate authoritative Metrics
     metrics = calculate_metrics(
@@ -563,5 +617,6 @@ def run_signal_file_backtest(
         "portfolio_df": portfolio_df,
         "metrics": metrics,
         "raw_signals_df": signals_df,
-        "charts": chart_paths
+        "charts": chart_paths,
+        "trades_df": trades_df
     }

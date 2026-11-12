@@ -1,0 +1,79 @@
+Metric Name,Calculated Value
+Initial Capital,10000000.0
+Final Equity,10010294.54
+Total P&L,10294.54
+Realized P&L,10294.54
+Total Return %,0.1
+CAGR %,0.02
+Trading Years,5.81
+Calendar Days,2123
+Total Trades,97
+Winning Trades,45
+Losing Trades,52
+Even Trades,0
+Breakeven Trades,0
+Win Trades,45
+Loss Trades,52
+Win Rate %,46.39
+Loss Rate %,53.61
+Average P&L per Trade,106.13
+Median P&L,-7522.76
+Gross Profit,2349055.09
+Gross Loss,-2338760.55
+Profit Factor,1.004
+Average Win,52201.22
+Average Loss,-44976.16
+Best Trade,201911.85
+Worst Trade,-156290.14
+Risk/Reward Ratio,1.161
+Expectancy Value (EV),106.13
+Expectancy,106.13
+Expectancy %,0.0
+Sharpe Ratio,-0.158
+Sortino Ratio,-0.22
+Calmar Ratio,0.002
+Annual Volatility %,
+Maximum Drawdown %,-10.22
+Maximum Drawdown (INR),1096142.44
+Drawdown Peak Date,2017-10-19
+Drawdown Peak Equity,10730342.4006
+Drawdown Trough Date,2020-03-20
+Drawdown Trough Equity,9634199.9604
+Recovery Date,Not Recovered
+Max DD Duration (Days),1106
+Max DD Duration,"1,106 days"
+Max Win Streak,7
+Max Loss Streak,11
+Max Consecutive Profit,431368.12
+Max Consecutive Loss,-602475.63
+Skewness,0.3786
+Skewness Classification,Positive Skew (Right-Tailed explosive gains)
+Average Holding Period (Days),67.9
+Avg Holding Period,67.9
+Trading Period Start,2015-01-06
+Trading Period End,2020-10-29
+Final Equity Raw,10010294.535129523
+Total Return Raw,0.10294535129523492
+CAGR Raw,0.01769149674422099
+Total P&L Raw,10294.535129523492
+Realized P&L Raw,10294.535129523492
+Average P&L Raw,106.12922813941745
+Median P&L Raw,-7522.7644389806255
+Gross Profit Raw,2349055.0887930617
+Gross Loss Raw,-2338760.5536635383
+Profit Factor Raw,1.0044017054731822
+Average Win Raw,52201.22419540137
+Average Loss Raw,-44976.164493529584
+Best Trade Raw,201911.8537997282
+Worst Trade Raw,-156290.13926275674
+Risk/Reward Raw,1.1606419707690105
+Expectancy Raw,106.12922813941987
+Sharpe Ratio Raw,-0.15752468985115337
+Sortino Ratio Raw,-0.22024468116359694
+Calmar Ratio Raw,0.001731853550007877
+Maximum Drawdown % Raw,-10.215353800637777
+Maximum Drawdown (INR) Raw,1096142.4402459096
+Skewness Raw,0.3785837619171325
+Average Holding Period Raw,67.94845360824742
+Win Rate Raw,46.391752577319586
+Loss Rate Raw,53.608247422680414
