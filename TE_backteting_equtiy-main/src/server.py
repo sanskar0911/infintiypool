@@ -3642,6 +3642,7 @@ INDEX_HTML = """<!DOCTYPE html>
             try {
                 const res = await fetch('/api/stocks');
                 const stocks = await res.json();
+                if (!Array.isArray(stocks)) return;
                 watchlistGrid.innerHTML = stocks.map(s => {
                     const isPos = s.change_pct >= 0;
                     const color = isPos ? 'var(--accent-green)' : 'var(--accent-red)';
@@ -3824,8 +3825,8 @@ INDEX_HTML = """<!DOCTYPE html>
         }
 
         // Event Listeners
-        ragSearchBtn.addEventListener('click', handleRAGSearch);
-        ragQueryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleRAGSearch(); });
+        if (ragSearchBtn) ragSearchBtn.addEventListener('click', handleRAGSearch);
+        if (ragQueryInput) ragQueryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleRAGSearch(); });
 
         // Initial Boot
         
@@ -4591,6 +4592,26 @@ INDEX_HTML = """<!DOCTYPE html>
         }
 
 
+
+        // Explicit Global Bindings for HTML onclick handlers
+        window.switchTerminalMode = switchTerminalMode;
+        window.sigGenToggleStock = sigGenToggleStock;
+        window.sigGenSelectTop5 = sigGenSelectTop5;
+        window.sigGenSelectAllFiltered = sigGenSelectAllFiltered;
+        window.sigGenClearSelection = sigGenClearSelection;
+        window.sigGenFilterStocks = sigGenFilterStocks;
+        window.renderStockChips = renderStockChips;
+        window.sgRunSimulation = sgRunSimulation;
+        window.sgRunAgentOptimize = sgRunAgentOptimize;
+        window.sgSwitchChart = sgSwitchChart;
+        window.sgUpdateParamPanel = sgUpdateParamPanel;
+        window.sigGenRunEvaluation = sigGenRunEvaluation;
+        window.sigGenGenerateSignals = sigGenGenerateSignals;
+        window.sigGenSendToBacktester = sigGenSendToBacktester;
+        window.btRunBacktestFromCSV = btRunBacktestFromCSV;
+        window.btHandleCSVUpload = btHandleCSVUpload;
+        window.executeBacktest = executeBacktest;
+
         // Immediate UI initialization
         renderStockChips(sigGenAllStocks);
         sgUpdateParamPanel();
@@ -4643,10 +4664,13 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
         print(f"[{self.log_date_time_string()}] 🌐 GET {path} from {self.client_address[0]}")
         # 1. Main Dashboard UI
         if path == "/" or path == "/index.html":
+            encoded_html = INDEX_HTML.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(encoded_html)))
+            self.send_header("Connection", "close")
             self.end_headers()
-            self.wfile.write(INDEX_HTML.encode("utf-8"))
+            self.wfile.write(encoded_html)
             return
 
         # 2. Run Backtest API
