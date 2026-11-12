@@ -650,6 +650,22 @@ def run_validation_simulation(
     allocation = float(allocation or 0.05)
     risk_free = float(risk_free or 0.06)
 
+    # Resolve relative filename against reports/, validation_signal/, etc.
+    _p = Path(file_path)
+    if not _p.exists():
+        _project_root = Path(__file__).resolve().parent.parent.parent
+        _cands = [
+            _project_root / "reports" / _p.name,
+            Path("reports") / _p.name,
+            _project_root / "src" / "validation_signal" / "output" / _p.name,
+            _project_root / "src" / "validation_signal" / _p.name,
+            _project_root / "results" / _p.name,
+        ]
+        for _c in _cands:
+            if _c.exists():
+                file_path = str(_c)
+                break
+
     # 1. Load & standardize signals (falls back to validation/ & src/validation_signal/)
     signals_df = load_and_standardize_signals(file_path)
     total_rows = int(len(signals_df))
@@ -758,10 +774,59 @@ def run_validation_simulation(
     }
     ai_analysis = analyzer.analyze_performance(ai_metrics_input, ticker=file_name, strategy="Signal File Quantitative Model")
 
+    # Build time-series data for ECharts portfolio charts
+    _series_data: dict = {}
+    try:
+        _eq = portfolio_df["Portfolio Value"].astype(float)
+        _run_max = _eq.cummax()
+        _dd = ((_eq - _run_max) / _run_max.where(_run_max > 0)) * 100.0
+        _rf_daily = risk_free / 252.0
+        _daily_pct = _eq.pct_change().fillna(0)
+        _excess = _daily_pct - _rf_daily
+        _roll_std = _excess.rolling(63).std()
+        _roll_sharpe = (_excess.rolling(63).mean() / _roll_std.where(_roll_std > 0) * np.sqrt(252)).fillna(0)
+        _m_eq = _eq.copy()
+        _m_eq.index = pd.to_datetime(_m_eq.index)
+        _m_ret = _m_eq.resample("ME").last().pct_change().dropna() * 100
+
+        _series_data = {
+            "dates": [str(d)[:10] for d in portfolio_df.index],
+            "portfolio_values": [round(float(v), 2) for v in _eq],
+            "equity": [round(float(v), 2) for v in _eq],
+            "drawdowns": [round(float(v), 2) if pd.notna(v) else 0.0 for v in _dd],
+            "drawdown": [round(float(v), 2) if pd.notna(v) else 0.0 for v in _dd],
+            "rolling_sharpe": [round(float(v), 2) if pd.notna(v) else 0.0 for v in _roll_sharpe],
+            "monthly_labels": [str(p)[:7] for p in _m_ret.index],
+            "monthly_returns": [round(float(v), 2) for v in _m_ret],
+        }
+    except Exception as _se:
+        print(f"[Warning] series_data build error in signal_validation: {_se}")
+
+    # Also enrich trade_records with Entry/Exit Date and Price for chart markers
+    _enriched_trades = []
+    if trade_log_df is not None and not trade_log_df.empty:
+        tldf = trade_log_df.reset_index()
+        for _, row in tldf.iterrows():
+            side_str = str(row.get("BUY/SELL", row.get("Type", "BUY"))).upper()
+            _enriched_trades.append({
+                "Date": str(row.get("Date", ""))[:10],
+                "Entry Date": str(row.get("Date", ""))[:10] if "BUY" in side_str else "",
+                "Exit Date": str(row.get("Date", ""))[:10] if "SELL" in side_str else "",
+                "Entry Price": float(row.get("Price", row.get("Execution Price", 0.0))) if "BUY" in side_str else 0.0,
+                "Close Price": float(row.get("Price", row.get("Execution Price", 0.0))) if "SELL" in side_str else 0.0,
+                "Symbol": str(row.get("Symbol", "")),
+                "Type": "BUY" if "BUY" in side_str else "SELL",
+                "Price": float(row.get("Price", row.get("Execution Price", 0.0))),
+                "Shares": int(row.get("Shares", row.get("Quantity", 0))),
+                "Value": float(row.get("Value", row.get("Gross Value", 0.0))),
+                "Net P&L": float(row.get("Net P&L", row.get("PnL", 0.0))),
+            })
+
     return {
         "status": "SUCCESS",
         "metrics": metrics,
-        "trades": trade_records,
+        "series": _series_data,
+        "trades": _enriched_trades if _enriched_trades else trade_records,
         "ai_analysis": ai_analysis,
         "validation_meta": {
             "file_name": file_name,

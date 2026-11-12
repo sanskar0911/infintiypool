@@ -2124,22 +2124,95 @@ INDEX_HTML = """<!DOCTYPE html>
         }
 
         async function sgRunSimulation() {
-            const { ticker, strategy, params, capital, position_size } = sgGetCurrentParams();
+            const tickers = Array.from(sigGenSelectedStocks);
+            if (tickers.length === 0) { alert('Please select at least one stock first.'); return; }
             const btn = document.getElementById('sg-run-btn');
-            if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Running...'; }
+            if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Generating signals...'; }
 
             try {
-                const shortW = params.short_window || 20;
-                const longW = params.long_window || 50;
-                const url = `/api/run?ticker=${ticker}&strategy=${strategy}&short_window=${shortW}&long_window=${longW}&capital=${capital}&position_size=${position_size}&commission=0.001&slippage=0.0005&stop_loss=0.05&take_profit=0.1`;
-                const res = await fetch(url);
-                const data = await res.json();
-                if (data.status === 'success') {
-                    sgRenderMetrics(data.metrics);
-                    sgRenderCharts(data);
-                    sgCurrentSeriesData = data.series || {};
+                const strategy = document.querySelector('input[name="sg-strategy"]:checked')?.value || 'SMA';
+                const capital = parseInt(document.getElementById('sg-capital')?.value || 100000);
+                const posSize = parseInt(document.getElementById('sg-pos-size')?.value || 10) / 100.0;
+
+                // Build per-stock assignments
+                const assignments = {};
+                tickers.forEach(sym => {
+                    let params = {};
+                    if (strategy === 'SMA' || strategy === 'EMA') {
+                        params = {
+                            short_window: parseInt(document.getElementById('sg-short-window')?.value || 20),
+                            long_window: parseInt(document.getElementById('sg-long-window')?.value || 50)
+                        };
+                    } else {
+                        params = {
+                            period: parseInt(document.getElementById('sg-rsi-period')?.value || 14),
+                            oversold: parseFloat(document.getElementById('sg-rsi-oversold')?.value || 30),
+                            overbought: parseFloat(document.getElementById('sg-rsi-overbought')?.value || 70)
+                        };
+                    }
+                    assignments[sym] = { strategy, params };
+                });
+
+                // Step 1: Generate multi-stock signals CSV
+                if (btn) btn.innerHTML = '⏳ Generating signals...';
+                const genResp = await fetch('/api/signal/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ assignments })
+                });
+                const genData = await genResp.json();
+
+                if (genData.status !== 'success' && genData.status !== 'SUCCESS') {
+                    alert('Signal generation failed: ' + (genData.message || genData.error || 'Unknown error'));
+                    return;
+                }
+
+                // Update download link if available
+                const dlCsvBtn = document.getElementById('siggen-dl-csv-btn');
+                if (dlCsvBtn && genData.csv_path) {
+                    const csvBase = genData.csv_path.replace(/\\/g, '/').split('/').pop();
+                    dlCsvBtn.href = `/api/signal/download?file=${csvBase}`;
+                    dlCsvBtn.download = csvBase;
+                }
+
+                sigGenLastRunResult = genData;
+
+                // Step 2: Run validation/backtest on generated CSV
+                if (btn) btn.innerHTML = '⏳ Running backtest...';
+                const csvBase = genData.csv_path.replace(/\\/g, '/').split('/').pop();
+
+                const valResp = await fetch('/api/validate_signal', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        file: csvBase,
+                        capital: capital,
+                        allocation: posSize,
+                        risk_free: 0.06,
+                        mode: 'long_only'
+                    })
+                });
+                const data = await valResp.json();
+
+                if (data.status === 'SUCCESS') {
+                    // Map validation metric keys to display
+                    const displayMetrics = {
+                        'Total Return': (data.metrics['Total Return %'] != null ? data.metrics['Total Return %'].toFixed(2) + '%' : data.metrics['Total Return'] || '0.00%'),
+                        'CAGR': (data.metrics['CAGR %'] != null ? data.metrics['CAGR %'].toFixed(2) + '%' : data.metrics['CAGR'] || '0.00%'),
+                        'Sharpe Ratio': (data.metrics['Sharpe Ratio'] != null ? parseFloat(data.metrics['Sharpe Ratio']).toFixed(2) : '0.00'),
+                        'Max Drawdown': (data.metrics['Maximum Drawdown %'] != null ? data.metrics['Maximum Drawdown %'].toFixed(2) + '%' : '0.00%'),
+                        'Win Rate': (data.metrics['Win Rate %'] != null ? data.metrics['Win Rate %'].toFixed(1) + '%' : '0.0%'),
+                        'Profit Factor': (data.metrics['Profit Factor'] != null ? parseFloat(data.metrics['Profit Factor']).toFixed(2) : '0.00')
+                    };
+                    sgRenderMetrics(displayMetrics);
+
+                    // Build series from validation result for charts
+                    const valSeries = data.series || {};
+                    // Also try charts from validation (ECharts JSON options already built server-side)
+                    sgRenderChartsFromValidation(data);
+                    sgCurrentSeriesData = valSeries;
                 } else {
-                    alert('Simulation failed: ' + (data.message || 'Unknown error'));
+                    alert('Backtest failed: ' + (data.message || 'Unknown error'));
                 }
             } catch (err) {
                 console.error(err);
@@ -2393,6 +2466,181 @@ INDEX_HTML = """<!DOCTYPE html>
             }
 
             // Default to 'signals' chart
+            sgSwitchChart('signals');
+        }
+
+        function sgRenderChartsFromValidation(data) {
+            // Renders charts from /api/validate_signal response
+            // Uses data.series for time-series charts and data.charts for pre-built ECharts options
+            const chartsSection = document.getElementById('sg-charts-section');
+            if (chartsSection) chartsSection.style.display = 'block';
+
+            const series = data.series || {};
+            const dates = series.dates || [];
+            const portfolioValues = series.portfolio_values || series.equity || [];
+            const drawdowns = series.drawdowns || series.drawdown || [];
+            const rollingSharpe = series.rolling_sharpe || [];
+            const monthlyLabels = series.monthly_labels || [];
+            const monthlyReturns = series.monthly_returns || [];
+            const trades = data.trades || [];
+
+            const DARK_BG = 'transparent';
+            const AXIS_COLOR = '#94a3b8';
+            const GRID_COLOR = '#1e293b';
+
+            // ── 1. Signals chart – show equity as portfolio curve (multi-stock has no single price) ──
+            const sigEl = document.getElementById('sg-chart-signals');
+            if (sigEl && portfolioValues.length > 0) {
+                // Destroy old instance if exists
+                if (sgEchartInstances['signals']) {
+                    try { sgEchartInstances['signals'].dispose(); } catch(e) {}
+                }
+                sigEl.style.display = 'block';
+                sgEchartInstances['signals'] = echarts.init(sigEl, 'dark');
+                const ec = sgEchartInstances['signals'];
+
+                // Build trade entry/exit markers from trades
+                const entryMarks = [];
+                const exitMarks = [];
+                trades.forEach(t => {
+                    if (t['Entry Date'] || t.entry_date) {
+                        const d = t['Entry Date'] || t.entry_date;
+                        const p = t['Entry Price'] || t.entry_price || 0;
+                        entryMarks.push({ name: 'BUY', value: [d.toString().substring(0,10), parseFloat(p)] });
+                    }
+                    if (t['Exit Date'] || t.exit_date) {
+                        const d = t['Exit Date'] || t.exit_date;
+                        const p = t['Close Price'] || t['Exit Price'] || t.exit_price || 0;
+                        exitMarks.push({ name: 'SELL', value: [d.toString().substring(0,10), parseFloat(p)] });
+                    }
+                });
+
+                ec.setOption({
+                    backgroundColor: DARK_BG,
+                    title: { text: 'Portfolio Equity — Buy/Sell Activity', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
+                    tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+                    legend: { data: ['Portfolio Value', 'Entry', 'Exit'], textStyle: { color: '#94a3b8' }, right: '5%' },
+                    grid: { left: '8%', right: '5%', top: '15%', bottom: '12%' },
+                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                    yAxis: { type: 'value', scale: true, axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                    series: [
+                        { name: 'Portfolio Value', type: 'line', data: portfolioValues, smooth: true, lineStyle: { color: '#3b82f6', width: 2 }, symbol: 'none', areaStyle: { color: { type: 'linear', x:0, y:0, x2:0, y2:1, colorStops: [{ offset: 0, color: 'rgba(59,130,246,0.25)' }, { offset: 1, color: 'rgba(59,130,246,0.02)' }] } } },
+                        { name: 'Entry', type: 'scatter', data: entryMarks, symbol: 'triangle', symbolSize: 12, itemStyle: { color: '#10b981' } },
+                        { name: 'Exit', type: 'scatter', data: exitMarks, symbol: 'triangle', symbolSize: 12, symbolRotate: 180, itemStyle: { color: '#ef4444' } }
+                    ]
+                });
+                setTimeout(() => ec.resize(), 100);
+            }
+
+            // ── 2. Equity Curve ──
+            const equityEl = document.getElementById('sg-chart-equity');
+            if (equityEl && portfolioValues.length > 0) {
+                if (sgEchartInstances['equity']) { try { sgEchartInstances['equity'].dispose(); } catch(e) {} }
+                equityEl.style.display = 'none';
+                sgEchartInstances['equity'] = echarts.init(equityEl, 'dark');
+                const ec = sgEchartInstances['equity'];
+                ec.setOption({
+                    backgroundColor: DARK_BG,
+                    title: { text: 'Combined Portfolio Equity Growth', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
+                    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}<br/>Portfolio: ₹${parseFloat(p[0].value).toLocaleString('en-IN', {maximumFractionDigits: 0})}` },
+                    grid: { left: '10%', right: '4%', top: '15%', bottom: '12%' },
+                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                    yAxis: { type: 'value', scale: true, axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => '₹' + (v/1000).toFixed(0) + 'K' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                    series: [{ name: 'Equity', type: 'line', data: portfolioValues, smooth: true, lineStyle: { color: '#10b981', width: 2.5 }, symbol: 'none', areaStyle: { color: { type: 'linear', x:0, y:0, x2:0, y2:1, colorStops: [{ offset: 0, color: 'rgba(16,185,129,0.3)' }, { offset: 1, color: 'rgba(16,185,129,0.02)' }] } } }]
+                });
+            }
+
+            // ── 3. Drawdown ──
+            const ddEl = document.getElementById('sg-chart-drawdown');
+            if (ddEl && drawdowns.length > 0) {
+                if (sgEchartInstances['drawdown']) { try { sgEchartInstances['drawdown'].dispose(); } catch(e) {} }
+                ddEl.style.display = 'none';
+                sgEchartInstances['drawdown'] = echarts.init(ddEl, 'dark');
+                const ec = sgEchartInstances['drawdown'];
+                ec.setOption({
+                    backgroundColor: DARK_BG,
+                    title: { text: 'Underwater Drawdown Profile (%)', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
+                    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}<br/>Drawdown: ${parseFloat(p[0].value).toFixed(2)}%` },
+                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
+                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                    yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                    series: [{ name: 'Drawdown', type: 'line', data: drawdowns, smooth: true, lineStyle: { color: '#ef4444', width: 2 }, symbol: 'none', areaStyle: { color: { type: 'linear', x:0, y:0, x2:0, y2:1, colorStops: [{ offset: 0, color: 'rgba(239,68,68,0.05)' }, { offset: 1, color: 'rgba(239,68,68,0.35)' }] } } }]
+                });
+            }
+
+            // ── 4. Rolling Sharpe ──
+            const rsEl = document.getElementById('sg-chart-rolling-sharpe');
+            if (rsEl && rollingSharpe.length > 0) {
+                if (sgEchartInstances['rolling_sharpe']) { try { sgEchartInstances['rolling_sharpe'].dispose(); } catch(e) {} }
+                rsEl.style.display = 'none';
+                sgEchartInstances['rolling_sharpe'] = echarts.init(rsEl, 'dark');
+                const ec = sgEchartInstances['rolling_sharpe'];
+                ec.setOption({
+                    backgroundColor: DARK_BG,
+                    title: { text: '63-Day Rolling Sharpe Ratio', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
+                    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}<br/>Sharpe: ${parseFloat(p[0].value).toFixed(3)}` },
+                    grid: { left: '8%', right: '4%', top: '15%', bottom: '12%' },
+                    xAxis: { type: 'category', data: dates, axisLabel: { color: AXIS_COLOR, fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#334155' } } },
+                    yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10 }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                    series: [{ name: 'Rolling Sharpe', type: 'line', data: rollingSharpe, smooth: true, lineStyle: { color: '#f59e0b', width: 2 }, symbol: 'none', markLine: { data: [{ yAxis: 0, lineStyle: { color: '#94a3b8', type: 'dashed' } }] } }]
+                });
+            }
+
+            // ── 5. Monthly Returns ──
+            const mEl = document.getElementById('sg-chart-monthly');
+            if (mEl && monthlyReturns.length > 0) {
+                if (sgEchartInstances['monthly']) { try { sgEchartInstances['monthly'].dispose(); } catch(e) {} }
+                mEl.style.display = 'none';
+                sgEchartInstances['monthly'] = echarts.init(mEl, 'dark');
+                const ec = sgEchartInstances['monthly'];
+                ec.setOption({
+                    backgroundColor: DARK_BG,
+                    title: { text: 'Monthly Returns Distribution (%)', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
+                    tooltip: { formatter: p => `${p.name}<br/>Return: ${parseFloat(p.value).toFixed(2)}%` },
+                    grid: { left: '8%', right: '4%', top: '15%', bottom: '20%' },
+                    xAxis: { type: 'category', data: monthlyLabels, axisLabel: { color: AXIS_COLOR, fontSize: 9, rotate: 45 }, axisLine: { lineStyle: { color: '#334155' } } },
+                    yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10, formatter: v => v + '%' }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                    series: [{ name: 'Monthly Return', type: 'bar', data: monthlyReturns.map((v, i) => ({ value: v, itemStyle: { color: v >= 0 ? '#10b981' : '#ef4444' } })), barMaxWidth: 40 }]
+                });
+            }
+
+            // ── 6. Trade Distribution (P&L histogram from trades) ──
+            const tdEl = document.getElementById('sg-chart-trade-dist');
+            if (tdEl && trades.length > 0) {
+                if (sgEchartInstances['trade_dist']) { try { sgEchartInstances['trade_dist'].dispose(); } catch(e) {} }
+                tdEl.style.display = 'none';
+                sgEchartInstances['trade_dist'] = echarts.init(tdEl, 'dark');
+                const ec = sgEchartInstances['trade_dist'];
+
+                // Build PnL from trades
+                const pnls = trades.map(t => parseFloat(t['Net P&L'] || t.net_pnl || t.pnl || 0)).filter(v => !isNaN(v));
+                // Create histogram bins
+                if (pnls.length > 0) {
+                    const minPnl = Math.min(...pnls);
+                    const maxPnl = Math.max(...pnls);
+                    const binCount = Math.min(30, Math.ceil(Math.sqrt(pnls.length)));
+                    const binWidth = (maxPnl - minPnl) / binCount || 1;
+                    const bins = Array(binCount).fill(0);
+                    const binLabels = [];
+                    for (let i = 0; i < binCount; i++) {
+                        const lo = minPnl + i * binWidth;
+                        const hi = lo + binWidth;
+                        binLabels.push('₹' + (lo/1000).toFixed(1) + 'K');
+                        bins[i] = pnls.filter(v => v >= lo && v < hi).length;
+                    }
+                    ec.setOption({
+                        backgroundColor: DARK_BG,
+                        title: { text: 'Trade P&L Distribution', left: 'left', textStyle: { color: '#f8fafc', fontSize: 13, fontWeight: 'bold' } },
+                        tooltip: { formatter: p => `${p.name}<br/>Trades: ${p.value}` },
+                        grid: { left: '8%', right: '4%', top: '15%', bottom: '20%' },
+                        xAxis: { type: 'category', data: binLabels, axisLabel: { color: AXIS_COLOR, fontSize: 9, rotate: 45 }, axisLine: { lineStyle: { color: '#334155' } } },
+                        yAxis: { type: 'value', axisLabel: { color: AXIS_COLOR, fontSize: 10 }, splitLine: { lineStyle: { color: GRID_COLOR } } },
+                        series: [{ name: 'Count', type: 'bar', data: bins.map((v, i) => ({ value: v, itemStyle: { color: (minPnl + i*binWidth) >= 0 ? '#10b981' : '#ef4444' } })), barMaxWidth: 40 }]
+                    });
+                }
+            }
+
+            // Show signals chart by default
             sgSwitchChart('signals');
         }
 
@@ -2890,6 +3138,7 @@ INDEX_HTML = """<!DOCTYPE html>
         }
 
         async function fetchStocksOverview() {
+            if (!watchlistGrid) return;
             try {
                 const res = await fetch('/api/stocks');
                 const stocks = await res.json();
@@ -3089,7 +3338,8 @@ INDEX_HTML = """<!DOCTYPE html>
         let activeValTab = 'metrics';
         let activeValChart = 'equity';
 
-        let sigGenAllStocks = [];
+        const ALL_NSE_SYMBOLS = ["360ONE", "3MINDIA", "AARTIDRUGS", "AARTIIND", "AAVAS", "ABB", "ABBOTINDIA", "ABCAPITAL", "ABFRL", "ACC", "ACI", "ADANIENSOL", "ADANIENT", "ADANIGREEN", "ADANIPORTS", "ADANIPOWER", "AEGISCHEM", "AETHER", "AFFLE", "AIAENG", "AJANTPHARM", "ALKEM", "ALKYLAMINE", "ALLCARGO", "ALOKINDS", "AMBER", "AMBUJACEM", "ANGELONE", "ANURAS", "APARINDS", "APLAPOLLO", "APLLTD", "APOLLOHOSP", "APOLLOTYRE", "APTUS", "ARE&M", "ASAHIINDIA", "ASHOKLEY", "ASIANPAINT", "ASTERDM", "ASTRAL", "ATGL", "ATUL", "AUBANK", "AUROPHARMA", "AVANTIFEED", "AWL", "AXISBANK", "BAJAJ-AUTO", "BAJAJFINSV", "BAJAJHLDNG", "BAJFINANCE", "BALAMINES", "BALKRISIND", "BALRAMCHIN", "BANDHANBNK", "BANKBARODA", "BANKINDIA", "BATAINDIA", "BAYERCROP", "BBTC", "BCG", "BDL", "BEL", "BEML", "BERGEPAINT", "BHARATFORG", "BHARTIARTL", "BHEL", "BIKAJI", "BIOCON", "BIRLACORPN", "BLS", "BLUEDART", "BLUESTARCO", "BORORENEW", "BOSCHLTD", "BPCL", "BRIGADE", "BRITANNIA", "BSE", "BSOFT", "CAMPUS", "CAMS", "CANBK", "CANFINHOME", "CARBORUNIV", "CASTROLIND", "CCL", "CDSL", "CEATLTD", "CENTRALBK", "CENTURYPLY", "CENTURYTEX", "CERA", "CESC", "CGCL", "CGPOWER", "CHALET", "CHAMBLFERT", "CHEMPLASTS", "CHOLAFIN", "CHOLAHLDNG", "CIEINDIA", "CIPLA", "CLEAN", "COALINDIA", "COCHINSHIP", "COFORGE", "COLPAL", "CONCOR", "CONCORDBIO", "COROMANDEL", "CRAFTSMAN", "CREDITACC", "CRISIL", "CROMPTON", "CSBBANK", "CUB", "CUMMINSIND", "CYIENT", "DABUR", "DALBHARAT", "DATAPATTNS", "DCMSHRIRAM", "DEEPAKFERT", "DEEPAKNTR", "DELHIVERY", "DELTACORP", "DEVYANI", "DIVISLAB", "DIXON", "DLF", "DMART", "DRREDDY", "EASEMYTRIP", "ECLERX", "EICHERMOT", "EIDPARRY", "EIHOTEL", "ELGIEQUIP", "EMAMILTD", "ENDURANCE", "ENGINERSIN", "EPIGRAL", "EPL", "EQUITASBNK", "ERIS", "ESCORTS", "EXIDEIND", "FACT", "FDC", "FEDERALBNK", "FINCABLES", "FINEORG", "FINPIPE", "FIVESTAR", "FLUOROCHEM", "FORTIS", "FSL", "GAEL", "GAIL", "GALAXYSURF", "GESHIP", "GICRE", "GILLETTE", "GLAND", "GLAXO", "GLENMARK", "GLS", "GMMPFAUDLR", "GMRINFRA", "GNFC", "GOCOLORS", "GODFRYPHLP", "GODREJCP", "GODREJIND", "GODREJPROP", "GPIL", "GPPL", "GRANULES", "GRAPHITE", "GRASIM", "GRINDWELL", "GRINFRA", "GSFC", "GSPL", "GUJALKALI", "GUJGASLTD", "HAL", "HAPPSTMNDS", "HAVELLS", "HCLTECH", "HDFCAMC", "HDFCBANK", "HDFCLIFE", "HEG", "HEROMOTOCO", "HFCL", "HINDALCO", "HINDCOPPER", "HINDPETRO", "HINDUNILVR", "HINDZINC", "HLEGLAS", "HOMEFIRST", "HONAUT", "HUDCO", "IBULHSGFIN", "ICICIBANK", "ICICIGI", "ICICIPRULI", "IDBI", "IDEA", "IDFC", "IDFCFIRSTB", "IEX", "IGL", "IIFL", "INDHOTEL", "INDIACEM", "INDIAMART", "INDIANB", "INDIGO", "INDIGOPNTS", "INDUSINDBK", "INDUSTOWER", "INFIBEAM", "INFY", "INGERRAND", "INTELLECT", "IOB", "IOC", "IPCALAB", "IRB", "IRCON", "IRCTC", "IRFC", "ISEC", "ITC", "ITI", "JAMNAAUTO", "JBCHEPHARM", "JBMA", "JINDALSAW", "JINDALSTEL", "JKCEMENT", "JKLAKSHMI", "JKPAPER", "JMFINANCIL", "JSL", "JSWENERGY", "JSWSTEEL", "JUBLFOOD", "JUBLINGREA", "JUBLPHARMA", "JUSTDIAL", "JYOTHYLAB", "KAJARIACER", "KALYANKJIL", "KANSAINER", "KARURVYSYA", "KAYNES", "KEC", "KEI", "KFINTECH", "KIMS", "KNRCON", "KOTAKBANK", "KPIL", "KPITTECH", "KPRMILL", "KRBL", "KSB", "L&TFH", "LALPATHLAB", "LATENTVIEW", "LAURUSLABS", "LAXMIMACH", "LEMONTREE", "LICHSGFIN", "LICI", "LINDEINDIA", "LODHA", "LT", "LTIM", "LTTS", "LUPIN", "LUXIND", "LXCHEM", "M&M", "M&MFIN", "MAHABANK", "MAHLIFE", "MANAPPURAM", "MANKIND", "MANYAVAR", "MAPMYINDIA", "MARICO", "MARUTI", "MASTEK", "MAXHEALTH", "MAZDOCK", "MCDOWELL-N", "MCX", "MEDANTA", "MEDPLUS", "METROBRAND", "METROPOLIS", "MFSL", "MGL", "MHRIL", "MINDACORP", "MMTC", "MOTHERSON", "MOTILALOFS", "MPHASIS", "MRF", "MRPL", "MSUMI", "MTARTECH", "MUTHOOTFIN", "NAM-INDIA", "NATCOPHARM", "NATIONALUM", "NAUKRI", "NAVINFLUOR", "NAZARA", "NBCC", "NCC", "NESTLEIND", "NETWORK18", "NH", "NHPC", "NIACL", "NLCINDIA", "NMDC", "NSLNISP", "NTPC", "NUVOCO", "NYKAA", "OBEROIRLTY", "OFSS", "OIL", "OLECTRA", "ONGC", "ORIENTELEC", "PAGEIND", "PATANJALI", "PAYTM", "PCBL", "PEL", "PERSISTENT", "PETRONET", "PFC", "PFIZER", "PGHH", "PGHL", "PHOENIXLTD", "PIDILITIND", "PIIND", "PNB", "PNBHOUSING", "PNCINFRA", "POLICYBZR", "POLYCAB", "POLYMED", "POLYPLEX", "POONAWALLA", "POWERGRID", "POWERINDIA", "PPLPHARMA", "PRAJIND", "PRESTIGE", "PRINCEPIPE", "PRSMJOHNSN", "PVRINOX", "QUESS", "RADICO", "RAIN", "RAINBOW", "RAJESHEXPO", "RALLIS", "RAMCOCEM", "RATNAMANI", "RAYMOND", "RBA", "RBLBANK", "RCF", "RECLTD", "REDINGTON", "RELAXO", "RELIANCE", "RENUKA", "RHIM", "RITES", "ROSSARI", "ROUTE", "RTNINDIA", "RVNL", "SAFARI", "SAIL", "SANOFI", "SAPPHIRE", "SAREGAMA", "SBICARD", "SBILIFE", "SBIN", "SCHAEFFLER", "SFL", "SHARDACROP", "SHOPERSTOP", "SHREECEM", "SHRIRAMFIN", "SHYAMMETL", "SIEMENS", "SJVN", "SKFINDIA", "SOBHA", "SOLARINDS", "SONACOMS", "SONATSOFTW", "SPARC", "SRF", "STARHEALTH", "STLTECH", "SUMICHEM", "SUNDARMFIN", "SUNDRMFAST", "SUNPHARMA", "SUNTECK", "SUNTV", "SUPRAJIT", "SUPREMEIND", "SUVENPHAR", "SUZLON", "SWANENERGY", "SWSOLAR", "SYMPHONY", "SYNGENE", "SYRMA", "TANLA", "TATACHEM", "TATACOMM", "TATACONSUM", "TATAELXSI", "TATAINVEST", "TATAMOTORS", "TATAMTRDVR", "TATAPOWER", "TATASTEEL", "TCS", "TEAMLEASE", "TECHM", "TEJASNET", "THERMAX", "TIINDIA", "TIMKEN", "TITAN", "TORNTPHARM", "TORNTPOWER", "TRENT", "TRIDENT", "TRITURBINE", "TRIVENI", "TTKPRESTIG", "TTML", "TV18BRDCST", "TVSMOTOR", "UBL", "UCOBANK", "UJJIVANSFB", "ULTRACEMCO", "UNIONBANK", "UNOMINDA", "UPL", "USHAMART", "UTIAMC", "VAIBHAVGBL", "VARROC", "VBL", "VEDL", "VGUARD", "VIJAYA", "VINATIORGA", "VIPIND", "VMART", "VOLTAS", "VTL", "WELCORP", "WELSPUNLIV", "WESTLIFE", "WHIRLPOOL", "WIPRO", "YESBANK", "ZEEL", "ZENSARTECH", "ZFCVINDIA", "ZOMATO", "ZYDUSLIFE", "ZYDUSWELL"];
+        let sigGenAllStocks = [...ALL_NSE_SYMBOLS];
         let sigGenSelectedStocks = new Set(["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK"]);
         let sigGenEvaluationData = {};
         let sigGenLastRunResult = null;
@@ -3115,20 +3365,26 @@ INDEX_HTML = """<!DOCTYPE html>
         }
 
         async function loadSignalGenData() {
-            if (sigGenAllStocks.length > 0) return;
+            // Render immediately with pre-loaded symbols
+            if (sigGenAllStocks.length === 0 && typeof ALL_NSE_SYMBOLS !== 'undefined') {
+                sigGenAllStocks = [...ALL_NSE_SYMBOLS];
+            }
+            renderStockChips(sigGenAllStocks);
+            const countEl = document.getElementById('siggen-stock-count');
+            if (countEl) countEl.innerText = `${sigGenAllStocks.length} Stocks`;
+
             try {
                 const res = await fetch('/api/nse500/status');
                 const data = await res.json();
-                if (data.total_symbols) {
-                    const countEl = document.getElementById('siggen-stock-count');
-                    if (countEl) countEl.innerText = `${data.total_symbols} Stocks`;
+                if (data.total_symbols && countEl) {
+                    countEl.innerText = `${data.total_symbols} Stocks`;
                 }
-                const stocksRes = await fetch('/api/nse500/stocks?limit=600');
-                const stocksData = await stocksRes.json();
-                sigGenAllStocks = stocksData.symbols || [];
-                renderStockChips(sigGenAllStocks);
+                if (data.symbols && data.symbols.length > 0) {
+                    sigGenAllStocks = data.symbols;
+                    renderStockChips(sigGenAllStocks);
+                }
             } catch (err) {
-                console.error("Failed to load NSE 500 status:", err);
+                console.warn("NSE 500 status background sync:", err);
             }
         }
 
@@ -3835,14 +4091,20 @@ INDEX_HTML = """<!DOCTYPE html>
         }
 
 
+        // Immediate UI initialization
+        renderStockChips(sigGenAllStocks);
+        sgUpdateParamPanel();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStockChips(sigGenAllStocks);
+            sgUpdateParamPanel();
+        });
+
         window.addEventListener('load', () => {
             switchTerminalMode('signalgen');
             loadSignalGenData();
             fetchStocksOverview();
         });
-
-        // Initialize parameter panel
-        sgUpdateParamPanel();
     </script>
 </body>
 </html>
@@ -4150,13 +4412,28 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                     with open(custom_path, "w", encoding="utf-8") as f:
                         f.write(file_content)
                     sig_file = custom_path
+                else:
+                    # Resolve file path - check reports/ dir and other known locations
+                    import pathlib as _pathlib
+                    _p = _pathlib.Path(sig_file)
+                    if not _p.exists():
+                        _candidates = [
+                            _pathlib.Path(BASE_DIR) / "reports" / _p.name,
+                            _pathlib.Path(BASE_DIR) / "src" / "validation_signal" / "output" / _p.name,
+                            _pathlib.Path(BASE_DIR) / "src" / "validation_signal" / _p.name,
+                            _pathlib.Path(BASE_DIR) / "results" / _p.name,
+                        ]
+                        for _cand in _candidates:
+                            if _cand.exists():
+                                sig_file = str(_cand)
+                                print(f"[QUANTLAB] Resolved signal file to: {sig_file}")
+                                break
                 cap = float(payload.get("capital", 10000000.0))
                 alloc = float(payload.get("allocation", 0.05))
                 rf = float(payload.get("risk_free", 0.06))
                 model = payload.get("model", "gpt-4o-mini")
                 api_key = payload.get("api_key", "")
                 mode = payload.get("mode", "long_only")
-                sig_file = payload.get("file") or payload.get("signal_file", "signalsmain2.py.csv")
                 val_res = run_validation_simulation(
                     file_path=sig_file,
                     initial_capital=cap,
