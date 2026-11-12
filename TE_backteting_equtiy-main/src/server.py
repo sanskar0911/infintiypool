@@ -2570,6 +2570,14 @@ INDEX_HTML = """<!DOCTYPE html>
             return parseFloat(val).toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
         }
 
+        function getFileName(p) {
+            if (!p) return '';
+            const sep = p.indexOf('/') !== -1 ? '/' : String.fromCharCode(92);
+            const parts = p.split(sep);
+            return parts[parts.length - 1] || '';
+        }
+
+
         // Tab Switching - Information (Backtesting tab)
         document.querySelectorAll('[data-info]').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -2670,7 +2678,7 @@ INDEX_HTML = """<!DOCTYPE html>
                 // Update download link if available
                 const dlCsvBtn = document.getElementById('siggen-dl-csv-btn');
                 if (dlCsvBtn && genData.csv_path) {
-                    const csvBase = genData.csv_path.replace(/\\/g, '/').split('/').pop();
+                    const csvBase = getFileName(genData.csv_path);
                     dlCsvBtn.href = `/api/signal/download?file=${csvBase}`;
                     dlCsvBtn.download = csvBase;
                 }
@@ -2679,7 +2687,7 @@ INDEX_HTML = """<!DOCTYPE html>
 
                 // Step 2: Run validation/backtest on generated CSV
                 if (btn) btn.innerHTML = '⏳ Running backtest...';
-                const csvBase = genData.csv_path.replace(/\\/g, '/').split('/').pop();
+                const csvBase = getFileName(genData.csv_path);
 
                 const valResp = await fetch('/api/validate_signal', {
                     method: 'POST',
@@ -4081,14 +4089,14 @@ INDEX_HTML = """<!DOCTYPE html>
 
                 const dlCsvBtn = document.getElementById('siggen-dl-csv-btn');
                 if (dlCsvBtn && res.csv_path) {
-                    const csvBase = res.csv_path.replace(/\\\\/g, '/').split('/').pop();
+                    const csvBase = getFileName(res.csv_path);
                     dlCsvBtn.href = `/api/signal/download?file=${csvBase}`;
                     dlCsvBtn.download = csvBase;
                 }
 
                 const dlAuditBtn = document.getElementById('siggen-dl-audit-btn');
                 if (dlAuditBtn && res.audit_path) {
-                    const auditBase = res.audit_path.replace(/\\\\/g, '/').split('/').pop();
+                    const auditBase = getFileName(res.audit_path);
                     dlAuditBtn.href = `/api/signal/download?file=${auditBase}`;
                     dlAuditBtn.download = auditBase;
                 }
@@ -4108,7 +4116,7 @@ INDEX_HTML = """<!DOCTYPE html>
                 alert("Please generate a signal file first.");
                 return;
             }
-            const csvBase = sigGenLastRunResult.csv_path.replace(/\\\\/g, '/').split('/').pop();
+            const csvBase = getFileName(sigGenLastRunResult.csv_path);
             switchTerminalMode('backtest');
 
             // Set the uploaded file label and state
