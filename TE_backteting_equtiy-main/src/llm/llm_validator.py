@@ -107,7 +107,9 @@ class QuantitativeLLMValidator:
                 "Audit Observation": note
             })
 
-        n_tr = int(metrics.get("Total Trades", len(trades) if trades is not None else 0))
+        n_tr = int(metrics.get("Total Trades", metrics.get("Total Closed Trades", 0)))
+        if n_tr == 0 and trades is not None and not trades.empty:
+            n_tr = len(trades) if "pnl" in trades.columns else len(trades) // 2
         w_tr = int(metrics.get("Winning Trades", 0))
         l_tr = int(metrics.get("Losing Trades", 0))
         e_tr = int(metrics.get("Breakeven Trades", metrics.get("Even Trades", 0)))
@@ -165,7 +167,7 @@ class QuantitativeLLMValidator:
         )
 
         # 6. Expectancy Value (EV)
-        ev_calc = float(metrics.get("Expectancy Value (EV)", metrics.get("Expectancy", 0.0)))
+        ev_calc = float(metrics.get("Expectancy Value (EV)", metrics.get("Expectancy (EV)", metrics.get("Expectancy", 0.0))))
         avg_w = float(metrics.get("Average Win", 0.0))
         avg_l = float(metrics.get("Average Loss", 0.0))
         ev_exp = round(((w_tr / n_tr) * avg_w) + ((l_tr / n_tr) * avg_l), 2) if n_tr > 0 else 0.0
@@ -178,7 +180,7 @@ class QuantitativeLLMValidator:
         )
 
         # 7. Initial vs Final Equity Consistency
-        tot_pnl = float(metrics.get("Total P&L", metrics.get("Realized P&L", 0.0)))
+        tot_pnl = float(metrics.get("Total P&L", metrics.get("Net Profit", metrics.get("Realized P&L", 0.0))))
         fin_eq = float(metrics.get("Final Equity", metrics.get("Final Portfolio Value", initial_capital + tot_pnl)))
         eq_exp = initial_capital + tot_pnl
         eq_ok = abs(fin_eq - eq_exp) < 1.0
@@ -191,7 +193,7 @@ class QuantitativeLLMValidator:
 
         # 8. CAGR Formula Verification
         cagr_val = float(metrics.get("CAGR %", metrics.get("CAGR", 0.0)))
-        years_val = float(metrics.get("Trading Years", 1.0))
+        years_val = float(metrics.get("Trading Years", metrics.get("Years", 1.0)))
         if years_val > 0 and fin_eq > 0 and initial_capital > 0:
             cagr_exp = round((((fin_eq / initial_capital) ** (1.0 / years_val) - 1.0) * 100.0), 2)
         else:
@@ -492,11 +494,19 @@ class QuantitativeLLMValidator:
                     if buy_col:
                         buy_series = trades[buy_col].dropna().astype(float)
                         with_profit = pnl_series[pnl_series == max_p]
-                        if len(with_profit) > 0 and buy_series.iloc[with_profit.index[0]] > 0:
-                            outlier_payload["max_profit_pct"] = float(max_p / buy_series.iloc[with_profit.index[0]] * 100)
+                        if len(with_profit) > 0:
+                            idx_p = with_profit.index[0]
+                            val_p = buy_series.loc[idx_p] if idx_p in buy_series.index else 0.0
+                            b_val = float(val_p.iloc[0] if hasattr(val_p, "iloc") else val_p)
+                            if b_val > 0:
+                                outlier_payload["max_profit_pct"] = float(max_p / b_val * 100)
                         with_loss = pnl_series[pnl_series == min_p]
-                        if len(with_loss) > 0 and buy_series.iloc[with_loss.index[0]] > 0:
-                            outlier_payload["max_loss_pct"] = float(min_p / buy_series.iloc[with_loss.index[0]] * 100)
+                        if len(with_loss) > 0:
+                            idx_l = with_loss.index[0]
+                            val_l = buy_series.loc[idx_l] if idx_l in buy_series.index else 0.0
+                            b_val_l = float(val_l.iloc[0] if hasattr(val_l, "iloc") else val_l)
+                            if b_val_l > 0:
+                                outlier_payload["max_loss_pct"] = float(min_p / b_val_l * 100)
 
         return {
             "engine": engine_label,

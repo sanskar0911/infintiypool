@@ -74,10 +74,9 @@ class ExecutionModel:
         """
         Determine base price and execution timestamp based on execution timing configuration.
 
-        Mode A:
-        - NEXT_BAR_OPEN: Signal generated at T (completed bar close), executed at T+1 Open.
-        - NEXT_BAR_CLOSE: Signal generated at T, executed at T+1 Close.
-        - SAME_BAR_CLOSE: Completed bar close execution (only if explicitly configured).
+        Mode:
+        - SAME_BAR_CLOSE: Completed bar close execution at signal date (mandatory convention;
+          explicitly documented as an optimistic modelling assumption).
 
         Returns
         -------
@@ -88,49 +87,17 @@ class ExecutionModel:
         n_bars = len(df)
         is_buy = order.is_buy()
 
-        if self.config.execution_timing == ExecutionTiming.NEXT_BAR_OPEN:
-            exec_bar = signal_bar + 1
-            if exec_bar >= n_bars:
-                return None, None, "Pending next bar open (end of dataset)"
+        # Strict SAME_BAR_CLOSE policy
+        exec_bar = signal_bar
+        if exec_bar < 0 or exec_bar >= n_bars:
+            return None, None, "Invalid signal bar index"
 
-            # Spread-aware pricing if Ask / Bid columns are present
-            if is_buy and "Ask" in df.columns:
-                base_price = float(df["Ask"].iloc[exec_bar])
-            elif not is_buy and "Bid" in df.columns:
-                base_price = float(df["Bid"].iloc[exec_bar])
-            elif "Open" in df.columns:
-                base_price = float(df["Open"].iloc[exec_bar])
-            else:
-                base_price = float(df[self.config.price_column].iloc[exec_bar])
+        if is_buy and "Ask" in df.columns:
+            base_price = float(df["Ask"].iloc[exec_bar])
+        elif not is_buy and "Bid" in df.columns:
+            base_price = float(df["Bid"].iloc[exec_bar])
+        else:
+            base_price = float(df[self.config.price_column].iloc[exec_bar])
 
-            exec_time = df.index[exec_bar]
-            return base_price, exec_time, "Next Bar Open"
-
-        elif self.config.execution_timing == ExecutionTiming.NEXT_BAR_CLOSE:
-            exec_bar = signal_bar + 1
-            if exec_bar >= n_bars:
-                return None, None, "Pending next bar close (end of dataset)"
-
-            if is_buy and "Ask" in df.columns:
-                base_price = float(df["Ask"].iloc[exec_bar])
-            elif not is_buy and "Bid" in df.columns:
-                base_price = float(df["Bid"].iloc[exec_bar])
-            else:
-                base_price = float(df[self.config.price_column].iloc[exec_bar])
-
-            exec_time = df.index[exec_bar]
-            return base_price, exec_time, "Next Bar Close"
-
-        elif self.config.execution_timing == ExecutionTiming.SAME_BAR_CLOSE:
-            exec_bar = signal_bar
-            if is_buy and "Ask" in df.columns:
-                base_price = float(df["Ask"].iloc[exec_bar])
-            elif not is_buy and "Bid" in df.columns:
-                base_price = float(df["Bid"].iloc[exec_bar])
-            else:
-                base_price = float(df[self.config.price_column].iloc[exec_bar])
-
-            exec_time = df.index[exec_bar]
-            return base_price, exec_time, "Same Bar Close"
-
-        return None, None, "Unrecognized execution timing"
+        exec_time = df.index[exec_bar]
+        return base_price, exec_time, "Same Bar Close (Signal Close Price Fill)"

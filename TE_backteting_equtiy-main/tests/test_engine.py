@@ -83,13 +83,13 @@ def test_transaction_cost_model():
 
 
 def test_buy_execution_updates_portfolio(sample_data):
-    """Verify BUY execution decreases cash, increases position, and creates a fill record."""
+    """Verify BUY execution decreases cash, increases position, and creates a fill record on signal date."""
     config = BacktestConfig(
         initial_capital=100000.0,
         position_size=0.20,
         slippage_bps=10.0,
         commission_bps=5.0,
-        execution_timing=ExecutionTiming.NEXT_BAR_OPEN
+        execution_timing=ExecutionTiming.SAME_BAR_CLOSE
     )
     engine = BacktestEngine(config)
     res = engine.run(sample_data)
@@ -98,47 +98,48 @@ def test_buy_execution_updates_portfolio(sample_data):
     buy_fill = res.fills[0]
 
     assert buy_fill.side == OrderSide.BUY
-    assert buy_fill.quantity == 19  # floor(20,000 / (1001 * 1.0005))
-    assert buy_fill.reference_price == 1050.0  # Next Bar Open (bar 2 Open)
+    assert buy_fill.quantity == 19  # floor(20,000 / (1050 * 1.001))
+    assert buy_fill.reference_price == 1050.0  # Signal bar close (bar 1 Close)
     assert buy_fill.fill_price > buy_fill.reference_price  # Slippage applied
-    assert res.portfolio_history["Cash"].iloc[2] < 100000.0
-    assert res.portfolio_history["Holdings Value"].iloc[2] > 0
+    assert res.portfolio_history["Cash"].iloc[1] < 100000.0
+    assert res.portfolio_history["Holdings Value"].iloc[1] > 0
 
 
 def test_sell_execution_and_realized_pnl(sample_data):
-    """Verify SELL execution liquidates position, increases cash, and calculates realized P&L."""
+    """Verify SELL execution liquidates position on same bar close, increases cash, and calculates realized P&L."""
     config = BacktestConfig(
         initial_capital=100000.0,
         position_size=0.20,
         slippage_bps=0.0,
         commission_bps=0.0,
-        execution_timing=ExecutionTiming.NEXT_BAR_OPEN
+        execution_timing=ExecutionTiming.SAME_BAR_CLOSE
     )
     engine = BacktestEngine(config)
     res = engine.run(sample_data)
 
     sell_fill = [f for f in res.fills if f.side == OrderSide.SELL][0]
     assert sell_fill.quantity > 0
-    assert sell_fill.reference_price == 1090.0  # Bar 5 Open
+    assert sell_fill.reference_price == 1090.0  # Bar 4 Close
 
     final_row = res.portfolio_history.iloc[-1]
     assert final_row["Realized PnL"] > 0
     assert final_row["Shares"] == 0
 
 
-def test_next_bar_execution_timing(sample_data):
-    """Verify point-in-time safety: Signal at Bar T (Close) executes at Bar T+1 (Open)."""
-    config = BacktestConfig(execution_timing=ExecutionTiming.NEXT_BAR_OPEN)
+def test_same_bar_close_execution_timing(sample_data):
+    """Verify SAME_BAR_CLOSE policy: Signal at Bar T (Close) executes at Bar T (Close), NEVER on Bar T+1."""
+    config = BacktestConfig(execution_timing=ExecutionTiming.SAME_BAR_CLOSE)
     engine = BacktestEngine(config)
     res = engine.run(sample_data)
 
-    # Signal generated on Bar 1 (Close: 1050)
+    # Signal generated on Bar 1 (Close: 1050.0)
     order = res.orders[0]
     fill = res.fills[0]
 
     assert order.signal_bar_idx == 1
-    assert fill.timestamp == sample_data.index[2]  # Executed on Bar 2
-    assert fill.reference_price == sample_data["Open"].iloc[2]  # Bar 2 Open (1050.0)
+    # Must execute on Bar 1 (SAME_BAR_CLOSE), not on Bar 2
+    assert fill.timestamp == sample_data.index[1]
+    assert fill.reference_price == sample_data["Close"].iloc[1]  # 1050.0 (Bar 1 Close)
 
 
 def test_cash_constraint_prevention():

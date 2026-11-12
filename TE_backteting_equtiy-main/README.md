@@ -1,6 +1,30 @@
-# Indian Equity Quantitative Backtesting Engine
+# Indian Equity Quantitative Backtesting Engine (QUANTLAB)
 
 An institutional-grade, multi-stock, event-driven backtesting engine and interactive analytics dashboard built specifically for Indian cash equity markets (NSE/BSE).
+
+---
+
+## Architecture Overview (3 Logical Layers)
+
+The platform is partitioned into three decoupled architectural layers:
+
+1. **`signal_generation` (ACTIVE)**:
+   - Ingests real local historical NSE 500 OHLCV data from `data/raw/`.
+   - Dynamic stock selection & universe filtering (500+ symbols).
+   - Walk-forward out-of-sample strategy evaluation across SMA, EMA, and RSI.
+   - Composite multi-metric scoring (Sharpe, CAGR, Max Drawdown, Win Rate, Profit Factor, Sortino) with a minimum 5-trade validation threshold.
+   - Generates standardized 5-column trade signal CSVs (`Stock,Entry Date,Entry Price,Exit Date,Close Price`) and audit JSON manifests.
+2. **`backtesting` (ACTIVE)**:
+   - High-performance, event-driven simulation engine with strict chronological processing.
+   - Strict `SAME_BAR_CLOSE ONLY` execution policy (optimistic modeling assumption documented throughout UI and reports).
+   - Full Indian cash equity statutory friction model (STT 0.1% sell, Stamp Duty 0.015% buy, Brokerage 0.03%, GST 18%, Adverse Slippage 0.05%).
+   - Integrated Quantitative LLM audit & verification subtab reconciling engine metrics with algorithmic assertions.
+3. **`fno` (DEFERRED / DISABLED)**:
+   - Futures & Options architecture stub (`fno/README.md`). All derivatives calculations, options chain ingestion, and SPAN margin modeling are intentionally disabled for this phase.
+
+> [!NOTE]
+> **MT5 Integration Removed**: MetaTrader 5 dependencies, adapters, converters, and routes have been completely purged from the active application runtime.
+> **Execution Convention**: Only `SAME_BAR_CLOSE` execution is supported. Signals calculated on bar $T$'s completed close fill at that same closing price (optimistic modeling assumption). Alternative modes (`NEXT_BAR_OPEN`, `NEXT_BAR_CLOSE`) have been eliminated.
 
 ---
 

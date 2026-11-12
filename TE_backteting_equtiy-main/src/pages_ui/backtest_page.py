@@ -64,9 +64,9 @@ def render_backtest_page(config: dict, execute_callback):
 
         execution_timing = st.selectbox(
             "Execution Timing",
-            ["NEXT_BAR_OPEN", "SAME_BAR_CLOSE", "NEXT_BAR_CLOSE"],
+            ["SAME_BAR_CLOSE"],
             index=0,
-            help="NEXT_BAR_OPEN eliminates look-ahead bias."
+            help="SAME_BAR_CLOSE executes at the signal bar close (optimistic modeling assumption)."
         )
 
         slippage_bps = st.number_input("Slippage (bps)", min_value=0.0, max_value=200.0, value=10.0, step=1.0)

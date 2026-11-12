@@ -1,4 +1,7 @@
-# MetaTrader 5 (MT5) Custom Symbol Bar Conversion Guide
+# [ARCHIVED - MT5 Integration Removed]
+> **Notice**: MetaTrader 5 (MT5) integration has been completely removed from the QUANTLAB active runtime as per architecture refactoring. This document and its accompanying data files are preserved for historical reference only.
+
+# MetaTrader 5 (MT5) Custom Symbol Bar Conversion Guide (Historical)
 
 This documentation outlines the conversion pipeline from QUANTLAB daily OHLCV datasets to MetaTrader 5 (MT5) custom symbol bar import format.
 

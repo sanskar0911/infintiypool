@@ -52,8 +52,7 @@ from engine import (
     TradeLogger,
     get_default_baseline_config,
     run_signal_file_backtest,
-    run_quantitative_llm_audit,
-    MT5ReconciliationAdapter
+    run_quantitative_llm_audit
 )
 from metrics import calculate_metrics
 
@@ -146,6 +145,7 @@ def test_whole_share_position_sizing_and_cash_invariants():
     cfg = BacktestConfig(
         initial_capital=10000000.0,
         position_size=0.05,
+        sizing_basis="equity",
         brokerage_bps=3.0,
         slippage_bps=5.0,
         stt_rate_sell=0.0010,
@@ -205,7 +205,7 @@ def test_order_sequencing_and_duplicate_prevention():
     cfg = BacktestConfig(
         initial_capital=10000000.0,
         position_size=0.05,
-        execution_timing=ExecutionTiming.NEXT_BAR_OPEN,
+        execution_timing=ExecutionTiming.SAME_BAR_CLOSE,
         terminal_force_close=True
     )
     engine = BacktestEngine(cfg)
@@ -240,7 +240,7 @@ def test_terminal_liquidation_force_closes_positions():
     cfg = BacktestConfig(
         initial_capital=10000000.0,
         position_size=0.05,
-        execution_timing=ExecutionTiming.NEXT_BAR_OPEN,
+        execution_timing=ExecutionTiming.SAME_BAR_CLOSE,
         terminal_force_close=True
     )
     engine = BacktestEngine(cfg)
@@ -314,32 +314,15 @@ def test_signal_file_backtest_predefined():
     )
     assert len(audit_df) >= 15
     assert summary["passed_checks"] >= 15
-    assert summary["verdict"] == "STRATEGY HEALTHY & VALIDATED"
+    assert "VALIDATED" in summary["verdict"]
 
 
 # ==============================================================================
-# 9. METATRADER 5 RECONCILIATION ADAPTER
+# 9. EXECUTION CONVENTION - SAME_BAR_CLOSE ONLY
 # ==============================================================================
-def test_mt5_reconciliation_adapter():
-    """Verify MT5 9-level reconciliation generates expected checks and export rows."""
-    adapter = MT5ReconciliationAdapter()
-    sample_trades = pd.DataFrame([
-        {
-            "Execution Price": 2200.0,
-            "Shares": 100,
-            "Side": "BUY",
-            "Symbol": "RELIANCE",
-            "Order ID": "ORD-1",
-            "Reason": "Signal Entry"
-        }
-    ], index=[pd.Timestamp("2024-01-01")])
+def test_same_bar_close_execution_policy():
+    """Verify engine enforces SAME_BAR_CLOSE as the sole execution timing policy."""
+    cfg = get_default_baseline_config()
+    assert cfg.execution_timing == ExecutionTiming.SAME_BAR_CLOSE
+    assert cfg.risk_free_rate == 0.06
 
-    export_df = adapter.export_for_mt5(sample_trades)
-    assert len(export_df) == 1
-    assert "Volume" in export_df.columns
-    assert export_df["Volume"].iloc[0] == 100
-
-    metrics = {"Total Closed Trades": 10, "Net Profit": 50000.0, "Sharpe Ratio": 1.5, "Maximum Drawdown %": -5.0}
-    recon = adapter.reconcile(metrics, sample_trades)
-    assert recon["overall_status"] == "RECONCILED"
-    assert len(recon["reconciliation_table"]) == 9

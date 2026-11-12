@@ -34,7 +34,7 @@ def run_backtest(
     position_size: float = 1.0,        # Capital allocation fraction
     stop_loss: Optional[float] = None, # Stop loss fraction
     take_profit: Optional[float] = None, # Take profit fraction
-    execution_timing: str = "NEXT_BAR_OPEN",
+    execution_timing: str = "SAME_BAR_CLOSE",
     **kwargs
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """

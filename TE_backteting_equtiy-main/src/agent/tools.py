@@ -45,7 +45,7 @@ def run_backtest_tool(
     position_size: float = 0.2,
     stop_loss: Optional[float] = 0.05,
     take_profit: Optional[float] = 0.10,
-    execution_timing: str = "NEXT_BAR_OPEN"
+    execution_timing: str = "SAME_BAR_CLOSE"
 ) -> Dict[str, Any]:
     """Execute strategy signal generation and realistic engine backtest simulation."""
     strat_kwargs = strategy_kwargs or {}

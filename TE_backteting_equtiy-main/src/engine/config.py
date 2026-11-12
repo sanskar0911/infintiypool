@@ -15,9 +15,8 @@ from pathlib import Path
 
 
 class ExecutionTiming(str, Enum):
-    NEXT_BAR_OPEN = "NEXT_BAR_OPEN"
+    """Execution timing mode. Only SAME_BAR_CLOSE is active in QUANTLAB."""
     SAME_BAR_CLOSE = "SAME_BAR_CLOSE"
-    NEXT_BAR_CLOSE = "NEXT_BAR_CLOSE"
 
 
 class InsufficientCashPolicy(str, Enum):
@@ -59,8 +58,11 @@ class BacktestConfig:
         Exchange transaction charges (default: 0.0 = 0.0%).
     sebi_charge_rate : float
         SEBI turnover charges (default: 0.0 = 0.0%).
-    execution_timing : ExecutionTiming
-        Bar execution timing mode (default: NEXT_BAR_OPEN).
+    execution_timing: ExecutionTiming
+        Bar execution timing mode (strictly SAME_BAR_CLOSE).
+        NOTE: Executing at the same bar's completed closing price as the signal generation bar
+        is an optimistic modeling assumption that assumes immediate market-on-close execution
+        without intrabar lag.
     insufficient_cash_policy : InsufficientCashPolicy
         Action when available cash is insufficient (default: REJECT).
     allow_short_selling : bool
@@ -70,7 +72,7 @@ class BacktestConfig:
     take_profit : float, optional
         Take profit percentage threshold (e.g. 0.10 for 10%).
     risk_free_rate : float
-        Annualized risk-free rate for Sharpe/Sortino (default: 0.0 = 0%).
+        Annualized risk-free rate for Sharpe/Sortino (authoritative baseline: 0.06 = 6.0%).
     annualization_days : int
         Trading days per year (default: 252).
     terminal_force_close : bool

@@ -549,7 +549,7 @@ def run_backtest(
     position_size: float = 0.05,
     stop_loss: Optional[float] = None,
     take_profit: Optional[float] = None,
-    execution_timing: str = "NEXT_BAR_OPEN",
+    execution_timing: str = "SAME_BAR_CLOSE",
     insufficient_cash_policy: str = "REJECT",
     allow_short_selling: bool = False,
     **kwargs
@@ -575,7 +575,11 @@ def run_backtest(
         config.slippage_bps = slippage_rate * 10000.0
 
     if isinstance(execution_timing, str):
+        if execution_timing != "SAME_BAR_CLOSE":
+            raise ValueError(f"Only SAME_BAR_CLOSE execution timing is supported. Got: {execution_timing!r}")
         config.execution_timing = ExecutionTiming(execution_timing)
+    elif isinstance(execution_timing, ExecutionTiming):
+        config.execution_timing = execution_timing
     if isinstance(insufficient_cash_policy, str):
         config.insufficient_cash_policy = InsufficientCashPolicy(insufficient_cash_policy)
 

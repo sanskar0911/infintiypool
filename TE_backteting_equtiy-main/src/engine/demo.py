@@ -47,7 +47,7 @@ def run_demo():
         position_size=0.20,
         slippage_bps=10.0,       # 10 bps = 0.10%
         commission_bps=5.0,      # 5 bps = 0.05%
-        execution_timing=ExecutionTiming.NEXT_BAR_OPEN
+        execution_timing=ExecutionTiming.SAME_BAR_CLOSE
     )
 
     print("\n3. Executing REALISTIC Backtest Engine...")
@@ -66,7 +66,7 @@ def run_demo():
         position_size=0.20,
         slippage_bps=0.0,
         commission_bps=0.0,
-        execution_timing=ExecutionTiming.NEXT_BAR_OPEN
+        execution_timing=ExecutionTiming.SAME_BAR_CLOSE
     )
 
     print("\n4. Executing ZERO-COST (Ideal) Backtest Engine...")

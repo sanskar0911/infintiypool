@@ -22,7 +22,6 @@ from .result import BacktestResult
 from .engine import BacktestEngine, run_backtest
 from .signal_ingestion import run_signal_file_backtest, load_and_standardize_signals
 from .llm_auditor import run_quantitative_llm_audit
-from .mt5_adapter import MT5ReconciliationAdapter, MT5SymbolSpecification
 from .signal_validation import (
     run_validation_simulation,
     compute_validation_metrics,
@@ -57,8 +56,6 @@ __all__ = [
     "run_signal_file_backtest",
     "load_and_standardize_signals",
     "run_quantitative_llm_audit",
-    "MT5ReconciliationAdapter",
-    "MT5SymbolSpecification",
     "run_validation_simulation",
     "compute_validation_metrics",
     "generate_validation_charts",

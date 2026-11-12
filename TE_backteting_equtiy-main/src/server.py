@@ -50,6 +50,7 @@ from visualization import (
     plot_portfolio_allocation
 )
 from engine.signal_validation import run_validation_simulation
+import signal_generation
 
 # Defined Quantitative Evaluation Weights
 METRIC_WEIGHTS = {
@@ -1356,9 +1357,17 @@ INDEX_HTML = """<!DOCTYPE html>
 
         <!-- Mode Switcher -->
         <div class="mode-switcher-container">
-            <button class="mode-nav-btn active" id="mode-btn-terminal" onclick="switchTerminalMode('terminal')">
+            <button class="mode-nav-btn active" id="mode-btn-signalgen" onclick="switchTerminalMode('signalgen')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                1. Signal Generation
+            </button>
+            <button class="mode-nav-btn" id="mode-btn-backtest" onclick="switchTerminalMode('backtest')">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                Strategy Terminal
+                2. Equity Backtesting
+            </button>
+            <button class="mode-nav-btn" id="mode-btn-fno" onclick="switchTerminalMode('fno')" style="opacity: 0.75;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                3. F&O (Coming Soon)
             </button>
         </div>
         <div class="controls" id="terminal-controls">
@@ -1390,7 +1399,18 @@ INDEX_HTML = """<!DOCTYPE html>
     </header>
 
     <!-- TERMINAL VIEW CONTAINER -->
-    <div id="terminal-view">
+    <div id="terminal-view" class="hidden">
+        <!-- Execution Policy Integrity Notice -->
+        <div style="background: rgba(30, 58, 138, 0.25); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 0.5rem; padding: 0.75rem 1.2rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;">
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <span style="background: #2563eb; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.5rem; border-radius: 0.3rem; letter-spacing: 0.05em;">POLICY</span>
+                <span style="font-weight: 700; color: #93c5fd; font-size: 0.88rem;">SAME_BAR_CLOSE ONLY</span>
+                <span style="color: #cbd5e1; font-size: 0.82rem;">— Execution fills at the completed bar closing price.</span>
+            </div>
+            <div style="color: #94a3b8; font-size: 0.78rem; font-style: italic;">
+                ⚠️ Optimistic modeling assumption: Signal is evaluated and executed on the same closing bar.
+            </div>
+        </div>
     <!-- Metrics Summary Grid -->
     <div class="metrics-grid">
         <div class="metric-card">
@@ -1846,6 +1866,168 @@ INDEX_HTML = """<!DOCTYPE html>
         </div>
     </div>
     </div> <!-- Close #terminal-view -->
+
+    <!-- =================================================================== -->
+    <!-- 1. SIGNAL GENERATION VIEW -->
+    <!-- =================================================================== -->
+    <div id="signalgen-view">
+        <!-- Top Status Bar -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="metric-card" style="border-left: 4px solid #3b82f6;">
+                <div class="metric-label">NSE 500 OHLCV Assets</div>
+                <div class="metric-value" id="siggen-stock-count" style="color: #60a5fa;">501 Stocks</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem;">Real local historical data (zero synthetic data)</div>
+            </div>
+            <div class="metric-card" style="border-left: 4px solid #10b981;">
+                <div class="metric-label">Execution Policy</div>
+                <div class="metric-value" style="font-size: 1.2rem; color: #34d399;">SAME_BAR_CLOSE</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem;">Fills at signal bar close price (optimistic assumption)</div>
+            </div>
+            <div class="metric-card" style="border-left: 4px solid #8b5cf6;">
+                <div class="metric-label">Available Strategies</div>
+                <div class="metric-value" style="font-size: 1.2rem; color: #c084fc;">SMA • EMA • RSI</div>
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem;">Walk-forward evaluation with 5-trade validation min</div>
+            </div>
+        </div>
+
+        <!-- Stock Selector & Universe Filter Section -->
+        <div class="card" style="margin-bottom: 1.5rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 0.75rem;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--card-border);">
+                <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>🔍</span> Stock Selection & Universe Filter
+                </h3>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button class="btn-secondary" onclick="sigGenSelectTop5()" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Top 5 Leaders</button>
+                    <button class="btn-secondary" onclick="sigGenSelectAllFiltered()" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Select Filtered</button>
+                    <button class="btn-secondary" onclick="sigGenClearSelection()" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Clear All</button>
+                </div>
+            </div>
+            <div class="card-body" style="padding: 1.2rem;">
+                <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <input type="text" id="siggen-search-input" placeholder="Search NSE 500 stocks (e.g. RELIANCE, INFY, TATA, HDFC)..." 
+                               oninput="sigGenFilterStocks()" style="width: 100%; padding: 0.6rem 0.9rem; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); border-radius: 0.4rem; color: #fff; font-size: 0.9rem;">
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.85rem;" id="siggen-selected-badge">
+                        Selected: <span id="siggen-selected-count" style="color: #60a5fa; font-weight: 700;">5</span> stocks
+                    </div>
+                </div>
+
+                <!-- Stock Chips / Checkboxes Container -->
+                <div id="siggen-stocks-container" style="max-height: 180px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.6rem; background: rgba(0,0,0,0.25); border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategy Evaluation & Recommendation Panel -->
+        <div class="card" style="margin-bottom: 1.5rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 0.75rem;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--card-border);">
+                <div>
+                    <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>⚙️</span> Walk-Forward Evaluation & Strategy Recommendation
+                    </h3>
+                    <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;">
+                        70% Train / 30% Out-of-Sample Validation • Min 5 Trades Requirement • Composite Multi-Metric Scoring
+                    </div>
+                </div>
+                <button class="btn-primary" id="siggen-eval-btn" onclick="sigGenRunEvaluation()">
+                    <span>⚡</span> Evaluate & Recommend
+                </button>
+            </div>
+            <div class="card-body" style="padding: 1.2rem;">
+                <div style="overflow-x: auto;">
+                    <table class="table" style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--card-border); color: #94a3b8; font-size: 0.8rem; text-transform: uppercase;">
+                                <th style="padding: 0.7rem;">Stock</th>
+                                <th style="padding: 0.7rem;">Recommended Strategy</th>
+                                <th style="padding: 0.7rem;">OOS Score</th>
+                                <th style="padding: 0.7rem;">Val Trades</th>
+                                <th style="padding: 0.7rem;">Sharpe</th>
+                                <th style="padding: 0.7rem;">Win Rate</th>
+                                <th style="padding: 0.7rem;">Max DD</th>
+                                <th style="padding: 0.7rem;">Assigned Strategy (1 per Stock)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="siggen-recommendations-tbody">
+                            <tr><td colspan="8" style="padding: 2rem; text-align: center; color: #64748b;">Select stocks and click "Evaluate & Recommend" to run walk-forward validation</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export & Handoff Card -->
+        <div class="card" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 0.75rem; margin-bottom: 2rem;">
+            <div class="card-header" style="padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--card-border);">
+                <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>🚀</span> Generate Signal File & Handoff to Backtester
+                </h3>
+            </div>
+            <div class="card-body" style="padding: 1.2rem;">
+                <div style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.3rem;">Start Date (Optional)</label>
+                        <input type="date" id="siggen-start-date" style="padding: 0.5rem; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); border-radius: 0.4rem; color: #fff;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.3rem;">End Date (Optional)</label>
+                        <input type="date" id="siggen-end-date" style="padding: 0.5rem; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); border-radius: 0.4rem; color: #fff;">
+                    </div>
+                    <div style="flex: 1; display: flex; gap: 0.6rem; justify-content: flex-end; align-items: center; flex-wrap: wrap;">
+                        <button class="btn-primary" id="siggen-generate-btn" onclick="sigGenGenerateSignals()" style="padding: 0.6rem 1.4rem;">
+                            <span>📁</span> Generate Signal File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Export Results Output -->
+                <div id="siggen-export-results" class="hidden" style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 0.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <div style="font-weight: 700; color: #34d399; font-size: 1rem;">✓ Signal Generation Successful</div>
+                            <div style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.2rem;" id="siggen-export-summary">Generated 0 trades across 0 stocks.</div>
+                        </div>
+                        <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+                            <a id="siggen-dl-csv-btn" href="#" class="btn-secondary" style="text-decoration: none; display: flex; align-items: center; gap: 0.4rem;" download>
+                                ⬇️ Download Signal CSV
+                            </a>
+                            <a id="siggen-dl-audit-btn" href="#" class="btn-secondary" style="text-decoration: none; display: flex; align-items: center; gap: 0.4rem;" download>
+                                📄 Download Audit JSON
+                            </a>
+                            <button class="btn-primary" onclick="sigGenSendToBacktester()" style="background: linear-gradient(135deg, #059669, #10b981);">
+                                ⚡ Send to Backtester ➔
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. F&O VIEW (DEFERRED / COMING SOON) -->
+    <!-- =================================================================== -->
+    <div id="fno-view" class="hidden">
+        <div style="text-align: center; padding: 4rem 2rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 0.75rem; margin-top: 1rem;">
+            <div style="font-size: 3.5rem; margin-bottom: 1rem;">🔒</div>
+            <h2 style="font-size: 1.8rem; color: #f8fafc; margin-bottom: 0.6rem;">F&O (Futures & Options) — Module Inactive</h2>
+            <p style="color: #94a3b8; max-width: 600px; margin: 0 auto 1.5rem auto; line-height: 1.6; font-size: 0.95rem;">
+                In accordance with architectural separation, derivatives trading, options chain parsing, Greeks calculations, 
+                and SPAN margin modeling are intentionally disabled for this development phase.
+            </p>
+            <div style="display: inline-block; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 0.5rem; padding: 1rem 1.5rem; text-align: left; max-width: 500px;">
+                <div style="font-weight: 700; color: #60a5fa; margin-bottom: 0.4rem; font-size: 0.88rem;">Upcoming Capabilities:</div>
+                <ul style="color: #cbd5e1; font-size: 0.82rem; margin: 0; padding-left: 1.2rem; line-height: 1.7;">
+                    <li>NSE Index & Stock Options Chains (NIFTY, BANKNIFTY)</li>
+                    <li>Black-Scholes & Binomial Greeks Engine (Delta, Gamma, Vega, Theta)</li>
+                    <li>Multi-Leg Option Strategies (Iron Condor, Straddle, Vertical Spreads)</li>
+                    <li>SPAN + Exposure Margin Simulation & Roll Modeling</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
 
 
@@ -2516,18 +2698,302 @@ INDEX_HTML = """<!DOCTYPE html>
         // =====================================================================
         // MODE SWITCHING & SIGNAL VALIDATION JAVASCRIPT LOGIC
         // =====================================================================
+        // MODE SWITCHING & SIGNAL GENERATION JAVASCRIPT LOGIC
+        // =====================================================================
         let currentValidationData = null;
         let activeValTab = 'metrics';
         let activeValChart = 'equity';
 
+        let sigGenAllStocks = [];
+        let sigGenSelectedStocks = new Set(["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK"]);
+        let sigGenEvaluationData = {};
+        let sigGenLastRunResult = null;
+
         function switchTerminalMode(mode) {
-            // Validation mode removed — only terminal mode remains.
+            document.querySelectorAll('.mode-nav-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById('mode-btn-' + mode);
+            if (activeBtn) activeBtn.classList.add('active');
+
             const terminalView = document.getElementById('terminal-view');
             const terminalControls = document.getElementById('terminal-controls');
-            const btnTerm = document.getElementById('mode-btn-terminal');
-            if (terminalView) terminalView.classList.remove('hidden');
-            if (terminalControls) terminalControls.classList.remove('hidden');
-            if (btnTerm) btnTerm.classList.add('active');
+            const signalgenView = document.getElementById('signalgen-view');
+            const fnoView = document.getElementById('fno-view');
+
+            if (mode === 'signalgen') {
+                if (terminalView) terminalView.classList.add('hidden');
+                if (terminalControls) terminalControls.classList.add('hidden');
+                if (fnoView) fnoView.classList.add('hidden');
+                if (signalgenView) {
+                    signalgenView.classList.remove('hidden');
+                    loadSignalGenData();
+                }
+            } else if (mode === 'fno') {
+                if (terminalView) terminalView.classList.add('hidden');
+                if (terminalControls) terminalControls.classList.add('hidden');
+                if (signalgenView) signalgenView.classList.add('hidden');
+                if (fnoView) fnoView.classList.remove('hidden');
+            } else { // 'backtest'
+                if (signalgenView) signalgenView.classList.add('hidden');
+                if (fnoView) fnoView.classList.add('hidden');
+                if (terminalView) terminalView.classList.remove('hidden');
+                if (terminalControls) terminalControls.classList.remove('hidden');
+            }
+        }
+
+        async function loadSignalGenData() {
+            if (sigGenAllStocks.length > 0) return;
+            try {
+                const res = await fetch('/api/nse500/status');
+                const data = await res.json();
+                if (data.total_symbols) {
+                    const countEl = document.getElementById('siggen-stock-count');
+                    if (countEl) countEl.innerText = `${data.total_symbols} Stocks`;
+                }
+                const stocksRes = await fetch('/api/nse500/stocks?limit=600');
+                const stocksData = await stocksRes.json();
+                sigGenAllStocks = stocksData.symbols || [];
+                renderStockChips(sigGenAllStocks);
+            } catch (err) {
+                console.error("Failed to load NSE 500 status:", err);
+            }
+        }
+
+        function renderStockChips(symbols) {
+            const container = document.getElementById('siggen-stocks-container');
+            if (!container) return;
+            const query = (document.getElementById('siggen-search-input')?.value || "").toUpperCase().trim();
+            const filtered = symbols.filter(s => !query || s.toUpperCase().includes(query));
+
+            let html = "";
+            filtered.forEach(sym => {
+                const isSelected = sigGenSelectedStocks.has(sym);
+                const bg = isSelected ? 'rgba(59, 130, 246, 0.3)' : 'rgba(255, 255, 255, 0.04)';
+                const border = isSelected ? '1px solid #3b82f6' : '1px solid rgba(255, 255, 255, 0.1)';
+                const color = isSelected ? '#93c5fd' : '#cbd5e1';
+                html += `
+                    <div onclick="sigGenToggleStock('${sym}')" 
+                         data-sym="${sym}"
+                         style="cursor: pointer; padding: 0.3rem 0.65rem; border-radius: 0.35rem; font-size: 0.8rem; font-weight: 600; font-family: var(--font-mono); background: ${bg}; border: ${border}; color: ${color}; display: flex; align-items: center; gap: 0.4rem; user-select: none;">
+                        <span>${isSelected ? '✓' : '+'}</span>
+                        <span>${sym}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            updateSelectedBadge();
+        }
+
+        function sigGenFilterStocks() {
+            renderStockChips(sigGenAllStocks);
+        }
+
+        function sigGenToggleStock(sym) {
+            if (sigGenSelectedStocks.has(sym)) {
+                sigGenSelectedStocks.delete(sym);
+            } else {
+                sigGenSelectedStocks.add(sym);
+            }
+            renderStockChips(sigGenAllStocks);
+        }
+
+        function sigGenSelectTop5() {
+            ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK"].forEach(s => sigGenSelectedStocks.add(s));
+            renderStockChips(sigGenAllStocks);
+        }
+
+        function sigGenSelectAllFiltered() {
+            const query = (document.getElementById('siggen-search-input')?.value || "").toUpperCase().trim();
+            const filtered = sigGenAllStocks.filter(s => !query || s.toUpperCase().includes(query));
+            filtered.slice(0, 50).forEach(s => sigGenSelectedStocks.add(s));
+            renderStockChips(sigGenAllStocks);
+        }
+
+        function sigGenClearSelection() {
+            sigGenSelectedStocks.clear();
+            renderStockChips(sigGenAllStocks);
+        }
+
+        function updateSelectedBadge() {
+            const countEl = document.getElementById('siggen-selected-count');
+            if (countEl) countEl.innerText = sigGenSelectedStocks.size;
+        }
+
+        async function sigGenRunEvaluation() {
+            if (sigGenSelectedStocks.size === 0) {
+                alert("Please select at least one stock to evaluate.");
+                return;
+            }
+            const btn = document.getElementById('siggen-eval-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="spinner" style="width:14px;height:14px;display:inline-block;margin:0 6px 0 0;vertical-align:middle;"></span> Evaluating...`;
+            }
+            const tbody = document.getElementById('siggen-recommendations-tbody');
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan="8" style="padding: 2rem; text-align: center; color: #60a5fa;"><span class="spinner" style="width:20px;height:20px;display:inline-block;margin-bottom:0.5rem;"></span><br>Running walk-forward out-of-sample evaluation across selected stocks...</td></tr>`;
+            }
+
+            try {
+                const symbols = Array.from(sigGenSelectedStocks);
+                const resp = await fetch('/api/nse500/evaluate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ symbols: symbols })
+                });
+                const data = await resp.json();
+                sigGenEvaluationData = data;
+                renderRecommendationsTable(data);
+            } catch (err) {
+                console.error("Evaluation error:", err);
+                if (tbody) tbody.innerHTML = `<tr><td colspan="8" style="padding: 1.5rem; text-align: center; color: #ef4444;">Evaluation failed: ${err.message}</td></tr>`;
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<span>⚡</span> Evaluate & Recommend`;
+                }
+            }
+        }
+
+        function renderRecommendationsTable(data) {
+            const tbody = document.getElementById('siggen-recommendations-tbody');
+            if (!tbody) return;
+            let html = "";
+            const symbols = Object.keys(data);
+            if (symbols.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="padding: 1.5rem; text-align: center; color: #64748b;">No evaluation results returned.</td></tr>`;
+                return;
+            }
+
+            symbols.forEach(sym => {
+                const item = data[sym] || {};
+                const rec = item.recommended_strategy || "SMA";
+                const label = item.label || (rec === "SMA" ? "SMA Crossover (20/50)" : (rec === "EMA" ? "EMA Crossover (12/26)" : "RSI (14, 30/70)"));
+                const score = item.score !== null && item.score !== undefined ? item.score.toFixed(4) : "N/A";
+                const m = item.metrics || {};
+                const trades = item.n_trades_val !== undefined ? item.n_trades_val : (m["Total Closed Trades"] || 0);
+                const sharpe = m["Sharpe Ratio"] !== undefined ? Number(m["Sharpe Ratio"]).toFixed(2) : "0.00";
+                const winrate = m["Win Rate"] !== undefined ? (Number(m["Win Rate"]) * 100).toFixed(1) + "%" : "0.0%";
+                const maxdd = m["Maximum Drawdown"] !== undefined ? (Number(m["Maximum Drawdown"]) * 100).toFixed(1) + "%" : "0.0%";
+
+                html += `
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.88rem;">
+                        <td style="padding: 0.75rem; font-weight: 700; color: #f8fafc; font-family: var(--font-mono);">${sym}</td>
+                        <td style="padding: 0.75rem; color: #34d399; font-weight: 600;">
+                            <span style="background: rgba(16, 185, 129, 0.15); padding: 0.2rem 0.5rem; border-radius: 0.3rem;">★ ${label}</span>
+                        </td>
+                        <td style="padding: 0.75rem; font-family: var(--font-mono); font-weight: 700; color: #60a5fa;">${score}</td>
+                        <td style="padding: 0.75rem; font-family: var(--font-mono); color: #cbd5e1;">${trades}</td>
+                        <td style="padding: 0.75rem; font-family: var(--font-mono); color: #cbd5e1;">${sharpe}</td>
+                        <td style="padding: 0.75rem; font-family: var(--font-mono); color: #cbd5e1;">${winrate}</td>
+                        <td style="padding: 0.75rem; font-family: var(--font-mono); color: #f87171;">${maxdd}</td>
+                        <td style="padding: 0.75rem;">
+                            <select id="siggen-strat-select-${sym}" 
+                                    style="background: rgba(0,0,0,0.4); border: 1px solid var(--card-border); color: #fff; padding: 0.35rem 0.6rem; border-radius: 0.35rem; font-size: 0.82rem;">
+                                <option value="SMA" ${rec === 'SMA' ? 'selected' : ''}>SMA Crossover (20/50)</option>
+                                <option value="EMA" ${rec === 'EMA' ? 'selected' : ''}>EMA Crossover (12/26)</option>
+                                <option value="RSI" ${rec === 'RSI' ? 'selected' : ''}>RSI Mean-Reversion (14)</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        async function sigGenGenerateSignals() {
+            if (sigGenSelectedStocks.size === 0) {
+                alert("Please select at least one stock to generate signals for.");
+                return;
+            }
+            const btn = document.getElementById('siggen-generate-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="spinner" style="width:14px;height:14px;display:inline-block;margin:0 6px 0 0;vertical-align:middle;"></span> Generating...`;
+            }
+
+            const assignments = {};
+            sigGenSelectedStocks.forEach(sym => {
+                const sel = document.getElementById(`siggen-strat-select-${sym}`);
+                const stratName = sel ? sel.value : (sigGenEvaluationData[sym]?.recommended_strategy || "SMA");
+                let params = {};
+                if (stratName === "SMA") params = { short_window: 20, long_window: 50 };
+                else if (stratName === "EMA") params = { short_window: 12, long_window: 26 };
+                else if (stratName === "RSI") params = { period: 14, oversold: 30.0, overbought: 70.0 };
+
+                assignments[sym] = { strategy: stratName, params: params };
+            });
+
+            const startDate = document.getElementById('siggen-start-date')?.value || null;
+            const endDate = document.getElementById('siggen-end-date')?.value || null;
+
+            try {
+                const resp = await fetch('/api/signal/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        assignments: assignments,
+                        start_date: startDate,
+                        end_date: endDate
+                    })
+                });
+                const res = await resp.json();
+                sigGenLastRunResult = res;
+
+                // Show export results panel
+                const resultsPanel = document.getElementById('siggen-export-results');
+                if (resultsPanel) resultsPanel.classList.remove('hidden');
+
+                const summaryEl = document.getElementById('siggen-export-summary');
+                if (summaryEl) {
+                    summaryEl.innerText = `Generated ${res.n_trades || 0} discrete trade signals across ${Object.keys(assignments).length} stocks (SAME_BAR_CLOSE convention).`;
+                }
+
+                const dlCsvBtn = document.getElementById('siggen-dl-csv-btn');
+                if (dlCsvBtn && res.csv_path) {
+                    const csvBase = res.csv_path.replace(/\\\\/g, '/').split('/').pop();
+                    dlCsvBtn.href = `/api/signal/download?file=${csvBase}`;
+                    dlCsvBtn.download = csvBase;
+                }
+
+                const dlAuditBtn = document.getElementById('siggen-dl-audit-btn');
+                if (dlAuditBtn && res.audit_path) {
+                    const auditBase = res.audit_path.replace(/\\\\/g, '/').split('/').pop();
+                    dlAuditBtn.href = `/api/signal/download?file=${auditBase}`;
+                    dlAuditBtn.download = auditBase;
+                }
+            } catch (err) {
+                console.error("Signal generation error:", err);
+                alert("Signal generation failed: " + err.message);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<span>📁</span> Generate Signal File`;
+                }
+            }
+        }
+
+        function sigGenSendToBacktester() {
+            if (!sigGenLastRunResult || !sigGenLastRunResult.csv_path) {
+                alert("Please generate a signal file first.");
+                return;
+            }
+            const csvBase = sigGenLastRunResult.csv_path.replace(/\\\\/g, '/').split('/').pop();
+            switchTerminalMode('backtest');
+
+            const valSel = document.getElementById('val-file-select');
+            if (valSel) {
+                let opt = Array.from(valSel.options).find(o => o.value === csvBase);
+                if (!opt) {
+                    opt = document.createElement('option');
+                    opt.value = csvBase;
+                    opt.innerText = `[Generated] ${csvBase}`;
+                    valSel.insertBefore(opt, valSel.firstChild);
+                }
+                valSel.value = csvBase;
+            }
+
+            const valSection = document.getElementById('validation-section') || document.getElementById('terminal-view');
+            if (valSection) valSection.scrollIntoView({ behavior: 'smooth' });
         }
 
         function toggleValApiKey() {
@@ -2920,6 +3386,8 @@ INDEX_HTML = """<!DOCTYPE html>
 
 
         window.addEventListener('load', () => {
+            switchTerminalMode('signalgen');
+            loadSignalGenData();
             executeBacktest();
             fetchStocksOverview();
             setTimeout(() => {
@@ -3131,6 +3599,48 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(b"Image Not Found")
             return
 
+        # 11. NSE 500 Market Data Status API
+        elif path == "/api/nse500/status":
+            status_info = signal_generation.get_status()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj(status_info)).encode("utf-8"))
+            return
+
+        # 12. NSE 500 Stock Search API
+        elif path == "/api/nse500/stocks":
+            q_str = query.get("q", [""])[0]
+            limit_val = int(query.get("limit", [100])[0])
+            symbols = signal_generation.search_symbols(query=q_str, limit=limit_val)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({"symbols": symbols}).encode("utf-8"))
+            return
+
+        # 13. Signal File & Audit Download API
+        elif path == "/api/signal/download":
+            fname = query.get("file", [""])[0]
+            clean_name = os.path.basename(fname)
+            reports_dir = os.path.join(BASE_DIR, "reports")
+            fpath = os.path.join(reports_dir, clean_name)
+            if os.path.isfile(fpath):
+                self.send_response(200)
+                if clean_name.endswith(".csv"):
+                    self.send_header("Content-Type", "text/csv; charset=utf-8")
+                    self.send_header("Content-Disposition", f'attachment; filename="{clean_name}"')
+                else:
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                with open(fpath, "rb") as f:
+                    self.wfile.write(f.read())
+            else:
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(b"File not found")
+            return
+
         # 404 Fallback
         self.send_response(404)
         self.end_headers()
@@ -3216,6 +3726,34 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.end_headers()
                 self.wfile.write(json.dumps({"status": "ERROR", "message": str(e)}).encode("utf-8"))
+            return
+
+        elif path == "/api/nse500/evaluate":
+            symbols = payload.get("symbols", [])
+            print(f"[{self.log_date_time_string()}] 📊 [QUANTLAB] Evaluating strategies for {len(symbols)} stocks...")
+            eval_dict = {}
+            for s in symbols:
+                eval_dict[s] = signal_generation.get_recommendation(s)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj(eval_dict)).encode("utf-8"))
+            return
+
+        elif path == "/api/signal/generate":
+            assignments = payload.get("assignments", {})
+            start_date = payload.get("start_date")
+            end_date = payload.get("end_date")
+            print(f"[{self.log_date_time_string()}] ⚡ [QUANTLAB] Generating signal export for {len(assignments)} stocks...")
+            res = signal_generation.generate_and_export(
+                assignments=assignments,
+                start_date=start_date,
+                end_date=end_date
+            )
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj(res)).encode("utf-8"))
             return
 
         self.send_response(404)
