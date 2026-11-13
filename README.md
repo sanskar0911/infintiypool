@@ -134,7 +134,6 @@ df = pd.read_csv("data/processed/NIFTY50.csv", parse_dates=["Date"], index_col="
 config = BacktestConfig(
     initial_capital=100000.0,
     execution_timing=ExecutionTiming.NEXT_BAR_OPEN,
-    commission_bps=10.0,  # 10 bps transaction fee
     slippage_bps=5.0      # 5 bps market slippage
 )
 
@@ -151,3 +150,49 @@ print(f"Max Drawdown: {result.max_drawdown:.2%}")
 
 ---
 
+## 🧮 Signal-File Engine — Assumptions
+
+Defaults live in `config.py` and can be overridden per run (`--capital`, `--allocation`, `--slippage`, `--buy-charge`, `--sell-charge`, `--risk-free`).
+
+### Capital & Position Sizing
+
+- Starting capital is ₹1,00,00,000 in a single shared cash pool across all stocks.
+- Each entry is sized at **5% of current available cash**, not of total equity, so position size shrinks while capital is locked in open trades.
+- Buy charges are reserved inside the allocation before sizing: `shares = floor(cash × 5% ÷ (1 + buy_charge) ÷ buy_price)`. Whole shares only.
+- Long-only, no leverage, no shorting.
+- One open position per symbol. A duplicate entry, or an entry where the allocation cannot buy one share, is skipped and logged in `skipped_trades.csv`.
+
+### Execution & Costs
+
+- Slippage is a flat 0.05% per side, always adverse: `buy = entry × 1.0005`, `sell = close × 0.9995`.
+- Charges are flat rates on trade value: 0.0504% on buys and 0.1354% on sells. These are configured combined rates, not a specific broker's contract note.
+- Every order fills in full at the slipped price; there are no volume limits or partial fills.
+- Cash is debited on the entry date and credited on the exit date, with no settlement lag.
+
+### Same-Date Event Order
+
+1. Scheduled exits
+2. Entries, alphabetical by symbol
+3. Exits of positions opened that same day
+4. Force-close of active trades (period-end date only)
+
+- Exit proceeds are reusable by same-day entries.
+- Alphabetical ordering decides who gets cash on crowded days, so results are order-dependent.
+
+### Active Trades
+
+- The period end is the latest date in the signal file.
+- Trades still active are force-closed on that date at their supplied `Close Price`, with exit slippage and sell charges applied.
+- No positions remain open after the run.
+
+### Metrics
+
+- **Equity & drawdown** are realized-event curves: equity changes only on exit dates. They are not daily mark-to-market, so drawdowns inside open positions are not captured.
+- **Trade return** is net P&L ÷ buy cash outflow (return on deployed cost, not on total equity).
+- **CAGR** uses calendar days (365), measured from the first entry to the last exit.
+- **Calmar** = CAGR ÷ |max drawdown|, using the realized-event drawdown.
+- **Sharpe / Sortino** are trade-level, not daily:
+  - Risk-free rate is 6% annual, prorated per trade as `(1.06)^(holding days ÷ 365) − 1`.
+  - Annualised by `√(365 ÷ mean holding days)`, which treats trades as independent and sequential even though they overlap and share capital.
+  - Sortino downside deviation is the root mean square of negative excess returns over all trades.
+- **Monthly / yearly returns** bucket P&L by exit date; return = period P&L ÷ realized equity at period start.
