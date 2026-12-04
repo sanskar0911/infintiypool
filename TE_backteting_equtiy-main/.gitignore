@@ -12,3 +12,9 @@ logs/*.log
 .DS_Store
 test_output/
 results/test_output/
+data/raw/yahoo_india/
+data/processed/yahoo_india/
+data/processed/_screener_tech_cache.json
+data/raw/*.zip
+reports/signals_*.csv
+reports/audit_*.json

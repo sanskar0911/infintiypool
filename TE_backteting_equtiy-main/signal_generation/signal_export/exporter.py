@@ -175,6 +175,8 @@ def export_signals(
         "csv_path": csv_path,
         "audit_path": audit_path,
         "n_trades": len(combined),
+        "assignments": audit["assignments"],
+        "preview_rows": combined.head(30).to_dict(orient="records"),
         "errors": errors
     }
 

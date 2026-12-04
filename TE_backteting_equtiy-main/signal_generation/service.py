@@ -8,12 +8,19 @@ import pandas as pd
 from signal_generation.data.loader import (
     load_symbol,
     get_symbol_list,
+    get_nse500_symbols,
+    get_nifty50_symbols,
+    get_company_names,
     get_data_status,
     load_all
 )
-from signal_generation.evaluation.evaluator import evaluate_stock
+from signal_generation.evaluation.evaluator import evaluate_stock, evaluate_stock_loop_engineering
 from signal_generation.recommendation.recommender import recommend
 from signal_generation.signal_export.exporter import export_signals
+from signal_generation.screening.fundamental_screener import (
+    get_fundamentals_status,
+    screen_stocks,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +47,7 @@ def evaluate(symbol: str) -> List[Dict[str, Any]]:
     return evaluate_stock(symbol, df)
 
 
-def get_recommendation(symbol: str) -> Dict[str, Any]:
+def get_recommendation(symbol: str, loop_engineering: bool = False) -> Dict[str, Any]:
     """Return the optimal recommended strategy for a given stock."""
     df = load_symbol(symbol)
     if df is None:
@@ -51,8 +58,11 @@ def get_recommendation(symbol: str) -> Dict[str, Any]:
             "params": {},
             "score": None,
             "reason": f"Stock {symbol} not found in historical data",
+            "loop_iterations": 0,
             "all_results": []
         }
+    if loop_engineering:
+        return evaluate_stock_loop_engineering(symbol, df)
     return recommend(symbol, df)
 
 
@@ -80,4 +90,36 @@ def generate_and_export(
         start_date=start_date,
         end_date=end_date
     )
+
+
+def get_fundamentals_info() -> Dict[str, Any]:
+    """Return fundamental dataset status and approved parameter metadata."""
+    return get_fundamentals_status()
+
+
+def run_fundamental_screen(
+    scope: str = "universe",
+    selected_symbols: Optional[List[str]] = None,
+    conditions: Optional[List[Dict[str, Any]]] = None,
+    logic: str = "AND",
+) -> Dict[str, Any]:
+    """Screen stocks using the approved fundamental parameters for the requested scope."""
+    scope_clean = (scope or "universe").strip().lower()
+    if scope_clean == "nifty50":
+        candidates = get_nifty50_symbols()
+    elif scope_clean == "nse500":
+        candidates = get_nse500_symbols()
+    elif scope_clean == "selected":
+        candidates = [str(s).strip().upper() for s in (selected_symbols or []) if str(s).strip()]
+    else:
+        candidates = get_symbol_list()
+
+    res = screen_stocks(
+        candidate_symbols=candidates,
+        conditions=conditions or [],
+        company_names=get_company_names(),
+        logic=logic,
+    )
+    res["scope"] = scope_clean
+    return res
 

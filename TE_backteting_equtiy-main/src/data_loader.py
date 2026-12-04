@@ -24,15 +24,22 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "data", "raw")
 
 def load_stock_data(ticker: str) -> pd.DataFrame:
     """
-    Load stock OHLCV data for given ticker from processed or raw data folder.
+    Load stock OHLCV data for given ticker from processed, yahoo_india, NSE500, or raw data folder.
     """
-    processed_path = os.path.join(BASE_DIR, "data", "processed", f"{ticker}.csv")
-    raw_path = os.path.join(BASE_DIR, "data", "raw", f"{ticker}.csv")
+    clean_sym = ticker.strip().upper().replace(".NS", "")
+    candidates = [
+        os.path.join(BASE_DIR, "data", "processed", "yahoo_india", f"{clean_sym}.NS.csv"),
+        os.path.join(BASE_DIR, "data", "processed", "yahoo_india", f"{clean_sym}.csv" if clean_sym.endswith(".BO") else f"{clean_sym}.BO.csv"),
+        os.path.join(BASE_DIR, "data", "processed", f"{clean_sym}.csv"),
+        os.path.join(BASE_DIR, "data", "raw", "yahoo_india", f"{clean_sym}.NS.csv"),
+        os.path.join(BASE_DIR, "data", "raw", "yahoo_india", f"{clean_sym}.csv" if clean_sym.endswith(".BO") else f"{clean_sym}.BO.csv"),
+        os.path.join(BASE_DIR, "data", "raw", "Data NSE500 26Feb24 without outstanding shares", f"{clean_sym}.NS.csv"),
+        os.path.join(BASE_DIR, "data", "raw", f"{clean_sym}.csv"),
+    ]
+    target_path = next((p for p in candidates if os.path.exists(p)), None)
 
-    target_path = processed_path if os.path.exists(processed_path) else raw_path
-
-    if not os.path.exists(target_path):
-        raise FileNotFoundError(f"Price data file for {ticker} not found at {target_path}")
+    if not target_path:
+        raise FileNotFoundError(f"Price data file for {ticker} not found in processed or raw folders.")
 
     df = pd.read_csv(target_path, index_col="Date")
     df.index = pd.to_datetime(df.index)

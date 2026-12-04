@@ -50,6 +50,7 @@ from visualization import (
     plot_portfolio_allocation
 )
 from engine.signal_validation import run_validation_simulation
+from excel_exporter import build_excel_verification_payload, generate_backtest_excel_bytes
 import signal_generation
 
 # Defined Quantitative Evaluation Weights
@@ -454,10 +455,16 @@ def run_full_simulation(params: dict) -> dict:
     }
 
 
+_AGENT_CACHE: Dict[tuple, dict] = {}
+
+
 def run_agent_workflow_api(params: dict) -> dict:
     """Execute LangGraph Agent Workflow and return state machine trajectory."""
     ticker = params.get("ticker", "INFY").upper()
     strategy = params.get("strategy", "SMA").upper()
+    cache_key = (ticker, strategy)
+    if cache_key in _AGENT_CACHE:
+        return _AGENT_CACHE[cache_key]
     
     state = run_agent_workflow(
         ticker=ticker,
@@ -481,7 +488,7 @@ def run_agent_workflow_api(params: dict) -> dict:
             "max_drawdown": f"-{h.get('max_drawdown', 0.0)*100:.2f}%"
         })
 
-    return {
+    result = {
         "status": "success",
         "experiment_id": state.get("experiment_id"),
         "hypothesis": state.get("hypothesis"),
@@ -491,34 +498,54 @@ def run_agent_workflow_api(params: dict) -> dict:
         "loop_decision": state.get("loop_decision"),
         "history": formatted_history
     }
+    _AGENT_CACHE[cache_key] = result
+    return result
 
 
-def get_universe_stocks_overview() -> list:
-    """Get latest price & signal status for universe stocks."""
-    tickers = ["INFY", "RELIANCE", "TCS", "HDFCBANK", "ICICIBANK"]
+def load_terminal_html() -> str:
+    """Load the multi-page terminal HTML template from src/templates/terminal.html."""
+    tpl_path = os.path.join(SRC_DIR, "templates", "terminal.html")
+    if os.path.isfile(tpl_path):
+        with open(tpl_path, "r", encoding="utf-8") as f:
+            return f.read()
+    return INDEX_HTML
+
+
+def get_universe_stocks_overview(query: str = "", limit: int = 200) -> list:
+    """Get latest price & signal status for universal NSE/BSE stocks."""
+    from signal_generation.data.loader import get_symbol_list, get_nifty50_symbols, get_company_names
+    from signal_generation.screening.technical_screener import get_technical_snapshot_map
+
+    all_syms = get_symbol_list()
+    nifty50 = get_nifty50_symbols()
+    names = get_company_names()
+    tech_map = get_technical_snapshot_map()
+
+    q = (query or "").strip().upper()
+    if q:
+        ordered = [s for s in all_syms if q in s or q in names.get(s, "").upper()]
+    else:
+        core = ["INFY", "RELIANCE", "TCS", "HDFCBANK", "ICICIBANK"]
+        seen = set()
+        ordered = []
+        for s in core + nifty50 + all_syms:
+            if s not in seen:
+                seen.add(s)
+                ordered.append(s)
+
     data = []
-
-    for tk in tickers:
-        p_path = os.path.join(BASE_DIR, "data", "processed", f"{tk}.csv")
-        if not os.path.exists(p_path):
-            p_path = os.path.join(BASE_DIR, "data", "processed", f"{tk}.NS.csv")
-        
-        if os.path.exists(p_path):
-            df_tk = pd.read_csv(p_path, index_col="Date")
-            last_price = float(df_tk["Close"].iloc[-1])
-            prev_price = float(df_tk["Close"].iloc[-2]) if len(df_tk) > 1 else last_price
-            change_pct = ((last_price - prev_price) / prev_price) * 100.0
-            volume = int(df_tk["Volume"].iloc[-1]) if "Volume" in df_tk.columns else 0
-
-            sig_df = generate_signals(df_tk, strategy_name="SMA", short_window=20, long_window=50)
-            latest_sig = int(sig_df["Signal"].iloc[-1]) if "Signal" in sig_df.columns else 0
-            sig_label = "BUY" if latest_sig == 1 else ("SELL" if latest_sig == -1 else "NEUTRAL")
-
+    for tk in ordered[:limit]:
+        snap = tech_map.get(tk)
+        if snap:
+            last_price = float(snap.get("last_close") or 0.0)
+            pct_50 = snap.get("pct_above_sma50")
+            sig_label = "BUY" if (pct_50 is not None and pct_50 > 0) else ("SELL" if (pct_50 is not None and pct_50 < -2) else "NEUTRAL")
             data.append({
                 "ticker": tk,
+                "company_name": names.get(tk, ""),
                 "price": last_price,
-                "change_pct": change_pct,
-                "volume": volume,
+                "change_pct": float(snap.get("ret_1m_pct") or 0.0),
+                "volume": int(snap.get("avg_vol_20d") or 0),
                 "signal": sig_label
             })
     return data
@@ -5312,9 +5339,9 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(js_data)
                 return
 
-        # 1. Main Dashboard UI
-        elif path == "/" or path == "/index.html":
-            encoded_html = INDEX_HTML.encode("utf-8")
+        # 1. Main Dashboard UI (supports multi-page client routes)
+        elif path in ("/", "/index.html", "/screener", "/signal-generation", "/signal-generation/strategy-config", "/equity-backtesting"):
+            encoded_html = load_terminal_html().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(encoded_html)))
@@ -5343,9 +5370,11 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(sanitize_json_obj(result)).encode("utf-8"))
             return
 
-        # 4. Stocks Overview API
+        # 4. Stocks Overview API (supports universal search & limit)
         elif path == "/api/stocks":
-            stocks_data = get_universe_stocks_overview()
+            q_str = query.get("q", [""])[0]
+            limit_val = int(query.get("limit", [200])[0])
+            stocks_data = get_universe_stocks_overview(query=q_str, limit=limit_val)
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -5493,6 +5522,15 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(sanitize_json_obj(status_info)).encode("utf-8"))
             return
 
+        # 11b. Fundamental & Technical Screener Status API
+        elif path == "/api/fundamentals/status":
+            fund_info = signal_generation.get_fundamentals_info()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj(fund_info)).encode("utf-8"))
+            return
+
         # 12. NSE 500 Stock Search API
         elif path == "/api/nse500/stocks":
             q_str = query.get("q", [""])[0]
@@ -5524,6 +5562,21 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.send_response(404)
                 self.end_headers()
                 self.wfile.write(b"File not found")
+            return
+
+        elif path == "/health" or path == "/api/pipeline/status":
+            raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
+            proc_y_dir = os.path.join(BASE_DIR, "data", "processed", "yahoo_india")
+            raw_cnt = len([f for f in os.listdir(raw_y_dir) if f.endswith(".csv") and not f.startswith("_")]) if os.path.isdir(raw_y_dir) else 0
+            proc_cnt = len([f for f in os.listdir(proc_y_dir) if f.endswith(".csv") and not f.startswith("_")]) if os.path.isdir(proc_y_dir) else 0
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({
+                "status": "OK",
+                "raw_yahoo_india_csvs": raw_cnt,
+                "processed_yahoo_india_csvs": proc_cnt
+            }).encode("utf-8"))
             return
 
         # 404 Fallback
@@ -5637,16 +5690,61 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"status": "ERROR", "message": str(e)}).encode("utf-8"))
             return
 
+        elif path == "/api/fundamentals/screen":
+            scope = payload.get("scope", "universe")
+            selected_symbols = payload.get("selected_symbols", [])
+            conditions = payload.get("conditions", [])
+            logic = payload.get("logic", "AND")
+            res = signal_generation.run_fundamental_screen(
+                scope=scope,
+                selected_symbols=selected_symbols,
+                conditions=conditions,
+                logic=logic,
+            )
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj(res)).encode("utf-8"))
+            return
+
         elif path == "/api/nse500/evaluate":
+            from concurrent.futures import ThreadPoolExecutor
             symbols = payload.get("symbols", [])
-            print(f"[{self.log_date_time_string()}] 📊 [QUANTLAB] Evaluating strategies for {len(symbols)} stocks...")
+            loop_eng = bool(payload.get("loop_engineering", False))
+            print(f"[{self.log_date_time_string()}] 📊 [QUANTLAB] Evaluating strategies for {len(symbols)} stocks (loop_engineering={loop_eng})...")
             eval_dict = {}
-            for s in symbols:
-                eval_dict[s] = signal_generation.get_recommendation(s)
+            if len(symbols) > 1:
+                with ThreadPoolExecutor(max_workers=min(8, len(symbols))) as pool:
+                    results_list = list(pool.map(lambda sym: signal_generation.get_recommendation(sym, loop_engineering=loop_eng), symbols))
+                for sym, r in zip(symbols, results_list):
+                    eval_dict[sym] = r
+            elif len(symbols) == 1:
+                eval_dict[symbols[0]] = signal_generation.get_recommendation(symbols[0], loop_engineering=loop_eng)
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps(sanitize_json_obj(eval_dict)).encode("utf-8"))
+            return
+
+        elif path == "/api/backtest/excel-verify":
+            ver = build_excel_verification_payload(payload)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj(ver)).encode("utf-8"))
+            return
+
+        elif path == "/api/backtest/excel-download":
+            xlsx_bytes = generate_backtest_excel_bytes(payload)
+            fname = str(payload.get("filename", "quantlab_backtest_verified.xlsx")).replace('"', "")
+            if not fname.endswith(".xlsx"):
+                fname += ".xlsx"
+            self.send_response(200)
+            self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            self.send_header("Content-Disposition", f'attachment; filename="{fname}"')
+            self.send_header("Content-Length", str(len(xlsx_bytes)))
+            self.end_headers()
+            self.wfile.write(xlsx_bytes)
             return
 
         elif path == "/api/signal/generate":
@@ -5691,6 +5789,54 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps(sanitize_json_obj(result)).encode("utf-8"))
+            return
+
+        elif path == "/api/pipeline/scrape":
+            try:
+                from yahoo_india_scraper import download_universe
+                exchange = payload.get("exchange", "all")
+                incremental = bool(payload.get("incremental", True))
+                batch_size = int(payload.get("batch_size", 25))
+                delay = float(payload.get("delay", 1.2))
+                limit = payload.get("limit")
+                limit = int(limit) if limit is not None else None
+                print(f"[{self.log_date_time_string()}] 📡 [PIPELINE] Scraping Yahoo Finance (exchange={exchange}, incremental={incremental})...")
+                stats = download_universe(
+                    exchange=exchange,
+                    batch_size=batch_size,
+                    delay=delay,
+                    incremental=incremental,
+                    limit=limit,
+                )
+                res = {"status": "SUCCESS", "stage": "scrape", "raw_dir": "data/raw/yahoo_india", "stats": stats}
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps(sanitize_json_obj(res)).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "stage": "scrape", "message": str(e)}).encode("utf-8"))
+            return
+
+        elif path == "/api/pipeline/preprocess":
+            try:
+                from clean_data import clean_all
+                source = payload.get("source", "all")
+                force = bool(payload.get("force", False))
+                print(f"[{self.log_date_time_string()}] 🧹 [PIPELINE] Preprocessing raw CSVs -> data/processed (source={source})...")
+                stats = clean_all(source=source, force=force, quiet=True)
+                res = {"status": "SUCCESS", "stage": "preprocess", "processed_dir": "data/processed", "stats": stats}
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps(sanitize_json_obj(res)).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "stage": "preprocess", "message": str(e)}).encode("utf-8"))
             return
 
         self.send_response(404)

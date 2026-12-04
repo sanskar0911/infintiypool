@@ -6,7 +6,9 @@ from .service import (
     search_symbols,
     evaluate,
     get_recommendation,
-    generate_and_export
+    generate_and_export,
+    get_fundamentals_info,
+    run_fundamental_screen,
 )
 
 __all__ = [
@@ -14,6 +16,8 @@ __all__ = [
     "search_symbols",
     "evaluate",
     "get_recommendation",
-    "generate_and_export"
+    "generate_and_export",
+    "get_fundamentals_info",
+    "run_fundamental_screen",
 ]
 
