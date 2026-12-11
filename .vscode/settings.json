@@ -1,4 +1,5 @@
 {
+  "python.defaultInterpreterPath": "C:\\data_anaylsts\\python.exe",
   "python.analysis.extraPaths": [
     "${workspaceFolder}/TE_backteting_equtiy-main/src",
     "${workspaceFolder}/TE_backteting_equtiy-main"
@@ -6,5 +7,6 @@
   "python.autoComplete.extraPaths": [
     "${workspaceFolder}/TE_backteting_equtiy-main/src",
     "${workspaceFolder}/TE_backteting_equtiy-main"
-  ]
+  ],
+  "git.ignoreLimitWarning": true
 }
