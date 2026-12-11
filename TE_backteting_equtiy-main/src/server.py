@@ -5792,6 +5792,13 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/api/pipeline/scrape":
+            expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
+            if expected_key and self.headers.get("X-API-Key", "") != expected_key:
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
+                return
             try:
                 from yahoo_india_scraper import download_universe
                 exchange = payload.get("exchange", "all")
@@ -5821,6 +5828,13 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/api/pipeline/preprocess":
+            expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
+            if expected_key and self.headers.get("X-API-Key", "") != expected_key:
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
+                return
             try:
                 from clean_data import clean_all
                 source = payload.get("source", "all")
@@ -5844,11 +5858,11 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
 
 
 def start_quantum_server(port: int = 8000):
-    """Launch HTTP Server."""
-    server_address = ("", port)
+    """Launch HTTP Server bound to 0.0.0.0 for local and cloud container deployments."""
+    server_address = ("0.0.0.0", port)
     httpd = ThreadingHTTPServer(server_address, QuantumServerHandler)
     print("=" * 80)
-    print(f"🚀 QUANTUM LABS Web Dashboard Server running at: http://localhost:{port}")
+    print(f"🚀 QUANTUM LABS Web Dashboard Server running at: http://0.0.0.0:{port}")
     print("=" * 80)
     try:
         httpd.serve_forever()
@@ -5864,7 +5878,7 @@ def start_quantum_server(port: int = 8000):
 
 
 if __name__ == "__main__":
-    port_num = 8000
+    port_num = int(os.environ.get("PORT", "8000"))
     if len(sys.argv) > 1:
         try:
             port_num = int(sys.argv[1])

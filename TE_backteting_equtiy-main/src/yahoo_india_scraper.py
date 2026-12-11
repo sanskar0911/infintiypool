@@ -73,6 +73,15 @@ logger = logging.getLogger("yahoo_india_scraper")
 # ---------------------------------------------------------------------------
 # Universe Discovery (NSE + BSE + Local Fallback)
 # ---------------------------------------------------------------------------
+def _col_series(df: pd.DataFrame, col: str, upper: bool = False) -> pd.Series:
+    """Safely extract a DataFrame column as a stripped string Series."""
+    if col in df.columns:
+        s = df[col].astype("string").fillna("").str.strip()
+    else:
+        s = pd.Series("", index=df.index, dtype="string")
+    return s.str.upper() if upper else s
+
+
 def _fetch_nse_equities(timeout: int = 20) -> pd.DataFrame:
     """Fetch official NSE equity & SME lists and return standardized metadata."""
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
@@ -87,13 +96,13 @@ def _fetch_nse_equities(timeout: int = 20) -> pd.DataFrame:
             if "SYMBOL" not in df.columns:
                 continue
             sub = pd.DataFrame({
-                "symbol": df["SYMBOL"].astype(str).str.strip().str.upper(),
-                "yahoo_ticker": df["SYMBOL"].astype(str).str.strip().str.upper() + ".NS",
+                "symbol": _col_series(df, "SYMBOL", upper=True),
+                "yahoo_ticker": _col_series(df, "SYMBOL", upper=True) + ".NS",
                 "exchange": ex_tag,
-                "company_name": df.get("NAME OF COMPANY", "").astype(str).str.strip(),
-                "isin": df.get("ISIN NUMBER", "").astype(str).str.strip().str.upper(),
-                "listing_date": df.get("DATE OF LISTING", "").astype(str).str.strip(),
-                "series_or_group": df.get("SERIES", "").astype(str).str.strip(),
+                "company_name": _col_series(df, "NAME OF COMPANY"),
+                "isin": _col_series(df, "ISIN NUMBER", upper=True),
+                "listing_date": _col_series(df, "DATE OF LISTING"),
+                "series_or_group": _col_series(df, "SERIES"),
             })
             sub = sub[sub["symbol"].ne("") & sub["symbol"].ne("NAN")]
             frames.append(sub)
@@ -123,16 +132,16 @@ def _fetch_bse_equities(timeout: int = 25) -> pd.DataFrame:
             return pd.DataFrame()
 
         sub = pd.DataFrame({
-            "symbol": df["scrip_id"].astype(str).str.strip().str.upper(),
-            "yahoo_ticker": df["scrip_id"].astype(str).str.strip().str.upper() + ".BO",
+            "symbol": _col_series(df, "scrip_id", upper=True),
+            "yahoo_ticker": _col_series(df, "scrip_id", upper=True) + ".BO",
             "exchange": "BSE",
-            "company_name": df.get("Scrip_Name", "").astype(str).str.strip(),
-            "isin": df.get("ISIN_NUMBER", "").astype(str).str.strip().str.upper(),
+            "company_name": _col_series(df, "Scrip_Name"),
+            "isin": _col_series(df, "ISIN_NUMBER", upper=True),
             "listing_date": "",
-            "series_or_group": df.get("GROUP", "").astype(str).str.strip(),
+            "series_or_group": _col_series(df, "GROUP"),
         })
         sub = sub[sub["symbol"].ne("") & sub["symbol"].ne("NAN") & sub["symbol"].ne("NONE")]
-        sub = sub.drop_duplicates(subset=["yahoo_ticker"])
+        sub = sub.drop_duplicates(subset="yahoo_ticker")
         logger.info(f"Fetched {len(sub)} active symbols from BSE")
         return sub
     except Exception as exc:
@@ -220,7 +229,7 @@ def build_indian_universe(
 # ---------------------------------------------------------------------------
 # Data Normalization & Atomic CSV Storage
 # ---------------------------------------------------------------------------
-def normalize_ohlcv_df(df: pd.DataFrame) -> pd.DataFrame:
+def normalize_ohlcv_df(df: Optional[pd.DataFrame]) -> pd.DataFrame:
     """Standardize OHLCV DataFrame to QUANTLAB schema: Date index + 6 numeric columns."""
     if df is None or df.empty:
         return pd.DataFrame()
@@ -281,7 +290,7 @@ def _save_failed_state(state: Dict[str, dict]) -> None:
 # ---------------------------------------------------------------------------
 # Batched & Adaptive Rate-Limited Downloader
 # ---------------------------------------------------------------------------
-def _extract_ticker_df(raw_batch: pd.DataFrame, ticker: str, batch_size: int) -> pd.DataFrame:
+def _extract_ticker_df(raw_batch: Optional[pd.DataFrame], ticker: str, batch_size: int) -> pd.DataFrame:
     """Extract a single ticker's DataFrame from a batched yf.download() response."""
     if raw_batch is None or raw_batch.empty:
         return pd.DataFrame()
@@ -292,10 +301,12 @@ def _extract_ticker_df(raw_batch: pd.DataFrame, ticker: str, batch_size: int) ->
     if isinstance(raw_batch.columns, pd.MultiIndex):
         level0 = raw_batch.columns.get_level_values(0)
         if ticker in level0:
-            return normalize_ohlcv_df(raw_batch[ticker])
+            sub = raw_batch[ticker]
+            return normalize_ohlcv_df(sub) if isinstance(sub, pd.DataFrame) else pd.DataFrame()
         level1 = raw_batch.columns.get_level_values(1)
         if ticker in level1:
-            return normalize_ohlcv_df(raw_batch.xs(ticker, axis=1, level=1))
+            sub = raw_batch.xs(ticker, axis=1, level=1)
+            return normalize_ohlcv_df(sub) if isinstance(sub, pd.DataFrame) else pd.DataFrame()
     return pd.DataFrame()
 
 
@@ -307,33 +318,23 @@ def _download_single_with_backoff(
     """Download a single ticker with exponential backoff, period='max' fallback, and rate-limit detection."""
     for attempt in range(max_retries):
         try:
-            kwargs = {
-                "tickers": ticker,
-                "auto_adjust": False,
-                "progress": False,
-                "threads": False,
-            }
             if start:
-                kwargs["start"] = start
+                raw = yf.download(tickers=ticker, start=start, auto_adjust=False, progress=False, threads=False)
             else:
-                kwargs["period"] = "max"
+                raw = yf.download(tickers=ticker, period="max", auto_adjust=False, progress=False, threads=False)
 
-            raw = yf.download(**kwargs)
             df = normalize_ohlcv_df(raw)
             if not df.empty:
                 return df, None
 
             # Fallback for newly listed ETFs/stocks where Yahoo rejects period='max'
             if not start:
-                for fb_kwargs in ({"start": "1995-01-01"}, {"period": "5d"}):
+                for use_start in (True, False):
                     try:
-                        fb_raw = yf.download(
-                            tickers=ticker,
-                            auto_adjust=False,
-                            progress=False,
-                            threads=False,
-                            **fb_kwargs,
-                        )
+                        if use_start:
+                            fb_raw = yf.download(tickers=ticker, start="1995-01-01", auto_adjust=False, progress=False, threads=False)
+                        else:
+                            fb_raw = yf.download(tickers=ticker, period="5d", auto_adjust=False, progress=False, threads=False)
                         fb_df = normalize_ohlcv_df(fb_raw)
                         if not fb_df.empty:
                             return fb_df, None
@@ -381,7 +382,7 @@ def download_universe(
     Fully resumable: skips tickers that already exist locally unless --incremental is set.
     """
     catalog = build_indian_universe(exchange=exchange, refresh_catalog=refresh_catalog)
-    all_tickers: List[str] = catalog["yahoo_ticker"].dropna().astype(str).tolist()
+    all_tickers: List[str] = [str(x) for x in catalog["yahoo_ticker"].dropna().tolist()]
     failed_state = _load_failed_state()
 
     pending: List[str] = []
