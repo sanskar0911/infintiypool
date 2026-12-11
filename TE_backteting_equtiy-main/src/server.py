@@ -5287,6 +5287,11 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
         sys.stderr.write(f"[{ts}] {self.address_string()} - {format % args}\n")
         sys.stderr.flush()
 
+    def do_HEAD(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
@@ -5795,6 +5800,22 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps(sanitize_json_obj(result)).encode("utf-8"))
+            return
+
+        elif path in ["/api/rag", "/api/rag/query"]:
+            try:
+                q_text = str(payload.get("query") or payload.get("q") or "").strip()
+                chain = RAGChain()
+                rag_res = chain.execute_pipeline(q_text)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps(sanitize_json_obj(rag_res)).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "message": str(e)}).encode("utf-8"))
             return
 
         elif path == "/api/pipeline/scrape":
