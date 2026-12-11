@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: infinitypool-quantlab
+    runtime: python
+    plan: free
+    rootDir: TE_backteting_equtiy-main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python src/server.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: QUANTLAB_API_KEY
+        generateValue: true
