@@ -5752,9 +5752,6 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 fname += ".xlsx"
             self.send_response(200)
             self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-            self.send_header("Content-Disposition", f'attachment; filename="{fname}"')
-            self.send_header("Content-Length", str(len(xlsx_bytes)))
-            self.end_headers()
             self.wfile.write(xlsx_bytes)
             return
 
@@ -5889,7 +5886,8 @@ def start_quantum_server(port: int = 8000):
     server_address = ("0.0.0.0", port)
     httpd = ThreadingHTTPServer(server_address, QuantumServerHandler)
     print("=" * 80)
-    print(f"🚀 QUANTUM LABS Web Dashboard Server running at: http://0.0.0.0:{port}")
+    print(f"🚀 QUANTUM LABS Web Dashboard Server running at: http://localhost:{port}")
+    print(f"   Local URL: http://127.0.0.1:{port}  (bound to 0.0.0.0:{port})")
     print("=" * 80)
     try:
         httpd.serve_forever()

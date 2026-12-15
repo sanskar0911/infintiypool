@@ -2133,7 +2133,7 @@
         // =====================================================================
         // 2. APPROVED FUNDAMENTAL SCREENING PARAMETERS (EXACTLY 7 APPROVED)
         // =====================================================================
-        const APPROVED_FUNDAMENTAL_PARAMS = [
+        let APPROVED_FUNDAMENTAL_PARAMS = [
             { id: 'total_debt_annual', category: 'Balance Sheet', subCategory: 'Liabilities', label: 'Total Debt Annual' },
             { id: 'fcf_annual_cr', category: 'Cash Flow', subCategory: 'Free Cash Flow', label: 'Free Cash Flow Annual Cr' },
             { id: 'fcf_1y_ago_cr', category: 'Cash Flow', subCategory: 'Free Cash Flow', label: 'Free Cash Flow Annual one Year Ago Cr' },
@@ -2762,6 +2762,12 @@
             const badge = document.getElementById('fund-status-badge');
             const applyBtn = document.getElementById('fund-apply-btn');
 
+            if (info && Array.isArray(info.approved_parameters) && info.approved_parameters.length > 0) {
+                APPROVED_FUNDAMENTAL_PARAMS = info.approved_parameters.map(p => ({
+                    ...p,
+                    subCategory: p.subCategory || p.sub_category || ''
+                }));
+            }
             if (fundamentalDataAvailable && info) {
                 if (banner) banner.className = 'notice-bar notice-success';
                 const dlCount = Number(info.downloaded_symbols || 0).toLocaleString('en-IN');
@@ -2804,8 +2810,16 @@
 
             tbody.innerHTML = fundamentalConditions.map(cond => {
                 const paramMeta = APPROVED_FUNDAMENTAL_PARAMS.find(p => p.id === cond.paramId) || APPROVED_FUNDAMENTAL_PARAMS[0];
-                const paramOptions = APPROVED_FUNDAMENTAL_PARAMS.map(p =>
-                    `<option value="${p.id}" ${p.id === cond.paramId ? 'selected' : ''}>${p.label}</option>`
+                const grouped = {};
+                APPROVED_FUNDAMENTAL_PARAMS.forEach(p => {
+                    const cat = p.category || 'Other';
+                    if (!grouped[cat]) grouped[cat] = [];
+                    grouped[cat].push(p);
+                });
+                const paramOptions = Object.entries(grouped).map(([cat, items]) =>
+                    `<optgroup label="${cat}">${items.map(p =>
+                        `<option value="${p.id}" ${p.id === cond.paramId ? 'selected' : ''}>${p.label}</option>`
+                    ).join('')}</optgroup>`
                 ).join('');
                 const opOptions = FUNDAMENTAL_OPERATORS.map(op =>
                     `<option value="${op.id}" ${op.id === cond.operator ? 'selected' : ''}>${op.label}</option>`

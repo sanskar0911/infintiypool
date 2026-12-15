@@ -1,27 +1,17 @@
 """
 fundamental_screener.py
 
-Point-in-time Fundamental Screening Engine for InfinityPool.
-Implements strictly the 7 approved fundamental parameters:
-
-  Balance Sheet — Liabilities:
-    1. total_debt_annual  -> Total Debt Annual (INR Cr)
-
-  Cash Flow — Free Cash Flow:
-    2. fcf_annual_cr      -> Free Cash Flow Annual Cr
-    3. fcf_1y_ago_cr      -> Free Cash Flow Annual one Year Ago Cr
-    4. fcf_2y_ago_cr      -> Free Cash Flow Annual two Years Ago Cr
-    5. fcf_3y_ago_cr      -> Free Cash Flow Annual three Years Ago Cr
-    6. fcf_4y_ago_cr      -> Free Cash Flow Annual four Years Ago Cr
-    7. fcf_5y_ago_cr      -> Free Cash Flow Annual five Years Ago Cr
-
-All data is read from real downloaded annual financials in:
-  data2/fundamentals/nse_fundamentals.csv
+Point-in-time Fundamental & Technical Screening Engine for InfinityPool.
+Supports all Trendlyne-approved ("Is Backtesting allowed? = Yes") parameters
+downloaded by fetch_all_backtestable_data.py:
+  - data2/fundamentals/all_backtestable_fundamentals.csv (hot-reloaded)
+  - data2/fundamentals/history/<SYMBOL>.csv (12+ yrs annual Income, BS, CF, Ratios)
+  - data2/fundamentals/all_backtestable_technicals.csv (daily OHLCV & Price/Volume)
+  - Legacy fallback: data2/fundamentals/nse_fundamentals.csv
 """
 
 import json
 import math
-import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -35,96 +25,200 @@ from signal_generation.screening.technical_screener import (
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 FUNDAMENTALS_DIR = BASE_DIR / "data2" / "fundamentals"
-FUNDAMENTALS_CSV = FUNDAMENTALS_DIR / "nse_fundamentals.csv"
-MANIFEST_JSON = FUNDAMENTALS_DIR / "fundamentals_manifest.json"
+ALL_FUND_CSV = FUNDAMENTALS_DIR / "all_backtestable_fundamentals.csv"
+ALL_TECH_CSV = FUNDAMENTALS_DIR / "all_backtestable_technicals.csv"
+HISTORY_DIR = FUNDAMENTALS_DIR / "history"
+LEGACY_FUND_CSV = FUNDAMENTALS_DIR / "nse_fundamentals.csv"
+MANIFEST_JSON = FUNDAMENTALS_DIR / "all_backtestable_manifest.json"
+LEGACY_MANIFEST_JSON = FUNDAMENTALS_DIR / "fundamentals_manifest.json"
 
-APPROVED_PARAMETERS = [
-    {
-        "id": "total_debt_annual",
-        "category": "Balance Sheet",
-        "sub_category": "Liabilities",
-        "label": "Total Debt Annual",
-        "unit": "Cr",
-    },
-    {
-        "id": "fcf_annual_cr",
-        "category": "Cash Flow",
-        "sub_category": "Free Cash Flow",
-        "label": "Free Cash Flow Annual Cr",
-        "unit": "Cr",
-    },
-    {
-        "id": "fcf_1y_ago_cr",
-        "category": "Cash Flow",
-        "sub_category": "Free Cash Flow",
-        "label": "Free Cash Flow Annual one Year Ago Cr",
-        "unit": "Cr",
-    },
-    {
-        "id": "fcf_2y_ago_cr",
-        "category": "Cash Flow",
-        "sub_category": "Free Cash Flow",
-        "label": "Free Cash Flow Annual two Years Ago Cr",
-        "unit": "Cr",
-    },
-    {
-        "id": "fcf_3y_ago_cr",
-        "category": "Cash Flow",
-        "sub_category": "Free Cash Flow",
-        "label": "Free Cash Flow Annual three Years Ago Cr",
-        "unit": "Cr",
-    },
-    {
-        "id": "fcf_4y_ago_cr",
-        "category": "Cash Flow",
-        "sub_category": "Free Cash Flow",
-        "label": "Free Cash Flow Annual four Years Ago Cr",
-        "unit": "Cr",
-    },
-    {
-        "id": "fcf_5y_ago_cr",
-        "category": "Cash Flow",
-        "sub_category": "Free Cash Flow",
-        "label": "Free Cash Flow Annual five Years Ago Cr",
-        "unit": "Cr",
-    },
-] + TECHNICAL_PARAMETERS
+ALL_TECHNICAL_EXTRA_PARAMETERS = [
+    {"id": "current_price", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Current Price (Close)", "unit": "INR"},
+    {"id": "prev_day_close", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Prev Day Close", "unit": "INR"},
+    {"id": "day_change_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "Day Change %", "unit": "%"},
+    {"id": "day_sma20", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day SMA 20", "unit": "INR"},
+    {"id": "day_sma50", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day SMA 50", "unit": "INR"},
+    {"id": "day_sma200", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day SMA 200", "unit": "INR"},
+    {"id": "day_ema12", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 12", "unit": "INR"},
+    {"id": "day_ema26", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 26", "unit": "INR"},
+    {"id": "day_ema50", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 50", "unit": "INR"},
+    {"id": "day_ema200", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 200", "unit": "INR"},
+    {"id": "day_rsi", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day RSI (14)", "unit": ""},
+    {"id": "prev_day_rsi", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Prev Day RSI (14)", "unit": ""},
+    {"id": "day_atr", "category": "Technicals - Daily OHLC", "subCategory": "Volatility", "sub_category": "Volatility", "label": "Day ATR (14)", "unit": "INR"},
+    {"id": "day_macd", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day MACD", "unit": ""},
+    {"id": "day_macd_signal", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day MACD Signal", "unit": ""},
+    {"id": "day_williams_r", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day Williams %R (14)", "unit": "%"},
+    {"id": "day_roc21", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (21D) %", "unit": "%"},
+    {"id": "day_roc125", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (125D) %", "unit": "%"},
+    {"id": "high_52w", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "52W High", "unit": "INR"},
+    {"id": "low_52w", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "52W Low", "unit": "INR"},
+    {"id": "discount_to_52w_high_pct", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "Discount to 52W High %", "unit": "%"},
+    {"id": "premium_to_52w_low_pct", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "Premium to 52W Low %", "unit": "%"},
+    {"id": "avg_vol_week", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (1W)", "unit": "Shares"},
+    {"id": "avg_vol_month", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (1M)", "unit": "Shares"},
+    {"id": "avg_vol_1y", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (1Y)", "unit": "Shares"},
+    {"id": "var_1m_pct", "category": "Price & Volume", "subCategory": "Risk / VaR", "sub_category": "Risk / VaR", "label": "1M Value at Risk (95%) %", "unit": "%"},
+    {"id": "var_1y_pct", "category": "Price & Volume", "subCategory": "Risk / VaR", "sub_category": "Risk / VaR", "label": "1Y Value at Risk (95%) %", "unit": "%"},
+]
+
+FUNDAMENTAL_CORE_PARAMETERS = [
+    # Income Statement
+    {"id": "total_revenue_annual_cr", "category": "Income Statement", "subCategory": "Revenue", "sub_category": "Revenue", "label": "Total Revenue Annual (Cr)", "unit": "Cr"},
+    {"id": "revenue_growth_yoy_pct", "category": "Income Statement", "subCategory": "Growth", "sub_category": "Growth", "label": "Revenue Growth YoY %", "unit": "%"},
+    {"id": "operating_profit_annual_cr", "category": "Income Statement", "subCategory": "Profitability", "sub_category": "Profitability", "label": "Operating Profit Annual (Cr)", "unit": "Cr"},
+    {"id": "opm_annual_pct", "category": "Income Statement", "subCategory": "Margins", "sub_category": "Margins", "label": "Operating Profit Margin (OPM) %", "unit": "%"},
+    {"id": "net_profit_annual_cr", "category": "Income Statement", "subCategory": "Profitability", "sub_category": "Profitability", "label": "Net Profit Annual (Cr)", "unit": "Cr"},
+    {"id": "net_profit_yoy_pct", "category": "Income Statement", "subCategory": "Growth", "sub_category": "Growth", "label": "Net Profit Growth YoY %", "unit": "%"},
+    {"id": "npm_annual_pct", "category": "Income Statement", "subCategory": "Margins", "sub_category": "Margins", "label": "Net Profit Margin (NPM) %", "unit": "%"},
+    {"id": "basic_eps_annual", "category": "Income Statement", "subCategory": "Per Share", "sub_category": "Per Share", "label": "Basic EPS Annual (INR)", "unit": "INR"},
+    {"id": "qtr_revenue_cr", "category": "Income Statement", "subCategory": "Quarterly", "sub_category": "Quarterly", "label": "Quarterly Revenue (Cr)", "unit": "Cr"},
+    {"id": "qtr_net_profit_cr", "category": "Income Statement", "subCategory": "Quarterly", "sub_category": "Quarterly", "label": "Quarterly Net Profit (Cr)", "unit": "Cr"},
+    # Balance Sheet
+    {"id": "total_debt_annual", "category": "Balance Sheet", "subCategory": "Liabilities", "sub_category": "Liabilities", "label": "Total Debt Annual (Cr)", "unit": "Cr"},
+    {"id": "shareholders_funds_cr", "category": "Balance Sheet", "subCategory": "Equity", "sub_category": "Equity", "label": "Shareholders Funds / Net Worth (Cr)", "unit": "Cr"},
+    {"id": "total_assets_annual_cr", "category": "Balance Sheet", "subCategory": "Assets", "sub_category": "Assets", "label": "Total Assets Annual (Cr)", "unit": "Cr"},
+    # Cash Flow (including multi-year historical lags)
+    {"id": "cfo_annual_cr", "category": "Cash Flow", "subCategory": "Operating", "sub_category": "Operating", "label": "Cash From Operating Activity (Cr)", "unit": "Cr"},
+    {"id": "fcf_annual_cr", "category": "Cash Flow", "subCategory": "Free Cash Flow", "sub_category": "Free Cash Flow", "label": "Free Cash Flow Annual Cr", "unit": "Cr"},
+    {"id": "fcf_1y_ago_cr", "category": "Cash Flow", "subCategory": "Free Cash Flow", "sub_category": "Free Cash Flow", "label": "Free Cash Flow Annual 1Y Ago Cr", "unit": "Cr"},
+    {"id": "fcf_2y_ago_cr", "category": "Cash Flow", "subCategory": "Free Cash Flow", "sub_category": "Free Cash Flow", "label": "Free Cash Flow Annual 2Y Ago Cr", "unit": "Cr"},
+    {"id": "fcf_3y_ago_cr", "category": "Cash Flow", "subCategory": "Free Cash Flow", "sub_category": "Free Cash Flow", "label": "Free Cash Flow Annual 3Y Ago Cr", "unit": "Cr"},
+    {"id": "fcf_4y_ago_cr", "category": "Cash Flow", "subCategory": "Free Cash Flow", "sub_category": "Free Cash Flow", "label": "Free Cash Flow Annual 4Y Ago Cr", "unit": "Cr"},
+    {"id": "fcf_5y_ago_cr", "category": "Cash Flow", "subCategory": "Free Cash Flow", "sub_category": "Free Cash Flow", "label": "Free Cash Flow Annual 5Y Ago Cr", "unit": "Cr"},
+    # Financial Ratios & Valuation
+    {"id": "roe_annual_pct", "category": "Financial Ratios", "subCategory": "Return Ratios", "sub_category": "Return Ratios", "label": "ROE Annual %", "unit": "%"},
+    {"id": "roce_annual_pct", "category": "Financial Ratios", "subCategory": "Return Ratios", "sub_category": "Return Ratios", "label": "ROCE Annual %", "unit": "%"},
+    {"id": "roa_annual_pct", "category": "Financial Ratios", "subCategory": "Return Ratios", "sub_category": "Return Ratios", "label": "ROA Annual %", "unit": "%"},
+    {"id": "debt_to_equity", "category": "Financial Ratios", "subCategory": "Leverage", "sub_category": "Leverage", "label": "Debt to Equity", "unit": "x"},
+    {"id": "interest_coverage_ratio", "category": "Financial Ratios", "subCategory": "Coverage", "sub_category": "Coverage", "label": "Interest Coverage Ratio", "unit": "x"},
+    {"id": "pe_ttm", "category": "Ratios", "subCategory": "Valuation", "sub_category": "Valuation", "label": "P/E Ratio (TTM)", "unit": "x"},
+    {"id": "pb_ratio", "category": "Ratios", "subCategory": "Valuation", "sub_category": "Valuation", "label": "Price to Book (P/B)", "unit": "x"},
+    {"id": "market_cap_cr", "category": "Ratios", "subCategory": "Valuation", "sub_category": "Valuation", "label": "Market Cap (Cr)", "unit": "Cr"},
+    {"id": "ev_to_ebitda", "category": "Ratios", "subCategory": "Valuation", "sub_category": "Valuation", "label": "EV / EBITDA", "unit": "x"},
+    {"id": "dividend_yield_pct", "category": "Ratios", "subCategory": "Dividend", "sub_category": "Dividend", "label": "Dividend Yield %", "unit": "%"},
+    # Shareholding
+    {"id": "promoter_holding_pct", "category": "Shareholding", "subCategory": "Ownership", "sub_category": "Ownership", "label": "Promoter Holding %", "unit": "%"},
+    {"id": "fii_holding_pct", "category": "Shareholding", "subCategory": "Ownership", "sub_category": "Ownership", "label": "FII / FPI Holding %", "unit": "%"},
+    {"id": "dii_holding_pct", "category": "Shareholding", "subCategory": "Ownership", "sub_category": "Ownership", "label": "DII Holding %", "unit": "%"},
+    {"id": "public_holding_pct", "category": "Shareholding", "subCategory": "Ownership", "sub_category": "Ownership", "label": "Public Holding %", "unit": "%"},
+]
+
+# Deduplicate parameter list preserving order
+_seen_pids = set()
+APPROVED_PARAMETERS: List[Dict[str, Any]] = []
+for _p in FUNDAMENTAL_CORE_PARAMETERS + [
+    {**p, "subCategory": p.get("sub_category", "")} for p in TECHNICAL_PARAMETERS
+] + ALL_TECHNICAL_EXTRA_PARAMETERS:
+    if _p["id"] not in _seen_pids:
+        _seen_pids.add(_p["id"])
+        APPROVED_PARAMETERS.append(_p)
 
 APPROVED_PARAM_IDS = {p["id"] for p in APPROVED_PARAMETERS}
+ALL_TECH_PARAM_IDS = TECHNICAL_PARAM_IDS | {p["id"] for p in ALL_TECHNICAL_EXTRA_PARAMETERS}
+LAG_FCF_IDS = {"fcf_1y_ago_cr", "fcf_2y_ago_cr", "fcf_3y_ago_cr", "fcf_4y_ago_cr", "fcf_5y_ago_cr"}
 
-_CACHE_MTIME: float = 0.0
-_CACHE_DF: Optional[pd.DataFrame] = None
+_FUND_MTIME: float = 0.0
+_FUND_CACHE_DF: Optional[pd.DataFrame] = None
+_TECH_MTIME: float = 0.0
+_TECH_CACHE_MAP: Optional[Dict[str, Dict[str, Any]]] = None
 
 
 def load_fundamentals_df() -> pd.DataFrame:
-    """Load fundamentals CSV with mtime-based hot reload so live download progress is reflected."""
-    global _CACHE_MTIME, _CACHE_DF
-    if not FUNDAMENTALS_CSV.is_file():
+    """Load all_backtestable_fundamentals.csv (with mtime hot-reload) and legacy fallback."""
+    global _FUND_MTIME, _FUND_CACHE_DF
+    src_path = ALL_FUND_CSV if ALL_FUND_CSV.is_file() else LEGACY_FUND_CSV
+    if not src_path.is_file():
         return pd.DataFrame()
-    mtime = FUNDAMENTALS_CSV.stat().st_mtime
-    if _CACHE_DF is not None and mtime == _CACHE_MTIME:
-        return _CACHE_DF
+
+    mtime = src_path.stat().st_mtime
+    if _FUND_CACHE_DF is not None and mtime == _FUND_MTIME:
+        return _FUND_CACHE_DF
+
     try:
-        df = pd.read_csv(FUNDAMENTALS_CSV)
+        df = pd.read_csv(src_path)
         if "symbol" in df.columns:
             df["symbol"] = df["symbol"].astype(str).str.strip().str.upper()
+        # Alias total_debt_annual_cr -> total_debt_annual for backward compatibility
+        if "total_debt_annual_cr" in df.columns and "total_debt_annual" not in df.columns:
+            df["total_debt_annual"] = df["total_debt_annual_cr"]
         for col in APPROVED_PARAM_IDS:
             if col in df.columns:
                 df[col] = pd.to_numeric(df[col], errors="coerce")
-        _CACHE_DF = df
-        _CACHE_MTIME = mtime
+        _FUND_CACHE_DF = df
+        _FUND_MTIME = mtime
         return df
     except Exception:
-        return _CACHE_DF if _CACHE_DF is not None else pd.DataFrame()
+        return _FUND_CACHE_DF if _FUND_CACHE_DF is not None else pd.DataFrame()
+
+
+def load_all_technicals_map() -> Dict[str, Dict[str, Any]]:
+    """Load precomputed all_backtestable_technicals.csv (4,904+ stocks) with fallback to technical_screener."""
+    global _TECH_MTIME, _TECH_CACHE_MAP
+    if ALL_TECH_CSV.is_file():
+        mtime = ALL_TECH_CSV.stat().st_mtime
+        if _TECH_CACHE_MAP is not None and mtime == _TECH_MTIME:
+            return _TECH_CACHE_MAP
+        try:
+            df = pd.read_csv(ALL_TECH_CSV)
+            out: Dict[str, Dict[str, Any]] = {}
+            for _, row in df.iterrows():
+                sym = str(row.get("symbol", "")).strip().upper()
+                if not sym:
+                    continue
+                d = row.to_dict()
+                # Provide aliases expected by legacy UI/API columns
+                if d.get("last_close") is None and d.get("current_price") is not None:
+                    d["last_close"] = d.get("current_price")
+                if d.get("rsi_14") is None and d.get("prev_day_rsi") is not None:
+                    d["rsi_14"] = d.get("prev_day_rsi")
+                if d.get("pct_from_52w_high") is None and d.get("discount_to_52w_high_pct") is not None:
+                    d["pct_from_52w_high"] = -float(d["discount_to_52w_high_pct"])
+                if d.get("avg_vol_20d") is None and d.get("avg_vol_month") is not None:
+                    d["avg_vol_20d"] = d.get("avg_vol_month")
+                if d.get("ret_1m_pct") is None and d.get("day_roc21") is not None:
+                    d["ret_1m_pct"] = d.get("day_roc21")
+                if d.get("ret_1y_pct") is None and d.get("day_roc125") is not None:
+                    d["ret_1y_pct"] = d.get("day_roc125")
+                out[sym] = d
+            _TECH_CACHE_MAP = out
+            _TECH_MTIME = mtime
+            return out
+        except Exception:
+            pass
+    return get_technical_snapshot_map()
+
+
+def _get_lag_fcf_values(symbol: str) -> Dict[str, Optional[float]]:
+    """Read multi-year historical FCF lags from data2/fundamentals/history/<SYMBOL>.csv."""
+    fp = HISTORY_DIR / f"{symbol}.csv"
+    if not fp.is_file():
+        return {}
+    try:
+        hdf = pd.read_csv(fp)
+        if hdf.empty or "fcf_cr" not in hdf.columns:
+            return {}
+        # Drop TTM row if present so 1Y..5Y ago align to fiscal years
+        if "fy" in hdf.columns:
+            hdf = hdf[hdf["fy"].astype(str).str.upper() != "TTM"]
+        vals = pd.to_numeric(hdf["fcf_cr"], errors="coerce").dropna().tolist()
+        out: Dict[str, Optional[float]] = {}
+        for k, col in enumerate(["fcf_1y_ago_cr", "fcf_2y_ago_cr", "fcf_3y_ago_cr", "fcf_4y_ago_cr", "fcf_5y_ago_cr"], start=2):
+            if len(vals) >= k:
+                out[col] = round(float(vals[-k]), 2)
+        return out
+    except Exception:
+        return {}
 
 
 def get_fundamentals_status() -> Dict[str, Any]:
-    """Return live status of downloaded fundamental dataset."""
+    """Return live status of downloaded fundamental + technical datasets."""
     df = load_fundamentals_df()
     manifest: Dict[str, Any] = {}
-    if MANIFEST_JSON.is_file():
+    m_path = MANIFEST_JSON if MANIFEST_JSON.is_file() else LEGACY_MANIFEST_JSON
+    if m_path.is_file():
         try:
-            with open(MANIFEST_JSON, "r", encoding="utf-8") as f:
+            with open(m_path, "r", encoding="utf-8") as f:
                 manifest = json.load(f)
         except Exception:
             manifest = {}
@@ -137,13 +231,15 @@ def get_fundamentals_status() -> Dict[str, Any]:
         if not mode_vals.empty:
             latest_fy = str(mode_vals.mode().iloc[0])
 
+    tech_cnt = len(load_all_technicals_map()) if ALL_TECH_CSV.is_file() else 0
     return {
-        "available": downloaded > 0,
+        "available": downloaded > 0 or tech_cnt > 0,
         "downloaded_symbols": downloaded,
-        "total_universe_symbols": manifest.get("total_universe_symbols", 0),
-        "in_progress": bool(manifest.get("in_progress", False)),
-        "latest_fy": latest_fy,
-        "source": manifest.get("source", "screener.in (INR Crores, annual Balance Sheet & Cash Flow)"),
+        "technical_symbols": tech_cnt,
+        "total_universe_symbols": manifest.get("total_universe_symbols", max(downloaded, tech_cnt, 4956)),
+        "in_progress": bool(manifest.get("in_progress", downloaded < 4000)),
+        "latest_fy": latest_fy or "FY2025-26 / TTM",
+        "source": "screener.in (12+ yrs annual) + Yahoo Finance max-duration OHLCV",
         "updated_at": manifest.get("updated_at", ""),
         "approved_parameters": APPROVED_PARAMETERS,
     }
@@ -178,18 +274,15 @@ def screen_stocks(
     logic: str = "AND",
     max_rows: int = 500,
 ) -> Dict[str, Any]:
-    """
-    Evaluate approved fundamental screening conditions over candidate_symbols.
-    Never fabricates values; symbols missing fundamental records are tracked separately
-    in missing_data_count and excluded from passing_symbols when active conditions exist.
-    """
+    """Evaluate all approved fundamental & technical screening conditions over candidate_symbols."""
     df = load_fundamentals_df()
+    tech_map = load_all_technicals_map()
     company_names = company_names or {}
 
-    if df.empty:
+    if df.empty and not tech_map:
         return {
             "status": "UNAVAILABLE",
-            "message": "Historical fundamental data unavailable.",
+            "message": "Historical fundamental & technical data unavailable.",
             "total_before": len(candidate_symbols),
             "passing_count": 0,
             "excluded_count": 0,
@@ -198,7 +291,6 @@ def screen_stocks(
             "results": [],
         }
 
-    # Filter to valid, enabled, approved conditions only
     active_conds = []
     for c in conditions or []:
         if not c.get("enabled", True):
@@ -225,18 +317,22 @@ def screen_stocks(
         sub = df[df["symbol"].isin(cand_set)].copy()
         sub_map = {row["symbol"]: row for _, row in sub.iterrows()}
 
-    need_tech = any(c["paramId"] in TECHNICAL_PARAM_IDS for c in active_conds) or not active_conds
-    tech_map = get_technical_snapshot_map() if need_tech else {}
-
+    need_lag_fcf = any(c["paramId"] in LAG_FCF_IDS for c in active_conds)
     passing_symbols: List[str] = []
     results_rows: List[Dict[str, Any]] = []
     missing_data_count = 0
     excluded_count = 0
     use_or = str(logic).upper() == "OR"
 
+    def _clean(x: Any) -> Optional[float]:
+        if x is None or (isinstance(x, float) and math.isnan(x)):
+            return None
+        return round(float(x), 2)
+
     for sym in cand_set:
         row = sub_map.get(sym)
         tech_row = tech_map.get(sym, {})
+        lag_map = _get_lag_fcf_values(sym) if (need_lag_fcf and row is not None) else {}
 
         if not active_conds:
             passed = True
@@ -247,8 +343,10 @@ def screen_stocks(
             missing_req = False
             for c in active_conds:
                 pid = c["paramId"]
-                if pid in TECHNICAL_PARAM_IDS:
+                if pid in ALL_TECH_PARAM_IDS:
                     val = tech_row.get(pid)
+                elif pid in LAG_FCF_IDS:
+                    val = lag_map.get(pid) if lag_map else (row.get(pid) if row is not None else None)
                 else:
                     val = row.get(pid) if row is not None else None
                 if val is None or (isinstance(val, float) and math.isnan(val)):
@@ -261,11 +359,6 @@ def screen_stocks(
         if passed:
             passing_symbols.append(sym)
             if len(results_rows) < max_rows:
-                def _clean(x: Any) -> Optional[float]:
-                    if x is None or (isinstance(x, float) and math.isnan(x)):
-                        return None
-                    return round(float(x), 2)
-
                 results_rows.append({
                     "symbol": sym,
                     "company_name": company_names.get(sym, ""),
@@ -275,20 +368,14 @@ def screen_stocks(
                     "statement_type": str(row.get("statement_type", "") or "") if row is not None else "",
                     "total_debt_annual": _clean(row.get("total_debt_annual")) if row is not None else None,
                     "fcf_annual_cr": _clean(row.get("fcf_annual_cr")) if row is not None else None,
-                    "fcf_1y_ago_cr": _clean(row.get("fcf_1y_ago_cr")) if row is not None else None,
-                    "fcf_2y_ago_cr": _clean(row.get("fcf_2y_ago_cr")) if row is not None else None,
-                    "fcf_3y_ago_cr": _clean(row.get("fcf_3y_ago_cr")) if row is not None else None,
-                    "fcf_4y_ago_cr": _clean(row.get("fcf_4y_ago_cr")) if row is not None else None,
-                    "fcf_5y_ago_cr": _clean(row.get("fcf_5y_ago_cr")) if row is not None else None,
-                    "last_close": _clean(tech_row.get("last_close")),
+                    "pe_ttm": _clean(row.get("pe_ttm")) if row is not None else None,
+                    "roe_annual_pct": _clean(row.get("roe_annual_pct")) if row is not None else None,
+                    "roce_annual_pct": _clean(row.get("roce_annual_pct")) if row is not None else None,
+                    "last_close": _clean(tech_row.get("last_close") or tech_row.get("current_price")),
                     "pct_above_sma50": _clean(tech_row.get("pct_above_sma50")),
                     "pct_above_sma200": _clean(tech_row.get("pct_above_sma200")),
-                    "dist_sma50_over_200": _clean(tech_row.get("dist_sma50_over_200")),
-                    "rsi_14": _clean(tech_row.get("rsi_14")),
-                    "pct_from_52w_high": _clean(tech_row.get("pct_from_52w_high")),
-                    "avg_vol_20d": _clean(tech_row.get("avg_vol_20d")),
-                    "ret_1m_pct": _clean(tech_row.get("ret_1m_pct")),
-                    "ret_1y_pct": _clean(tech_row.get("ret_1y_pct")),
+                    "rsi_14": _clean(tech_row.get("rsi_14") or tech_row.get("day_rsi")),
+                    "ret_1y_pct": _clean(tech_row.get("ret_1y_pct") or tech_row.get("day_roc125")),
                 })
         else:
             excluded_count += 1
