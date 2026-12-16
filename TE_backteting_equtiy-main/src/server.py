@@ -16,10 +16,16 @@ import os
 import sys
 import json
 import base64
+import io
+import queue
+import threading
+import zipfile
 import urllib.parse
+import urllib.request
 import math
+from datetime import datetime
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 import pandas as pd
 import numpy as np
 
@@ -5263,6 +5269,514 @@ INDEX_HTML = """<!DOCTYPE html>
 """
 
 
+_PIPELINE_LOCK = threading.Lock()
+_GITHUB_PUSH_LOCK = threading.Lock()
+_PIPELINE_STATE_FILE = os.path.join(BASE_DIR, "data2", "fundamentals", "pipeline_status.json")
+_PIPELINE_STATE: Dict[str, Any] = {
+    "running": False,
+    "source": "idle",
+    "stage": "idle",
+    "batch_no": 0,
+    "total_batches": 0,
+    "batch_pct": 0.0,
+    "started_at": None,
+    "finished_at": None,
+    "last_message": "Ready",
+    "last_error": None,
+    "last_stats": {},
+    "recent_batches": [],
+    "terminal_logs": [],
+    "last_github_sync": None,
+}
+
+
+def _push_batch_to_github(repo_rel_paths: List[str], commit_msg: str) -> Dict[str, Any]:
+    """Push updated dataset files to GitHub (REST API via GITHUB_TOKEN, or git CLI locally)."""
+    with _GITHUB_PUSH_LOCK:
+        return _push_batch_to_github_unlocked(repo_rel_paths, commit_msg)
+
+
+def _push_batch_to_github_unlocked(repo_rel_paths: List[str], commit_msg: str) -> Dict[str, Any]:
+    import subprocess
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo_slug = os.environ.get("GITHUB_REPO", "sanskar0911/infintiypool").strip()
+    branch = os.environ.get("GITHUB_BRANCH", "main").strip()
+    repo_root = os.path.dirname(BASE_DIR)
+
+    if token:
+        pushed = 0
+        errors = []
+        for rel_p in repo_rel_paths:
+            abs_p = os.path.join(repo_root, rel_p.replace("/", os.sep))
+            if not os.path.isfile(abs_p):
+                continue
+            try:
+                with open(abs_p, "rb") as fh:
+                    b64 = base64.b64encode(fh.read()).decode("ascii")
+                api_url = f"https://api.github.com/repos/{repo_slug}/contents/{rel_p.replace(os.sep, '/')}"
+                sha = None
+                try:
+                    get_req = urllib.request.Request(
+                        f"{api_url}?ref={branch}",
+                        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "QUANTLAB-Sync"},
+                    )
+                    with urllib.request.urlopen(get_req, timeout=12) as r:
+                        sha = json.loads(r.read().decode("utf-8")).get("sha")
+                except Exception:
+                    sha = None
+                body = {"message": commit_msg, "content": b64, "branch": branch}
+                if sha:
+                    body["sha"] = sha
+                put_req = urllib.request.Request(
+                    api_url,
+                    data=json.dumps(body).encode("utf-8"),
+                    headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "QUANTLAB-Sync"},
+                    method="PUT",
+                )
+                with urllib.request.urlopen(put_req, timeout=25) as r:
+                    if r.status in (200, 201):
+                        pushed += 1
+            except Exception as ex:
+                errors.append(f"{rel_p}: {ex}")
+        return {"ok": pushed > 0 and not errors, "method": "github_api", "pushed": pushed, "errors": errors[:3], "at": datetime.now().isoformat(timespec="seconds")}
+
+    git_dir = os.path.join(repo_root, ".git")
+    if os.path.isdir(git_dir):
+        try:
+            existing = [p for p in repo_rel_paths if os.path.isfile(os.path.join(repo_root, p.replace("/", os.sep)))]
+            if not existing:
+                return {"ok": True, "method": "git_cli", "message": "No changed files", "at": datetime.now().isoformat(timespec="seconds")}
+            subprocess.run(["git", "add", "-f", "--"] + existing, cwd=repo_root, capture_output=True, text=True, timeout=20)
+            st = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo_root, capture_output=True, timeout=10)
+            if st.returncode == 0:
+                return {"ok": True, "method": "git_cli", "message": "Already up to date", "at": datetime.now().isoformat(timespec="seconds")}
+            subprocess.run(["git", "commit", "-m", commit_msg], cwd=repo_root, capture_output=True, text=True, timeout=20)
+            ps = subprocess.run(["git", "push", "origin", branch], cwd=repo_root, capture_output=True, text=True, timeout=45)
+            return {"ok": ps.returncode == 0, "method": "git_cli", "message": (ps.stdout or ps.stderr or "Pushed").strip()[:200], "at": datetime.now().isoformat(timespec="seconds")}
+        except Exception as ge:
+            return {"ok": False, "method": "git_cli", "message": str(ge), "at": datetime.now().isoformat(timespec="seconds")}
+
+    return {"ok": False, "method": "skipped", "message": "Set GITHUB_TOKEN on Render to auto-push batches to GitHub", "at": datetime.now().isoformat(timespec="seconds")}
+
+
+def _append_terminal_log(line: str) -> None:
+    ts = datetime.now().strftime("%H:%M:%S")
+    full = f"[{ts}] {line}"
+    print(full)
+    with _PIPELINE_LOCK:
+        logs = list(_PIPELINE_STATE.get("terminal_logs", []))
+        logs.append(full)
+        _PIPELINE_STATE["terminal_logs"] = logs[-60:]
+
+
+_GITHUB_QUEUE: "queue.Queue[Tuple[Dict[str, Any], List[str], str]]" = queue.Queue()
+_GITHUB_WORKER_STARTED = False
+
+
+def _ensure_github_worker() -> None:
+    global _GITHUB_WORKER_STARTED
+    if _GITHUB_WORKER_STARTED:
+        return
+    _GITHUB_WORKER_STARTED = True
+
+    def _worker() -> None:
+        while True:
+            entry, files, commit_msg = _GITHUB_QUEUE.get()
+            try:
+                with _PIPELINE_LOCK:
+                    entry["github_status"] = "pushing to GitHub (FIFO queue)..."
+                res = _push_batch_to_github(files, commit_msg)
+                status_txt = f"{res.get('method')}: {'OK' if res.get('ok') else res.get('message', 'skipped')}"
+                _append_terminal_log(f"[GITHUB QUEUE #{entry['batch_no']}] {status_txt}")
+                with _PIPELINE_LOCK:
+                    entry["github_status"] = status_txt
+                    _PIPELINE_STATE["last_github_sync"] = res
+                _update_pipeline_state()
+            except Exception as ex:
+                with _PIPELINE_LOCK:
+                    entry["github_status"] = f"error: {ex}"
+            finally:
+                _GITHUB_QUEUE.task_done()
+
+    threading.Thread(target=_worker, daemon=True).start()
+
+
+def _record_pipeline_batch(
+    stage: str,
+    source: str,
+    count: int,
+    sample_symbols: List[str],
+    github_files: Optional[List[str]] = None,
+    batch_no: Optional[int] = None,
+    total_batches: Optional[int] = None,
+    pct: Optional[float] = None,
+) -> None:
+    """Record a batch event in _PIPELINE_STATE and enqueue that batch to GitHub in FIFO order."""
+    with _PIPELINE_LOCK:
+        b_id = batch_no if batch_no is not None else (len(_PIPELINE_STATE.get("recent_batches", [])) + 1)
+    q_pos = _GITHUB_QUEUE.qsize() + 1 if github_files else 0
+    entry = {
+        "batch_no": b_id,
+        "total_batches": total_batches or b_id,
+        "pct": pct if pct is not None else 100.0,
+        "stage": stage,
+        "source": source,
+        "count": count,
+        "sample_symbols": sample_symbols[:10],
+        "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "github_status": f"queued (#{q_pos} in FIFO)" if github_files else "local_only",
+    }
+    with _PIPELINE_LOCK:
+        batches = list(_PIPELINE_STATE.get("recent_batches", []))
+        batches.insert(0, entry)
+        _PIPELINE_STATE["recent_batches"] = batches[:25]
+        _PIPELINE_STATE["batch_no"] = entry["batch_no"]
+        _PIPELINE_STATE["total_batches"] = entry["total_batches"]
+        _PIPELINE_STATE["batch_pct"] = entry["pct"]
+
+    if github_files:
+        _ensure_github_worker()
+        _GITHUB_QUEUE.put((entry, github_files, f"n8n batch #{b_id}/{entry['total_batches']} ({stage}, {entry['pct']}%)"))
+    else:
+        _update_pipeline_state()
+
+
+def _build_recent_batch_rows(stage: str, symbols: List[str]) -> List[Dict[str, Any]]:
+    """Build preview rows for ONLY the most recent batch's symbols."""
+    rows: List[Dict[str, Any]] = []
+    if not symbols:
+        return rows
+    syms_clean = [str(s).strip().upper() for s in symbols[:25]]
+    if stage == "scrape_ohlcv":
+        raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
+        for sym in syms_clean[:10]:
+            fp = os.path.join(raw_y_dir, f"{sym}.csv")
+            last_date, last_close, bars = "", None, 0
+            if os.path.isfile(fp):
+                try:
+                    with open(fp, "r", encoding="utf-8", errors="ignore") as fh:
+                        lines = [ln.strip() for ln in fh if ln.strip()]
+                    bars = max(0, len(lines) - 1)
+                    if len(lines) >= 2:
+                        parts = lines[-1].split(",")
+                        last_date = parts[0][:10]
+                        for val in parts[1:5]:
+                            try:
+                                last_close = round(float(val), 2)
+                                break
+                            except ValueError:
+                                continue
+                except Exception:
+                    pass
+            rows.append({"symbol": sym, "stage": "OHLCV", "date_or_fy": last_date or "--", "price_or_rev": last_close, "metric_1": bars, "metric_2": "Saved"})
+    elif stage == "technicals":
+        fp = os.path.join(BASE_DIR, "data2", "fundamentals", "all_backtestable_technicals.csv")
+        if os.path.isfile(fp):
+            try:
+                df = pd.read_csv(fp)
+                sub = df[df["symbol"].astype(str).str.upper().isin(syms_clean)].tail(10)
+                for _, r in sub.iterrows():
+                    rows.append({"symbol": r.get("symbol"), "stage": "Technicals", "date_or_fy": r.get("last_date"), "price_or_rev": r.get("current_price"), "metric_1": r.get("day_rsi"), "metric_2": r.get("day_adx")})
+            except Exception:
+                pass
+    elif stage == "fundamentals":
+        fp = os.path.join(BASE_DIR, "data2", "fundamentals", "all_backtestable_fundamentals.csv")
+        if os.path.isfile(fp):
+            try:
+                df = pd.read_csv(fp)
+                sub = df[df["symbol"].astype(str).str.upper().isin(syms_clean)].tail(10)
+                for _, r in sub.iterrows():
+                    rows.append({"symbol": r.get("symbol"), "stage": "Fundamentals", "date_or_fy": r.get("latest_fy"), "price_or_rev": r.get("total_revenue_annual_cr"), "metric_1": r.get("roe_annual_pct"), "metric_2": r.get("fcf_annual_cr")})
+            except Exception:
+                pass
+    return sanitize_json_obj(rows)
+
+
+def _on_batch_progress(info: Dict[str, Any], source: str) -> None:
+    stage = str(info.get("stage", "batch"))
+    log_line = str(info.get("log_line", ""))
+    syms = list(info.get("sample_symbols", []))
+    if log_line:
+        _append_terminal_log(log_line)
+    recent_rows = _build_recent_batch_rows(stage, syms)
+    _update_pipeline_state(
+        stage=stage,
+        batch_no=info.get("batch_no", 0),
+        total_batches=info.get("total_batches", 0),
+        batch_pct=info.get("pct", 0.0),
+        last_message=log_line or f"Batch {info.get('batch_no')}/{info.get('total_batches')} ({info.get('pct')}%)",
+        recent_batch_rows=recent_rows,
+        recent_batch_symbols=syms,
+        recent_batch_stage=stage,
+    )
+    if stage == "technicals":
+        gh_files = ["TE_backteting_equtiy-main/data2/fundamentals/all_backtestable_technicals.csv"]
+    elif stage == "fundamentals":
+        gh_files = [
+            "TE_backteting_equtiy-main/data2/fundamentals/all_backtestable_fundamentals.csv",
+            "TE_backteting_equtiy-main/data2/fundamentals/all_backtestable_manifest.json",
+        ]
+    else:
+        gh_files = [
+            f"TE_backteting_equtiy-main/data/raw/yahoo_india/{s}.csv"
+            for s in syms
+            if os.path.isfile(os.path.join(BASE_DIR, "data", "raw", "yahoo_india", f"{s}.csv"))
+        ]
+        gh_files.append("TE_backteting_equtiy-main/data2/fundamentals/pipeline_status.json")
+    _record_pipeline_batch(
+        stage=stage,
+        source=source,
+        count=int(info.get("count", 0)),
+        sample_symbols=syms,
+        github_files=gh_files,
+        batch_no=info.get("batch_no"),
+        total_batches=info.get("total_batches"),
+        pct=info.get("pct"),
+    )
+
+
+_STATUS_CACHE_TS: float = 0.0
+_STATUS_CACHE_PAYLOAD: Optional[Dict[str, Any]] = None
+
+
+def _get_recent_rows_preview() -> Dict[str, List[Dict[str, Any]]]:
+    """Return the last 10 rows of fundamentals, technicals, and recently updated OHLCV files."""
+    out: Dict[str, List[Dict[str, Any]]] = {"fundamentals": [], "technicals": [], "ohlcv": []}
+    fund_csv = os.path.join(BASE_DIR, "data2", "fundamentals", "all_backtestable_fundamentals.csv")
+    tech_csv = os.path.join(BASE_DIR, "data2", "fundamentals", "all_backtestable_technicals.csv")
+    raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
+
+    if os.path.isfile(fund_csv):
+        try:
+            df = pd.read_csv(fund_csv).tail(10)
+            cols = [c for c in ("symbol", "latest_fy", "total_revenue_annual_cr", "net_profit_annual_cr", "pe_ttm", "roe_annual_pct", "roce_annual_pct", "fcf_annual_cr") if c in df.columns]
+            out["fundamentals"] = sanitize_json_obj(df[cols].iloc[::-1].to_dict(orient="records"))
+        except Exception:
+            pass
+
+    if os.path.isfile(tech_csv):
+        try:
+            df = pd.read_csv(tech_csv).tail(10)
+            cols = [c for c in ("symbol", "last_date", "current_price", "day_change_pct", "day_rsi", "day_adx", "day_sma50", "day_sma200") if c in df.columns]
+            out["technicals"] = sanitize_json_obj(df[cols].iloc[::-1].to_dict(orient="records"))
+        except Exception:
+            pass
+
+    if os.path.isdir(raw_y_dir):
+        try:
+            entries = []
+            with os.scandir(raw_y_dir) as it:
+                for entry in it:
+                    if entry.name.endswith(".csv") and not entry.name.startswith("_"):
+                        entries.append((entry.path, entry.name[:-4]))
+                        if len(entries) >= 10:
+                            break
+            for fp, sym in entries:
+                last_date, last_close, n_rows = "", None, 0
+                try:
+                    with open(fp, "r", encoding="utf-8", errors="ignore") as fh:
+                        lines = [ln.strip() for ln in fh if ln.strip()]
+                    n_rows = max(0, len(lines) - 1)
+                    if len(lines) >= 2:
+                        parts = lines[-1].split(",")
+                        last_date = parts[0][:10]
+                        for val in parts[1:5]:
+                            try:
+                                last_close = round(float(val), 2)
+                                break
+                            except ValueError:
+                                continue
+                except Exception:
+                    pass
+                out["ohlcv"].append({"symbol": sym, "last_date": last_date, "close": last_close, "bars": n_rows, "updated_at": last_date})
+        except Exception:
+            pass
+    return out
+
+
+def _get_pipeline_counts() -> Dict[str, int]:
+    raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
+    proc_y_dir = os.path.join(BASE_DIR, "data", "processed", "yahoo_india")
+    fund_csv = os.path.join(BASE_DIR, "data2", "fundamentals", "all_backtestable_fundamentals.csv")
+    tech_csv = os.path.join(BASE_DIR, "data2", "fundamentals", "all_backtestable_technicals.csv")
+    hist_dir = os.path.join(BASE_DIR, "data2", "fundamentals", "history")
+
+    raw_cnt = len([f for f in os.listdir(raw_y_dir) if f.endswith(".csv") and not f.startswith("_")]) if os.path.isdir(raw_y_dir) else 0
+    proc_cnt = len([f for f in os.listdir(proc_y_dir) if f.endswith(".csv") and not f.startswith("_")]) if os.path.isdir(proc_y_dir) else 0
+    hist_cnt = len([f for f in os.listdir(hist_dir) if f.endswith(".csv")]) if os.path.isdir(hist_dir) else 0
+
+    def _csv_rows(fp: str) -> int:
+        if not os.path.isfile(fp):
+            return 0
+        try:
+            with open(fp, "r", encoding="utf-8", errors="ignore") as fh:
+                return max(0, sum(1 for _ in fh) - 1)
+        except Exception:
+            return 0
+
+    return {
+        "raw_yahoo_india_csvs": raw_cnt,
+        "processed_yahoo_india_csvs": proc_cnt,
+        "fundamentals_rows": _csv_rows(fund_csv),
+        "technicals_rows": _csv_rows(tech_csv),
+        "history_csvs": hist_cnt,
+    }
+
+
+def _update_pipeline_state(**kwargs: Any) -> Dict[str, Any]:
+    with _PIPELINE_LOCK:
+        _PIPELINE_STATE.update(kwargs)
+        snap = dict(_PIPELINE_STATE)
+    try:
+        os.makedirs(os.path.dirname(_PIPELINE_STATE_FILE), exist_ok=True)
+        with open(_PIPELINE_STATE_FILE, "w", encoding="utf-8") as fh:
+            json.dump(snap, fh, indent=2)
+    except Exception:
+        pass
+    return snap
+
+
+def _get_pipeline_status_payload() -> Dict[str, Any]:
+    global _STATUS_CACHE_TS, _STATUS_CACHE_PAYLOAD
+    import time as _time
+    with _PIPELINE_LOCK:
+        state_snap = dict(_PIPELINE_STATE)
+    now = _time.time()
+    if _STATUS_CACHE_PAYLOAD is not None and (now - _STATUS_CACHE_TS) < 30.0:
+        return {**_STATUS_CACHE_PAYLOAD, "pipeline": state_snap}
+    counts = _get_pipeline_counts()
+    prev = _get_recent_rows_preview()
+    base_payload = {
+        "status": "OK",
+        **counts,
+        "preview": prev,
+        "downloads": {
+            "fundamentals": "/api/pipeline/download?dataset=fundamentals",
+            "technicals": "/api/pipeline/download?dataset=technicals",
+            "bundle": "/api/pipeline/download?dataset=bundle",
+        },
+    }
+    _STATUS_CACHE_PAYLOAD = base_payload
+    _STATUS_CACHE_TS = now
+    return {**base_payload, "pipeline": state_snap}
+
+
+def _build_dataset_zip_bytes(dataset_kind: str = "bundle") -> bytes:
+    buf = io.BytesIO()
+    fund_dir = os.path.join(BASE_DIR, "data2", "fundamentals")
+    raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as zf:
+        if dataset_kind == "recent_batch":
+            with _PIPELINE_LOCK:
+                syms = list(_PIPELINE_STATE.get("recent_batch_symbols", []))
+                st_name = str(_PIPELINE_STATE.get("recent_batch_stage", "scrape_ohlcv"))
+            if st_name == "scrape_ohlcv":
+                for s in syms:
+                    fp = os.path.join(raw_y_dir, f"{s}.csv")
+                    if os.path.isfile(fp):
+                        zf.write(fp, arcname=os.path.join("ohlcv", f"{s}.csv"))
+            elif st_name == "technicals":
+                fp = os.path.join(fund_dir, "all_backtestable_technicals.csv")
+                if os.path.isfile(fp):
+                    zf.write(fp, arcname="all_backtestable_technicals.csv")
+            else:
+                fp = os.path.join(fund_dir, "all_backtestable_fundamentals.csv")
+                if os.path.isfile(fp):
+                    zf.write(fp, arcname="all_backtestable_fundamentals.csv")
+        elif dataset_kind == "ohlcv":
+            if os.path.isdir(raw_y_dir):
+                for fn in os.listdir(raw_y_dir):
+                    if fn.endswith(".csv") and not fn.startswith("_"):
+                        zf.write(os.path.join(raw_y_dir, fn), arcname=os.path.join("yahoo_india", fn))
+        elif dataset_kind == "fundamentals_zip":
+            fp = os.path.join(fund_dir, "all_backtestable_fundamentals.csv")
+            if os.path.isfile(fp):
+                zf.write(fp, arcname="all_backtestable_fundamentals.csv")
+            hist_dir = os.path.join(fund_dir, "history")
+            if os.path.isdir(hist_dir):
+                for fn in os.listdir(hist_dir):
+                    if fn.endswith(".csv"):
+                        zf.write(os.path.join(hist_dir, fn), arcname=os.path.join("history", fn))
+        elif dataset_kind == "technicals_zip":
+            fp = os.path.join(fund_dir, "all_backtestable_technicals.csv")
+            if os.path.isfile(fp):
+                zf.write(fp, arcname="all_backtestable_technicals.csv")
+        else:
+            for fn in ("all_backtestable_fundamentals.csv", "all_backtestable_technicals.csv", "all_backtestable_manifest.json", "pipeline_status.json"):
+                fp = os.path.join(fund_dir, fn)
+                if os.path.isfile(fp):
+                    zf.write(fp, arcname=fn)
+            hist_dir = os.path.join(fund_dir, "history")
+            if os.path.isdir(hist_dir):
+                for fn in os.listdir(hist_dir):
+                    if fn.endswith(".csv"):
+                        zf.write(os.path.join(hist_dir, fn), arcname=os.path.join("history", fn))
+    return buf.getvalue()
+
+
+def _run_pipeline_background(mode: str = "full", source: str = "ui_manual", exchange: str = "all", limit: Optional[int] = None, workers: int = 3) -> None:
+    try:
+        stats: Dict[str, Any] = {}
+        if mode in ("full", "ohlcv_only"):
+            _update_pipeline_state(stage="scrape_ohlcv", batch_no=0, total_batches=0, batch_pct=0.0, last_message="Scraping incremental Yahoo Finance OHLCV...")
+            _append_terminal_log("[PIPELINE] Stage: Scraping Yahoo Finance OHLCV in batches...")
+            from yahoo_india_scraper import download_universe
+            stats["scrape"] = download_universe(
+                exchange=exchange,
+                incremental=True,
+                limit=limit,
+                batch_callback=lambda info: _on_batch_progress(info, source),
+            )
+
+            _update_pipeline_state(stage="preprocess", last_message="Preprocessing raw OHLCV -> data/processed/yahoo_india...")
+            from clean_data import clean_all
+            stats["preprocess"] = clean_all(source="all", force=False, quiet=True)
+            _record_pipeline_batch("preprocess", source, int(stats["preprocess"].get("cleaned", 0) if isinstance(stats["preprocess"], dict) else 0), [])
+
+        if mode in ("full", "technicals_only"):
+            _update_pipeline_state(stage="technicals", batch_no=0, total_batches=0, batch_pct=0.0, last_message="Computing all backtestable daily technicals...")
+            _append_terminal_log("[PIPELINE] Stage: Computing daily technicals in batches...")
+            from fetch_all_backtestable_data import run_all_backtestable_collection
+            stats["technicals"] = run_all_backtestable_collection(
+                exchange=exchange,
+                skip_ohlcv=True,
+                skip_fundamentals=True,
+                skip_technicals=False,
+                limit=limit,
+                batch_callback=lambda info: _on_batch_progress(info, source),
+            )
+
+        if mode in ("full", "fundamentals_only"):
+            _update_pipeline_state(stage="fundamentals", batch_no=0, total_batches=0, batch_pct=0.0, last_message="Fetching incremental multi-year fundamentals (Screener.in)...")
+            _append_terminal_log("[PIPELINE] Stage: Fetching multi-year fundamentals in batches...")
+            from fetch_all_backtestable_data import run_all_backtestable_collection
+            stats["fundamentals"] = run_all_backtestable_collection(
+                exchange=exchange,
+                skip_ohlcv=True,
+                skip_fundamentals=False,
+                skip_technicals=True,
+                limit=limit,
+                workers=workers,
+                batch_callback=lambda info: _on_batch_progress(info, source),
+            )
+
+        _update_pipeline_state(
+            running=False,
+            stage="completed",
+            finished_at=datetime.now().isoformat(timespec="seconds"),
+            last_message=f"Dataset sync ({mode}) completed cleanly.",
+            last_error=None,
+            last_stats=sanitize_json_obj(stats),
+        )
+    except Exception as e:
+        _update_pipeline_state(
+            running=False,
+            stage="error",
+            finished_at=datetime.now().isoformat(timespec="seconds"),
+            last_error=str(e),
+        )
+
+
 def sanitize_json_obj(obj: Any) -> Any:
     """Recursively replaces NaN, Inf, -Inf with None/null for valid RFC 8259 JSON."""
     if isinstance(obj, float):
@@ -5351,7 +5865,7 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 return
 
         # 1. Main Dashboard UI (supports multi-page client routes)
-        elif path in ("/", "/index.html", "/screener", "/signal-generation", "/signal-generation/strategy-config", "/equity-backtesting"):
+        elif path in ("/", "/index.html", "/screener", "/signal-generation", "/signal-generation/strategy-config", "/equity-backtesting", "/n8n-sync"):
             encoded_html = load_terminal_html().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -5389,14 +5903,6 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
-            self.wfile.write(json.dumps(sanitize_json_obj(stocks_data)).encode("utf-8"))
-            return
-
-        # 4b. Chart Series API (client-side Chart.js visuals)
-        elif path == "/api/series":
-            params = {k: v[0] for k, v in query.items()}
-            result = run_full_simulation(params)
-            series = result.get("series", {}) if result.get("status") == "success" else {}
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -5576,19 +6082,70 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/health" or path == "/api/pipeline/status":
-            raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
-            proc_y_dir = os.path.join(BASE_DIR, "data", "processed", "yahoo_india")
-            raw_cnt = len([f for f in os.listdir(raw_y_dir) if f.endswith(".csv") and not f.startswith("_")]) if os.path.isdir(raw_y_dir) else 0
-            proc_cnt = len([f for f in os.listdir(proc_y_dir) if f.endswith(".csv") and not f.startswith("_")]) if os.path.isdir(proc_y_dir) else 0
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
-            self.wfile.write(json.dumps({
-                "status": "OK",
-                "raw_yahoo_india_csvs": raw_cnt,
-                "processed_yahoo_india_csvs": proc_cnt
-            }).encode("utf-8"))
+            self.wfile.write(json.dumps(sanitize_json_obj(_get_pipeline_status_payload())).encode("utf-8"))
             return
+
+        elif path == "/api/pipeline/download":
+            ds = (query.get("dataset", ["bundle"])[0] or "bundle").strip().lower()
+            fund_dir = os.path.join(BASE_DIR, "data2", "fundamentals")
+            if ds == "fundamentals":
+                fp = os.path.join(fund_dir, "all_backtestable_fundamentals.csv")
+                if not os.path.isfile(fp):
+                    self.send_response(404)
+                    self.end_headers()
+                    self.wfile.write(b"Fundamentals CSV not found")
+                    return
+                with open(fp, "rb") as fh:
+                    data_bytes = fh.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                self.send_header("Content-Disposition", 'attachment; filename="all_backtestable_fundamentals.csv"')
+                self.send_header("Content-Length", str(len(data_bytes)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(data_bytes)
+                self.wfile.flush()
+                return
+            elif ds == "technicals":
+                fp = os.path.join(fund_dir, "all_backtestable_technicals.csv")
+                if not os.path.isfile(fp):
+                    self.send_response(404)
+                    self.end_headers()
+                    self.wfile.write(b"Technicals CSV not found")
+                    return
+                with open(fp, "rb") as fh:
+                    data_bytes = fh.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                self.send_header("Content-Disposition", 'attachment; filename="all_backtestable_technicals.csv"')
+                self.send_header("Content-Length", str(len(data_bytes)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(data_bytes)
+                self.wfile.flush()
+                return
+            else:
+                zip_names = {
+                    "recent_batch": "quantlab_recent_batch.zip",
+                    "ohlcv": "quantlab_ohlcv_raw.zip",
+                    "fundamentals_zip": "quantlab_fundamentals.zip",
+                    "technicals_zip": "quantlab_technicals.zip",
+                    "bundle": "quantlab_full_dataset.zip",
+                }
+                kind = ds if ds in zip_names else "bundle"
+                zip_bytes = _build_dataset_zip_bytes(kind)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Content-Disposition", f'attachment; filename="{zip_names[kind]}"')
+                self.send_header("Content-Length", str(len(zip_bytes)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(zip_bytes)
+                self.wfile.flush()
+                return
 
         # 404 Fallback
         self.send_response(404)
@@ -5815,6 +6372,172 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"status": "ERROR", "message": str(e)}).encode("utf-8"))
             return
 
+        elif path == "/api/pipeline/run-all":
+            expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
+            # Allow UI local/same-origin triggers without key if no key supplied, or check key when provided
+            req_key = self.headers.get("X-API-Key", "")
+            if expected_key and req_key and req_key != expected_key:
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
+                return
+
+            n8n_webhook = str(payload.get("n8n_webhook_url", "") or "").strip()
+            if n8n_webhook.startswith(("http://", "https://")):
+                try:
+                    req = urllib.request.Request(
+                        n8n_webhook,
+                        data=json.dumps({"trigger": "ui_webhook", "mode": payload.get("mode", "full")}).encode("utf-8"),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(req, timeout=8) as resp:
+                        body = resp.read().decode("utf-8", errors="replace")
+                    _append_terminal_log(f"[UI WEBHOOK] Triggered n8n workflow ({resp.status})")
+                    _update_pipeline_state(
+                        running=True,
+                        source="ui_webhook -> n8n",
+                        stage="triggered",
+                        batch_no=0,
+                        total_batches=0,
+                        batch_pct=0.0,
+                        started_at=datetime.now().isoformat(timespec="seconds"),
+                        last_message=f"Triggered n8n workflow webhook ({resp.status})",
+                        last_error=None,
+                    )
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "TRIGGERED_N8N", "webhook_response": body[:500], **_get_pipeline_status_payload()}).encode("utf-8"))
+                    return
+                except Exception as we:
+                    _append_terminal_log(f"[UI WEBHOOK] n8n webhook unreachable ({we}) -> running direct batch pipeline")
+
+            with _PIPELINE_LOCK:
+                if _PIPELINE_STATE.get("running"):
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "ALREADY_RUNNING", **_get_pipeline_status_payload()}).encode("utf-8"))
+                    return
+                _PIPELINE_STATE.update({
+                    "running": True,
+                    "source": str(payload.get("source", "ui_manual")),
+                    "stage": "starting",
+                    "started_at": datetime.now().isoformat(timespec="seconds"),
+                    "finished_at": None,
+                    "last_message": "Starting dataset pipeline...",
+                    "last_error": None,
+                })
+
+            mode = str(payload.get("mode", "full"))
+            source = str(payload.get("source", "ui_manual"))
+            exchange = str(payload.get("exchange", "all"))
+            limit = payload.get("limit")
+            limit = int(limit) if limit is not None else None
+            workers = int(payload.get("workers", 3))
+            t = threading.Thread(target=_run_pipeline_background, args=(mode, source, exchange, limit, workers), daemon=True)
+            t.start()
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj({"status": "STARTED", **_get_pipeline_status_payload()})).encode("utf-8"))
+            return
+
+        elif path == "/api/pipeline/github-sync":
+            expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
+            if expected_key and self.headers.get("X-API-Key", "") != expected_key:
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
+                return
+            files = payload.get("files") or [
+                "TE_backteting_equtiy-main/data2/fundamentals/all_backtestable_fundamentals.csv",
+                "TE_backteting_equtiy-main/data2/fundamentals/all_backtestable_technicals.csv",
+                "TE_backteting_equtiy-main/data2/fundamentals/all_backtestable_manifest.json",
+            ]
+            msg = str(payload.get("message", "n8n automated dataset batch sync"))
+            res = _push_batch_to_github(files, msg)
+            _update_pipeline_state(last_github_sync=res)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj({"status": "SUCCESS" if res.get("ok") else "SKIPPED", "github": res})).encode("utf-8"))
+            return
+
+        elif path == "/api/pipeline/technicals":
+            expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
+            if expected_key and self.headers.get("X-API-Key", "") != expected_key:
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
+                return
+            try:
+                _update_pipeline_state(running=True, source=str(payload.get("source", "n8n")), stage="technicals", started_at=datetime.now().isoformat(timespec="seconds"), last_message="Computing daily technicals via n8n...")
+                from fetch_all_backtestable_data import run_all_backtestable_collection
+                limit = payload.get("limit")
+                limit = int(limit) if limit is not None else None
+                stats = run_all_backtestable_collection(
+                    skip_ohlcv=True,
+                    skip_fundamentals=True,
+                    skip_technicals=False,
+                    limit=limit,
+                    batch_callback=lambda info: _on_batch_progress(info, str(payload.get("source", "n8n"))),
+                )
+                _update_pipeline_state(running=False, stage="completed", batch_pct=100.0, finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Daily technicals updated", last_error=None)
+                res = {"status": "SUCCESS", "stage": "technicals", "stats": stats}
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps(sanitize_json_obj(res)).encode("utf-8"))
+            except Exception as e:
+                _update_pipeline_state(running=False, stage="error", last_error=str(e), last_message=f"Technicals error: {e}")
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "stage": "technicals", "message": str(e)}).encode("utf-8"))
+            return
+
+        elif path == "/api/pipeline/fundamentals":
+            expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
+            if expected_key and self.headers.get("X-API-Key", "") != expected_key:
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
+                return
+            try:
+                _update_pipeline_state(running=True, source=str(payload.get("source", "n8n")), stage="fundamentals", started_at=datetime.now().isoformat(timespec="seconds"), last_message="Syncing fundamentals via n8n...")
+                from fetch_all_backtestable_data import run_all_backtestable_collection
+                limit = payload.get("limit")
+                limit = int(limit) if limit is not None else None
+                workers = int(payload.get("workers", 3))
+                stats = run_all_backtestable_collection(
+                    skip_ohlcv=True,
+                    skip_fundamentals=False,
+                    skip_technicals=True,
+                    limit=limit,
+                    workers=workers,
+                    batch_callback=lambda info: _on_batch_progress(info, str(payload.get("source", "n8n"))),
+                )
+                _update_pipeline_state(running=False, stage="completed", batch_pct=100.0, finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Fundamentals updated", last_error=None)
+                res = {"status": "SUCCESS", "stage": "fundamentals", "stats": stats}
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps(sanitize_json_obj(res)).encode("utf-8"))
+            except Exception as e:
+                _update_pipeline_state(running=False, stage="error", last_error=str(e), last_message=f"Fundamentals error: {e}")
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "ERROR", "stage": "fundamentals", "message": str(e)}).encode("utf-8"))
+            return
+
         elif path == "/api/pipeline/scrape":
             expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
             if expected_key and self.headers.get("X-API-Key", "") != expected_key:
@@ -5831,14 +6554,21 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 delay = float(payload.get("delay", 1.2))
                 limit = payload.get("limit")
                 limit = int(limit) if limit is not None else None
+                src_tag = str(payload.get("source", "n8n"))
                 print(f"[{self.log_date_time_string()}] 📡 [PIPELINE] Scraping Yahoo Finance (exchange={exchange}, incremental={incremental})...")
+                _update_pipeline_state(running=True, source=src_tag, stage="scrape_ohlcv", batch_no=0, total_batches=0, batch_pct=0.0, started_at=datetime.now().isoformat(timespec="seconds"), last_message=f"Scraping Yahoo Finance (exchange={exchange})...")
+                _append_terminal_log(f"[{src_tag.upper()}] Started Yahoo Finance OHLCV scrape...")
+                with _GITHUB_PUSH_LOCK if False else threading.Lock():
+                    pass
                 stats = download_universe(
                     exchange=exchange,
                     batch_size=batch_size,
                     delay=delay,
                     incremental=incremental,
                     limit=limit,
+                    batch_callback=lambda info: _on_batch_progress(info, src_tag),
                 )
+                _update_pipeline_state(running=False, stage="scrape_done", finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Yahoo Finance OHLCV scrape finished", last_error=None)
                 res = {"status": "SUCCESS", "stage": "scrape", "raw_dir": "data/raw/yahoo_india", "stats": stats}
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -5864,7 +6594,9 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 source = payload.get("source", "all")
                 force = bool(payload.get("force", False))
                 print(f"[{self.log_date_time_string()}] 🧹 [PIPELINE] Preprocessing raw CSVs -> data/processed (source={source})...")
+                _update_pipeline_state(running=True, source=str(payload.get("source", "n8n")), stage="preprocess", last_message="Preprocessing raw OHLCV -> data/processed...")
                 stats = clean_all(source=source, force=force, quiet=True)
+                _update_pipeline_state(running=False, stage="completed", finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Preprocessing completed", last_error=None)
                 res = {"status": "SUCCESS", "stage": "preprocess", "processed_dir": "data/processed", "stats": stats}
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -5884,6 +6616,8 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
 def start_quantum_server(port: int = 8000):
     """Launch HTTP Server bound to 0.0.0.0 for local and cloud container deployments."""
     server_address = ("0.0.0.0", port)
+    if os.name == "nt":
+        ThreadingHTTPServer.allow_reuse_address = False
     httpd = ThreadingHTTPServer(server_address, QuantumServerHandler)
     print("=" * 80)
     print(f"🚀 QUANTUM LABS Web Dashboard Server running at: http://localhost:{port}")

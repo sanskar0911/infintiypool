@@ -1,5 +1,5 @@
 {
-  "name": "QUANTLAB - Universal Indian Stocks (Yahoo Finance Raw -> Processed)",
+  "name": "QUANTLAB - Universal Indian Stocks (OHLCV + Technicals + Fundamentals)",
   "nodes": [
     {
       "parameters": {},
@@ -8,8 +8,8 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        180,
-        240
+        140,
+        180
       ]
     },
     {
@@ -28,9 +28,26 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        180,
-        420
+        140,
+        340
       ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "quantlab-sync",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger-1",
+      "name": "UI Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        140,
+        500
+      ],
+      "webhookId": "quantlab-sync"
     },
     {
       "parameters": {
@@ -53,6 +70,18 @@
               "name": "incremental",
               "value": true,
               "type": "boolean"
+            },
+            {
+              "id": "cfg-workers",
+              "name": "workers",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "cfg-source",
+              "name": "triggerSource",
+              "value": "={{ $json.trigger || ($execution.mode === 'manual' ? 'n8n_manual' : 'n8n_schedule') }}",
+              "type": "string"
             }
           ]
         },
@@ -63,8 +92,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        420,
-        320
+        400,
+        340
       ]
     },
     {
@@ -73,7 +102,7 @@
         "url": "={{ $json.apiBaseUrl + '/api/pipeline/scrape' }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ exchange: $json.exchange, incremental: $json.incremental, batch_size: 25, delay: 1.2 }) }}",
+        "jsonBody": "={{ JSON.stringify({ exchange: $json.exchange, incremental: $json.incremental, batch_size: 25, delay: 1.2, source: $json.triggerSource || 'n8n_schedule' }) }}",
         "options": {
           "timeout": 3600000
         }
@@ -83,8 +112,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        680,
-        320
+        640,
+        340
       ]
     },
     {
@@ -115,14 +144,14 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        920,
-        320
+        880,
+        340
       ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://127.0.0.1:8000/api/pipeline/preprocess",
+        "url": "={{ $('Set Pipeline Config').first().json.apiBaseUrl + '/api/pipeline/preprocess' }}",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ source: 'all', force: false }) }}",
@@ -135,7 +164,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1160,
+        1120,
         240
       ]
     },
@@ -167,20 +196,80 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1400,
+        1360,
         240
       ]
     },
     {
       "parameters": {
-        "jsCode": "const prepRes = $input.first().json;\nreturn [{\n  json: {\n    status: 'SUCCESS',\n    pipeline: 'Yahoo Finance Universal India -> Raw -> Processed',\n    timestamp: new Date().toISOString(),\n    processedDir: prepRes.processed_dir,\n    preprocessStats: prepRes.stats\n  }\n}];"
+        "method": "POST",
+        "url": "={{ $('Set Pipeline Config').first().json.apiBaseUrl + '/api/pipeline/technicals' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source: $('Set Pipeline Config').first().json.triggerSource || 'n8n_schedule' }) }}",
+        "options": {
+          "timeout": 1800000
+        }
+      },
+      "id": "http-technicals-1",
+      "name": "3. Recompute Daily Technicals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Pipeline Config').first().json.apiBaseUrl + '/api/pipeline/fundamentals' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source: $('Set Pipeline Config').first().json.triggerSource || 'n8n_schedule', workers: $('Set Pipeline Config').first().json.workers || 3 }) }}",
+        "options": {
+          "timeout": 3600000
+        }
+      },
+      "id": "http-fundamentals-1",
+      "name": "4. Incremental Fundamentals Sync",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1840,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Pipeline Config').first().json.apiBaseUrl + '/api/pipeline/github-sync' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: 'n8n automated dataset sync (' + ($('Set Pipeline Config').first().json.triggerSource || 'n8n') + ')' }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-github-sync-1",
+      "name": "5. Push Batch to GitHub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2080,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nconst techRes = $('3. Recompute Daily Technicals').first().json;\nconst fundRes = $('4. Incremental Fundamentals Sync').first().json;\nconst ghRes = $input.first().json;\nreturn [{\n  json: {\n    status: 'SUCCESS',\n    pipeline: 'QUANTLAB Full Universal Dataset (OHLCV + Technicals + Fundamentals -> GitHub)',\n    triggerSource: cfg.triggerSource,\n    timestamp: new Date().toISOString(),\n    technicalsStats: techRes.stats || {},\n    fundamentalsStats: fundRes.stats || {},\n    githubSync: ghRes.github || {},\n    downloadBundleUrl: cfg.apiBaseUrl + '/api/pipeline/download?dataset=bundle'\n  }\n}];"
       },
       "id": "code-summary-1",
-      "name": "3. Format Pipeline Report",
+      "name": "6. Format Pipeline Report",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1640,
+        2320,
         160
       ]
     },
@@ -193,8 +282,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1640,
-        420
+        1600,
+        440
       ]
     }
   ],
@@ -211,6 +300,17 @@
       ]
     },
     "Daily Market Close (18:30 Mon-Fri)": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UI Webhook Trigger": {
       "main": [
         [
           {
@@ -276,7 +376,7 @@
       "main": [
         [
           {
-            "node": "3. Format Pipeline Report",
+            "node": "3. Recompute Daily Technicals",
             "type": "main",
             "index": 0
           }
@@ -289,13 +389,46 @@
           }
         ]
       ]
+    },
+    "3. Recompute Daily Technicals": {
+      "main": [
+        [
+          {
+            "node": "4. Incremental Fundamentals Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Incremental Fundamentals Sync": {
+      "main": [
+        [
+          {
+            "node": "5. Push Batch to GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Push Batch to GitHub": {
+      "main": [
+        [
+          {
+            "node": "6. Format Pipeline Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "3",
+  "versionId": "4",
   "meta": {
     "templateCredsSetupCompleted": true
   },
@@ -305,6 +438,9 @@
     },
     {
       "name": "YahooFinance"
+    },
+    {
+      "name": "BacktestableData"
     }
   ]
 }

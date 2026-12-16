@@ -12,6 +12,28 @@
   "last_stats": {},
   "recent_batches": [
     {
+      "batch_no": 50,
+      "total_batches": 199,
+      "pct": 25.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "KARAMTARA.NS",
+        "KARMAENG.NS",
+        "KARURVYSYA.NS",
+        "KAUSHALYA.NS",
+        "KAVDEFENCE.NS",
+        "KAYA.NS",
+        "KAYNES.NS",
+        "KCP.NS",
+        "KCPSUGIND.NS",
+        "KDDL.NS"
+      ],
+      "timestamp": "2026-12-16T10:04:46",
+      "github_status": "git_cli: Pushed"
+    },
+    {
       "batch_no": 49,
       "total_batches": 199,
       "pct": 24.6,
@@ -538,32 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:02:40",
       "github_status": "local_only"
-    },
-    {
-      "batch_no": 25,
-      "total_batches": 199,
-      "pct": 12.6,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "DGCONTENT.NS",
-        "DHABRIYA.NS",
-        "DHAMPURSUG.NS",
-        "DHANBANK.NS",
-        "DHANUKA.NS",
-        "DHARAN.NS",
-        "DHARMAJ.NS",
-        "DHATRE.NS",
-        "DHOOTTRANS.NS",
-        "DHRUV.NS"
-      ],
-      "timestamp": "2026-12-16T10:02:34",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[09:59:49] [PIPELINE] Stage: Scraping Yahoo Finance OHLCV in batches...",
     "[10:00:16] [BATCH 1/199] Yahoo OHLCV: 25/4972 (0.5% done | ok=25, fail=0)",
     "[10:00:22] [BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
     "[10:00:29] [BATCH 3/199] Yahoo OHLCV: 75/4972 (1.5% done | ok=75, fail=0)",
@@ -622,12 +621,13 @@
     "[10:04:29] [BATCH 47/199] Yahoo OHLCV: 1175/4972 (23.6% done | ok=1174, fail=1)",
     "[10:04:33] [BATCH 48/199] Yahoo OHLCV: 1200/4972 (24.1% done | ok=1199, fail=1)",
     "[10:04:39] [BATCH 49/199] Yahoo OHLCV: 1225/4972 (24.6% done | ok=1224, fail=1)",
-    "[10:04:46] [BATCH 50/199] Yahoo OHLCV: 1250/4972 (25.1% done | ok=1249, fail=1)"
+    "[10:04:46] [BATCH 50/199] Yahoo OHLCV: 1250/4972 (25.1% done | ok=1249, fail=1)",
+    "[10:04:48] [GITHUB QUEUE #50] git_cli: Pushed"
   ],
   "last_github_sync": {
-    "ok": true,
+    "ok": false,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   8662415..475af89  main -> main",
-    "at": "2026-12-16T10:04:22"
+    "message": "Pushed",
+    "at": "2026-12-16T10:04:48"
   }
 }

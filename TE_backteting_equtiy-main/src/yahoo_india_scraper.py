@@ -36,7 +36,7 @@ import random
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import pandas as pd
 import requests
@@ -376,6 +376,7 @@ def download_universe(
     retry_failed: bool = False,
     limit: Optional[int] = None,
     refresh_catalog: bool = True,
+    batch_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
 ) -> Dict[str, int]:
     """
     Download max-duration OHLCV history for all Indian stocks into data/raw/yahoo_india/.
@@ -481,6 +482,22 @@ def download_universe(
         # Persist failed state periodically every 5 batches
         if (b_idx + 1) % 5 == 0 or b_idx == len(batches) - 1:
             _save_failed_state(failed_state)
+
+        if batch_callback:
+            done_n = min((b_idx + 1) * batch_size, len(pending))
+            pct_n = round((done_n / len(pending)) * 100.0, 1) if pending else 100.0
+            msg = f"[BATCH {b_idx + 1}/{len(batches)}] Yahoo OHLCV: {done_n}/{len(pending)} ({pct_n}% done | ok={stats['downloaded']}, fail={stats['failed']})"
+            batch_callback({
+                "stage": "scrape_ohlcv",
+                "batch_no": b_idx + 1,
+                "total_batches": len(batches),
+                "processed": done_n,
+                "total": len(pending),
+                "pct": pct_n,
+                "count": len(batch),
+                "sample_symbols": batch[:10],
+                "log_line": msg,
+            })
 
         if b_idx < len(batches) - 1 and delay > 0:
             time.sleep(delay + random.uniform(0.0, 0.5))

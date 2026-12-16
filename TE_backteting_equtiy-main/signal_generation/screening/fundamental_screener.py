@@ -17,6 +17,11 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
+from signal_generation.screening.extended_parameters import (
+    EXTENDED_FUNDAMENTAL_IDS,
+    EXTENDED_FUNDAMENTAL_PARAMETERS,
+    compute_symbol_extended_metrics,
+)
 from signal_generation.screening.technical_screener import (
     TECHNICAL_PARAMETERS,
     TECHNICAL_PARAM_IDS,
@@ -33,34 +38,92 @@ MANIFEST_JSON = FUNDAMENTALS_DIR / "all_backtestable_manifest.json"
 LEGACY_MANIFEST_JSON = FUNDAMENTALS_DIR / "fundamentals_manifest.json"
 
 ALL_TECHNICAL_EXTRA_PARAMETERS = [
+    {"id": "day_open", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Day Open", "unit": "INR"},
+    {"id": "day_high", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Day High", "unit": "INR"},
+    {"id": "day_low", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Day Low", "unit": "INR"},
     {"id": "current_price", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Current Price (Close)", "unit": "INR"},
+    {"id": "prev_day_open", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Prev Day Open", "unit": "INR"},
+    {"id": "prev_day_high", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Prev Day High", "unit": "INR"},
+    {"id": "prev_day_low", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Prev Day Low", "unit": "INR"},
     {"id": "prev_day_close", "category": "Price & Volume", "subCategory": "Price", "sub_category": "Price", "label": "Prev Day Close", "unit": "INR"},
+    {"id": "day_change", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "Day Change (INR)", "unit": "INR"},
     {"id": "day_change_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "Day Change %", "unit": "%"},
-    {"id": "day_sma20", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day SMA 20", "unit": "INR"},
-    {"id": "day_sma50", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day SMA 50", "unit": "INR"},
-    {"id": "day_sma200", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day SMA 200", "unit": "INR"},
-    {"id": "day_ema12", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 12", "unit": "INR"},
-    {"id": "day_ema26", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 26", "unit": "INR"},
-    {"id": "day_ema50", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 50", "unit": "INR"},
-    {"id": "day_ema200", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages", "sub_category": "Moving Averages", "label": "Day EMA 200", "unit": "INR"},
     {"id": "day_rsi", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day RSI (14)", "unit": ""},
     {"id": "prev_day_rsi", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Prev Day RSI (14)", "unit": ""},
+    {"id": "day_rsi_9", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day RSI (9)", "unit": ""},
+    {"id": "day_rsi_21", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day RSI (21)", "unit": ""},
     {"id": "day_atr", "category": "Technicals - Daily OHLC", "subCategory": "Volatility", "sub_category": "Volatility", "label": "Day ATR (14)", "unit": "INR"},
+    {"id": "day_atr_pct", "category": "Technicals - Daily OHLC", "subCategory": "Volatility", "sub_category": "Volatility", "label": "Day ATR % of Price", "unit": "%"},
     {"id": "day_macd", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day MACD", "unit": ""},
+    {"id": "prev_day_macd", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Prev Day MACD", "unit": ""},
     {"id": "day_macd_signal", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day MACD Signal", "unit": ""},
+    {"id": "day_macd_hist", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day MACD Histogram", "unit": ""},
+    {"id": "day_adx", "category": "Technicals - Daily OHLC", "subCategory": "Trend", "sub_category": "Trend", "label": "Day ADX (14)", "unit": ""},
+    {"id": "day_plus_di", "category": "Technicals - Daily OHLC", "subCategory": "Trend", "sub_category": "Trend", "label": "Day +DI (14)", "unit": ""},
+    {"id": "day_minus_di", "category": "Technicals - Daily OHLC", "subCategory": "Trend", "sub_category": "Trend", "label": "Day -DI (14)", "unit": ""},
+    {"id": "day_cci", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day CCI (20)", "unit": ""},
+    {"id": "day_mfi", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day MFI (14)", "unit": ""},
     {"id": "day_williams_r", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day Williams %R (14)", "unit": "%"},
+    {"id": "prev_day_williams_r", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Prev Day Williams %R (14)", "unit": "%"},
+    {"id": "day_stoch_k", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day Stochastic %K (14,3)", "unit": "%"},
+    {"id": "day_stoch_d", "category": "Technicals - Daily OHLC", "subCategory": "Oscillators", "sub_category": "Oscillators", "label": "Day Stochastic %D (3)", "unit": "%"},
+    {"id": "bb_upper", "category": "Technicals - Daily OHLC", "subCategory": "Bollinger Bands", "sub_category": "Bollinger Bands", "label": "Bollinger Upper (20,2)", "unit": "INR"},
+    {"id": "bb_middle", "category": "Technicals - Daily OHLC", "subCategory": "Bollinger Bands", "sub_category": "Bollinger Bands", "label": "Bollinger Middle (20)", "unit": "INR"},
+    {"id": "bb_lower", "category": "Technicals - Daily OHLC", "subCategory": "Bollinger Bands", "sub_category": "Bollinger Bands", "label": "Bollinger Lower (20,2)", "unit": "INR"},
+    {"id": "bb_width_pct", "category": "Technicals - Daily OHLC", "subCategory": "Bollinger Bands", "sub_category": "Bollinger Bands", "label": "Bollinger Bandwidth %", "unit": "%"},
+    {"id": "day_roc5", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (5D) %", "unit": "%"},
+    {"id": "day_roc10", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (10D) %", "unit": "%"},
     {"id": "day_roc21", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (21D) %", "unit": "%"},
+    {"id": "day_roc63", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (63D) %", "unit": "%"},
     {"id": "day_roc125", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (125D) %", "unit": "%"},
+    {"id": "day_roc252", "category": "Technicals - Daily OHLC", "subCategory": "Momentum", "sub_category": "Momentum", "label": "Day ROC (252D) %", "unit": "%"},
+    {"id": "ret_1w_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "1W Return %", "unit": "%"},
+    {"id": "ret_2w_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "2W Return %", "unit": "%"},
+    {"id": "ret_3m_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "3M Return %", "unit": "%"},
+    {"id": "ret_6m_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "6M Return %", "unit": "%"},
+    {"id": "ret_2y_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "2Y Return %", "unit": "%"},
+    {"id": "ret_3y_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "3Y Return %", "unit": "%"},
+    {"id": "ret_5y_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "5Y Return %", "unit": "%"},
+    {"id": "ret_max_pct", "category": "Price & Volume", "subCategory": "Returns", "sub_category": "Returns", "label": "Max Duration Return %", "unit": "%"},
     {"id": "high_52w", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "52W High", "unit": "INR"},
     {"id": "low_52w", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "52W Low", "unit": "INR"},
+    {"id": "ath_price", "category": "Price & Volume", "subCategory": "All-Time Range", "sub_category": "All-Time Range", "label": "All-Time High (ATH)", "unit": "INR"},
+    {"id": "atl_price", "category": "Price & Volume", "subCategory": "All-Time Range", "sub_category": "All-Time Range", "label": "All-Time Low (ATL)", "unit": "INR"},
     {"id": "discount_to_52w_high_pct", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "Discount to 52W High %", "unit": "%"},
     {"id": "premium_to_52w_low_pct", "category": "Price & Volume", "subCategory": "52W Range", "sub_category": "52W Range", "label": "Premium to 52W Low %", "unit": "%"},
+    {"id": "discount_to_ath_pct", "category": "Price & Volume", "subCategory": "All-Time Range", "sub_category": "All-Time Range", "label": "Discount to ATH %", "unit": "%"},
+    {"id": "day_volume", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Day Volume", "unit": "Shares"},
+    {"id": "prev_day_volume", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Prev Day Volume", "unit": "Shares"},
     {"id": "avg_vol_week", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (1W)", "unit": "Shares"},
+    {"id": "avg_vol_2w", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (2W)", "unit": "Shares"},
     {"id": "avg_vol_month", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (1M)", "unit": "Shares"},
+    {"id": "avg_vol_3m", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (3M)", "unit": "Shares"},
+    {"id": "avg_vol_6m", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (6M)", "unit": "Shares"},
     {"id": "avg_vol_1y", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Avg Volume (1Y)", "unit": "Shares"},
+    {"id": "vol_ratio_1m", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Volume Ratio (Day / 1M Avg)", "unit": "x"},
+    {"id": "turnover_cr", "category": "Price & Volume", "subCategory": "Volume", "sub_category": "Volume", "label": "Day Turnover (Cr)", "unit": "Cr"},
+    {"id": "vol_1m_ann_pct", "category": "Price & Volume", "subCategory": "Risk / Volatility", "sub_category": "Risk / Volatility", "label": "1M Annualized Volatility %", "unit": "%"},
+    {"id": "vol_1y_ann_pct", "category": "Price & Volume", "subCategory": "Risk / Volatility", "sub_category": "Risk / Volatility", "label": "1Y Annualized Volatility %", "unit": "%"},
     {"id": "var_1m_pct", "category": "Price & Volume", "subCategory": "Risk / VaR", "sub_category": "Risk / VaR", "label": "1M Value at Risk (95%) %", "unit": "%"},
+    {"id": "var_3m_pct", "category": "Price & Volume", "subCategory": "Risk / VaR", "sub_category": "Risk / VaR", "label": "3M Value at Risk (95%) %", "unit": "%"},
     {"id": "var_1y_pct", "category": "Price & Volume", "subCategory": "Risk / VaR", "sub_category": "Risk / VaR", "label": "1Y Value at Risk (95%) %", "unit": "%"},
+    {"id": "max_dd_1y_pct", "category": "Price & Volume", "subCategory": "Risk / Drawdown", "sub_category": "Risk / Drawdown", "label": "1Y Max Drawdown %", "unit": "%"},
+    {"id": "sharpe_1y", "category": "Price & Volume", "subCategory": "Risk / Return", "sub_category": "Risk / Return", "label": "1Y Sharpe Proxy", "unit": ""},
 ]
+for _p_win in (5, 10, 20, 30, 50, 100, 150, 200):
+    ALL_TECHNICAL_EXTRA_PARAMETERS.extend([
+        {"id": f"day_sma{_p_win}", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Day", "sub_category": "Moving Averages - Day", "label": f"Day SMA {_p_win}", "unit": "INR"},
+        {"id": f"prev_day_sma{_p_win}", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Prev Day", "sub_category": "Moving Averages - Prev Day", "label": f"Prev Day SMA {_p_win}", "unit": "INR"},
+        {"id": f"day_ema{_p_win}", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Day", "sub_category": "Moving Averages - Day", "label": f"Day EMA {_p_win}", "unit": "INR"},
+        {"id": f"prev_day_ema{_p_win}", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Prev Day", "sub_category": "Moving Averages - Prev Day", "label": f"Prev Day EMA {_p_win}", "unit": "INR"},
+        {"id": f"pct_above_sma{_p_win}", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Distance", "sub_category": "Moving Averages - Distance", "label": f"% LTP Above {_p_win}D SMA", "unit": "%"},
+    ])
+ALL_TECHNICAL_EXTRA_PARAMETERS.extend([
+    {"id": "day_ema12", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Day", "sub_category": "Moving Averages - Day", "label": "Day EMA 12", "unit": "INR"},
+    {"id": "prev_day_ema12", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Prev Day", "sub_category": "Moving Averages - Prev Day", "label": "Prev Day EMA 12", "unit": "INR"},
+    {"id": "day_ema26", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Day", "sub_category": "Moving Averages - Day", "label": "Day EMA 26", "unit": "INR"},
+    {"id": "prev_day_ema26", "category": "Technicals - Daily OHLC", "subCategory": "Moving Averages - Prev Day", "sub_category": "Moving Averages - Prev Day", "label": "Prev Day EMA 26", "unit": "INR"},
+])
 
 FUNDAMENTAL_CORE_PARAMETERS = [
     # Income Statement
@@ -107,7 +170,7 @@ FUNDAMENTAL_CORE_PARAMETERS = [
 # Deduplicate parameter list preserving order
 _seen_pids = set()
 APPROVED_PARAMETERS: List[Dict[str, Any]] = []
-for _p in FUNDAMENTAL_CORE_PARAMETERS + [
+for _p in FUNDAMENTAL_CORE_PARAMETERS + EXTENDED_FUNDAMENTAL_PARAMETERS + [
     {**p, "subCategory": p.get("sub_category", "")} for p in TECHNICAL_PARAMETERS
 ] + ALL_TECHNICAL_EXTRA_PARAMETERS:
     if _p["id"] not in _seen_pids:
@@ -318,6 +381,7 @@ def screen_stocks(
         sub_map = {row["symbol"]: row for _, row in sub.iterrows()}
 
     need_lag_fcf = any(c["paramId"] in LAG_FCF_IDS for c in active_conds)
+    need_ext = any(c["paramId"] in EXTENDED_FUNDAMENTAL_IDS for c in active_conds)
     passing_symbols: List[str] = []
     results_rows: List[Dict[str, Any]] = []
     missing_data_count = 0
@@ -333,6 +397,7 @@ def screen_stocks(
         row = sub_map.get(sym)
         tech_row = tech_map.get(sym, {})
         lag_map = _get_lag_fcf_values(sym) if (need_lag_fcf and row is not None) else {}
+        ext_map = compute_symbol_extended_metrics(sym, row.to_dict() if row is not None else {}, tech_row) if need_ext else {}
 
         if not active_conds:
             passed = True
@@ -347,6 +412,8 @@ def screen_stocks(
                     val = tech_row.get(pid)
                 elif pid in LAG_FCF_IDS:
                     val = lag_map.get(pid) if lag_map else (row.get(pid) if row is not None else None)
+                elif pid in EXTENDED_FUNDAMENTAL_IDS:
+                    val = ext_map.get(pid)
                 else:
                     val = row.get(pid) if row is not None else None
                 if val is None or (isinstance(val, float) and math.isnan(val)):

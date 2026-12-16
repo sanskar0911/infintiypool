@@ -36,7 +36,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -376,109 +376,255 @@ def _extract_fundamental_record(symbol: str) -> Optional[Dict[str, Any]]:
     }
 
 
-def compute_all_backtestable_technicals(symbols: List[str]) -> pd.DataFrame:
+def _compute_one_technical_row(sym: str) -> Optional[Dict[str, Any]]:
+    df = load_symbol(sym)
+    if df is None or len(df) < 30:
+        return None
+    close = pd.to_numeric(df["Close"], errors="coerce").dropna()
+    if len(close) < 30:
+        return None
+    open_s = pd.to_numeric(df["Open"], errors="coerce").reindex(close.index).fillna(close) if "Open" in df.columns else close
+    high = pd.to_numeric(df["High"], errors="coerce").reindex(close.index).fillna(close)
+    low = pd.to_numeric(df["Low"], errors="coerce").reindex(close.index).fillna(close)
+    vol = pd.to_numeric(df["Volume"], errors="coerce").reindex(close.index).fillna(0.0)
+
+    n = len(close)
+    last_c = float(close.iloc[-1])
+    prev_c = float(close.iloc[-2]) if n >= 2 else last_c
+
+    def _sma_pair(p: int) -> Tuple[Optional[float], Optional[float]]:
+        if n < p:
+            return None, None
+        cur = round(float(close.iloc[-p:].mean()), 2)
+        prv = round(float(close.iloc[-p - 1:-1].mean()), 2) if n >= p + 1 else None
+        return cur, prv
+
+    def _ema_pair(p: int) -> Tuple[Optional[float], Optional[float]]:
+        if n < p:
+            return None, None
+        s = close.ewm(span=p, adjust=False).mean()
+        return round(float(s.iloc[-1]), 2), (round(float(s.iloc[-2]), 2) if n >= 2 else None)
+
+    def _rsi_series(p: int) -> pd.Series:
+        delta = close.diff()
+        gain = delta.clip(lower=0.0).ewm(alpha=1.0 / p, adjust=False, min_periods=p).mean()
+        loss = (-delta.clip(upper=0.0)).ewm(alpha=1.0 / p, adjust=False, min_periods=p).mean()
+        rs = gain / loss.replace(0, np.nan)
+        return 100.0 - (100.0 / (1.0 + rs))
+
+    rsi14 = _rsi_series(14)
+    rsi9 = _rsi_series(9)
+    rsi21 = _rsi_series(21)
+
+    # MACD(12, 26, 9)
+    ema12_s = close.ewm(span=12, adjust=False).mean()
+    ema26_s = close.ewm(span=26, adjust=False).mean()
+    macd_line = ema12_s - ema26_s
+    macd_sig = macd_line.ewm(span=9, adjust=False).mean()
+    macd_hist = macd_line - macd_sig
+
+    # ATR(14) & ADX(14)
+    tr = pd.concat([
+        high - low,
+        (high - close.shift(1)).abs(),
+        (low - close.shift(1)).abs(),
+    ], axis=1).max(axis=1)
+    atr14_s = tr.ewm(alpha=1.0 / 14, adjust=False, min_periods=14).mean()
+    atr14 = round(float(atr14_s.iloc[-1]), 2) if n >= 14 and pd.notna(atr14_s.iloc[-1]) else None
+
+    up_move = high.diff()
+    down_move = -low.diff()
+    plus_dm = up_move.where((up_move > down_move) & (up_move > 0), 0.0)
+    minus_dm = down_move.where((down_move > up_move) & (down_move > 0), 0.0)
+    tr14 = atr14_s.replace(0, np.nan)
+    plus_di = 100.0 * (plus_dm.ewm(alpha=1.0 / 14, adjust=False, min_periods=14).mean() / tr14)
+    minus_di = 100.0 * (minus_dm.ewm(alpha=1.0 / 14, adjust=False, min_periods=14).mean() / tr14)
+    dx = 100.0 * ((plus_di - minus_di).abs() / (plus_di + minus_di).replace(0, np.nan))
+    adx14 = dx.ewm(alpha=1.0 / 14, adjust=False, min_periods=14).mean()
+
+    # CCI(20)
+    tp = (high + low + close) / 3.0
+    tp_sma = tp.rolling(20).mean()
+    tp_mad = (tp - tp_sma).abs().rolling(20).mean()
+    cci20 = (tp - tp_sma) / (0.015 * tp_mad.replace(0, np.nan))
+
+    # MFI(14)
+    raw_mf = tp * vol
+    pos_mf = raw_mf.where(tp.diff() > 0, 0.0).rolling(14).sum()
+    neg_mf = raw_mf.where(tp.diff() < 0, 0.0).rolling(14).sum()
+    mfi14 = 100.0 - (100.0 / (1.0 + (pos_mf / neg_mf.replace(0, np.nan))))
+
+    # Stochastic %K(14,3) & %D(3)
+    ll14_s = low.rolling(14).min()
+    hh14_s = high.rolling(14).max()
+    stoch_k = 100.0 * ((close - ll14_s) / (hh14_s - ll14_s).replace(0, np.nan))
+    stoch_d = stoch_k.rolling(3).mean()
+
+    # Bollinger Bands(20, 2)
+    bb_mid = close.rolling(20).mean()
+    bb_std = close.rolling(20).std()
+    bb_up = bb_mid + 2.0 * bb_std
+    bb_lo = bb_mid - 2.0 * bb_std
+
+    # Williams %R(14) Day & Prev Day
+    hh14 = float(high.tail(14).max())
+    ll14 = float(low.tail(14).min())
+    will_r = round(((hh14 - last_c) / (hh14 - ll14)) * -100.0, 2) if (hh14 - ll14) > 0 else None
+    prev_will_r = None
+    if n >= 15:
+        ph = float(high.iloc[-15:-1].max())
+        pl_v = float(low.iloc[-15:-1].min())
+        if ph - pl_v > 0:
+            prev_will_r = round(((ph - prev_c) / (ph - pl_v)) * -100.0, 2)
+
+    def _ret(bars: int) -> Optional[float]:
+        if n > bars and float(close.iloc[-1 - bars]) > 0:
+            return round(((last_c / float(close.iloc[-1 - bars])) - 1.0) * 100.0, 2)
+        return None
+
+    h52 = float(high.tail(252).max())
+    l52 = float(low.tail(252).min())
+    ath = float(high.max())
+    atl = float(low.min())
+    rets = close.pct_change().dropna()
+
+    # 1Y Max Drawdown & Sharpe Proxy
+    tail252 = close.tail(252)
+    dd_1y = round(float(((tail252 / tail252.cummax()) - 1.0).min()) * 100.0, 2) if len(tail252) >= 20 else None
+    rets252 = rets.tail(252)
+    sharpe_1y = None
+    if len(rets252) >= 60 and float(rets252.std()) > 0:
+        sharpe_1y = round((float(rets252.mean()) / float(rets252.std())) * math.sqrt(252.0), 2)
+
+    row: Dict[str, Any] = {
+        "symbol": sym,
+        "last_date": str(close.index[-1])[:10],
+        "bars_available": n,
+        "day_open": round(float(open_s.iloc[-1]), 2),
+        "day_high": round(float(high.iloc[-1]), 2),
+        "day_low": round(float(low.iloc[-1]), 2),
+        "current_price": round(last_c, 2),
+        "prev_day_open": round(float(open_s.iloc[-2]), 2) if n >= 2 else None,
+        "prev_day_high": round(float(high.iloc[-2]), 2) if n >= 2 else None,
+        "prev_day_low": round(float(low.iloc[-2]), 2) if n >= 2 else None,
+        "prev_day_close": round(prev_c, 2),
+        "day_change": round(last_c - prev_c, 2),
+        "day_change_pct": round(((last_c / prev_c) - 1.0) * 100.0, 2) if prev_c > 0 else None,
+        "day_rsi": round(float(rsi14.iloc[-1]), 2) if pd.notna(rsi14.iloc[-1]) else None,
+        "prev_day_rsi": round(float(rsi14.iloc[-2]), 2) if n >= 2 and pd.notna(rsi14.iloc[-2]) else None,
+        "day_rsi_9": round(float(rsi9.iloc[-1]), 2) if pd.notna(rsi9.iloc[-1]) else None,
+        "day_rsi_21": round(float(rsi21.iloc[-1]), 2) if pd.notna(rsi21.iloc[-1]) else None,
+        "day_atr": atr14,
+        "day_atr_pct": round((atr14 / last_c) * 100.0, 2) if atr14 and last_c > 0 else None,
+        "day_macd": round(float(macd_line.iloc[-1]), 2),
+        "prev_day_macd": round(float(macd_line.iloc[-2]), 2) if n >= 2 else None,
+        "day_macd_signal": round(float(macd_sig.iloc[-1]), 2),
+        "day_macd_hist": round(float(macd_hist.iloc[-1]), 2),
+        "day_adx": round(float(adx14.iloc[-1]), 2) if pd.notna(adx14.iloc[-1]) else None,
+        "day_plus_di": round(float(plus_di.iloc[-1]), 2) if pd.notna(plus_di.iloc[-1]) else None,
+        "day_minus_di": round(float(minus_di.iloc[-1]), 2) if pd.notna(minus_di.iloc[-1]) else None,
+        "day_cci": round(float(cci20.iloc[-1]), 2) if pd.notna(cci20.iloc[-1]) else None,
+        "day_mfi": round(float(mfi14.iloc[-1]), 2) if pd.notna(mfi14.iloc[-1]) else None,
+        "day_williams_r": will_r,
+        "prev_day_williams_r": prev_will_r,
+        "day_stoch_k": round(float(stoch_k.iloc[-1]), 2) if pd.notna(stoch_k.iloc[-1]) else None,
+        "day_stoch_d": round(float(stoch_d.iloc[-1]), 2) if pd.notna(stoch_d.iloc[-1]) else None,
+        "bb_upper": round(float(bb_up.iloc[-1]), 2) if pd.notna(bb_up.iloc[-1]) else None,
+        "bb_middle": round(float(bb_mid.iloc[-1]), 2) if pd.notna(bb_mid.iloc[-1]) else None,
+        "bb_lower": round(float(bb_lo.iloc[-1]), 2) if pd.notna(bb_lo.iloc[-1]) else None,
+        "bb_width_pct": round(float((bb_up.iloc[-1] - bb_lo.iloc[-1]) / bb_mid.iloc[-1] * 100.0), 2) if pd.notna(bb_mid.iloc[-1]) and float(bb_mid.iloc[-1]) > 0 else None,
+        "day_roc5": _ret(5),
+        "day_roc10": _ret(10),
+        "day_roc21": _ret(21),
+        "day_roc63": _ret(63),
+        "day_roc125": _ret(125),
+        "day_roc252": _ret(252),
+        "ret_1w_pct": _ret(5),
+        "ret_2w_pct": _ret(10),
+        "ret_1m_pct": _ret(21),
+        "ret_3m_pct": _ret(63),
+        "ret_6m_pct": _ret(126),
+        "ret_1y_pct": _ret(252),
+        "ret_2y_pct": _ret(504),
+        "ret_3y_pct": _ret(756),
+        "ret_5y_pct": _ret(1260),
+        "ret_max_pct": round(((last_c / float(close.iloc[0])) - 1.0) * 100.0, 2) if float(close.iloc[0]) > 0 else None,
+        "high_52w": round(h52, 2),
+        "low_52w": round(l52, 2),
+        "ath_price": round(ath, 2),
+        "atl_price": round(atl, 2),
+        "discount_to_52w_high_pct": round(((h52 - last_c) / h52) * 100.0, 2) if h52 > 0 else None,
+        "premium_to_52w_low_pct": round(((last_c - l52) / l52) * 100.0, 2) if l52 > 0 else None,
+        "discount_to_ath_pct": round(((ath - last_c) / ath) * 100.0, 2) if ath > 0 else None,
+        "day_volume": round(float(vol.iloc[-1]), 0),
+        "prev_day_volume": round(float(vol.iloc[-2]), 0) if n >= 2 else None,
+        "avg_vol_week": round(float(vol.tail(5).mean()), 0),
+        "avg_vol_2w": round(float(vol.tail(10).mean()), 0),
+        "avg_vol_month": round(float(vol.tail(21).mean()), 0),
+        "avg_vol_3m": round(float(vol.tail(63).mean()), 0),
+        "avg_vol_6m": round(float(vol.tail(126).mean()), 0),
+        "avg_vol_1y": round(float(vol.tail(252).mean()), 0),
+        "turnover_cr": round((last_c * float(vol.iloc[-1])) / 1e7, 2),
+        "vol_1m_ann_pct": round(float(rets.tail(21).std()) * math.sqrt(252.0) * 100.0, 2) if len(rets) >= 21 else None,
+        "vol_1y_ann_pct": round(float(rets.tail(252).std()) * math.sqrt(252.0) * 100.0, 2) if len(rets) >= 60 else None,
+        "var_1m_pct": round(float(np.percentile(rets.tail(21), 5)) * 100.0, 2) if len(rets) >= 21 else None,
+        "var_3m_pct": round(float(np.percentile(rets.tail(63), 5)) * 100.0, 2) if len(rets) >= 63 else None,
+        "var_1y_pct": round(float(np.percentile(rets.tail(252), 5)) * 100.0, 2) if len(rets) >= 60 else None,
+        "max_dd_1y_pct": dd_1y,
+        "sharpe_1y": sharpe_1y,
+    }
+    avg_m = row["avg_vol_month"]
+    row["vol_ratio_1m"] = round(float(vol.iloc[-1]) / avg_m, 2) if avg_m and avg_m > 0 else None
+
+    for p in (5, 10, 20, 30, 50, 100, 150, 200):
+        s_cur, s_prv = _sma_pair(p)
+        e_cur, e_prv = _ema_pair(p)
+        row[f"day_sma{p}"] = s_cur
+        row[f"prev_day_sma{p}"] = s_prv
+        row[f"day_ema{p}"] = e_cur
+        row[f"prev_day_ema{p}"] = e_prv
+        row[f"pct_above_sma{p}"] = round(((last_c / s_cur) - 1.0) * 100.0, 2) if s_cur and s_cur > 0 else None
+    _, row["prev_day_ema12"] = _ema_pair(12)
+    row["day_ema12"], _ = _ema_pair(12)
+    row["day_ema26"], row["prev_day_ema26"] = _ema_pair(26)
+    s50, s200 = row.get("day_sma50"), row.get("day_sma200")
+    row["dist_sma50_over_200"] = round(((s50 / s200) - 1.0) * 100.0, 2) if s50 and s200 and s200 > 0 else None
+    return row
+
+
+def compute_all_backtestable_technicals(
+    symbols: List[str],
+    batch_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
+    batch_size: int = 500,
+) -> pd.DataFrame:
     """
     Compute all Trendlyne 'Is Backtesting allowed? = Yes' Daily OHLC & Price/Volume
-    parameters from max-duration local OHLCV CSVs.
+    parameters from max-duration local OHLCV CSVs in parallel, reporting per-batch progress.
     """
     rows: List[Dict[str, Any]] = []
-    for sym in symbols:
-        df = load_symbol(sym)
-        if df is None or len(df) < 30:
-            continue
-        close = pd.to_numeric(df["Close"], errors="coerce").dropna()
-        if len(close) < 30:
-            continue
-        high = pd.to_numeric(df["High"], errors="coerce").reindex(close.index).fillna(close)
-        low = pd.to_numeric(df["Low"], errors="coerce").reindex(close.index).fillna(close)
-        vol = pd.to_numeric(df["Volume"], errors="coerce").reindex(close.index).fillna(0.0)
-
-        last_c = float(close.iloc[-1])
-        prev_c = float(close.iloc[-2]) if len(close) >= 2 else last_c
-
-        def _sma(n: int) -> Optional[float]:
-            return round(float(close.tail(n).mean()), 2) if len(close) >= n else None
-
-        def _ema(n: int) -> Optional[float]:
-            return round(float(close.ewm(span=n, adjust=False).mean().iloc[-1]), 2) if len(close) >= n else None
-
-        # RSI(14)
-        delta = close.diff()
-        gain = delta.clip(lower=0.0).ewm(alpha=1.0 / 14, adjust=False, min_periods=14).mean()
-        loss = (-delta.clip(upper=0.0)).ewm(alpha=1.0 / 14, adjust=False, min_periods=14).mean()
-        rs = gain / loss.replace(0, np.nan)
-        rsi_s = 100.0 - (100.0 / (1.0 + rs))
-        day_rsi = round(float(rsi_s.iloc[-1]), 2) if pd.notna(rsi_s.iloc[-1]) else None
-        prev_rsi = round(float(rsi_s.iloc[-2]), 2) if len(rsi_s) >= 2 and pd.notna(rsi_s.iloc[-2]) else None
-
-        # MACD(12, 26, 9)
-        ema12 = close.ewm(span=12, adjust=False).mean()
-        ema26 = close.ewm(span=26, adjust=False).mean()
-        macd_line = ema12 - ema26
-        macd_sig = macd_line.ewm(span=9, adjust=False).mean()
-
-        # ATR(14)
-        tr = pd.concat([
-            high - low,
-            (high - close.shift(1)).abs(),
-            (low - close.shift(1)).abs(),
-        ], axis=1).max(axis=1)
-        atr14 = round(float(tr.rolling(14).mean().iloc[-1]), 2) if len(tr) >= 14 else None
-
-        # Williams %R(14)
-        hh14 = float(high.tail(14).max())
-        ll14 = float(low.tail(14).min())
-        will_r = round(((hh14 - last_c) / (hh14 - ll14)) * -100.0, 2) if (hh14 - ll14) > 0 else None
-
-        # ROC21 & ROC125
-        roc21 = round(((last_c / float(close.iloc[-22])) - 1.0) * 100.0, 2) if len(close) >= 22 and float(close.iloc[-22]) > 0 else None
-        roc125 = round(((last_c / float(close.iloc[-126])) - 1.0) * 100.0, 2) if len(close) >= 126 and float(close.iloc[-126]) > 0 else None
-
-        # 52W High/Low
-        h52 = float(high.tail(252).max())
-        l52 = float(low.tail(252).min())
-        sma50 = _sma(50)
-        sma200 = _sma(200)
-
-        # VaR (95% 1M / 1Y)
-        rets = close.pct_change().dropna()
-        var_1m = round(float(np.percentile(rets.tail(21), 5)) * 100.0, 2) if len(rets) >= 21 else None
-        var_1y = round(float(np.percentile(rets.tail(252), 5)) * 100.0, 2) if len(rets) >= 60 else None
-
-        rows.append({
-            "symbol": sym,
-            "last_date": str(close.index[-1])[:10],
-            "bars_available": len(close),
-            "current_price": round(last_c, 2),
-            "prev_day_close": round(prev_c, 2),
-            "day_change_pct": round(((last_c / prev_c) - 1.0) * 100.0, 2) if prev_c > 0 else None,
-            "day_sma20": _sma(20),
-            "day_sma50": sma50,
-            "day_sma200": sma200,
-            "day_ema12": _ema(12),
-            "day_ema26": _ema(26),
-            "day_ema50": _ema(50),
-            "day_ema200": _ema(200),
-            "pct_above_sma50": round(((last_c / sma50) - 1.0) * 100.0, 2) if sma50 and sma50 > 0 else None,
-            "pct_above_sma200": round(((last_c / sma200) - 1.0) * 100.0, 2) if sma200 and sma200 > 0 else None,
-            "day_rsi": day_rsi,
-            "prev_day_rsi": prev_rsi,
-            "day_atr": atr14,
-            "day_macd": round(float(macd_line.iloc[-1]), 2),
-            "day_macd_signal": round(float(macd_sig.iloc[-1]), 2),
-            "day_williams_r": will_r,
-            "day_roc21": roc21,
-            "day_roc125": roc125,
-            "high_52w": round(h52, 2),
-            "low_52w": round(l52, 2),
-            "discount_to_52w_high_pct": round(((h52 - last_c) / h52) * 100.0, 2) if h52 > 0 else None,
-            "premium_to_52w_low_pct": round(((last_c - l52) / l52) * 100.0, 2) if l52 > 0 else None,
-            "avg_vol_week": round(float(vol.tail(5).mean()), 0),
-            "avg_vol_month": round(float(vol.tail(21).mean()), 0),
-            "avg_vol_1y": round(float(vol.tail(252).mean()), 0),
-            "var_1m_pct": var_1m,
-            "var_1y_pct": var_1y,
-        })
+    total = len(symbols)
+    total_batches = max(1, (total + batch_size - 1) // batch_size)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for b_idx in range(total_batches):
+            chunk = symbols[b_idx * batch_size:(b_idx + 1) * batch_size]
+            batch_rows = [r for r in pool.map(_compute_one_technical_row, chunk) if r is not None]
+            rows.extend(batch_rows)
+            done = min((b_idx + 1) * batch_size, total)
+            pct = round((done / total) * 100.0, 1) if total > 0 else 100.0
+            msg = f"[BATCH {b_idx + 1}/{total_batches}] Technicals: {done}/{total} stocks ({pct}% done)"
+            logger.info(msg)
+            if batch_callback:
+                batch_callback({
+                    "stage": "technicals",
+                    "batch_no": b_idx + 1,
+                    "total_batches": total_batches,
+                    "processed": done,
+                    "total": total,
+                    "pct": pct,
+                    "count": len(batch_rows),
+                    "sample_symbols": [r["symbol"] for r in batch_rows[-10:]],
+                    "log_line": msg,
+                })
 
     out_df = pd.DataFrame(rows)
     FUND_DIR.mkdir(parents=True, exist_ok=True)
@@ -494,6 +640,8 @@ def run_all_backtestable_collection(
     skip_technicals: bool = False,
     limit: Optional[int] = None,
     workers: int = 4,
+    batch_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
+    batch_size: int = 50,
 ) -> Dict[str, Any]:
     """Run full max-duration collection for OHLCV + Fundamentals/Ratios + Technicals."""
     summary: Dict[str, Any] = {}
@@ -526,14 +674,34 @@ def run_all_backtestable_collection(
         )
         done_cnt = 0
         if pending:
+            total_p = len(pending)
+            total_batches = max(1, (total_p + batch_size - 1) // batch_size)
+            batch_syms: List[str] = []
             with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
                 for idx, rec in enumerate(pool.map(_extract_fundamental_record, pending), 1):
                     if rec:
                         existing_map[rec["symbol"]] = rec
+                        batch_syms.append(rec["symbol"])
                         done_cnt += 1
-                    if idx % 50 == 0 or idx == len(pending):
+                    if idx % batch_size == 0 or idx == total_p:
                         pd.DataFrame(list(existing_map.values())).to_csv(OUT_FUND_CSV, index=False)
-                        logger.info(f"Fundamentals progress: {idx}/{len(pending)} pending processed ({len(existing_map)} total saved)")
+                        b_no = (idx + batch_size - 1) // batch_size
+                        pct = round((idx / total_p) * 100.0, 1)
+                        msg = f"[BATCH {b_no}/{total_batches}] Fundamentals: {idx}/{total_p} ({pct}% done | {len(existing_map)} total saved)"
+                        logger.info(msg)
+                        if batch_callback:
+                            batch_callback({
+                                "stage": "fundamentals",
+                                "batch_no": b_no,
+                                "total_batches": total_batches,
+                                "processed": idx,
+                                "total": total_p,
+                                "pct": pct,
+                                "count": len(batch_syms),
+                                "sample_symbols": batch_syms[-10:],
+                                "log_line": msg,
+                            })
+                        batch_syms = []
         summary["fundamentals"] = {
             "total_saved": len(existing_map),
             "newly_fetched": done_cnt,
@@ -544,7 +712,7 @@ def run_all_backtestable_collection(
 
     if not skip_technicals:
         logger.info(f"Stage 3/3: Computing all backtestable daily technicals for {len(symbols)} stocks...")
-        tech_df = compute_all_backtestable_technicals(symbols)
+        tech_df = compute_all_backtestable_technicals(symbols, batch_callback=batch_callback)
         summary["technicals"] = {"total_computed": len(tech_df), "csv_path": str(OUT_TECH_CSV)}
 
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
