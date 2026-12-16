@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 25,
+  "batch_no": 26,
   "total_batches": 199,
-  "batch_pct": 12.6,
+  "batch_pct": 13.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 25/199] Yahoo OHLCV: 625/4972 (12.6% done | ok=625, fail=0)",
+  "last_message": "[BATCH 26/199] Yahoo OHLCV: 650/4972 (13.1% done | ok=650, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 25,
+      "total_batches": 199,
+      "pct": 12.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "DGCONTENT.NS",
+        "DHABRIYA.NS",
+        "DHAMPURSUG.NS",
+        "DHANBANK.NS",
+        "DHANUKA.NS",
+        "DHARAN.NS",
+        "DHARMAJ.NS",
+        "DHATRE.NS",
+        "DHOOTTRANS.NS",
+        "DHRUV.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:14",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 24,
       "total_batches": 199,
@@ -590,107 +612,109 @@
     "[10:14:08] [BATCH 24/199] Yahoo OHLCV: 600/4972 (12.1% done | ok=600, fail=0)",
     "[10:14:08] [GITHUB QUEUE #23] git_cli: OK",
     "[10:14:13] [GITHUB QUEUE #24] git_cli: OK",
-    "[10:14:13] [BATCH 25/199] Yahoo OHLCV: 625/4972 (12.6% done | ok=625, fail=0)"
+    "[10:14:13] [BATCH 25/199] Yahoo OHLCV: 625/4972 (12.6% done | ok=625, fail=0)",
+    "[10:14:18] [GITHUB QUEUE #25] git_cli: OK",
+    "[10:14:19] [BATCH 26/199] Yahoo OHLCV: 650/4972 (13.1% done | ok=650, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   95a313e..ea838e9  main -> main",
-    "at": "2026-12-16T10:14:13"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   ea838e9..501e8a8  main -> main",
+    "at": "2026-12-16T10:14:18"
   },
   "recent_batch_rows": [
     {
-      "symbol": "DGCONTENT.NS",
+      "symbol": "DJML.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 19.7,
-      "metric_1": 1852,
+      "price_or_rev": 76.84,
+      "metric_1": 994,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHABRIYA.NS",
+      "symbol": "DLF.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 483.05,
-      "metric_1": 80,
+      "price_or_rev": 802.4,
+      "metric_1": 4797,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHAMPURSUG.NS",
+      "symbol": "DLINKINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 184.8,
-      "metric_1": 6070,
+      "price_or_rev": 396.7,
+      "metric_1": 4193,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHANBANK.NS",
+      "symbol": "DMART.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 41.1,
-      "metric_1": 5614,
+      "price_or_rev": 3477.4,
+      "metric_1": 2407,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHANUKA.NS",
+      "symbol": "DMCC.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 866.55,
-      "metric_1": 3810,
+      "price_or_rev": 226.0,
+      "metric_1": 1244,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHARAN.NS",
+      "symbol": "DNAMEDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.05,
-      "metric_1": 2150,
+      "price_or_rev": 2.12,
+      "metric_1": 2224,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHARMAJ.NS",
+      "symbol": "DODLA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 260.0,
-      "metric_1": 991,
+      "price_or_rev": 1014.9,
+      "metric_1": 1350,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHATRE.NS",
+      "symbol": "DOLATALGO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 3.56,
-      "metric_1": 80,
+      "price_or_rev": 65.32,
+      "metric_1": 1811,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHOOTTRANS.NS",
+      "symbol": "DOLLAR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1786.0,
-      "metric_1": 81,
+      "price_or_rev": 248.05,
+      "metric_1": 2384,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DHRUV.NS",
+      "symbol": "DOLLEX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 17.94,
-      "metric_1": 1249,
+      "price_or_rev": 48.5,
+      "metric_1": 975,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "DGCONTENT.NS",
-    "DHABRIYA.NS",
-    "DHAMPURSUG.NS",
-    "DHANBANK.NS",
-    "DHANUKA.NS",
-    "DHARAN.NS",
-    "DHARMAJ.NS",
-    "DHATRE.NS",
-    "DHOOTTRANS.NS",
-    "DHRUV.NS"
+    "DJML.NS",
+    "DLF.NS",
+    "DLINKINDIA.NS",
+    "DMART.NS",
+    "DMCC.NS",
+    "DNAMEDIA.NS",
+    "DODLA.NS",
+    "DOLATALGO.NS",
+    "DOLLAR.NS",
+    "DOLLEX.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
