@@ -2,12 +2,12 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 24,
+  "batch_no": 25,
   "total_batches": 199,
-  "batch_pct": 12.1,
+  "batch_pct": 12.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 24/199] Yahoo OHLCV: 600/4972 (12.1% done | ok=600, fail=0)",
+  "last_message": "[BATCH 25/199] Yahoo OHLCV: 625/4972 (12.6% done | ok=625, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
@@ -31,7 +31,7 @@
         "DEEDEV.NS"
       ],
       "timestamp": "2026-12-16T10:14:08",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 23,
@@ -588,107 +588,109 @@
     "[10:14:02] [GITHUB QUEUE #22] git_cli: OK",
     "[10:14:03] [BATCH 23/199] Yahoo OHLCV: 575/4972 (11.6% done | ok=575, fail=0)",
     "[10:14:08] [BATCH 24/199] Yahoo OHLCV: 600/4972 (12.1% done | ok=600, fail=0)",
-    "[10:14:08] [GITHUB QUEUE #23] git_cli: OK"
+    "[10:14:08] [GITHUB QUEUE #23] git_cli: OK",
+    "[10:14:13] [GITHUB QUEUE #24] git_cli: OK",
+    "[10:14:13] [BATCH 25/199] Yahoo OHLCV: 625/4972 (12.6% done | ok=625, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   ec53136..95a313e  main -> main",
-    "at": "2026-12-16T10:14:08"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   95a313e..ea838e9  main -> main",
+    "at": "2026-12-16T10:14:13"
   },
   "recent_batch_rows": [
     {
-      "symbol": "DCMNVL.NS",
+      "symbol": "DGCONTENT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 170.0,
-      "metric_1": 1833,
+      "price_or_rev": 19.7,
+      "metric_1": 1852,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DCMSHRIRAM.NS",
+      "symbol": "DHABRIYA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 863.85,
-      "metric_1": 6069,
+      "price_or_rev": 483.05,
+      "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DCMSIL.NS",
+      "symbol": "DHAMPURSUG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 57.91,
-      "metric_1": 202,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "DCMSRIND.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 70.61,
-      "metric_1": 1229,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "DCW.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 51.1,
+      "price_or_rev": 184.8,
       "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DCXINDIA.NS",
+      "symbol": "DHANBANK.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 156.15,
-      "metric_1": 1012,
+      "price_or_rev": 41.1,
+      "metric_1": 5614,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DDEVPLSTIK.NS",
+      "symbol": "DHANUKA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 227.15,
-      "metric_1": 472,
+      "price_or_rev": 866.55,
+      "metric_1": 3810,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DECCANCE.NS",
+      "symbol": "DHARAN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 505.0,
-      "metric_1": 6041,
+      "price_or_rev": 0.05,
+      "metric_1": 2150,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DECNGOLD.NS",
+      "symbol": "DHARMAJ.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 155.2,
+      "price_or_rev": 260.0,
+      "metric_1": 991,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "DHATRE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 3.56,
+      "metric_1": 80,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "DHOOTTRANS.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1786.0,
       "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DEEDEV.NS",
+      "symbol": "DHRUV.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 542.2,
-      "metric_1": 611,
+      "price_or_rev": 17.94,
+      "metric_1": 1249,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "DCMNVL.NS",
-    "DCMSHRIRAM.NS",
-    "DCMSIL.NS",
-    "DCMSRIND.NS",
-    "DCW.NS",
-    "DCXINDIA.NS",
-    "DDEVPLSTIK.NS",
-    "DECCANCE.NS",
-    "DECNGOLD.NS",
-    "DEEDEV.NS"
+    "DGCONTENT.NS",
+    "DHABRIYA.NS",
+    "DHAMPURSUG.NS",
+    "DHANBANK.NS",
+    "DHANUKA.NS",
+    "DHARAN.NS",
+    "DHARMAJ.NS",
+    "DHATRE.NS",
+    "DHOOTTRANS.NS",
+    "DHRUV.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
