@@ -2,15 +2,125 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 10,
+  "batch_no": 15,
   "total_batches": 199,
-  "batch_pct": 5.0,
+  "batch_pct": 7.5,
   "started_at": "2026-12-16T09:55:47",
   "finished_at": null,
-  "last_message": "[BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)",
+  "last_message": "[BATCH 15/199] Yahoo OHLCV: 375/4972 (7.5% done | ok=375, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 14,
+      "total_batches": 199,
+      "pct": 7.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "BCPL.NS",
+        "BCSSL.NS",
+        "BDL.NS",
+        "BEARDSELL.NS",
+        "BECTORFOOD.NS",
+        "BEDMUTHA.NS",
+        "BEEKAY.NS",
+        "BEL.NS",
+        "BELDING.NS",
+        "BELLACASA.NS"
+      ],
+      "timestamp": "2026-12-16T09:57:37",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 13,
+      "total_batches": 199,
+      "pct": 6.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "BALPHARMA.NS",
+        "BALRAMCHIN.NS",
+        "BALUFORGE.NS",
+        "BANARBEADS.NS",
+        "BANARISUG.NS",
+        "BANCOINDIA.NS",
+        "BANDHANBNK.NS",
+        "BANG.NS",
+        "BANKA.NS",
+        "BANKBARODA.NS"
+      ],
+      "timestamp": "2026-12-16T09:57:31",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 12,
+      "total_batches": 199,
+      "pct": 6.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "AZADIND.NS",
+        "BAFNAPH.NS",
+        "BAGFILMS.NS",
+        "BAHETI.NS",
+        "BAIDFIN.NS",
+        "BAJAJ-AUTO.NS",
+        "BAJAJCON.NS",
+        "BAJAJELEC.NS",
+        "BAJAJFINSV.NS",
+        "BAJAJHCARE.NS"
+      ],
+      "timestamp": "2026-12-16T09:57:25",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 11,
+      "total_batches": 199,
+      "pct": 5.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "AURUS.NS",
+        "AUSOMENT.NS",
+        "AUSTENG.NS",
+        "AUTOAXLES.NS",
+        "AUTOIND.NS",
+        "AVADHSUGAR.NS",
+        "AVALON.NS",
+        "AVANCE.NS",
+        "AVANTEL.NS",
+        "AVANTIFEED.NS"
+      ],
+      "timestamp": "2026-12-16T09:57:19",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 10,
+      "total_batches": 199,
+      "pct": 5.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ASMS.NS",
+        "ASPINWALL.NS",
+        "ASSAMENT.NS",
+        "ASTAR.NS",
+        "ASTEC.NS",
+        "ASTERDM.NS",
+        "ASTRAL.NS",
+        "ASTRAMICRO.NS",
+        "ASTRAZEN.NS",
+        "ASTRON.NS"
+      ],
+      "timestamp": "2026-12-16T09:57:12",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 9,
       "total_batches": 199,
@@ -222,12 +332,18 @@
     "[09:56:42] [BATCH 7/199] Yahoo OHLCV: 175/4972 (3.5% done | ok=175, fail=0)",
     "[09:56:57] [BATCH 8/199] Yahoo OHLCV: 200/4972 (4.0% done | ok=200, fail=0)",
     "[09:57:04] [BATCH 9/199] Yahoo OHLCV: 225/4972 (4.5% done | ok=225, fail=0)",
-    "[09:57:12] [BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)"
+    "[09:57:12] [BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)",
+    "[09:57:16] [GITHUB BATCH #10] git_cli: OK",
+    "[09:57:19] [BATCH 11/199] Yahoo OHLCV: 275/4972 (5.5% done | ok=275, fail=0)",
+    "[09:57:25] [BATCH 12/199] Yahoo OHLCV: 300/4972 (6.0% done | ok=300, fail=0)",
+    "[09:57:31] [BATCH 13/199] Yahoo OHLCV: 325/4972 (6.5% done | ok=325, fail=0)",
+    "[09:57:37] [BATCH 14/199] Yahoo OHLCV: 350/4972 (7.0% done | ok=350, fail=0)",
+    "[09:57:42] [BATCH 15/199] Yahoo OHLCV: 375/4972 (7.5% done | ok=375, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   2a96eb1..b540796  main -> main",
-    "at": "2026-12-16T09:56:25"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   b540796..591c082  main -> main",
+    "at": "2026-12-16T09:57:16"
   }
 }
