@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 33,
+  "batch_no": 34,
   "total_batches": 199,
-  "batch_pct": 16.6,
+  "batch_pct": 17.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 33/199] Yahoo OHLCV: 825/4972 (16.6% done | ok=824, fail=1)",
+  "last_message": "[BATCH 34/199] Yahoo OHLCV: 850/4972 (17.1% done | ok=849, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 34,
+      "total_batches": 199,
+      "pct": 17.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "GILLETTE.NS",
+        "GINNIFILA.NS",
+        "GIPCL.NS",
+        "GKB.NS",
+        "GKENERGY.NS",
+        "GKSL.NS",
+        "GKWLIMITED.NS",
+        "GLAND.NS",
+        "GLASSWALL.NS",
+        "GLAXO.NS"
+      ],
+      "timestamp": "2026-12-16T10:15:04",
+      "github_status": "queued (#1 in FIFO)"
+    },
     {
       "batch_no": 33,
       "total_batches": 199,
@@ -31,7 +53,7 @@
         "GEMAROMA.NS"
       ],
       "timestamp": "2026-12-16T10:14:57",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 32,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:12:38",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 9,
-      "total_batches": 199,
-      "pct": 4.5,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "ARSSBL.NS",
-        "ARTEMISMED.NS",
-        "ARTNIRMAN.NS",
-        "ARVEE.NS",
-        "ARVIND.NS",
-        "ARVINDFASN.NS",
-        "ARVSMART.NS",
-        "ARYAMAN.NS",
-        "ASAHIINDIA.NS",
-        "ASAHISONG.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:31",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:12:00] [BATCH 4/199] Yahoo OHLCV: 100/4972 (2.0% done | ok=100, fail=0)",
-    "[10:12:00] [GITHUB QUEUE #3] git_cli: OK",
     "[10:12:05] [GITHUB QUEUE #4] git_cli: OK",
     "[10:12:06] [BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)",
     "[10:12:11] [GITHUB QUEUE #5] git_cli: OK",
@@ -622,107 +620,109 @@
     "[10:14:52] [BATCH 32/199] Yahoo OHLCV: 800/4972 (16.1% done | ok=799, fail=1)",
     "[10:14:55] [GITHUB QUEUE #31] git_cli: OK",
     "[10:14:57] [BATCH 33/199] Yahoo OHLCV: 825/4972 (16.6% done | ok=824, fail=1)",
-    "[10:15:00] [GITHUB QUEUE #32] git_cli: OK"
+    "[10:15:00] [GITHUB QUEUE #32] git_cli: OK",
+    "[10:15:04] [BATCH 34/199] Yahoo OHLCV: 850/4972 (17.1% done | ok=849, fail=1)",
+    "[10:15:06] [GITHUB QUEUE #33] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   cdf1521..65f9446  main -> main",
-    "at": "2026-12-16T10:15:00"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   65f9446..19ce8d9  main -> main",
+    "at": "2026-12-16T10:15:06"
   },
   "recent_batch_rows": [
     {
-      "symbol": "GATECH.NS",
+      "symbol": "GILLETTE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.48,
-      "metric_1": 2564,
+      "price_or_rev": 7540.0,
+      "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GATECHDVR.NS",
+      "symbol": "GINNIFILA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.43,
-      "metric_1": 2265,
+      "price_or_rev": 36.63,
+      "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GATEWAY.NS",
+      "symbol": "GIPCL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 54.7,
-      "metric_1": 1171,
+      "price_or_rev": 148.1,
+      "metric_1": 6071,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GAUDIUMIVF.NS",
+      "symbol": "GKB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 94.0,
-      "metric_1": 194,
+      "price_or_rev": 50.31,
+      "metric_1": 86,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GAYAHWS.NS",
+      "symbol": "GKENERGY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1.7,
-      "metric_1": 2088,
+      "price_or_rev": 87.0,
+      "metric_1": 300,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GAYAPROJ.NS",
+      "symbol": "GKSL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 16.7,
-      "metric_1": 3775,
+      "price_or_rev": 126.0,
+      "metric_1": 236,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GCSL.NS",
+      "symbol": "GKWLIMITED.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 895.3,
-      "metric_1": 314,
+      "date_or_fy": "2026-12-14",
+      "price_or_rev": 1641.8,
+      "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GEECEE.NS",
+      "symbol": "GLAND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 355.75,
-      "metric_1": 4979,
+      "price_or_rev": 3349.7,
+      "metric_1": 1498,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GEEKAYWIRE.NS",
+      "symbol": "GLASSWALL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 25.2,
-      "metric_1": 2297,
+      "price_or_rev": 251.95,
+      "metric_1": 61,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GEMAROMA.NS",
+      "symbol": "GLAXO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 133.3,
-      "metric_1": 321,
+      "price_or_rev": 2842.1,
+      "metric_1": 6070,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "GATECH.NS",
-    "GATECHDVR.NS",
-    "GATEWAY.NS",
-    "GAUDIUMIVF.NS",
-    "GAYAHWS.NS",
-    "GAYAPROJ.NS",
-    "GCSL.NS",
-    "GEECEE.NS",
-    "GEEKAYWIRE.NS",
-    "GEMAROMA.NS"
+    "GILLETTE.NS",
+    "GINNIFILA.NS",
+    "GIPCL.NS",
+    "GKB.NS",
+    "GKENERGY.NS",
+    "GKSL.NS",
+    "GKWLIMITED.NS",
+    "GLAND.NS",
+    "GLASSWALL.NS",
+    "GLAXO.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
