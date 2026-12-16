@@ -2,15 +2,125 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 5,
+  "batch_no": 10,
   "total_batches": 199,
-  "batch_pct": 2.5,
+  "batch_pct": 5.0,
   "started_at": "2026-12-16T09:59:49",
   "finished_at": null,
-  "last_message": "[BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)",
+  "last_message": "[BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 9,
+      "total_batches": 199,
+      "pct": 4.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ARSSBL.NS",
+        "ARTEMISMED.NS",
+        "ARTNIRMAN.NS",
+        "ARVEE.NS",
+        "ARVIND.NS",
+        "ARVINDFASN.NS",
+        "ARVSMART.NS",
+        "ARYAMAN.NS",
+        "ASAHIINDIA.NS",
+        "ASAHISONG.NS"
+      ],
+      "timestamp": "2026-12-16T10:01:07",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 8,
+      "total_batches": 199,
+      "pct": 4.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "APOLSINHOT.NS",
+        "APOORVA.NS",
+        "APTECHT.NS",
+        "APTUS.NS",
+        "AQYLON.NS",
+        "ARCHIDPLY.NS",
+        "ARCHIES.NS",
+        "ARCIL.NS",
+        "ARCL.NS",
+        "ARDEE.NS"
+      ],
+      "timestamp": "2026-12-16T10:01:01",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 7,
+      "total_batches": 199,
+      "pct": 3.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ANGELONE.NS",
+        "ANIKINDS.NS",
+        "ANKITMETAL.NS",
+        "ANMOL.NS",
+        "ANNAPURNA.NS",
+        "ANNU.NS",
+        "ANSALAPI.NS",
+        "ANSALBU.NS",
+        "ANTELOPUS.NS",
+        "ANTGRAPHIC.NS"
+      ],
+      "timestamp": "2026-12-16T10:00:56",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 6,
+      "total_batches": 199,
+      "pct": 3.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ALLTIME.NS",
+        "ALMONDZ.NS",
+        "ALOKINDS.NS",
+        "ALPA.NS",
+        "ALPHAGEO.NS",
+        "ALPINETEX.NS",
+        "ALUFLUOR.NS",
+        "AMAGI.NS",
+        "AMAL.NS",
+        "AMANTA.NS"
+      ],
+      "timestamp": "2026-12-16T10:00:51",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 5,
+      "total_batches": 199,
+      "pct": 2.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "AIROLAM.NS",
+        "AJANTPHARM.NS",
+        "AJAXENGG.NS",
+        "AJMERA.NS",
+        "AJOONI.NS",
+        "AKASH.NS",
+        "AKCAPIT.NS",
+        "AKG.NS",
+        "AKI.NS",
+        "AKSHAR.NS"
+      ],
+      "timestamp": "2026-12-16T10:00:43",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 4,
       "total_batches": 199,
@@ -106,7 +216,18 @@
     "[10:00:22] [BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
     "[10:00:29] [BATCH 3/199] Yahoo OHLCV: 75/4972 (1.5% done | ok=75, fail=0)",
     "[10:00:35] [BATCH 4/199] Yahoo OHLCV: 100/4972 (2.0% done | ok=100, fail=0)",
-    "[10:00:43] [BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)"
+    "[10:00:43] [BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)",
+    "[10:00:47] [GITHUB QUEUE #5] git_cli: OK",
+    "[10:00:51] [BATCH 6/199] Yahoo OHLCV: 150/4972 (3.0% done | ok=150, fail=0)",
+    "[10:00:56] [BATCH 7/199] Yahoo OHLCV: 175/4972 (3.5% done | ok=175, fail=0)",
+    "[10:01:01] [BATCH 8/199] Yahoo OHLCV: 200/4972 (4.0% done | ok=200, fail=0)",
+    "[10:01:07] [BATCH 9/199] Yahoo OHLCV: 225/4972 (4.5% done | ok=225, fail=0)",
+    "[10:01:12] [BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)"
   ],
-  "last_github_sync": null
+  "last_github_sync": {
+    "ok": true,
+    "method": "git_cli",
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   0d6a92c..88188ba  main -> main",
+    "at": "2026-12-16T10:00:47"
+  }
 }
