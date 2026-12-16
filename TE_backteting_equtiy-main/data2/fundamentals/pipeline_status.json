@@ -2,12 +2,12 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 38,
+  "batch_no": 39,
   "total_batches": 199,
-  "batch_pct": 19.1,
+  "batch_pct": 19.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 38/199] Yahoo OHLCV: 950/4972 (19.1% done | ok=949, fail=1)",
+  "last_message": "[BATCH 39/199] Yahoo OHLCV: 975/4972 (19.6% done | ok=974, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
@@ -31,7 +31,7 @@
         "HATSUN.NS"
       ],
       "timestamp": "2026-12-16T10:15:30",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 37,
@@ -563,8 +563,6 @@
     }
   ],
   "terminal_logs": [
-    "[10:12:31] [BATCH 9/199] Yahoo OHLCV: 225/4972 (4.5% done | ok=225, fail=0)",
-    "[10:12:36] [GITHUB QUEUE #8] git_cli: OK",
     "[10:12:38] [BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)",
     "[10:12:41] [GITHUB QUEUE #9] git_cli: OK",
     "[10:12:44] [BATCH 11/199] Yahoo OHLCV: 275/4972 (5.5% done | ok=275, fail=0)",
@@ -622,107 +620,109 @@
     "[10:15:24] [BATCH 37/199] Yahoo OHLCV: 925/4972 (18.6% done | ok=924, fail=1)",
     "[10:15:24] [GITHUB QUEUE #36] git_cli: OK",
     "[10:15:30] [BATCH 38/199] Yahoo OHLCV: 950/4972 (19.1% done | ok=949, fail=1)",
-    "[10:15:30] [GITHUB QUEUE #37] git_cli: OK"
+    "[10:15:30] [GITHUB QUEUE #37] git_cli: OK",
+    "[10:15:35] [GITHUB QUEUE #38] git_cli: OK",
+    "[10:15:35] [BATCH 39/199] Yahoo OHLCV: 975/4972 (19.6% done | ok=974, fail=1)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   47223a4..58dbf34  main -> main",
-    "at": "2026-12-16T10:15:30"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   58dbf34..46eee63  main -> main",
+    "at": "2026-12-16T10:15:35"
   },
   "recent_batch_rows": [
     {
-      "symbol": "HALEOSLABS.NS",
+      "symbol": "HDFCLIFE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1847.9,
-      "metric_1": 2301,
+      "price_or_rev": 606.9,
+      "metric_1": 2242,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HAMPTON.NS",
+      "symbol": "HDFIRE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 6.68,
-      "metric_1": 80,
+      "price_or_rev": 315.0,
+      "metric_1": 39,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HAPPSTMNDS.NS",
+      "symbol": "HDIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 295.65,
-      "metric_1": 1545,
+      "price_or_rev": 1.9,
+      "metric_1": 4781,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HAPPYFORGE.NS",
+      "symbol": "HEADSUP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1819.6,
-      "metric_1": 733,
+      "price_or_rev": 4.36,
+      "metric_1": 2470,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HARDWYN.NS",
+      "symbol": "HEALTHX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 8.65,
-      "metric_1": 1154,
+      "price_or_rev": 280.1,
+      "metric_1": 3993,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HARIOMPIPE.NS",
+      "symbol": "HECPROJECT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 305.0,
-      "metric_1": 1153,
+      "price_or_rev": 98.72,
+      "metric_1": 2403,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HARRMALAYA.NS",
+      "symbol": "HEGAM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 145.99,
-      "metric_1": 6069,
+      "price_or_rev": 336.0,
+      "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HARSHA.NS",
+      "symbol": "HEGRAPHITE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 425.0,
-      "metric_1": 1040,
+      "price_or_rev": 579.0,
+      "metric_1": 14,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HATHWAY.NS",
+      "symbol": "HEIDELBERG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 8.91,
-      "metric_1": 4149,
+      "price_or_rev": 115.42,
+      "metric_1": 7764,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HATSUN.NS",
+      "symbol": "HEMIPROP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1069.9,
-      "metric_1": 3080,
+      "price_or_rev": 105.3,
+      "metric_1": 1519,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "HALEOSLABS.NS",
-    "HAMPTON.NS",
-    "HAPPSTMNDS.NS",
-    "HAPPYFORGE.NS",
-    "HARDWYN.NS",
-    "HARIOMPIPE.NS",
-    "HARRMALAYA.NS",
-    "HARSHA.NS",
-    "HATHWAY.NS",
-    "HATSUN.NS"
+    "HDFCLIFE.NS",
+    "HDFIRE.NS",
+    "HDIL.NS",
+    "HEADSUP.NS",
+    "HEALTHX.NS",
+    "HECPROJECT.NS",
+    "HEGAM.NS",
+    "HEGRAPHITE.NS",
+    "HEIDELBERG.NS",
+    "HEMIPROP.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
