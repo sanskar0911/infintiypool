@@ -5307,13 +5307,17 @@ def _push_batch_to_github_unlocked(repo_rel_paths: List[str], commit_msg: str) -
         pushed = 0
         errors = []
         for rel_p in repo_rel_paths:
-            abs_p = os.path.join(repo_root, rel_p.replace("/", os.sep))
+            rel_norm = rel_p.replace("\\", "/")
+            sub_rel = rel_norm[len("TE_backteting_equtiy-main/"):] if rel_norm.startswith("TE_backteting_equtiy-main/") else rel_norm
+            abs_p = os.path.join(BASE_DIR, sub_rel.replace("/", os.sep))
+            if not os.path.isfile(abs_p):
+                abs_p = os.path.join(repo_root, rel_norm.replace("/", os.sep))
             if not os.path.isfile(abs_p):
                 continue
             try:
                 with open(abs_p, "rb") as fh:
                     b64 = base64.b64encode(fh.read()).decode("ascii")
-                api_url = f"https://api.github.com/repos/{repo_slug}/contents/{rel_p.replace(os.sep, '/')}"
+                api_url = f"https://api.github.com/repos/{repo_slug}/contents/{rel_norm}"
                 sha = None
                 try:
                     get_req = urllib.request.Request(
@@ -5337,8 +5341,10 @@ def _push_batch_to_github_unlocked(repo_rel_paths: List[str], commit_msg: str) -
                     if r.status in (200, 201):
                         pushed += 1
             except Exception as ex:
-                errors.append(f"{rel_p}: {ex}")
-        return {"ok": pushed > 0 and not errors, "method": "github_api", "pushed": pushed, "errors": errors[:3], "at": datetime.now().isoformat(timespec="seconds")}
+                errors.append(f"{rel_norm}: {ex}")
+        ok = pushed > 0 and not errors
+        msg = f"pushed {pushed} file(s)" if ok else (errors[0] if errors else "no local batch files found")
+        return {"ok": ok, "method": "github_api", "pushed": pushed, "message": msg[:180], "errors": errors[:3], "at": datetime.now().isoformat(timespec="seconds")}
 
     git_dir = os.path.join(repo_root, ".git")
     if os.path.isdir(git_dir):
