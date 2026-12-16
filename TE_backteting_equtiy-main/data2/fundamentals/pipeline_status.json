@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 20,
+  "batch_no": 21,
   "total_batches": 199,
-  "batch_pct": 10.1,
+  "batch_pct": 10.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 20/199] Yahoo OHLCV: 500/4972 (10.1% done | ok=500, fail=0)",
+  "last_message": "[BATCH 21/199] Yahoo OHLCV: 525/4972 (10.6% done | ok=525, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 20,
+      "total_batches": 199,
+      "pct": 10.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "CHEMBONDCH.NS",
+        "CHEMCON.NS",
+        "CHEMCRUX.NS",
+        "CHEMFAB.NS",
+        "CHEMPLASTS.NS",
+        "CHENNPETRO.NS",
+        "CHEVIOT.NS",
+        "CHOICEIN.NS",
+        "CHOLAFIN.NS",
+        "CHOLAHLDNG.NS"
+      ],
+      "timestamp": "2026-12-16T10:13:46",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 19,
       "total_batches": 199,
@@ -470,107 +492,109 @@
     "[10:13:40] [GITHUB QUEUE #18] git_cli: OK",
     "[10:13:40] [BATCH 19/199] Yahoo OHLCV: 475/4972 (9.6% done | ok=475, fail=0)",
     "[10:13:46] [GITHUB QUEUE #19] git_cli: OK",
-    "[10:13:46] [BATCH 20/199] Yahoo OHLCV: 500/4972 (10.1% done | ok=500, fail=0)"
+    "[10:13:46] [BATCH 20/199] Yahoo OHLCV: 500/4972 (10.1% done | ok=500, fail=0)",
+    "[10:13:51] [GITHUB QUEUE #20] git_cli: OK",
+    "[10:13:52] [BATCH 21/199] Yahoo OHLCV: 525/4972 (10.6% done | ok=525, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   a01e1a9..b5a309d  main -> main",
-    "at": "2026-12-16T10:13:46"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   b5a309d..25d5997  main -> main",
+    "at": "2026-12-16T10:13:51"
   },
   "recent_batch_rows": [
     {
-      "symbol": "CHEMBONDCH.NS",
+      "symbol": "COALINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 254.0,
-      "metric_1": 344,
+      "price_or_rev": 384.55,
+      "metric_1": 3974,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMCON.NS",
+      "symbol": "COASTCORP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 175.03,
-      "metric_1": 1532,
+      "price_or_rev": 36.36,
+      "metric_1": 1279,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMCRUX.NS",
+      "symbol": "COCHINSHIP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 77.51,
+      "price_or_rev": 1107.0,
+      "metric_1": 2308,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "COCKERILL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 7840.0,
+      "metric_1": 161,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "COFFEEDAY.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 27.6,
+      "metric_1": 2744,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "COFORGE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 2268.2,
+      "metric_1": 5509,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "COHANCE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 550.5,
+      "metric_1": 1675,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "COLPAL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1693.0,
+      "metric_1": 6073,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "COMFINTE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 5.15,
       "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMFAB.NS",
+      "symbol": "COMPEAU.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 303.25,
-      "metric_1": 2132,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CHEMPLASTS.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 333.05,
-      "metric_1": 1314,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CHENNPETRO.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1149.6,
-      "metric_1": 6070,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CHEVIOT.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1049.4,
-      "metric_1": 1109,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CHOICEIN.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 778.95,
-      "metric_1": 1157,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CHOLAFIN.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1750.0,
-      "metric_1": 6069,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CHOLAHLDNG.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1433.5,
-      "metric_1": 6073,
+      "price_or_rev": 357.0,
+      "metric_1": 80,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "CHEMBONDCH.NS",
-    "CHEMCON.NS",
-    "CHEMCRUX.NS",
-    "CHEMFAB.NS",
-    "CHEMPLASTS.NS",
-    "CHENNPETRO.NS",
-    "CHEVIOT.NS",
-    "CHOICEIN.NS",
-    "CHOLAFIN.NS",
-    "CHOLAHLDNG.NS"
+    "COALINDIA.NS",
+    "COASTCORP.NS",
+    "COCHINSHIP.NS",
+    "COCKERILL.NS",
+    "COFFEEDAY.NS",
+    "COFORGE.NS",
+    "COHANCE.NS",
+    "COLPAL.NS",
+    "COMFINTE.NS",
+    "COMPEAU.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
