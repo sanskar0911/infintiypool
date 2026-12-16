@@ -2,15 +2,59 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 8,
+  "batch_no": 9,
   "total_batches": 199,
-  "batch_pct": 4.0,
+  "batch_pct": 4.5,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 8/199] Yahoo OHLCV: 200/4972 (4.0% done | ok=200, fail=0)",
+  "last_message": "[BATCH 9/199] Yahoo OHLCV: 225/4972 (4.5% done | ok=225, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 9,
+      "total_batches": 199,
+      "pct": 4.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ARSSBL.NS",
+        "ARTEMISMED.NS",
+        "ARTNIRMAN.NS",
+        "ARVEE.NS",
+        "ARVIND.NS",
+        "ARVINDFASN.NS",
+        "ARVSMART.NS",
+        "ARYAMAN.NS",
+        "ASAHIINDIA.NS",
+        "ASAHISONG.NS"
+      ],
+      "timestamp": "2026-12-16T10:12:31",
+      "github_status": "queued (#1 in FIFO)"
+    },
+    {
+      "batch_no": 8,
+      "total_batches": 199,
+      "pct": 4.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "APOLSINHOT.NS",
+        "APOORVA.NS",
+        "APTECHT.NS",
+        "APTUS.NS",
+        "AQYLON.NS",
+        "ARCHIDPLY.NS",
+        "ARCHIES.NS",
+        "ARCIL.NS",
+        "ARCL.NS",
+        "ARDEE.NS"
+      ],
+      "timestamp": "2026-12-16T10:12:24",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 7,
       "total_batches": 199,
@@ -182,107 +226,109 @@
     "[10:12:17] [GITHUB QUEUE #6] git_cli: OK",
     "[10:12:18] [BATCH 7/199] Yahoo OHLCV: 175/4972 (3.5% done | ok=175, fail=0)",
     "[10:12:24] [GITHUB QUEUE #7] git_cli: OK",
-    "[10:12:24] [BATCH 8/199] Yahoo OHLCV: 200/4972 (4.0% done | ok=200, fail=0)"
+    "[10:12:24] [BATCH 8/199] Yahoo OHLCV: 200/4972 (4.0% done | ok=200, fail=0)",
+    "[10:12:31] [BATCH 9/199] Yahoo OHLCV: 225/4972 (4.5% done | ok=225, fail=0)",
+    "[10:12:36] [GITHUB QUEUE #8] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   a852f62..3c4a38b  main -> main",
-    "at": "2026-12-16T10:12:24"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   3c4a38b..22d88e3  main -> main",
+    "at": "2026-12-16T10:12:36"
   },
   "recent_batch_rows": [
     {
-      "symbol": "APOLSINHOT.NS",
+      "symbol": "ARSSBL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 452.5,
+      "metric_1": 297,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ARTEMISMED.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 344.05,
+      "metric_1": 1684,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ARTNIRMAN.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 36.28,
+      "metric_1": 2407,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ARVEE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 184.08,
+      "metric_1": 2171,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ARVIND.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 550.0,
+      "metric_1": 6072,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ARVINDFASN.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 341.05,
+      "metric_1": 1919,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ARVSMART.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 672.0,
+      "metric_1": 2788,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ARYAMAN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-14",
-      "price_or_rev": 1194.2,
-      "metric_1": 2917,
+      "price_or_rev": 830.8,
+      "metric_1": 79,
       "metric_2": "Saved"
     },
     {
-      "symbol": "APOORVA.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-14",
-      "price_or_rev": 27.48,
-      "metric_1": 77,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "APTECHT.NS",
+      "symbol": "ASAHIINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 71.29,
-      "metric_1": 6009,
+      "price_or_rev": 1225.0,
+      "metric_1": 6076,
       "metric_2": "Saved"
     },
     {
-      "symbol": "APTUS.NS",
+      "symbol": "ASAHISONG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 164.69,
-      "metric_1": 1314,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AQYLON.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 10.12,
-      "metric_1": 6074,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ARCHIDPLY.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 74.56,
-      "metric_1": 4546,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ARCHIES.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 10.94,
-      "metric_1": 6037,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ARCIL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 127.46,
-      "metric_1": 60,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ARCL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 206.0,
-      "metric_1": 80,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ARDEE.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 38.56,
-      "metric_1": 85,
+      "price_or_rev": 364.6,
+      "metric_1": 3769,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "APOLSINHOT.NS",
-    "APOORVA.NS",
-    "APTECHT.NS",
-    "APTUS.NS",
-    "AQYLON.NS",
-    "ARCHIDPLY.NS",
-    "ARCHIES.NS",
-    "ARCIL.NS",
-    "ARCL.NS",
-    "ARDEE.NS"
+    "ARSSBL.NS",
+    "ARTEMISMED.NS",
+    "ARTNIRMAN.NS",
+    "ARVEE.NS",
+    "ARVIND.NS",
+    "ARVINDFASN.NS",
+    "ARVSMART.NS",
+    "ARYAMAN.NS",
+    "ASAHIINDIA.NS",
+    "ASAHISONG.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
