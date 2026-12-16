@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 13,
+  "batch_no": 14,
   "total_batches": 199,
-  "batch_pct": 6.5,
+  "batch_pct": 7.0,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 13/199] Yahoo OHLCV: 325/4972 (6.5% done | ok=325, fail=0)",
+  "last_message": "[BATCH 14/199] Yahoo OHLCV: 350/4972 (7.0% done | ok=350, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 13,
+      "total_batches": 199,
+      "pct": 6.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "BALPHARMA.NS",
+        "BALRAMCHIN.NS",
+        "BALUFORGE.NS",
+        "BANARBEADS.NS",
+        "BANARISUG.NS",
+        "BANCOINDIA.NS",
+        "BANDHANBNK.NS",
+        "BANG.NS",
+        "BANKA.NS",
+        "BANKBARODA.NS"
+      ],
+      "timestamp": "2026-12-16T10:13:00",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 12,
       "total_batches": 199,
@@ -302,107 +324,109 @@
     "[10:12:51] [BATCH 12/199] Yahoo OHLCV: 300/4972 (6.0% done | ok=300, fail=0)",
     "[10:12:52] [GITHUB QUEUE #11] git_cli: OK",
     "[10:12:58] [GITHUB QUEUE #12] git_cli: OK",
-    "[10:13:00] [BATCH 13/199] Yahoo OHLCV: 325/4972 (6.5% done | ok=325, fail=0)"
+    "[10:13:00] [BATCH 13/199] Yahoo OHLCV: 325/4972 (6.5% done | ok=325, fail=0)",
+    "[10:13:05] [GITHUB QUEUE #13] git_cli: OK",
+    "[10:13:07] [BATCH 14/199] Yahoo OHLCV: 350/4972 (7.0% done | ok=350, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   b43bd57..3e4c18f  main -> main",
-    "at": "2026-12-16T10:12:58"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   3e4c18f..15e8ac5  main -> main",
+    "at": "2026-12-16T10:13:05"
   },
   "recent_batch_rows": [
     {
-      "symbol": "BALPHARMA.NS",
+      "symbol": "BCPL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 78.37,
-      "metric_1": 5084,
+      "price_or_rev": 63.96,
+      "metric_1": 176,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BALRAMCHIN.NS",
+      "symbol": "BCSSL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 663.0,
-      "metric_1": 6074,
+      "price_or_rev": 80.94,
+      "metric_1": 27,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BALUFORGE.NS",
+      "symbol": "BDL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 518.0,
-      "metric_1": 651,
+      "price_or_rev": 1132.0,
+      "metric_1": 2156,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BANARBEADS.NS",
+      "symbol": "BEARDSELL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 105.0,
-      "metric_1": 3688,
+      "price_or_rev": 29.3,
+      "metric_1": 4180,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BANARISUG.NS",
+      "symbol": "BECTORFOOD.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 3105.0,
-      "metric_1": 6069,
+      "price_or_rev": 218.9,
+      "metric_1": 1476,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BANCOINDIA.NS",
+      "symbol": "BEDMUTHA.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 770.0,
-      "metric_1": 4927,
+      "date_or_fy": "2026-12-14",
+      "price_or_rev": 103.0,
+      "metric_1": 3985,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BANDHANBNK.NS",
+      "symbol": "BEEKAY.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 154.6,
-      "metric_1": 2154,
+      "date_or_fy": "2026-12-14",
+      "price_or_rev": 376.0,
+      "metric_1": 79,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BANG.NS",
+      "symbol": "BEL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 27.87,
-      "metric_1": 4635,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BANKA.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 70.0,
-      "metric_1": 2169,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BANKBARODA.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 295.45,
+      "price_or_rev": 424.9,
       "metric_1": 6071,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BELDING.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 787.0,
+      "metric_1": 43,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BELLACASA.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 182.95,
+      "metric_1": 347,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "BALPHARMA.NS",
-    "BALRAMCHIN.NS",
-    "BALUFORGE.NS",
-    "BANARBEADS.NS",
-    "BANARISUG.NS",
-    "BANCOINDIA.NS",
-    "BANDHANBNK.NS",
-    "BANG.NS",
-    "BANKA.NS",
-    "BANKBARODA.NS"
+    "BCPL.NS",
+    "BCSSL.NS",
+    "BDL.NS",
+    "BEARDSELL.NS",
+    "BECTORFOOD.NS",
+    "BEDMUTHA.NS",
+    "BEEKAY.NS",
+    "BEL.NS",
+    "BELDING.NS",
+    "BELLACASA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
