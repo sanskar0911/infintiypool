@@ -2,15 +2,125 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 45,
+  "batch_no": 50,
   "total_batches": 199,
-  "batch_pct": 22.6,
+  "batch_pct": 25.1,
   "started_at": "2026-12-16T09:59:49",
   "finished_at": null,
-  "last_message": "[BATCH 45/199] Yahoo OHLCV: 1125/4972 (22.6% done | ok=1124, fail=1)",
+  "last_message": "[BATCH 50/199] Yahoo OHLCV: 1250/4972 (25.1% done | ok=1249, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 49,
+      "total_batches": 199,
+      "pct": 24.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "JYOTHYLAB.NS",
+        "JYOTICNC.NS",
+        "JYOTIRES.NS",
+        "JYOTISTRUC.NS",
+        "KABRAEXTRU.NS",
+        "KAJARIACER.NS",
+        "KAKATCEM.NS",
+        "KALAMANDIR.NS",
+        "KALPATARU.NS",
+        "KALYANI.NS"
+      ],
+      "timestamp": "2026-12-16T10:04:39",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 48,
+      "total_batches": 199,
+      "pct": 24.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "JNKINDIA.NS",
+        "JNPR.NS",
+        "JOCIL.NS",
+        "JPL.NS",
+        "JPOLYINVST.NS",
+        "JPPOWER.NS",
+        "JSFB.NS",
+        "JSIPL.NS",
+        "JSL.NS",
+        "JSLL.NS"
+      ],
+      "timestamp": "2026-12-16T10:04:33",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 47,
+      "total_batches": 199,
+      "pct": 23.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "JBMA.NS",
+        "JENBURPH.NS",
+        "JETFREIGHT.NS",
+        "JGCHEM.NS",
+        "JHS.NS",
+        "JINDALPHOT.NS",
+        "JINDALPOLY.NS",
+        "JINDALSAW.NS",
+        "JINDALSTEL.NS",
+        "JINDRILL.NS"
+      ],
+      "timestamp": "2026-12-16T10:04:29",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 46,
+      "total_batches": 199,
+      "pct": 23.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ITCHOTELS.NS",
+        "ITDC.NS",
+        "ITI.NS",
+        "ITL.NS",
+        "IVALUE.NS",
+        "IVC.NS",
+        "IVP.NS",
+        "IWP.NS",
+        "IXIGO.NS",
+        "IZMO.NS"
+      ],
+      "timestamp": "2026-12-16T10:04:23",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 45,
+      "total_batches": 199,
+      "pct": 22.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "INTENTECH.NS",
+        "INTERARCH.NS",
+        "INTLCONV.NS",
+        "INVENTURE.NS",
+        "INVPRECQ.NS",
+        "IOB.NS",
+        "IOC.NS",
+        "IOLCP.NS",
+        "IONEXCHANG.NS",
+        "IPCALAB.NS"
+      ],
+      "timestamp": "2026-12-16T10:04:18",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 44,
       "total_batches": 199,
@@ -450,116 +560,6 @@
       ],
       "timestamp": "2026-12-16T10:02:34",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 24,
-      "total_batches": 199,
-      "pct": 12.1,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "DCMNVL.NS",
-        "DCMSHRIRAM.NS",
-        "DCMSIL.NS",
-        "DCMSRIND.NS",
-        "DCW.NS",
-        "DCXINDIA.NS",
-        "DDEVPLSTIK.NS",
-        "DECCANCE.NS",
-        "DECNGOLD.NS",
-        "DEEDEV.NS"
-      ],
-      "timestamp": "2026-12-16T10:02:27",
-      "github_status": "local_only"
-    },
-    {
-      "batch_no": 23,
-      "total_batches": 199,
-      "pct": 11.6,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "CYBERMEDIA.NS",
-        "CYBERTECH.NS",
-        "CYIENT.NS",
-        "CYIENTDLM.NS",
-        "DABUR.NS",
-        "DAICHI.NS",
-        "DALBHARAT.NS",
-        "DALMIASUG.NS",
-        "DAMCAPITAL.NS",
-        "DAMODARIND.NS"
-      ],
-      "timestamp": "2026-12-16T10:02:19",
-      "github_status": "local_only"
-    },
-    {
-      "batch_no": 22,
-      "total_batches": 199,
-      "pct": 11.1,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "CPEDU.NS",
-        "CPL.NS",
-        "CPPLUS.NS",
-        "CRAFTSMAN.NS",
-        "CRAMC.NS",
-        "CRAVATEX.NS",
-        "CREATIVEYE.NS",
-        "CREDITACC.NS",
-        "CREST.NS",
-        "CRESTO.NS"
-      ],
-      "timestamp": "2026-12-16T10:02:14",
-      "github_status": "local_only"
-    },
-    {
-      "batch_no": 21,
-      "total_batches": 199,
-      "pct": 10.6,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "COALINDIA.NS",
-        "COASTCORP.NS",
-        "COCHINSHIP.NS",
-        "COCKERILL.NS",
-        "COFFEEDAY.NS",
-        "COFORGE.NS",
-        "COHANCE.NS",
-        "COLPAL.NS",
-        "COMFINTE.NS",
-        "COMPEAU.NS"
-      ],
-      "timestamp": "2026-12-16T10:02:09",
-      "github_status": "local_only"
-    },
-    {
-      "batch_no": 20,
-      "total_batches": 199,
-      "pct": 10.1,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "CHEMBONDCH.NS",
-        "CHEMCON.NS",
-        "CHEMCRUX.NS",
-        "CHEMFAB.NS",
-        "CHEMPLASTS.NS",
-        "CHENNPETRO.NS",
-        "CHEVIOT.NS",
-        "CHOICEIN.NS",
-        "CHOLAFIN.NS",
-        "CHOLAHLDNG.NS"
-      ],
-      "timestamp": "2026-12-16T10:02:03",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
@@ -616,12 +616,18 @@
     "[10:04:02] [BATCH 42/199] Yahoo OHLCV: 1050/4972 (21.1% done | ok=1049, fail=1)",
     "[10:04:07] [BATCH 43/199] Yahoo OHLCV: 1075/4972 (21.6% done | ok=1074, fail=1)",
     "[10:04:13] [BATCH 44/199] Yahoo OHLCV: 1100/4972 (22.1% done | ok=1099, fail=1)",
-    "[10:04:18] [BATCH 45/199] Yahoo OHLCV: 1125/4972 (22.6% done | ok=1124, fail=1)"
+    "[10:04:18] [BATCH 45/199] Yahoo OHLCV: 1125/4972 (22.6% done | ok=1124, fail=1)",
+    "[10:04:22] [GITHUB QUEUE #45] git_cli: OK",
+    "[10:04:23] [BATCH 46/199] Yahoo OHLCV: 1150/4972 (23.1% done | ok=1149, fail=1)",
+    "[10:04:29] [BATCH 47/199] Yahoo OHLCV: 1175/4972 (23.6% done | ok=1174, fail=1)",
+    "[10:04:33] [BATCH 48/199] Yahoo OHLCV: 1200/4972 (24.1% done | ok=1199, fail=1)",
+    "[10:04:39] [BATCH 49/199] Yahoo OHLCV: 1225/4972 (24.6% done | ok=1224, fail=1)",
+    "[10:04:46] [BATCH 50/199] Yahoo OHLCV: 1250/4972 (25.1% done | ok=1249, fail=1)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   0080881..8662415  main -> main",
-    "at": "2026-12-16T10:03:55"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   8662415..475af89  main -> main",
+    "at": "2026-12-16T10:04:22"
   }
 }
