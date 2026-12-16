@@ -1,0 +1,112 @@
+{
+  "running": true,
+  "source": "ui_webhook",
+  "stage": "scrape_ohlcv",
+  "batch_no": 5,
+  "total_batches": 199,
+  "batch_pct": 2.5,
+  "started_at": "2026-12-16T09:55:47",
+  "finished_at": null,
+  "last_message": "[BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)",
+  "last_error": null,
+  "last_stats": {},
+  "recent_batches": [
+    {
+      "batch_no": 4,
+      "total_batches": 199,
+      "pct": 2.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "AEROPLANE.NS",
+        "AETHER.NS",
+        "AFCONS.NS",
+        "AFFLE.NS",
+        "AFFORDABLE.NS",
+        "AFIL.NS",
+        "AFSL.NS",
+        "AGARIND.NS",
+        "AGARWALEYE.NS",
+        "AGASTYAEN.NS"
+      ],
+      "timestamp": "2026-12-16T09:56:11",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 3,
+      "total_batches": 199,
+      "pct": 1.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ADANIENSOL.NS",
+        "ADANIENT.NS",
+        "ADANIGREEN.NS",
+        "ADANIPORTS.NS",
+        "ADANIPOWER.NS",
+        "ADDIND.NS",
+        "ADFFOODS.NS",
+        "ADL.NS",
+        "ADOR.NS",
+        "ADROITIND.NS"
+      ],
+      "timestamp": "2026-12-16T09:56:07",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 2,
+      "total_batches": 199,
+      "pct": 1.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ABANSENT.NS",
+        "ABB.NS",
+        "ABBOTINDIA.NS",
+        "ABCAPITAL.NS",
+        "ABCIND.NS",
+        "ABDL.NS",
+        "ABFRL.NS",
+        "ABINFRA.NS",
+        "ABLBL.NS",
+        "ABMINTLLTD.NS"
+      ],
+      "timestamp": "2026-12-16T09:56:02",
+      "github_status": "local_only"
+    },
+    {
+      "batch_no": 1,
+      "total_batches": 199,
+      "pct": 0.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "20MICRONS.NS",
+        "21STCENMGM.NS",
+        "360ONE.NS",
+        "3BBLACKBIO.NS",
+        "3IINFOLTD.NS",
+        "3MINDIA.NS",
+        "3PLAND.NS",
+        "5PAISA.NS",
+        "63MOONS.NS",
+        "A2ZINFRA.NS"
+      ],
+      "timestamp": "2026-12-16T09:55:56",
+      "github_status": "local_only"
+    }
+  ],
+  "terminal_logs": [
+    "[09:55:47] [PIPELINE] Stage: Scraping Yahoo Finance OHLCV in batches...",
+    "[09:55:56] [BATCH 1/199] Yahoo OHLCV: 25/4972 (0.5% done | ok=25, fail=0)",
+    "[09:56:02] [BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
+    "[09:56:07] [BATCH 3/199] Yahoo OHLCV: 75/4972 (1.5% done | ok=75, fail=0)",
+    "[09:56:11] [BATCH 4/199] Yahoo OHLCV: 100/4972 (2.0% done | ok=100, fail=0)",
+    "[09:56:17] [BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)"
+  ],
+  "last_github_sync": null
+}
