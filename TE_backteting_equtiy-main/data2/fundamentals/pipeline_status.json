@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 15,
+  "batch_no": 16,
   "total_batches": 199,
-  "batch_pct": 7.5,
+  "batch_pct": 8.0,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 15/199] Yahoo OHLCV: 375/4972 (7.5% done | ok=375, fail=0)",
+  "last_message": "[BATCH 16/199] Yahoo OHLCV: 400/4972 (8.0% done | ok=400, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 15,
+      "total_batches": 199,
+      "pct": 7.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "BHARATCOAL.NS",
+        "BHARATFORG.NS",
+        "BHARATGEAR.NS",
+        "BHARATRAS.NS",
+        "BHARATSE.NS",
+        "BHARATWIRE.NS",
+        "BHARTIARTL.NS",
+        "BHARTIHEXA.NS",
+        "BHEL.NS",
+        "BI.NS"
+      ],
+      "timestamp": "2026-12-16T10:13:16",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 14,
       "total_batches": 199,
@@ -350,107 +372,109 @@
     "[10:13:05] [GITHUB QUEUE #13] git_cli: OK",
     "[10:13:07] [BATCH 14/199] Yahoo OHLCV: 350/4972 (7.0% done | ok=350, fail=0)",
     "[10:13:13] [GITHUB QUEUE #14] git_cli: OK",
-    "[10:13:15] [BATCH 15/199] Yahoo OHLCV: 375/4972 (7.5% done | ok=375, fail=0)"
+    "[10:13:15] [BATCH 15/199] Yahoo OHLCV: 375/4972 (7.5% done | ok=375, fail=0)",
+    "[10:13:22] [GITHUB QUEUE #15] git_cli: OK",
+    "[10:13:23] [BATCH 16/199] Yahoo OHLCV: 400/4972 (8.0% done | ok=400, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   15e8ac5..dd23e88  main -> main",
-    "at": "2026-12-16T10:13:13"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   dd23e88..48dd81a  main -> main",
+    "at": "2026-12-16T10:13:22"
   },
   "recent_batch_rows": [
     {
-      "symbol": "BHARATCOAL.NS",
+      "symbol": "BLBLIMITED.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 29.33,
-      "metric_1": 224,
+      "price_or_rev": 13.5,
+      "metric_1": 6039,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHARATFORG.NS",
+      "symbol": "BLEL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1970.0,
-      "metric_1": 7764,
+      "price_or_rev": 390.25,
+      "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHARATGEAR.NS",
+      "symbol": "BLIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 97.0,
-      "metric_1": 6069,
+      "price_or_rev": 64.01,
+      "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHARATRAS.NS",
+      "symbol": "BLISSGVS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 825.65,
-      "metric_1": 6070,
+      "price_or_rev": 705.1,
+      "metric_1": 4044,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHARATSE.NS",
+      "symbol": "BLKASHYAP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 210.55,
-      "metric_1": 425,
+      "price_or_rev": 51.1,
+      "metric_1": 5118,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHARATWIRE.NS",
+      "symbol": "BLS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 143.84,
-      "metric_1": 2644,
+      "price_or_rev": 234.75,
+      "metric_1": 2595,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHARTIARTL.NS",
+      "symbol": "BLSE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 2004.6,
-      "metric_1": 6071,
+      "price_or_rev": 165.68,
+      "metric_1": 705,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHARTIHEXA.NS",
+      "symbol": "BLSPOLY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1492.0,
-      "metric_1": 662,
+      "price_or_rev": 317.75,
+      "metric_1": 30,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BHEL.NS",
+      "symbol": "BLUECHIP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 433.0,
-      "metric_1": 7766,
+      "price_or_rev": 1.41,
+      "metric_1": 6067,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BI.NS",
+      "symbol": "BLUECLOUDS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 121.65,
+      "price_or_rev": 14.42,
       "metric_1": 80,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "BHARATCOAL.NS",
-    "BHARATFORG.NS",
-    "BHARATGEAR.NS",
-    "BHARATRAS.NS",
-    "BHARATSE.NS",
-    "BHARATWIRE.NS",
-    "BHARTIARTL.NS",
-    "BHARTIHEXA.NS",
-    "BHEL.NS",
-    "BI.NS"
+    "BLBLIMITED.NS",
+    "BLEL.NS",
+    "BLIL.NS",
+    "BLISSGVS.NS",
+    "BLKASHYAP.NS",
+    "BLS.NS",
+    "BLSE.NS",
+    "BLSPOLY.NS",
+    "BLUECHIP.NS",
+    "BLUECLOUDS.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
