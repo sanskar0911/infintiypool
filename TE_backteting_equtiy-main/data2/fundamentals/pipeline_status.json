@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 32,
+  "batch_no": 33,
   "total_batches": 199,
-  "batch_pct": 16.1,
+  "batch_pct": 16.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 32/199] Yahoo OHLCV: 800/4972 (16.1% done | ok=799, fail=1)",
+  "last_message": "[BATCH 33/199] Yahoo OHLCV: 825/4972 (16.6% done | ok=824, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 33,
+      "total_batches": 199,
+      "pct": 16.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "GATECH.NS",
+        "GATECHDVR.NS",
+        "GATEWAY.NS",
+        "GAUDIUMIVF.NS",
+        "GAYAHWS.NS",
+        "GAYAPROJ.NS",
+        "GCSL.NS",
+        "GEECEE.NS",
+        "GEEKAYWIRE.NS",
+        "GEMAROMA.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:57",
+      "github_status": "queued (#1 in FIFO)"
+    },
     {
       "batch_no": 32,
       "total_batches": 199,
@@ -31,7 +53,7 @@
         "GAEL.NS"
       ],
       "timestamp": "2026-12-16T10:14:52",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 31,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:12:31",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 8,
-      "total_batches": 199,
-      "pct": 4.0,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "APOLSINHOT.NS",
-        "APOORVA.NS",
-        "APTECHT.NS",
-        "APTUS.NS",
-        "AQYLON.NS",
-        "ARCHIDPLY.NS",
-        "ARCHIES.NS",
-        "ARCIL.NS",
-        "ARCL.NS",
-        "ARDEE.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:24",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:11:54] [GITHUB QUEUE #2] git_cli: OK",
-    "[10:11:54] [BATCH 3/199] Yahoo OHLCV: 75/4972 (1.5% done | ok=75, fail=0)",
     "[10:12:00] [BATCH 4/199] Yahoo OHLCV: 100/4972 (2.0% done | ok=100, fail=0)",
     "[10:12:00] [GITHUB QUEUE #3] git_cli: OK",
     "[10:12:05] [GITHUB QUEUE #4] git_cli: OK",
@@ -622,107 +620,109 @@
     "[10:14:46] [BATCH 31/199] Yahoo OHLCV: 775/4972 (15.6% done | ok=774, fail=1)",
     "[10:14:51] [GITHUB QUEUE #30] git_cli: OK",
     "[10:14:52] [BATCH 32/199] Yahoo OHLCV: 800/4972 (16.1% done | ok=799, fail=1)",
-    "[10:14:55] [GITHUB QUEUE #31] git_cli: OK"
+    "[10:14:55] [GITHUB QUEUE #31] git_cli: OK",
+    "[10:14:57] [BATCH 33/199] Yahoo OHLCV: 825/4972 (16.6% done | ok=824, fail=1)",
+    "[10:15:00] [GITHUB QUEUE #32] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   089c6a1..cdf1521  main -> main",
-    "at": "2026-12-16T10:14:55"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   cdf1521..65f9446  main -> main",
+    "at": "2026-12-16T10:15:00"
   },
   "recent_batch_rows": [
     {
-      "symbol": "FORTIS.NS",
+      "symbol": "GATECH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 878.0,
-      "metric_1": 4837,
+      "price_or_rev": 0.48,
+      "metric_1": 2564,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FOSECOIND.NS",
+      "symbol": "GATECHDVR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 6044.5,
-      "metric_1": 6069,
+      "price_or_rev": 0.43,
+      "metric_1": 2265,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FRACTAL.NS",
+      "symbol": "GATEWAY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 830.0,
-      "metric_1": 203,
+      "price_or_rev": 54.7,
+      "metric_1": 1171,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FREDUN.NS",
+      "symbol": "GAUDIUMIVF.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1789.0,
-      "metric_1": 80,
+      "price_or_rev": 94.0,
+      "metric_1": 194,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FRONTSP.NS",
+      "symbol": "GAYAHWS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1434.0,
-      "metric_1": 80,
+      "price_or_rev": 1.7,
+      "metric_1": 2088,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FSL.NS",
+      "symbol": "GAYAPROJ.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 292.65,
-      "metric_1": 4888,
+      "price_or_rev": 16.7,
+      "metric_1": 3775,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FUSION.NS",
+      "symbol": "GCSL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 147.0,
-      "metric_1": 1007,
+      "price_or_rev": 895.3,
+      "metric_1": 314,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FUSIONCX.NS",
+      "symbol": "GEECEE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 282.9,
-      "metric_1": 36,
+      "price_or_rev": 355.75,
+      "metric_1": 4979,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GABRIEL.NS",
+      "symbol": "GEEKAYWIRE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1469.1,
-      "metric_1": 5345,
+      "price_or_rev": 25.2,
+      "metric_1": 2297,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GAEL.NS",
+      "symbol": "GEMAROMA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 131.89,
-      "metric_1": 6072,
+      "price_or_rev": 133.3,
+      "metric_1": 321,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "FORTIS.NS",
-    "FOSECOIND.NS",
-    "FRACTAL.NS",
-    "FREDUN.NS",
-    "FRONTSP.NS",
-    "FSL.NS",
-    "FUSION.NS",
-    "FUSIONCX.NS",
-    "GABRIEL.NS",
-    "GAEL.NS"
+    "GATECH.NS",
+    "GATECHDVR.NS",
+    "GATEWAY.NS",
+    "GAUDIUMIVF.NS",
+    "GAYAHWS.NS",
+    "GAYAPROJ.NS",
+    "GCSL.NS",
+    "GEECEE.NS",
+    "GEEKAYWIRE.NS",
+    "GEMAROMA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
