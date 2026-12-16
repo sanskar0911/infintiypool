@@ -2,15 +2,59 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 37,
+  "batch_no": 38,
   "total_batches": 199,
-  "batch_pct": 18.6,
+  "batch_pct": 19.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 37/199] Yahoo OHLCV: 925/4972 (18.6% done | ok=924, fail=1)",
+  "last_message": "[BATCH 38/199] Yahoo OHLCV: 950/4972 (19.1% done | ok=949, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 38,
+      "total_batches": 199,
+      "pct": 19.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "HALEOSLABS.NS",
+        "HAMPTON.NS",
+        "HAPPSTMNDS.NS",
+        "HAPPYFORGE.NS",
+        "HARDWYN.NS",
+        "HARIOMPIPE.NS",
+        "HARRMALAYA.NS",
+        "HARSHA.NS",
+        "HATHWAY.NS",
+        "HATSUN.NS"
+      ],
+      "timestamp": "2026-12-16T10:15:30",
+      "github_status": "queued (#1 in FIFO)"
+    },
+    {
+      "batch_no": 37,
+      "total_batches": 199,
+      "pct": 18.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "GSPCROP.NS",
+        "GSPLTRANS.NS",
+        "GSS.NS",
+        "GTECJAINX.NS",
+        "GTL.NS",
+        "GTLINFRA.NS",
+        "GTPL.NS",
+        "GUFICBIO.NS",
+        "GUJALKALI.NS",
+        "GUJAPOLLO.NS"
+      ],
+      "timestamp": "2026-12-16T10:15:24",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 36,
       "total_batches": 199,
@@ -516,55 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:13:08",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 13,
-      "total_batches": 199,
-      "pct": 6.5,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "BALPHARMA.NS",
-        "BALRAMCHIN.NS",
-        "BALUFORGE.NS",
-        "BANARBEADS.NS",
-        "BANARISUG.NS",
-        "BANCOINDIA.NS",
-        "BANDHANBNK.NS",
-        "BANG.NS",
-        "BANKA.NS",
-        "BANKBARODA.NS"
-      ],
-      "timestamp": "2026-12-16T10:13:00",
-      "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 12,
-      "total_batches": 199,
-      "pct": 6.0,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "AZADIND.NS",
-        "BAFNAPH.NS",
-        "BAGFILMS.NS",
-        "BAHETI.NS",
-        "BAIDFIN.NS",
-        "BAJAJ-AUTO.NS",
-        "BAJAJCON.NS",
-        "BAJAJELEC.NS",
-        "BAJAJFINSV.NS",
-        "BAJAJHCARE.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:52",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:12:24] [GITHUB QUEUE #7] git_cli: OK",
-    "[10:12:24] [BATCH 8/199] Yahoo OHLCV: 200/4972 (4.0% done | ok=200, fail=0)",
     "[10:12:31] [BATCH 9/199] Yahoo OHLCV: 225/4972 (4.5% done | ok=225, fail=0)",
     "[10:12:36] [GITHUB QUEUE #8] git_cli: OK",
     "[10:12:38] [BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)",
@@ -622,107 +620,109 @@
     "[10:15:17] [GITHUB QUEUE #35] git_cli: OK",
     "[10:15:18] [BATCH 36/199] Yahoo OHLCV: 900/4972 (18.1% done | ok=899, fail=1)",
     "[10:15:24] [BATCH 37/199] Yahoo OHLCV: 925/4972 (18.6% done | ok=924, fail=1)",
-    "[10:15:24] [GITHUB QUEUE #36] git_cli: OK"
+    "[10:15:24] [GITHUB QUEUE #36] git_cli: OK",
+    "[10:15:30] [BATCH 38/199] Yahoo OHLCV: 950/4972 (19.1% done | ok=949, fail=1)",
+    "[10:15:30] [GITHUB QUEUE #37] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   b79876b..47223a4  main -> main",
-    "at": "2026-12-16T10:15:24"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   47223a4..58dbf34  main -> main",
+    "at": "2026-12-16T10:15:30"
   },
   "recent_batch_rows": [
     {
-      "symbol": "GSPCROP.NS",
+      "symbol": "HALEOSLABS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 491.0,
-      "metric_1": 178,
+      "price_or_rev": 1847.9,
+      "metric_1": 2301,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GSPLTRANS.NS",
+      "symbol": "HAMPTON.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 101.2,
-      "metric_1": 52,
+      "price_or_rev": 6.68,
+      "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GSS.NS",
+      "symbol": "HAPPSTMNDS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 9.18,
-      "metric_1": 4625,
+      "price_or_rev": 295.65,
+      "metric_1": 1545,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GTECJAINX.NS",
+      "symbol": "HAPPYFORGE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 32.03,
-      "metric_1": 2305,
+      "price_or_rev": 1819.6,
+      "metric_1": 733,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GTL.NS",
+      "symbol": "HARDWYN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 6.42,
+      "price_or_rev": 8.65,
+      "metric_1": 1154,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "HARIOMPIPE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 305.0,
+      "metric_1": 1153,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "HARRMALAYA.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 145.99,
       "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GTLINFRA.NS",
+      "symbol": "HARSHA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1.1,
-      "metric_1": 6040,
+      "price_or_rev": 425.0,
+      "metric_1": 1040,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GTPL.NS",
+      "symbol": "HATHWAY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 52.0,
-      "metric_1": 2334,
+      "price_or_rev": 8.91,
+      "metric_1": 4149,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GUFICBIO.NS",
+      "symbol": "HATSUN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 410.65,
-      "metric_1": 5471,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GUJALKALI.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 560.0,
-      "metric_1": 6982,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GUJAPOLLO.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 302.6,
-      "metric_1": 4817,
+      "price_or_rev": 1069.9,
+      "metric_1": 3080,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "GSPCROP.NS",
-    "GSPLTRANS.NS",
-    "GSS.NS",
-    "GTECJAINX.NS",
-    "GTL.NS",
-    "GTLINFRA.NS",
-    "GTPL.NS",
-    "GUFICBIO.NS",
-    "GUJALKALI.NS",
-    "GUJAPOLLO.NS"
+    "HALEOSLABS.NS",
+    "HAMPTON.NS",
+    "HAPPSTMNDS.NS",
+    "HAPPYFORGE.NS",
+    "HARDWYN.NS",
+    "HARIOMPIPE.NS",
+    "HARRMALAYA.NS",
+    "HARSHA.NS",
+    "HATHWAY.NS",
+    "HATSUN.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
