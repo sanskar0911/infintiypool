@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 41,
+  "batch_no": 42,
   "total_batches": 199,
-  "batch_pct": 20.6,
+  "batch_pct": 21.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 41/199] Yahoo OHLCV: 1025/4972 (20.6% done | ok=1024, fail=1)",
+  "last_message": "[BATCH 42/199] Yahoo OHLCV: 1050/4972 (21.1% done | ok=1049, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 41,
+      "total_batches": 199,
+      "pct": 20.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "HONDAPOWER.NS",
+        "HORIZONIND.NS",
+        "HPAL.NS",
+        "HPIL.NS",
+        "HPL.NS",
+        "HRYNSHP.NS",
+        "HSCL.NS",
+        "HTEL.NS",
+        "HTMEDIA.NS",
+        "HUBTOWN.NS"
+      ],
+      "timestamp": "2026-12-16T10:15:48",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 40,
       "total_batches": 199,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:13:28",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 16,
-      "total_batches": 199,
-      "pct": 8.0,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "BLBLIMITED.NS",
-        "BLEL.NS",
-        "BLIL.NS",
-        "BLISSGVS.NS",
-        "BLKASHYAP.NS",
-        "BLS.NS",
-        "BLSE.NS",
-        "BLSPOLY.NS",
-        "BLUECHIP.NS",
-        "BLUECLOUDS.NS"
-      ],
-      "timestamp": "2026-12-16T10:13:23",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:12:51] [BATCH 12/199] Yahoo OHLCV: 300/4972 (6.0% done | ok=300, fail=0)",
-    "[10:12:52] [GITHUB QUEUE #11] git_cli: OK",
     "[10:12:58] [GITHUB QUEUE #12] git_cli: OK",
     "[10:13:00] [BATCH 13/199] Yahoo OHLCV: 325/4972 (6.5% done | ok=325, fail=0)",
     "[10:13:05] [GITHUB QUEUE #13] git_cli: OK",
@@ -622,107 +620,109 @@
     "[10:15:40] [GITHUB QUEUE #39] git_cli: OK",
     "[10:15:40] [BATCH 40/199] Yahoo OHLCV: 1000/4972 (20.1% done | ok=999, fail=1)",
     "[10:15:46] [GITHUB QUEUE #40] git_cli: OK",
-    "[10:15:48] [BATCH 41/199] Yahoo OHLCV: 1025/4972 (20.6% done | ok=1024, fail=1)"
+    "[10:15:48] [BATCH 41/199] Yahoo OHLCV: 1025/4972 (20.6% done | ok=1024, fail=1)",
+    "[10:15:53] [GITHUB QUEUE #41] git_cli: OK",
+    "[10:15:54] [BATCH 42/199] Yahoo OHLCV: 1050/4972 (21.1% done | ok=1049, fail=1)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   b43460d..8a28707  main -> main",
-    "at": "2026-12-16T10:15:46"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   8a28707..06e9d6f  main -> main",
+    "at": "2026-12-16T10:15:53"
   },
   "recent_batch_rows": [
     {
-      "symbol": "HONDAPOWER.NS",
+      "symbol": "IDEAFORGE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1868.7,
-      "metric_1": 6068,
+      "price_or_rev": 829.95,
+      "metric_1": 850,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HORIZONIND.NS",
+      "symbol": "IDFCFIRSTB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 46.1,
-      "metric_1": 78,
+      "price_or_rev": 81.83,
+      "metric_1": 2742,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HPAL.NS",
+      "symbol": "IEX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 30.33,
-      "metric_1": 1227,
+      "price_or_rev": 109.0,
+      "metric_1": 2261,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HPIL.NS",
+      "symbol": "IFBAGRO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 115.0,
-      "metric_1": 1690,
+      "price_or_rev": 877.5,
+      "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HPL.NS",
+      "symbol": "IFBIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 286.0,
-      "metric_1": 2520,
+      "price_or_rev": 1216.5,
+      "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HRYNSHP.NS",
+      "symbol": "IFCI.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-14",
-      "price_or_rev": 89.3,
-      "metric_1": 79,
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 53.0,
+      "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HSCL.NS",
+      "symbol": "IFGLEXPOR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 588.5,
-      "metric_1": 4882,
+      "price_or_rev": 174.35,
+      "metric_1": 5672,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HTEL.NS",
+      "symbol": "IGARASHI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 74.29,
-      "metric_1": 70,
+      "price_or_rev": 329.95,
+      "metric_1": 6074,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HTMEDIA.NS",
+      "symbol": "IGCL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 23.48,
-      "metric_1": 5248,
+      "price_or_rev": 56.25,
+      "metric_1": 359,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HUBTOWN.NS",
+      "symbol": "IGIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 241.29,
-      "metric_1": 4897,
+      "price_or_rev": 474.55,
+      "metric_1": 486,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "HONDAPOWER.NS",
-    "HORIZONIND.NS",
-    "HPAL.NS",
-    "HPIL.NS",
-    "HPL.NS",
-    "HRYNSHP.NS",
-    "HSCL.NS",
-    "HTEL.NS",
-    "HTMEDIA.NS",
-    "HUBTOWN.NS"
+    "IDEAFORGE.NS",
+    "IDFCFIRSTB.NS",
+    "IEX.NS",
+    "IFBAGRO.NS",
+    "IFBIND.NS",
+    "IFCI.NS",
+    "IFGLEXPOR.NS",
+    "IGARASHI.NS",
+    "IGCL.NS",
+    "IGIL.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
