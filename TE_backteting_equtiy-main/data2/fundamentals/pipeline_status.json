@@ -2,12 +2,12 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 22,
+  "batch_no": 23,
   "total_batches": 199,
-  "batch_pct": 11.1,
+  "batch_pct": 11.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 22/199] Yahoo OHLCV: 550/4972 (11.1% done | ok=550, fail=0)",
+  "last_message": "[BATCH 23/199] Yahoo OHLCV: 575/4972 (11.6% done | ok=575, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
@@ -31,7 +31,7 @@
         "CRESTO.NS"
       ],
       "timestamp": "2026-12-16T10:13:58",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 21,
@@ -540,107 +540,109 @@
     "[10:13:51] [GITHUB QUEUE #20] git_cli: OK",
     "[10:13:52] [BATCH 21/199] Yahoo OHLCV: 525/4972 (10.6% done | ok=525, fail=0)",
     "[10:13:57] [BATCH 22/199] Yahoo OHLCV: 550/4972 (11.1% done | ok=550, fail=0)",
-    "[10:13:58] [GITHUB QUEUE #21] git_cli: OK"
+    "[10:13:58] [GITHUB QUEUE #21] git_cli: OK",
+    "[10:14:02] [GITHUB QUEUE #22] git_cli: OK",
+    "[10:14:03] [BATCH 23/199] Yahoo OHLCV: 575/4972 (11.6% done | ok=575, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   25d5997..e408159  main -> main",
-    "at": "2026-12-16T10:13:58"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   e408159..ec53136  main -> main",
+    "at": "2026-12-16T10:14:02"
   },
   "recent_batch_rows": [
     {
-      "symbol": "CPEDU.NS",
+      "symbol": "CYBERMEDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 175.2,
-      "metric_1": 313,
+      "price_or_rev": 17.9,
+      "metric_1": 5306,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CPL.NS",
+      "symbol": "CYBERTECH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 59.57,
-      "metric_1": 98,
+      "price_or_rev": 141.02,
+      "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CPPLUS.NS",
+      "symbol": "CYIENT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 4400.0,
-      "metric_1": 336,
+      "price_or_rev": 1412.4,
+      "metric_1": 5028,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CRAFTSMAN.NS",
+      "symbol": "CYIENTDLM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 12990.0,
-      "metric_1": 1412,
+      "price_or_rev": 850.0,
+      "metric_1": 849,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CRAMC.NS",
+      "symbol": "DABUR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 218.0,
-      "metric_1": 286,
+      "price_or_rev": 397.0,
+      "metric_1": 6071,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CRAVATEX.NS",
+      "symbol": "DAICHI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 324.0,
+      "price_or_rev": 272.4,
       "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CREATIVEYE.NS",
+      "symbol": "DALBHARAT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 5.48,
-      "metric_1": 6067,
+      "price_or_rev": 1370.0,
+      "metric_1": 1971,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CREDITACC.NS",
+      "symbol": "DALMIASUG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 958.8,
-      "metric_1": 2052,
+      "price_or_rev": 551.8,
+      "metric_1": 6068,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CREST.NS",
+      "symbol": "DAMCAPITAL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 341.0,
-      "metric_1": 4922,
+      "price_or_rev": 143.8,
+      "metric_1": 486,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CRESTO.NS",
+      "symbol": "DAMODARIND.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 20.39,
-      "metric_1": 2195,
+      "date_or_fy": "2026-12-14",
+      "price_or_rev": 25.02,
+      "metric_1": 2579,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "CPEDU.NS",
-    "CPL.NS",
-    "CPPLUS.NS",
-    "CRAFTSMAN.NS",
-    "CRAMC.NS",
-    "CRAVATEX.NS",
-    "CREATIVEYE.NS",
-    "CREDITACC.NS",
-    "CREST.NS",
-    "CRESTO.NS"
+    "CYBERMEDIA.NS",
+    "CYBERTECH.NS",
+    "CYIENT.NS",
+    "CYIENTDLM.NS",
+    "DABUR.NS",
+    "DAICHI.NS",
+    "DALBHARAT.NS",
+    "DALMIASUG.NS",
+    "DAMCAPITAL.NS",
+    "DAMODARIND.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
