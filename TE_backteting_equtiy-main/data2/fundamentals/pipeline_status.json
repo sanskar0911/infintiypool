@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 5,
+  "batch_no": 6,
   "total_batches": 199,
-  "batch_pct": 2.5,
+  "batch_pct": 3.0,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)",
+  "last_message": "[BATCH 6/199] Yahoo OHLCV: 150/4972 (3.0% done | ok=150, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 5,
+      "total_batches": 199,
+      "pct": 2.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "AIROLAM.NS",
+        "AJANTPHARM.NS",
+        "AJAXENGG.NS",
+        "AJMERA.NS",
+        "AJOONI.NS",
+        "AKASH.NS",
+        "AKCAPIT.NS",
+        "AKG.NS",
+        "AKI.NS",
+        "AKSHAR.NS"
+      ],
+      "timestamp": "2026-12-16T10:12:06",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 4,
       "total_batches": 199,
@@ -110,107 +132,109 @@
     "[10:12:00] [BATCH 4/199] Yahoo OHLCV: 100/4972 (2.0% done | ok=100, fail=0)",
     "[10:12:00] [GITHUB QUEUE #3] git_cli: OK",
     "[10:12:05] [GITHUB QUEUE #4] git_cli: OK",
-    "[10:12:06] [BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)"
+    "[10:12:06] [BATCH 5/199] Yahoo OHLCV: 125/4972 (2.5% done | ok=125, fail=0)",
+    "[10:12:11] [GITHUB QUEUE #5] git_cli: OK",
+    "[10:12:12] [BATCH 6/199] Yahoo OHLCV: 150/4972 (3.0% done | ok=150, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   59b606a..8f6fe27  main -> main",
-    "at": "2026-12-16T10:12:05"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   8f6fe27..daeb177  main -> main",
+    "at": "2026-12-16T10:12:11"
   },
   "recent_batch_rows": [
     {
-      "symbol": "AIROLAM.NS",
+      "symbol": "ALLTIME.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 100.8,
-      "metric_1": 2267,
+      "price_or_rev": 198.25,
+      "metric_1": 328,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AJANTPHARM.NS",
+      "symbol": "ALMONDZ.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 3345.0,
-      "metric_1": 6068,
+      "price_or_rev": 16.8,
+      "metric_1": 4560,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AJAXENGG.NS",
+      "symbol": "ALOKINDS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 670.0,
-      "metric_1": 449,
+      "price_or_rev": 7.99,
+      "metric_1": 7765,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AJMERA.NS",
+      "symbol": "ALPA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 134.75,
-      "metric_1": 4985,
+      "price_or_rev": 51.8,
+      "metric_1": 4772,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AJOONI.NS",
+      "symbol": "ALPHAGEO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 2.94,
-      "metric_1": 2205,
+      "price_or_rev": 209.6,
+      "metric_1": 4833,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AKASH.NS",
+      "symbol": "ALPINETEX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 22.5,
-      "metric_1": 2407,
+      "price_or_rev": 38.49,
+      "metric_1": 100,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AKCAPIT.NS",
+      "symbol": "ALUFLUOR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1956.0,
+      "price_or_rev": 694.8,
       "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AKG.NS",
+      "symbol": "AMAGI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 8.27,
-      "metric_1": 2017,
+      "price_or_rev": 560.85,
+      "metric_1": 221,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AKI.NS",
+      "symbol": "AMAL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 5.0,
-      "metric_1": 909,
+      "price_or_rev": 634.7,
+      "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AKSHAR.NS",
+      "symbol": "AMANTA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.46,
-      "metric_1": 1128,
+      "price_or_rev": 203.35,
+      "metric_1": 309,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "AIROLAM.NS",
-    "AJANTPHARM.NS",
-    "AJAXENGG.NS",
-    "AJMERA.NS",
-    "AJOONI.NS",
-    "AKASH.NS",
-    "AKCAPIT.NS",
-    "AKG.NS",
-    "AKI.NS",
-    "AKSHAR.NS"
+    "ALLTIME.NS",
+    "ALMONDZ.NS",
+    "ALOKINDS.NS",
+    "ALPA.NS",
+    "ALPHAGEO.NS",
+    "ALPINETEX.NS",
+    "ALUFLUOR.NS",
+    "AMAGI.NS",
+    "AMAL.NS",
+    "AMANTA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
