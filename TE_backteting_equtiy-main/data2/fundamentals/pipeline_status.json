@@ -2,15 +2,59 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 21,
+  "batch_no": 22,
   "total_batches": 199,
-  "batch_pct": 10.6,
+  "batch_pct": 11.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 21/199] Yahoo OHLCV: 525/4972 (10.6% done | ok=525, fail=0)",
+  "last_message": "[BATCH 22/199] Yahoo OHLCV: 550/4972 (11.1% done | ok=550, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 22,
+      "total_batches": 199,
+      "pct": 11.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "CPEDU.NS",
+        "CPL.NS",
+        "CPPLUS.NS",
+        "CRAFTSMAN.NS",
+        "CRAMC.NS",
+        "CRAVATEX.NS",
+        "CREATIVEYE.NS",
+        "CREDITACC.NS",
+        "CREST.NS",
+        "CRESTO.NS"
+      ],
+      "timestamp": "2026-12-16T10:13:58",
+      "github_status": "queued (#1 in FIFO)"
+    },
+    {
+      "batch_no": 21,
+      "total_batches": 199,
+      "pct": 10.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "COALINDIA.NS",
+        "COASTCORP.NS",
+        "COCHINSHIP.NS",
+        "COCKERILL.NS",
+        "COFFEEDAY.NS",
+        "COFORGE.NS",
+        "COHANCE.NS",
+        "COLPAL.NS",
+        "COMFINTE.NS",
+        "COMPEAU.NS"
+      ],
+      "timestamp": "2026-12-16T10:13:52",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 20,
       "total_batches": 199,
@@ -494,107 +538,109 @@
     "[10:13:46] [GITHUB QUEUE #19] git_cli: OK",
     "[10:13:46] [BATCH 20/199] Yahoo OHLCV: 500/4972 (10.1% done | ok=500, fail=0)",
     "[10:13:51] [GITHUB QUEUE #20] git_cli: OK",
-    "[10:13:52] [BATCH 21/199] Yahoo OHLCV: 525/4972 (10.6% done | ok=525, fail=0)"
+    "[10:13:52] [BATCH 21/199] Yahoo OHLCV: 525/4972 (10.6% done | ok=525, fail=0)",
+    "[10:13:57] [BATCH 22/199] Yahoo OHLCV: 550/4972 (11.1% done | ok=550, fail=0)",
+    "[10:13:58] [GITHUB QUEUE #21] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   b5a309d..25d5997  main -> main",
-    "at": "2026-12-16T10:13:51"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   25d5997..e408159  main -> main",
+    "at": "2026-12-16T10:13:58"
   },
   "recent_batch_rows": [
     {
-      "symbol": "COALINDIA.NS",
+      "symbol": "CPEDU.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 384.55,
-      "metric_1": 3974,
+      "price_or_rev": 175.2,
+      "metric_1": 313,
       "metric_2": "Saved"
     },
     {
-      "symbol": "COASTCORP.NS",
+      "symbol": "CPL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 36.36,
-      "metric_1": 1279,
+      "price_or_rev": 59.57,
+      "metric_1": 98,
       "metric_2": "Saved"
     },
     {
-      "symbol": "COCHINSHIP.NS",
+      "symbol": "CPPLUS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1107.0,
-      "metric_1": 2308,
+      "price_or_rev": 4400.0,
+      "metric_1": 336,
       "metric_2": "Saved"
     },
     {
-      "symbol": "COCKERILL.NS",
+      "symbol": "CRAFTSMAN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 7840.0,
-      "metric_1": 161,
+      "price_or_rev": 12990.0,
+      "metric_1": 1412,
       "metric_2": "Saved"
     },
     {
-      "symbol": "COFFEEDAY.NS",
+      "symbol": "CRAMC.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 27.6,
-      "metric_1": 2744,
+      "price_or_rev": 218.0,
+      "metric_1": 286,
       "metric_2": "Saved"
     },
     {
-      "symbol": "COFORGE.NS",
+      "symbol": "CRAVATEX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 2268.2,
-      "metric_1": 5509,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "COHANCE.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 550.5,
-      "metric_1": 1675,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "COLPAL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1693.0,
-      "metric_1": 6073,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "COMFINTE.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 5.15,
-      "metric_1": 81,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "COMPEAU.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 357.0,
+      "price_or_rev": 324.0,
       "metric_1": 80,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CREATIVEYE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 5.48,
+      "metric_1": 6067,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CREDITACC.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 958.8,
+      "metric_1": 2052,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CREST.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 341.0,
+      "metric_1": 4922,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CRESTO.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 20.39,
+      "metric_1": 2195,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "COALINDIA.NS",
-    "COASTCORP.NS",
-    "COCHINSHIP.NS",
-    "COCKERILL.NS",
-    "COFFEEDAY.NS",
-    "COFORGE.NS",
-    "COHANCE.NS",
-    "COLPAL.NS",
-    "COMFINTE.NS",
-    "COMPEAU.NS"
+    "CPEDU.NS",
+    "CPL.NS",
+    "CPPLUS.NS",
+    "CRAFTSMAN.NS",
+    "CRAMC.NS",
+    "CRAVATEX.NS",
+    "CREATIVEYE.NS",
+    "CREDITACC.NS",
+    "CREST.NS",
+    "CRESTO.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
