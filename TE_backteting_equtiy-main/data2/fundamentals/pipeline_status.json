@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 2,
+  "batch_no": 3,
   "total_batches": 199,
-  "batch_pct": 1.0,
+  "batch_pct": 1.5,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
+  "last_message": "[BATCH 3/199] Yahoo OHLCV: 75/4972 (1.5% done | ok=75, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 2,
+      "total_batches": 199,
+      "pct": 1.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ABANSENT.NS",
+        "ABB.NS",
+        "ABBOTINDIA.NS",
+        "ABCAPITAL.NS",
+        "ABCIND.NS",
+        "ABDL.NS",
+        "ABFRL.NS",
+        "ABINFRA.NS",
+        "ABLBL.NS",
+        "ABMINTLLTD.NS"
+      ],
+      "timestamp": "2026-12-16T10:11:49",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 1,
       "total_batches": 199,
@@ -38,107 +60,109 @@
     "[10:11:35] [PIPELINE] Stage: Scraping Yahoo Finance OHLCV in batches...",
     "[10:11:44] [BATCH 1/199] Yahoo OHLCV: 25/4972 (0.5% done | ok=25, fail=0)",
     "[10:11:49] [BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
-    "[10:11:49] [GITHUB QUEUE #1] git_cli: OK"
+    "[10:11:49] [GITHUB QUEUE #1] git_cli: OK",
+    "[10:11:54] [GITHUB QUEUE #2] git_cli: OK",
+    "[10:11:54] [BATCH 3/199] Yahoo OHLCV: 75/4972 (1.5% done | ok=75, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   4a2bf24..566d9b4  main -> main",
-    "at": "2026-12-16T10:11:49"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   566d9b4..c78b5ea  main -> main",
+    "at": "2026-12-16T10:11:54"
   },
   "recent_batch_rows": [
     {
-      "symbol": "ABANSENT.NS",
+      "symbol": "ADANIENSOL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 27.76,
+      "price_or_rev": 1332.0,
+      "metric_1": 2807,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIENT.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 2444.0,
+      "metric_1": 6073,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIGREEN.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1140.0,
+      "metric_1": 2098,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIPORTS.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1828.0,
+      "metric_1": 4697,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIPOWER.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 190.49,
+      "metric_1": 4274,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADDIND.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 77.0,
       "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ABB.NS",
+      "symbol": "ADFFOODS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 7434.0,
-      "metric_1": 6072,
+      "price_or_rev": 256.16,
+      "metric_1": 4009,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ABBOTINDIA.NS",
+      "symbol": "ADL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 27005.0,
-      "metric_1": 6042,
+      "price_or_rev": 68.05,
+      "metric_1": 1532,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ABCAPITAL.NS",
+      "symbol": "ADOR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 411.0,
-      "metric_1": 2294,
+      "price_or_rev": 1381.4,
+      "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ABCIND.NS",
+      "symbol": "ADROITIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 150.0,
-      "metric_1": 1205,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ABDL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 799.2,
-      "metric_1": 610,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ABFRL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 34.51,
-      "metric_1": 3307,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ABINFRA.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 16.1,
-      "metric_1": 1821,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ABLBL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 73.38,
-      "metric_1": 367,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ABMINTLLTD.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-14",
-      "price_or_rev": 39.99,
-      "metric_1": 2580,
+      "price_or_rev": 161.5,
+      "metric_1": 50,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "ABANSENT.NS",
-    "ABB.NS",
-    "ABBOTINDIA.NS",
-    "ABCAPITAL.NS",
-    "ABCIND.NS",
-    "ABDL.NS",
-    "ABFRL.NS",
-    "ABINFRA.NS",
-    "ABLBL.NS",
-    "ABMINTLLTD.NS"
+    "ADANIENSOL.NS",
+    "ADANIENT.NS",
+    "ADANIGREEN.NS",
+    "ADANIPORTS.NS",
+    "ADANIPOWER.NS",
+    "ADDIND.NS",
+    "ADFFOODS.NS",
+    "ADL.NS",
+    "ADOR.NS",
+    "ADROITIND.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
