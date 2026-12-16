@@ -2545,7 +2545,11 @@
                 renderPage2SelectedChecklist();
                 renderStrategyConfigSummary();
             } else if (targetView === 'n8n-sync') {
-                refreshPipelineStatus();
+                const wbEl = document.getElementById('pipeline-n8n-webhook');
+            if (wbEl && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+                wbEl.value = 'https://infinitypool-quantlab.app.n8n.cloud/webhook/6b6fda22-e784-483e-937a-6415da645c4d';
+            }
+            refreshPipelineStatus();
             } else if (targetView === 'backtest') {
                 setTimeout(() => {
                     if (sgEchartInstances[sgCurrentChart]) sgEchartInstances[sgCurrentChart].resize();
@@ -4592,6 +4596,10 @@
             const initialView = routeToView(window.location.pathname);
             navigateTo(initialView, false);
 
+            const wbEl = document.getElementById('pipeline-n8n-webhook');
+            if (wbEl && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+                wbEl.value = 'https://infinitypool-quantlab.app.n8n.cloud/webhook/6b6fda22-e784-483e-937a-6415da645c4d';
+            }
             refreshPipelineStatus();
             setInterval(refreshPipelineStatus, 5000);
             await loadSignalGenData();
