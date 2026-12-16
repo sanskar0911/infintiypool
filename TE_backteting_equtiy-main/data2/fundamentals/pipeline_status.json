@@ -2,113 +2,143 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 1,
+  "batch_no": 2,
   "total_batches": 199,
-  "batch_pct": 0.5,
+  "batch_pct": 1.0,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 1/199] Yahoo OHLCV: 25/4972 (0.5% done | ok=25, fail=0)",
+  "last_message": "[BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
   "last_error": null,
   "last_stats": {},
-  "recent_batches": [],
+  "recent_batches": [
+    {
+      "batch_no": 1,
+      "total_batches": 199,
+      "pct": 0.5,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "20MICRONS.NS",
+        "21STCENMGM.NS",
+        "360ONE.NS",
+        "3BBLACKBIO.NS",
+        "3IINFOLTD.NS",
+        "3MINDIA.NS",
+        "3PLAND.NS",
+        "5PAISA.NS",
+        "63MOONS.NS",
+        "A2ZINFRA.NS"
+      ],
+      "timestamp": "2026-12-16T10:11:44",
+      "github_status": "git_cli: OK"
+    }
+  ],
   "terminal_logs": [
     "[10:11:35] [PIPELINE] Stage: Scraping Yahoo Finance OHLCV in batches...",
-    "[10:11:44] [BATCH 1/199] Yahoo OHLCV: 25/4972 (0.5% done | ok=25, fail=0)"
+    "[10:11:44] [BATCH 1/199] Yahoo OHLCV: 25/4972 (0.5% done | ok=25, fail=0)",
+    "[10:11:49] [BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
+    "[10:11:49] [GITHUB QUEUE #1] git_cli: OK"
   ],
-  "last_github_sync": null,
+  "last_github_sync": {
+    "ok": true,
+    "method": "git_cli",
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   4a2bf24..566d9b4  main -> main",
+    "at": "2026-12-16T10:11:49"
+  },
   "recent_batch_rows": [
     {
-      "symbol": "20MICRONS.NS",
+      "symbol": "ABANSENT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 170.26,
-      "metric_1": 4484,
+      "price_or_rev": 27.76,
+      "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "21STCENMGM.NS",
+      "symbol": "ABB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 49.53,
-      "metric_1": 2202,
+      "price_or_rev": 7434.0,
+      "metric_1": 6072,
       "metric_2": "Saved"
     },
     {
-      "symbol": "360ONE.NS",
+      "symbol": "ABBOTINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1264.5,
-      "metric_1": 1790,
+      "price_or_rev": 27005.0,
+      "metric_1": 6042,
       "metric_2": "Saved"
     },
     {
-      "symbol": "3BBLACKBIO.NS",
+      "symbol": "ABCAPITAL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1240.1,
-      "metric_1": 81,
+      "price_or_rev": 411.0,
+      "metric_1": 2294,
       "metric_2": "Saved"
     },
     {
-      "symbol": "3IINFOLTD.NS",
+      "symbol": "ABCIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 16.77,
-      "metric_1": 5342,
+      "price_or_rev": 150.0,
+      "metric_1": 1205,
       "metric_2": "Saved"
     },
     {
-      "symbol": "3MINDIA.NS",
+      "symbol": "ABDL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 27695.0,
-      "metric_1": 6069,
+      "price_or_rev": 799.2,
+      "metric_1": 610,
       "metric_2": "Saved"
     },
     {
-      "symbol": "3PLAND.NS",
+      "symbol": "ABFRL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 29.57,
-      "metric_1": 4622,
+      "price_or_rev": 34.51,
+      "metric_1": 3307,
       "metric_2": "Saved"
     },
     {
-      "symbol": "5PAISA.NS",
+      "symbol": "ABINFRA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 327.3,
-      "metric_1": 2242,
+      "price_or_rev": 16.1,
+      "metric_1": 1821,
       "metric_2": "Saved"
     },
     {
-      "symbol": "63MOONS.NS",
+      "symbol": "ABLBL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 919.0,
-      "metric_1": 5303,
+      "price_or_rev": 73.38,
+      "metric_1": 367,
       "metric_2": "Saved"
     },
     {
-      "symbol": "A2ZINFRA.NS",
+      "symbol": "ABMINTLLTD.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 13.49,
-      "metric_1": 3940,
+      "date_or_fy": "2026-12-14",
+      "price_or_rev": 39.99,
+      "metric_1": 2580,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "20MICRONS.NS",
-    "21STCENMGM.NS",
-    "360ONE.NS",
-    "3BBLACKBIO.NS",
-    "3IINFOLTD.NS",
-    "3MINDIA.NS",
-    "3PLAND.NS",
-    "5PAISA.NS",
-    "63MOONS.NS",
-    "A2ZINFRA.NS"
+    "ABANSENT.NS",
+    "ABB.NS",
+    "ABBOTINDIA.NS",
+    "ABCAPITAL.NS",
+    "ABCIND.NS",
+    "ABDL.NS",
+    "ABFRL.NS",
+    "ABINFRA.NS",
+    "ABLBL.NS",
+    "ABMINTLLTD.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
