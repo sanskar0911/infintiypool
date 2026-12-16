@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 31,
+  "batch_no": 32,
   "total_batches": 199,
-  "batch_pct": 15.6,
+  "batch_pct": 16.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 31/199] Yahoo OHLCV: 775/4972 (15.6% done | ok=774, fail=1)",
+  "last_message": "[BATCH 32/199] Yahoo OHLCV: 800/4972 (16.1% done | ok=799, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 32,
+      "total_batches": 199,
+      "pct": 16.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "FORTIS.NS",
+        "FOSECOIND.NS",
+        "FRACTAL.NS",
+        "FREDUN.NS",
+        "FRONTSP.NS",
+        "FSL.NS",
+        "FUSION.NS",
+        "FUSIONCX.NS",
+        "GABRIEL.NS",
+        "GAEL.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:52",
+      "github_status": "queued (#1 in FIFO)"
+    },
     {
       "batch_no": 31,
       "total_batches": 199,
@@ -31,7 +53,7 @@
         "FINKURVE.NS"
       ],
       "timestamp": "2026-12-16T10:14:46",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 30,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:12:24",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 7,
-      "total_batches": 199,
-      "pct": 3.5,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "ANGELONE.NS",
-        "ANIKINDS.NS",
-        "ANKITMETAL.NS",
-        "ANMOL.NS",
-        "ANNAPURNA.NS",
-        "ANNU.NS",
-        "ANSALAPI.NS",
-        "ANSALBU.NS",
-        "ANTELOPUS.NS",
-        "ANTGRAPHIC.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:19",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:11:49] [BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
-    "[10:11:49] [GITHUB QUEUE #1] git_cli: OK",
     "[10:11:54] [GITHUB QUEUE #2] git_cli: OK",
     "[10:11:54] [BATCH 3/199] Yahoo OHLCV: 75/4972 (1.5% done | ok=75, fail=0)",
     "[10:12:00] [BATCH 4/199] Yahoo OHLCV: 100/4972 (2.0% done | ok=100, fail=0)",
@@ -622,107 +620,109 @@
     "[10:14:41] [GITHUB QUEUE #28] git_cli: OK",
     "[10:14:46] [GITHUB QUEUE #29] git_cli: OK",
     "[10:14:46] [BATCH 31/199] Yahoo OHLCV: 775/4972 (15.6% done | ok=774, fail=1)",
-    "[10:14:51] [GITHUB QUEUE #30] git_cli: OK"
+    "[10:14:51] [GITHUB QUEUE #30] git_cli: OK",
+    "[10:14:52] [BATCH 32/199] Yahoo OHLCV: 800/4972 (16.1% done | ok=799, fail=1)",
+    "[10:14:55] [GITHUB QUEUE #31] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   721ce37..089c6a1  main -> main",
-    "at": "2026-12-16T10:14:51"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   089c6a1..cdf1521  main -> main",
+    "at": "2026-12-16T10:14:55"
   },
   "recent_batch_rows": [
     {
-      "symbol": "FEL.NS",
+      "symbol": "FORTIS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.36,
-      "metric_1": 6071,
+      "price_or_rev": 878.0,
+      "metric_1": 4837,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FELDVR.NS",
+      "symbol": "FOSECOIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 2.04,
-      "metric_1": 4932,
+      "price_or_rev": 6044.5,
+      "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FERMENTA.NS",
+      "symbol": "FRACTAL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 420.15,
-      "metric_1": 81,
+      "price_or_rev": 830.0,
+      "metric_1": 203,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FIBERWEB.NS",
+      "symbol": "FREDUN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 25.25,
-      "metric_1": 1190,
+      "price_or_rev": 1789.0,
+      "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FIEMIND.NS",
+      "symbol": "FRONTSP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 2085.6,
-      "metric_1": 4969,
+      "price_or_rev": 1434.0,
+      "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FILATEX.NS",
+      "symbol": "FSL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 111.86,
-      "metric_1": 3770,
+      "price_or_rev": 292.65,
+      "metric_1": 4888,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FILATFASH.NS",
+      "symbol": "FUSION.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.18,
-      "metric_1": 647,
+      "price_or_rev": 147.0,
+      "metric_1": 1007,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FINCABLES.NS",
+      "symbol": "FUSIONCX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1138.2,
-      "metric_1": 6073,
+      "price_or_rev": 282.9,
+      "metric_1": 36,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FINEORG.NS",
+      "symbol": "GABRIEL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 6491.5,
-      "metric_1": 2086,
+      "price_or_rev": 1469.1,
+      "metric_1": 5345,
       "metric_2": "Saved"
     },
     {
-      "symbol": "FINKURVE.NS",
+      "symbol": "GAEL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 55.3,
-      "metric_1": 293,
+      "price_or_rev": 131.89,
+      "metric_1": 6072,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "FEL.NS",
-    "FELDVR.NS",
-    "FERMENTA.NS",
-    "FIBERWEB.NS",
-    "FIEMIND.NS",
-    "FILATEX.NS",
-    "FILATFASH.NS",
-    "FINCABLES.NS",
-    "FINEORG.NS",
-    "FINKURVE.NS"
+    "FORTIS.NS",
+    "FOSECOIND.NS",
+    "FRACTAL.NS",
+    "FREDUN.NS",
+    "FRONTSP.NS",
+    "FSL.NS",
+    "FUSION.NS",
+    "FUSIONCX.NS",
+    "GABRIEL.NS",
+    "GAEL.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
