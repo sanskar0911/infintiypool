@@ -2,15 +2,59 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 23,
+  "batch_no": 24,
   "total_batches": 199,
-  "batch_pct": 11.6,
+  "batch_pct": 12.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 23/199] Yahoo OHLCV: 575/4972 (11.6% done | ok=575, fail=0)",
+  "last_message": "[BATCH 24/199] Yahoo OHLCV: 600/4972 (12.1% done | ok=600, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 24,
+      "total_batches": 199,
+      "pct": 12.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "DCMNVL.NS",
+        "DCMSHRIRAM.NS",
+        "DCMSIL.NS",
+        "DCMSRIND.NS",
+        "DCW.NS",
+        "DCXINDIA.NS",
+        "DDEVPLSTIK.NS",
+        "DECCANCE.NS",
+        "DECNGOLD.NS",
+        "DEEDEV.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:08",
+      "github_status": "queued (#1 in FIFO)"
+    },
+    {
+      "batch_no": 23,
+      "total_batches": 199,
+      "pct": 11.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "CYBERMEDIA.NS",
+        "CYBERTECH.NS",
+        "CYIENT.NS",
+        "CYIENTDLM.NS",
+        "DABUR.NS",
+        "DAICHI.NS",
+        "DALBHARAT.NS",
+        "DALMIASUG.NS",
+        "DAMCAPITAL.NS",
+        "DAMODARIND.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:03",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 22,
       "total_batches": 199,
@@ -542,107 +586,109 @@
     "[10:13:57] [BATCH 22/199] Yahoo OHLCV: 550/4972 (11.1% done | ok=550, fail=0)",
     "[10:13:58] [GITHUB QUEUE #21] git_cli: OK",
     "[10:14:02] [GITHUB QUEUE #22] git_cli: OK",
-    "[10:14:03] [BATCH 23/199] Yahoo OHLCV: 575/4972 (11.6% done | ok=575, fail=0)"
+    "[10:14:03] [BATCH 23/199] Yahoo OHLCV: 575/4972 (11.6% done | ok=575, fail=0)",
+    "[10:14:08] [BATCH 24/199] Yahoo OHLCV: 600/4972 (12.1% done | ok=600, fail=0)",
+    "[10:14:08] [GITHUB QUEUE #23] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   e408159..ec53136  main -> main",
-    "at": "2026-12-16T10:14:02"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   ec53136..95a313e  main -> main",
+    "at": "2026-12-16T10:14:08"
   },
   "recent_batch_rows": [
     {
-      "symbol": "CYBERMEDIA.NS",
+      "symbol": "DCMNVL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 17.9,
-      "metric_1": 5306,
+      "price_or_rev": 170.0,
+      "metric_1": 1833,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CYBERTECH.NS",
+      "symbol": "DCMSHRIRAM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 141.02,
+      "price_or_rev": 863.85,
       "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CYIENT.NS",
+      "symbol": "DCMSIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1412.4,
-      "metric_1": 5028,
+      "price_or_rev": 57.91,
+      "metric_1": 202,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CYIENTDLM.NS",
+      "symbol": "DCMSRIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 850.0,
-      "metric_1": 849,
+      "price_or_rev": 70.61,
+      "metric_1": 1229,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DABUR.NS",
+      "symbol": "DCW.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 397.0,
-      "metric_1": 6071,
+      "price_or_rev": 51.1,
+      "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DAICHI.NS",
+      "symbol": "DCXINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 272.4,
-      "metric_1": 80,
+      "price_or_rev": 156.15,
+      "metric_1": 1012,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DALBHARAT.NS",
+      "symbol": "DDEVPLSTIK.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1370.0,
-      "metric_1": 1971,
+      "price_or_rev": 227.15,
+      "metric_1": 472,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DALMIASUG.NS",
+      "symbol": "DECCANCE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 551.8,
-      "metric_1": 6068,
+      "price_or_rev": 505.0,
+      "metric_1": 6041,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DAMCAPITAL.NS",
+      "symbol": "DECNGOLD.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 143.8,
-      "metric_1": 486,
+      "price_or_rev": 155.2,
+      "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DAMODARIND.NS",
+      "symbol": "DEEDEV.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-14",
-      "price_or_rev": 25.02,
-      "metric_1": 2579,
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 542.2,
+      "metric_1": 611,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "CYBERMEDIA.NS",
-    "CYBERTECH.NS",
-    "CYIENT.NS",
-    "CYIENTDLM.NS",
-    "DABUR.NS",
-    "DAICHI.NS",
-    "DALBHARAT.NS",
-    "DALMIASUG.NS",
-    "DAMCAPITAL.NS",
-    "DAMODARIND.NS"
+    "DCMNVL.NS",
+    "DCMSHRIRAM.NS",
+    "DCMSIL.NS",
+    "DCMSRIND.NS",
+    "DCW.NS",
+    "DCXINDIA.NS",
+    "DDEVPLSTIK.NS",
+    "DECCANCE.NS",
+    "DECNGOLD.NS",
+    "DEEDEV.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
