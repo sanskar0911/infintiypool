@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 18,
+  "batch_no": 19,
   "total_batches": 199,
-  "batch_pct": 9.1,
+  "batch_pct": 9.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 18/199] Yahoo OHLCV: 450/4972 (9.1% done | ok=450, fail=0)",
+  "last_message": "[BATCH 19/199] Yahoo OHLCV: 475/4972 (9.6% done | ok=475, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 18,
+      "total_batches": 199,
+      "pct": 9.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "BURNPUR.NS",
+        "BUTTERFLY.NS",
+        "BVCL.NS",
+        "BYKE.NS",
+        "CALSOFT.NS",
+        "CAMLINFINE.NS",
+        "CAMPUS.NS",
+        "CAMS.NS",
+        "CANBK.NS",
+        "CANFINHOME.NS"
+      ],
+      "timestamp": "2026-12-16T10:13:34",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 17,
       "total_batches": 199,
@@ -422,107 +444,109 @@
     "[10:13:28] [GITHUB QUEUE #16] git_cli: OK",
     "[10:13:28] [BATCH 17/199] Yahoo OHLCV: 425/4972 (8.5% done | ok=425, fail=0)",
     "[10:13:34] [GITHUB QUEUE #17] git_cli: OK",
-    "[10:13:34] [BATCH 18/199] Yahoo OHLCV: 450/4972 (9.1% done | ok=450, fail=0)"
+    "[10:13:34] [BATCH 18/199] Yahoo OHLCV: 450/4972 (9.1% done | ok=450, fail=0)",
+    "[10:13:40] [GITHUB QUEUE #18] git_cli: OK",
+    "[10:13:40] [BATCH 19/199] Yahoo OHLCV: 475/4972 (9.6% done | ok=475, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   97d68fc..f3f0e35  main -> main",
-    "at": "2026-12-16T10:13:34"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   f3f0e35..a01e1a9  main -> main",
+    "at": "2026-12-16T10:13:40"
   },
   "recent_batch_rows": [
     {
-      "symbol": "BURNPUR.NS",
+      "symbol": "CCHHL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 10.39,
-      "metric_1": 4670,
+      "price_or_rev": 11.34,
+      "metric_1": 2927,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BUTTERFLY.NS",
+      "symbol": "CCL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 573.0,
-      "metric_1": 3116,
+      "price_or_rev": 972.9,
+      "metric_1": 5567,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BVCL.NS",
+      "symbol": "CDSL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 36.0,
-      "metric_1": 4696,
+      "price_or_rev": 1403.7,
+      "metric_1": 2338,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BYKE.NS",
+      "symbol": "CEATLTD.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 26.3,
-      "metric_1": 3687,
+      "price_or_rev": 3707.0,
+      "metric_1": 4650,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CALSOFT.NS",
+      "symbol": "CEIGALL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 22.45,
-      "metric_1": 6071,
+      "price_or_rev": 382.0,
+      "metric_1": 581,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAMLINFINE.NS",
+      "symbol": "CEINSYS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 81.48,
-      "metric_1": 2937,
+      "price_or_rev": 594.15,
+      "metric_1": 201,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAMPUS.NS",
+      "symbol": "CELEBRITY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 205.3,
-      "metric_1": 1139,
+      "price_or_rev": 6.4,
+      "metric_1": 5160,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAMS.NS",
+      "symbol": "CELLO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 745.15,
-      "metric_1": 1534,
+      "price_or_rev": 347.5,
+      "metric_1": 766,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CANBK.NS",
+      "symbol": "CEMPRO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 129.55,
-      "metric_1": 5946,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CANFINHOME.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 760.0,
+      "price_or_rev": 1318.7,
       "metric_1": 6069,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CENTENKA.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 465.5,
+      "metric_1": 6983,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "BURNPUR.NS",
-    "BUTTERFLY.NS",
-    "BVCL.NS",
-    "BYKE.NS",
-    "CALSOFT.NS",
-    "CAMLINFINE.NS",
-    "CAMPUS.NS",
-    "CAMS.NS",
-    "CANBK.NS",
-    "CANFINHOME.NS"
+    "CCHHL.NS",
+    "CCL.NS",
+    "CDSL.NS",
+    "CEATLTD.NS",
+    "CEIGALL.NS",
+    "CEINSYS.NS",
+    "CELEBRITY.NS",
+    "CELLO.NS",
+    "CEMPRO.NS",
+    "CENTENKA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
