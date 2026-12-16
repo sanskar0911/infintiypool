@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 39,
+  "batch_no": 40,
   "total_batches": 199,
-  "batch_pct": 19.6,
+  "batch_pct": 20.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 39/199] Yahoo OHLCV: 975/4972 (19.6% done | ok=974, fail=1)",
+  "last_message": "[BATCH 40/199] Yahoo OHLCV: 1000/4972 (20.1% done | ok=999, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 39,
+      "total_batches": 199,
+      "pct": 19.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "HDFCLIFE.NS",
+        "HDFIRE.NS",
+        "HDIL.NS",
+        "HEADSUP.NS",
+        "HEALTHX.NS",
+        "HECPROJECT.NS",
+        "HEGAM.NS",
+        "HEGRAPHITE.NS",
+        "HEIDELBERG.NS",
+        "HEMIPROP.NS"
+      ],
+      "timestamp": "2026-12-16T10:15:35",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 38,
       "total_batches": 199,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:13:16",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 14,
-      "total_batches": 199,
-      "pct": 7.0,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "BCPL.NS",
-        "BCSSL.NS",
-        "BDL.NS",
-        "BEARDSELL.NS",
-        "BECTORFOOD.NS",
-        "BEDMUTHA.NS",
-        "BEEKAY.NS",
-        "BEL.NS",
-        "BELDING.NS",
-        "BELLACASA.NS"
-      ],
-      "timestamp": "2026-12-16T10:13:08",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:12:38] [BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)",
-    "[10:12:41] [GITHUB QUEUE #9] git_cli: OK",
     "[10:12:44] [BATCH 11/199] Yahoo OHLCV: 275/4972 (5.5% done | ok=275, fail=0)",
     "[10:12:47] [GITHUB QUEUE #10] git_cli: OK",
     "[10:12:51] [BATCH 12/199] Yahoo OHLCV: 300/4972 (6.0% done | ok=300, fail=0)",
@@ -622,107 +620,109 @@
     "[10:15:30] [BATCH 38/199] Yahoo OHLCV: 950/4972 (19.1% done | ok=949, fail=1)",
     "[10:15:30] [GITHUB QUEUE #37] git_cli: OK",
     "[10:15:35] [GITHUB QUEUE #38] git_cli: OK",
-    "[10:15:35] [BATCH 39/199] Yahoo OHLCV: 975/4972 (19.6% done | ok=974, fail=1)"
+    "[10:15:35] [BATCH 39/199] Yahoo OHLCV: 975/4972 (19.6% done | ok=974, fail=1)",
+    "[10:15:40] [GITHUB QUEUE #39] git_cli: OK",
+    "[10:15:40] [BATCH 40/199] Yahoo OHLCV: 1000/4972 (20.1% done | ok=999, fail=1)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   58dbf34..46eee63  main -> main",
-    "at": "2026-12-16T10:15:35"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   46eee63..b43460d  main -> main",
+    "at": "2026-12-16T10:15:40"
   },
   "recent_batch_rows": [
     {
-      "symbol": "HDFCLIFE.NS",
+      "symbol": "HIMATSEIDE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 606.9,
-      "metric_1": 2242,
+      "price_or_rev": 68.55,
+      "metric_1": 6071,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HDFIRE.NS",
+      "symbol": "HINDADH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 315.0,
-      "metric_1": 39,
+      "price_or_rev": 281.0,
+      "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HDIL.NS",
+      "symbol": "HINDALCO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1.9,
-      "metric_1": 4781,
+      "price_or_rev": 924.0,
+      "metric_1": 7769,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HEADSUP.NS",
+      "symbol": "HINDALUMI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 4.36,
-      "metric_1": 2470,
+      "price_or_rev": 88.16,
+      "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HEALTHX.NS",
+      "symbol": "HINDCOMPOS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 280.1,
-      "metric_1": 3993,
+      "price_or_rev": 350.0,
+      "metric_1": 6071,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HECPROJECT.NS",
+      "symbol": "HINDCON.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 98.72,
-      "metric_1": 2403,
+      "price_or_rev": 29.6,
+      "metric_1": 2161,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HEGAM.NS",
+      "symbol": "HINDCOPPER.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 336.0,
-      "metric_1": 6070,
+      "price_or_rev": 382.1,
+      "metric_1": 4181,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HEGRAPHITE.NS",
+      "symbol": "HINDOILEXP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 579.0,
-      "metric_1": 14,
+      "price_or_rev": 204.0,
+      "metric_1": 7765,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HEIDELBERG.NS",
+      "symbol": "HINDPETRO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 115.42,
+      "price_or_rev": 395.5,
       "metric_1": 7764,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HEMIPROP.NS",
+      "symbol": "HINDUNILVR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 105.3,
-      "metric_1": 1519,
+      "price_or_rev": 2167.6,
+      "metric_1": 7769,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "HDFCLIFE.NS",
-    "HDFIRE.NS",
-    "HDIL.NS",
-    "HEADSUP.NS",
-    "HEALTHX.NS",
-    "HECPROJECT.NS",
-    "HEGAM.NS",
-    "HEGRAPHITE.NS",
-    "HEIDELBERG.NS",
-    "HEMIPROP.NS"
+    "HIMATSEIDE.NS",
+    "HINDADH.NS",
+    "HINDALCO.NS",
+    "HINDALUMI.NS",
+    "HINDCOMPOS.NS",
+    "HINDCON.NS",
+    "HINDCOPPER.NS",
+    "HINDOILEXP.NS",
+    "HINDPETRO.NS",
+    "HINDUNILVR.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
