@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 44,
+  "batch_no": 45,
   "total_batches": 199,
-  "batch_pct": 22.1,
+  "batch_pct": 22.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 44/199] Yahoo OHLCV: 1100/4972 (22.1% done | ok=1099, fail=1)",
+  "last_message": "[BATCH 45/199] Yahoo OHLCV: 1125/4972 (22.6% done | ok=1124, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 45,
+      "total_batches": 199,
+      "pct": 22.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "INTENTECH.NS",
+        "INTERARCH.NS",
+        "INTLCONV.NS",
+        "INVENTURE.NS",
+        "INVPRECQ.NS",
+        "IOB.NS",
+        "IOC.NS",
+        "IOLCP.NS",
+        "IONEXCHANG.NS",
+        "IPCALAB.NS"
+      ],
+      "timestamp": "2026-12-16T10:16:10",
+      "github_status": "queued (#1 in FIFO)"
+    },
     {
       "batch_no": 44,
       "total_batches": 199,
@@ -31,7 +53,7 @@
         "INDUSTOWER.NS"
       ],
       "timestamp": "2026-12-16T10:16:05",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 43,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:13:52",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 20,
-      "total_batches": 199,
-      "pct": 10.1,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "CHEMBONDCH.NS",
-        "CHEMCON.NS",
-        "CHEMCRUX.NS",
-        "CHEMFAB.NS",
-        "CHEMPLASTS.NS",
-        "CHENNPETRO.NS",
-        "CHEVIOT.NS",
-        "CHOICEIN.NS",
-        "CHOLAFIN.NS",
-        "CHOLAHLDNG.NS"
-      ],
-      "timestamp": "2026-12-16T10:13:46",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:13:13] [GITHUB QUEUE #14] git_cli: OK",
-    "[10:13:15] [BATCH 15/199] Yahoo OHLCV: 375/4972 (7.5% done | ok=375, fail=0)",
     "[10:13:22] [GITHUB QUEUE #15] git_cli: OK",
     "[10:13:23] [BATCH 16/199] Yahoo OHLCV: 400/4972 (8.0% done | ok=400, fail=0)",
     "[10:13:28] [GITHUB QUEUE #16] git_cli: OK",
@@ -622,107 +620,109 @@
     "[10:15:59] [BATCH 43/199] Yahoo OHLCV: 1075/4972 (21.6% done | ok=1074, fail=1)",
     "[10:15:59] [GITHUB QUEUE #42] git_cli: OK",
     "[10:16:04] [BATCH 44/199] Yahoo OHLCV: 1100/4972 (22.1% done | ok=1099, fail=1)",
-    "[10:16:05] [GITHUB QUEUE #43] git_cli: OK"
+    "[10:16:05] [GITHUB QUEUE #43] git_cli: OK",
+    "[10:16:09] [BATCH 45/199] Yahoo OHLCV: 1125/4972 (22.6% done | ok=1124, fail=1)",
+    "[10:16:10] [GITHUB QUEUE #44] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   e7a0561..61abe08  main -> main",
-    "at": "2026-12-16T10:16:05"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   61abe08..4a4752d  main -> main",
+    "at": "2026-12-16T10:16:10"
   },
   "recent_batch_rows": [
     {
-      "symbol": "INDOTHAI.NS",
+      "symbol": "INTENTECH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 23.5,
-      "metric_1": 3727,
+      "price_or_rev": 45.1,
+      "metric_1": 2403,
       "metric_2": "Saved"
     },
     {
-      "symbol": "INDOUS.NS",
+      "symbol": "INTERARCH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 61.38,
-      "metric_1": 546,
+      "price_or_rev": 304.0,
+      "metric_1": 572,
       "metric_2": "Saved"
     },
     {
-      "symbol": "INDOWIND.NS",
+      "symbol": "INTLCONV.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 8.05,
-      "metric_1": 4745,
+      "price_or_rev": 72.0,
+      "metric_1": 1296,
       "metric_2": "Saved"
     },
     {
-      "symbol": "INDPRUD.NS",
+      "symbol": "INVENTURE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 6100.0,
+      "price_or_rev": 0.89,
+      "metric_1": 3784,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "INVPRECQ.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1560.2,
       "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "INDRAMEDCO.NS",
+      "symbol": "IOB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 343.7,
-      "metric_1": 7415,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "INDSWFTLAB.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 312.0,
-      "metric_1": 6068,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "INDTERRAIN.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 27.5,
-      "metric_1": 3885,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "INDTONER.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 42.58,
-      "metric_1": 30,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "INDUSINDBK.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 973.0,
+      "price_or_rev": 30.13,
       "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "INDUSTOWER.NS",
+      "symbol": "IOC.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 379.95,
-      "metric_1": 3445,
+      "price_or_rev": 145.9,
+      "metric_1": 7691,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "IOLCP.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 170.94,
+      "metric_1": 3972,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "IONEXCHANG.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 244.5,
+      "metric_1": 1187,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "IPCALAB.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1789.5,
+      "metric_1": 7763,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "INDOTHAI.NS",
-    "INDOUS.NS",
-    "INDOWIND.NS",
-    "INDPRUD.NS",
-    "INDRAMEDCO.NS",
-    "INDSWFTLAB.NS",
-    "INDTERRAIN.NS",
-    "INDTONER.NS",
-    "INDUSINDBK.NS",
-    "INDUSTOWER.NS"
+    "INTENTECH.NS",
+    "INTERARCH.NS",
+    "INTLCONV.NS",
+    "INVENTURE.NS",
+    "INVPRECQ.NS",
+    "IOB.NS",
+    "IOC.NS",
+    "IOLCP.NS",
+    "IONEXCHANG.NS",
+    "IPCALAB.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
