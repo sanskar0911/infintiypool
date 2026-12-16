@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 30,
+  "batch_no": 31,
   "total_batches": 199,
-  "batch_pct": 15.1,
+  "batch_pct": 15.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 30/199] Yahoo OHLCV: 750/4972 (15.1% done | ok=749, fail=1)",
+  "last_message": "[BATCH 31/199] Yahoo OHLCV: 775/4972 (15.6% done | ok=774, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 31,
+      "total_batches": 199,
+      "pct": 15.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "FEL.NS",
+        "FELDVR.NS",
+        "FERMENTA.NS",
+        "FIBERWEB.NS",
+        "FIEMIND.NS",
+        "FILATEX.NS",
+        "FILATFASH.NS",
+        "FINCABLES.NS",
+        "FINEORG.NS",
+        "FINKURVE.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:46",
+      "github_status": "queued (#1 in FIFO)"
+    },
     {
       "batch_no": 30,
       "total_batches": 199,
@@ -31,7 +53,7 @@
         "EXCELINDUS.NS"
       ],
       "timestamp": "2026-12-16T10:14:41",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 29,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:12:19",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 6,
-      "total_batches": 199,
-      "pct": 3.0,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "ALLTIME.NS",
-        "ALMONDZ.NS",
-        "ALOKINDS.NS",
-        "ALPA.NS",
-        "ALPHAGEO.NS",
-        "ALPINETEX.NS",
-        "ALUFLUOR.NS",
-        "AMAGI.NS",
-        "AMAL.NS",
-        "AMANTA.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:12",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:11:35] [PIPELINE] Stage: Scraping Yahoo Finance OHLCV in batches...",
-    "[10:11:44] [BATCH 1/199] Yahoo OHLCV: 25/4972 (0.5% done | ok=25, fail=0)",
     "[10:11:49] [BATCH 2/199] Yahoo OHLCV: 50/4972 (1.0% done | ok=50, fail=0)",
     "[10:11:49] [GITHUB QUEUE #1] git_cli: OK",
     "[10:11:54] [GITHUB QUEUE #2] git_cli: OK",
@@ -622,107 +620,109 @@
     "[10:14:36] [GITHUB QUEUE #27] git_cli: OK",
     "[10:14:41] [BATCH 30/199] Yahoo OHLCV: 750/4972 (15.1% done | ok=749, fail=1)",
     "[10:14:41] [GITHUB QUEUE #28] git_cli: OK",
-    "[10:14:46] [GITHUB QUEUE #29] git_cli: OK"
+    "[10:14:46] [GITHUB QUEUE #29] git_cli: OK",
+    "[10:14:46] [BATCH 31/199] Yahoo OHLCV: 775/4972 (15.6% done | ok=774, fail=1)",
+    "[10:14:51] [GITHUB QUEUE #30] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   3435b94..721ce37  main -> main",
-    "at": "2026-12-16T10:14:46"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   721ce37..089c6a1  main -> main",
+    "at": "2026-12-16T10:14:51"
   },
   "recent_batch_rows": [
     {
-      "symbol": "ETERNAL.NS",
+      "symbol": "FEL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 412.5,
-      "metric_1": 1335,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ETHOSLTD.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 2695.2,
-      "metric_1": 1123,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "EUREKAFORB.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 397.7,
-      "metric_1": 559,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "EUROBOND.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 122.5,
-      "metric_1": 1216,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "EUROPRATIK.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 195.0,
-      "metric_1": 302,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "EUROTEXIND.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 14.75,
-      "metric_1": 6036,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "EVEREADY.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 308.2,
+      "price_or_rev": 0.36,
       "metric_1": 6071,
       "metric_2": "Saved"
     },
     {
-      "symbol": "EVERESTIND.NS",
+      "symbol": "FELDVR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 379.95,
-      "metric_1": 6069,
+      "price_or_rev": 2.04,
+      "metric_1": 4932,
       "metric_2": "Saved"
     },
     {
-      "symbol": "EVONILE.NS",
+      "symbol": "FERMENTA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1400.5,
-      "metric_1": 953,
+      "price_or_rev": 420.15,
+      "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "EXCELINDUS.NS",
+      "symbol": "FIBERWEB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 941.35,
-      "metric_1": 6070,
+      "price_or_rev": 25.25,
+      "metric_1": 1190,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "FIEMIND.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 2085.6,
+      "metric_1": 4969,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "FILATEX.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 111.86,
+      "metric_1": 3770,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "FILATFASH.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 0.18,
+      "metric_1": 647,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "FINCABLES.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1138.2,
+      "metric_1": 6073,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "FINEORG.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 6491.5,
+      "metric_1": 2086,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "FINKURVE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 55.3,
+      "metric_1": 293,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "ETERNAL.NS",
-    "ETHOSLTD.NS",
-    "EUREKAFORB.NS",
-    "EUROBOND.NS",
-    "EUROPRATIK.NS",
-    "EUROTEXIND.NS",
-    "EVEREADY.NS",
-    "EVERESTIND.NS",
-    "EVONILE.NS",
-    "EXCELINDUS.NS"
+    "FEL.NS",
+    "FELDVR.NS",
+    "FERMENTA.NS",
+    "FIBERWEB.NS",
+    "FIEMIND.NS",
+    "FILATEX.NS",
+    "FILATFASH.NS",
+    "FINCABLES.NS",
+    "FINEORG.NS",
+    "FINKURVE.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
