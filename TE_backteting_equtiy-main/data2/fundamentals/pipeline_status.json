@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 35,
+  "batch_no": 36,
   "total_batches": 199,
-  "batch_pct": 17.6,
+  "batch_pct": 18.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 35/199] Yahoo OHLCV: 875/4972 (17.6% done | ok=874, fail=1)",
+  "last_message": "[BATCH 36/199] Yahoo OHLCV: 900/4972 (18.1% done | ok=899, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 35,
+      "total_batches": 199,
+      "pct": 17.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "GNA.NS",
+        "GNFC.NS",
+        "GNRL.NS",
+        "GOACARBON.NS",
+        "GOCLCORP.NS",
+        "GOCOLORS.NS",
+        "GODAVARIB.NS",
+        "GODFRYPHLP.NS",
+        "GODIGIT.NS",
+        "GODREJAGRO.NS"
+      ],
+      "timestamp": "2026-12-16T10:15:12",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 34,
       "total_batches": 199,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:12:44",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 10,
-      "total_batches": 199,
-      "pct": 5.0,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "ASMS.NS",
-        "ASPINWALL.NS",
-        "ASSAMENT.NS",
-        "ASTAR.NS",
-        "ASTEC.NS",
-        "ASTERDM.NS",
-        "ASTRAL.NS",
-        "ASTRAMICRO.NS",
-        "ASTRAZEN.NS",
-        "ASTRON.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:38",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:12:11] [GITHUB QUEUE #5] git_cli: OK",
-    "[10:12:12] [BATCH 6/199] Yahoo OHLCV: 150/4972 (3.0% done | ok=150, fail=0)",
     "[10:12:17] [GITHUB QUEUE #6] git_cli: OK",
     "[10:12:18] [BATCH 7/199] Yahoo OHLCV: 175/4972 (3.5% done | ok=175, fail=0)",
     "[10:12:24] [GITHUB QUEUE #7] git_cli: OK",
@@ -622,107 +620,109 @@
     "[10:15:04] [BATCH 34/199] Yahoo OHLCV: 850/4972 (17.1% done | ok=849, fail=1)",
     "[10:15:06] [GITHUB QUEUE #33] git_cli: OK",
     "[10:15:11] [BATCH 35/199] Yahoo OHLCV: 875/4972 (17.6% done | ok=874, fail=1)",
-    "[10:15:11] [GITHUB QUEUE #34] git_cli: OK"
+    "[10:15:11] [GITHUB QUEUE #34] git_cli: OK",
+    "[10:15:17] [GITHUB QUEUE #35] git_cli: OK",
+    "[10:15:18] [BATCH 36/199] Yahoo OHLCV: 900/4972 (18.1% done | ok=899, fail=1)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   19ce8d9..a3ccfb8  main -> main",
-    "at": "2026-12-16T10:15:11"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   a3ccfb8..b79876b  main -> main",
+    "at": "2026-12-16T10:15:17"
   },
   "recent_batch_rows": [
     {
-      "symbol": "GNA.NS",
+      "symbol": "GPTHEALTH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 514.7,
-      "metric_1": 2525,
+      "price_or_rev": 133.14,
+      "metric_1": 688,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GNFC.NS",
+      "symbol": "GPTINFRA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 433.0,
+      "price_or_rev": 114.06,
+      "metric_1": 2576,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "GRADIENTE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1.98,
+      "metric_1": 150,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "GRANDOAK.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 34.4,
+      "metric_1": 81,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "GRANULES.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 861.9,
+      "metric_1": 5300,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "GRAPHITE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 776.9,
+      "metric_1": 6072,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "GRASIM.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 3148.0,
       "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GNRL.NS",
+      "symbol": "GRAUWEIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 10.76,
+      "price_or_rev": 73.91,
+      "metric_1": 748,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "GRAVISSHO.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 30.99,
       "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GOACARBON.NS",
+      "symbol": "GRAVITA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 358.1,
-      "metric_1": 4816,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GOCLCORP.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 308.7,
-      "metric_1": 4707,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GOCOLORS.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 240.2,
-      "metric_1": 1246,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GODAVARIB.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 166.59,
-      "metric_1": 527,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GODFRYPHLP.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1704.6,
-      "metric_1": 6980,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GODIGIT.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 249.9,
-      "metric_1": 635,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GODREJAGRO.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 565.0,
-      "metric_1": 2264,
+      "price_or_rev": 1455.0,
+      "metric_1": 3966,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "GNA.NS",
-    "GNFC.NS",
-    "GNRL.NS",
-    "GOACARBON.NS",
-    "GOCLCORP.NS",
-    "GOCOLORS.NS",
-    "GODAVARIB.NS",
-    "GODFRYPHLP.NS",
-    "GODIGIT.NS",
-    "GODREJAGRO.NS"
+    "GPTHEALTH.NS",
+    "GPTINFRA.NS",
+    "GRADIENTE.NS",
+    "GRANDOAK.NS",
+    "GRANULES.NS",
+    "GRAPHITE.NS",
+    "GRASIM.NS",
+    "GRAUWEIL.NS",
+    "GRAVISSHO.NS",
+    "GRAVITA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
