@@ -2,15 +2,81 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 26,
+  "batch_no": 28,
   "total_batches": 199,
-  "batch_pct": 13.1,
+  "batch_pct": 14.1,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 26/199] Yahoo OHLCV: 650/4972 (13.1% done | ok=650, fail=0)",
+  "last_message": "[BATCH 28/199] Yahoo OHLCV: 700/4972 (14.1% done | ok=699, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 28,
+      "total_batches": 199,
+      "pct": 14.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "EKI.NS",
+        "ELANTAS.NS",
+        "ELCIDIN.NS",
+        "ELDEHSG.NS",
+        "ELECON.NS",
+        "ELECTCAST.NS",
+        "ELECTHERM.NS",
+        "ELEVATE.NS",
+        "ELGIEQUIP.NS",
+        "ELGIRUBCO.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:30",
+      "github_status": "queued (#2 in FIFO)"
+    },
+    {
+      "batch_no": 27,
+      "total_batches": 199,
+      "pct": 13.6,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "DVL.NS",
+        "DWARKESH.NS",
+        "DYCL.NS",
+        "DYNAMATECH.NS",
+        "DYNPRO.NS",
+        "E2E.NS",
+        "EASEMYTRIP.NS",
+        "EASTSILK.NS",
+        "EASTWEST.NS",
+        "EBGNG.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:25",
+      "github_status": "queued (#1 in FIFO)"
+    },
+    {
+      "batch_no": 26,
+      "total_batches": 199,
+      "pct": 13.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "DJML.NS",
+        "DLF.NS",
+        "DLINKINDIA.NS",
+        "DMART.NS",
+        "DMCC.NS",
+        "DNAMEDIA.NS",
+        "DODLA.NS",
+        "DOLATALGO.NS",
+        "DOLLAR.NS",
+        "DOLLEX.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:19",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 25,
       "total_batches": 199,
@@ -494,72 +560,6 @@
       ],
       "timestamp": "2026-12-16T10:12:00",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 3,
-      "total_batches": 199,
-      "pct": 1.5,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "ADANIENSOL.NS",
-        "ADANIENT.NS",
-        "ADANIGREEN.NS",
-        "ADANIPORTS.NS",
-        "ADANIPOWER.NS",
-        "ADDIND.NS",
-        "ADFFOODS.NS",
-        "ADL.NS",
-        "ADOR.NS",
-        "ADROITIND.NS"
-      ],
-      "timestamp": "2026-12-16T10:11:54",
-      "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 2,
-      "total_batches": 199,
-      "pct": 1.0,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "ABANSENT.NS",
-        "ABB.NS",
-        "ABBOTINDIA.NS",
-        "ABCAPITAL.NS",
-        "ABCIND.NS",
-        "ABDL.NS",
-        "ABFRL.NS",
-        "ABINFRA.NS",
-        "ABLBL.NS",
-        "ABMINTLLTD.NS"
-      ],
-      "timestamp": "2026-12-16T10:11:49",
-      "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 1,
-      "total_batches": 199,
-      "pct": 0.5,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "20MICRONS.NS",
-        "21STCENMGM.NS",
-        "360ONE.NS",
-        "3BBLACKBIO.NS",
-        "3IINFOLTD.NS",
-        "3MINDIA.NS",
-        "3PLAND.NS",
-        "5PAISA.NS",
-        "63MOONS.NS",
-        "A2ZINFRA.NS"
-      ],
-      "timestamp": "2026-12-16T10:11:44",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
@@ -614,107 +614,110 @@
     "[10:14:13] [GITHUB QUEUE #24] git_cli: OK",
     "[10:14:13] [BATCH 25/199] Yahoo OHLCV: 625/4972 (12.6% done | ok=625, fail=0)",
     "[10:14:18] [GITHUB QUEUE #25] git_cli: OK",
-    "[10:14:19] [BATCH 26/199] Yahoo OHLCV: 650/4972 (13.1% done | ok=650, fail=0)"
+    "[10:14:19] [BATCH 26/199] Yahoo OHLCV: 650/4972 (13.1% done | ok=650, fail=0)",
+    "[10:14:25] [BATCH 27/199] Yahoo OHLCV: 675/4972 (13.6% done | ok=675, fail=0)",
+    "[10:14:30] [BATCH 28/199] Yahoo OHLCV: 700/4972 (14.1% done | ok=699, fail=1)",
+    "[10:14:31] [GITHUB QUEUE #26] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   ea838e9..501e8a8  main -> main",
-    "at": "2026-12-16T10:14:18"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   501e8a8..f7745ce  main -> main",
+    "at": "2026-12-16T10:14:31"
   },
   "recent_batch_rows": [
     {
-      "symbol": "DJML.NS",
+      "symbol": "EKI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 76.84,
-      "metric_1": 994,
+      "price_or_rev": 68.82,
+      "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DLF.NS",
+      "symbol": "ELANTAS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 802.4,
-      "metric_1": 4797,
+      "price_or_rev": 11008.0,
+      "metric_1": 161,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DLINKINDIA.NS",
+      "symbol": "ELCIDIN.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 396.7,
-      "metric_1": 4193,
+      "date_or_fy": "2026-10-29",
+      "price_or_rev": 100995.0,
+      "metric_1": 131,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DMART.NS",
+      "symbol": "ELDEHSG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 3477.4,
-      "metric_1": 2407,
+      "price_or_rev": 819.0,
+      "metric_1": 1153,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DMCC.NS",
+      "symbol": "ELECON.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 226.0,
-      "metric_1": 1244,
+      "price_or_rev": 428.1,
+      "metric_1": 4983,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DNAMEDIA.NS",
+      "symbol": "ELECTCAST.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 2.12,
-      "metric_1": 2224,
+      "price_or_rev": 60.98,
+      "metric_1": 6070,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DODLA.NS",
+      "symbol": "ELECTHERM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1014.9,
-      "metric_1": 1350,
+      "price_or_rev": 576.95,
+      "metric_1": 4764,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DOLATALGO.NS",
+      "symbol": "ELEVATE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 65.32,
-      "metric_1": 1811,
+      "price_or_rev": 295.0,
+      "metric_1": 51,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DOLLAR.NS",
+      "symbol": "ELGIEQUIP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 248.05,
-      "metric_1": 2384,
+      "price_or_rev": 576.0,
+      "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "DOLLEX.NS",
+      "symbol": "ELGIRUBCO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 48.5,
-      "metric_1": 975,
+      "price_or_rev": 53.1,
+      "metric_1": 4672,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "DJML.NS",
-    "DLF.NS",
-    "DLINKINDIA.NS",
-    "DMART.NS",
-    "DMCC.NS",
-    "DNAMEDIA.NS",
-    "DODLA.NS",
-    "DOLATALGO.NS",
-    "DOLLAR.NS",
-    "DOLLEX.NS"
+    "EKI.NS",
+    "ELANTAS.NS",
+    "ELCIDIN.NS",
+    "ELDEHSG.NS",
+    "ELECON.NS",
+    "ELECTCAST.NS",
+    "ELECTHERM.NS",
+    "ELEVATE.NS",
+    "ELGIEQUIP.NS",
+    "ELGIRUBCO.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
