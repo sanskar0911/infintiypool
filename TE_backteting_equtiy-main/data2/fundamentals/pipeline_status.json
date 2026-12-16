@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 16,
+  "batch_no": 17,
   "total_batches": 199,
-  "batch_pct": 8.0,
+  "batch_pct": 8.5,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 16/199] Yahoo OHLCV: 400/4972 (8.0% done | ok=400, fail=0)",
+  "last_message": "[BATCH 17/199] Yahoo OHLCV: 425/4972 (8.5% done | ok=425, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 16,
+      "total_batches": 199,
+      "pct": 8.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "BLBLIMITED.NS",
+        "BLEL.NS",
+        "BLIL.NS",
+        "BLISSGVS.NS",
+        "BLKASHYAP.NS",
+        "BLS.NS",
+        "BLSE.NS",
+        "BLSPOLY.NS",
+        "BLUECHIP.NS",
+        "BLUECLOUDS.NS"
+      ],
+      "timestamp": "2026-12-16T10:13:23",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 15,
       "total_batches": 199,
@@ -374,107 +396,109 @@
     "[10:13:13] [GITHUB QUEUE #14] git_cli: OK",
     "[10:13:15] [BATCH 15/199] Yahoo OHLCV: 375/4972 (7.5% done | ok=375, fail=0)",
     "[10:13:22] [GITHUB QUEUE #15] git_cli: OK",
-    "[10:13:23] [BATCH 16/199] Yahoo OHLCV: 400/4972 (8.0% done | ok=400, fail=0)"
+    "[10:13:23] [BATCH 16/199] Yahoo OHLCV: 400/4972 (8.0% done | ok=400, fail=0)",
+    "[10:13:28] [GITHUB QUEUE #16] git_cli: OK",
+    "[10:13:28] [BATCH 17/199] Yahoo OHLCV: 425/4972 (8.5% done | ok=425, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   dd23e88..48dd81a  main -> main",
-    "at": "2026-12-16T10:13:22"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   48dd81a..97d68fc  main -> main",
+    "at": "2026-12-16T10:13:28"
   },
   "recent_batch_rows": [
     {
-      "symbol": "BLBLIMITED.NS",
+      "symbol": "BORANA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 13.5,
-      "metric_1": 6039,
+      "price_or_rev": 248.66,
+      "metric_1": 385,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BLEL.NS",
+      "symbol": "BOROLTD.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 390.25,
-      "metric_1": 81,
+      "price_or_rev": 317.7,
+      "metric_1": 1584,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BLIL.NS",
+      "symbol": "BORORENEW.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 64.01,
+      "price_or_rev": 395.0,
+      "metric_1": 2113,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BOROSCI.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 109.5,
+      "metric_1": 624,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BOSCH-HCIL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1663.2,
+      "metric_1": 6984,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BOSCHLTD.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 58100.0,
+      "metric_1": 6073,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BPCL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 299.5,
+      "metric_1": 7765,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BPL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 38.48,
+      "metric_1": 6069,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BPLPHARMA.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 2301.3,
       "metric_1": 80,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BLISSGVS.NS",
+      "symbol": "BRAHMINFRA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 705.1,
-      "metric_1": 4044,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BLKASHYAP.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 51.1,
-      "metric_1": 5118,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BLS.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 234.75,
-      "metric_1": 2595,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BLSE.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 165.68,
-      "metric_1": 705,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BLSPOLY.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 317.75,
-      "metric_1": 30,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BLUECHIP.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1.41,
-      "metric_1": 6067,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BLUECLOUDS.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 14.42,
+      "price_or_rev": 154.3,
       "metric_1": 80,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "BLBLIMITED.NS",
-    "BLEL.NS",
-    "BLIL.NS",
-    "BLISSGVS.NS",
-    "BLKASHYAP.NS",
-    "BLS.NS",
-    "BLSE.NS",
-    "BLSPOLY.NS",
-    "BLUECHIP.NS",
-    "BLUECLOUDS.NS"
+    "BORANA.NS",
+    "BOROLTD.NS",
+    "BORORENEW.NS",
+    "BOROSCI.NS",
+    "BOSCH-HCIL.NS",
+    "BOSCHLTD.NS",
+    "BPCL.NS",
+    "BPL.NS",
+    "BPLPHARMA.NS",
+    "BRAHMINFRA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
