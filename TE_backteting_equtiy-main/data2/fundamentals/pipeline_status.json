@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 11,
+  "batch_no": 12,
   "total_batches": 199,
-  "batch_pct": 5.5,
+  "batch_pct": 6.0,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 11/199] Yahoo OHLCV: 275/4972 (5.5% done | ok=275, fail=0)",
+  "last_message": "[BATCH 12/199] Yahoo OHLCV: 300/4972 (6.0% done | ok=300, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 12,
+      "total_batches": 199,
+      "pct": 6.0,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "AZADIND.NS",
+        "BAFNAPH.NS",
+        "BAGFILMS.NS",
+        "BAHETI.NS",
+        "BAIDFIN.NS",
+        "BAJAJ-AUTO.NS",
+        "BAJAJCON.NS",
+        "BAJAJELEC.NS",
+        "BAJAJFINSV.NS",
+        "BAJAJHCARE.NS"
+      ],
+      "timestamp": "2026-12-16T10:12:52",
+      "github_status": "queued (#1 in FIFO)"
+    },
     {
       "batch_no": 11,
       "total_batches": 199,
@@ -31,7 +53,7 @@
         "AVANTIFEED.NS"
       ],
       "timestamp": "2026-12-16T10:12:44",
-      "github_status": "queued (#1 in FIFO)"
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 10,
@@ -276,107 +298,109 @@
     "[10:12:38] [BATCH 10/199] Yahoo OHLCV: 250/4972 (5.0% done | ok=250, fail=0)",
     "[10:12:41] [GITHUB QUEUE #9] git_cli: OK",
     "[10:12:44] [BATCH 11/199] Yahoo OHLCV: 275/4972 (5.5% done | ok=275, fail=0)",
-    "[10:12:47] [GITHUB QUEUE #10] git_cli: OK"
+    "[10:12:47] [GITHUB QUEUE #10] git_cli: OK",
+    "[10:12:51] [BATCH 12/199] Yahoo OHLCV: 300/4972 (6.0% done | ok=300, fail=0)",
+    "[10:12:52] [GITHUB QUEUE #11] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   6a9ed27..2f5ad18  main -> main",
-    "at": "2026-12-16T10:12:47"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   2f5ad18..b43bd57  main -> main",
+    "at": "2026-12-16T10:12:52"
   },
   "recent_batch_rows": [
     {
-      "symbol": "AURUS.NS",
+      "symbol": "AZADIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 4.03,
-      "metric_1": 3232,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AUSOMENT.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-14",
-      "price_or_rev": 135.0,
-      "metric_1": 6058,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AUSTENG.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 137.59,
-      "metric_1": 80,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AUTOAXLES.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1727.5,
-      "metric_1": 6069,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AUTOIND.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 72.9,
-      "metric_1": 4900,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AVADHSUGAR.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 880.3,
-      "metric_1": 2315,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AVALON.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 2129.7,
-      "metric_1": 906,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AVANCE.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.64,
+      "price_or_rev": 16.59,
       "metric_1": 81,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AVANTEL.NS",
+      "symbol": "BAFNAPH.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 146.5,
-      "metric_1": 588,
+      "date_or_fy": "2026-12-14",
+      "price_or_rev": 685.4,
+      "metric_1": 3471,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AVANTIFEED.NS",
+      "symbol": "BAGFILMS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 847.3,
-      "metric_1": 4179,
+      "price_or_rev": 3.72,
+      "metric_1": 5733,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BAHETI.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 725.3,
+      "metric_1": 989,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BAIDFIN.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 9.47,
+      "metric_1": 959,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BAJAJ-AUTO.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 10512.0,
+      "metric_1": 6073,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BAJAJCON.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 356.8,
+      "metric_1": 4029,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BAJAJELEC.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 263.6,
+      "metric_1": 4711,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BAJAJFINSV.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 1886.5,
+      "metric_1": 6039,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BAJAJHCARE.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-16",
+      "price_or_rev": 438.0,
+      "metric_1": 1250,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "AURUS.NS",
-    "AUSOMENT.NS",
-    "AUSTENG.NS",
-    "AUTOAXLES.NS",
-    "AUTOIND.NS",
-    "AVADHSUGAR.NS",
-    "AVALON.NS",
-    "AVANCE.NS",
-    "AVANTEL.NS",
-    "AVANTIFEED.NS"
+    "AZADIND.NS",
+    "BAFNAPH.NS",
+    "BAGFILMS.NS",
+    "BAHETI.NS",
+    "BAIDFIN.NS",
+    "BAJAJ-AUTO.NS",
+    "BAJAJCON.NS",
+    "BAJAJELEC.NS",
+    "BAJAJFINSV.NS",
+    "BAJAJHCARE.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
