@@ -2,15 +2,37 @@
   "running": true,
   "source": "ui_webhook",
   "stage": "scrape_ohlcv",
-  "batch_no": 36,
+  "batch_no": 37,
   "total_batches": 199,
-  "batch_pct": 18.1,
+  "batch_pct": 18.6,
   "started_at": "2026-12-16T10:11:35",
   "finished_at": null,
-  "last_message": "[BATCH 36/199] Yahoo OHLCV: 900/4972 (18.1% done | ok=899, fail=1)",
+  "last_message": "[BATCH 37/199] Yahoo OHLCV: 925/4972 (18.6% done | ok=924, fail=1)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 36,
+      "total_batches": 199,
+      "pct": 18.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "GPTHEALTH.NS",
+        "GPTINFRA.NS",
+        "GRADIENTE.NS",
+        "GRANDOAK.NS",
+        "GRANULES.NS",
+        "GRAPHITE.NS",
+        "GRASIM.NS",
+        "GRAUWEIL.NS",
+        "GRAVISSHO.NS",
+        "GRAVITA.NS"
+      ],
+      "timestamp": "2026-12-16T10:15:18",
+      "github_status": "git_cli: OK"
+    },
     {
       "batch_no": 35,
       "total_batches": 199,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-16T10:12:52",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 11,
-      "total_batches": 199,
-      "pct": 5.5,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "AURUS.NS",
-        "AUSOMENT.NS",
-        "AUSTENG.NS",
-        "AUTOAXLES.NS",
-        "AUTOIND.NS",
-        "AVADHSUGAR.NS",
-        "AVALON.NS",
-        "AVANCE.NS",
-        "AVANTEL.NS",
-        "AVANTIFEED.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:44",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
-    "[10:12:17] [GITHUB QUEUE #6] git_cli: OK",
-    "[10:12:18] [BATCH 7/199] Yahoo OHLCV: 175/4972 (3.5% done | ok=175, fail=0)",
     "[10:12:24] [GITHUB QUEUE #7] git_cli: OK",
     "[10:12:24] [BATCH 8/199] Yahoo OHLCV: 200/4972 (4.0% done | ok=200, fail=0)",
     "[10:12:31] [BATCH 9/199] Yahoo OHLCV: 225/4972 (4.5% done | ok=225, fail=0)",
@@ -622,107 +620,109 @@
     "[10:15:11] [BATCH 35/199] Yahoo OHLCV: 875/4972 (17.6% done | ok=874, fail=1)",
     "[10:15:11] [GITHUB QUEUE #34] git_cli: OK",
     "[10:15:17] [GITHUB QUEUE #35] git_cli: OK",
-    "[10:15:18] [BATCH 36/199] Yahoo OHLCV: 900/4972 (18.1% done | ok=899, fail=1)"
+    "[10:15:18] [BATCH 36/199] Yahoo OHLCV: 900/4972 (18.1% done | ok=899, fail=1)",
+    "[10:15:24] [BATCH 37/199] Yahoo OHLCV: 925/4972 (18.6% done | ok=924, fail=1)",
+    "[10:15:24] [GITHUB QUEUE #36] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   a3ccfb8..b79876b  main -> main",
-    "at": "2026-12-16T10:15:17"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   b79876b..47223a4  main -> main",
+    "at": "2026-12-16T10:15:24"
   },
   "recent_batch_rows": [
     {
-      "symbol": "GPTHEALTH.NS",
+      "symbol": "GSPCROP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 133.14,
-      "metric_1": 688,
+      "price_or_rev": 491.0,
+      "metric_1": 178,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GPTINFRA.NS",
+      "symbol": "GSPLTRANS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 114.06,
-      "metric_1": 2576,
+      "price_or_rev": 101.2,
+      "metric_1": 52,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRADIENTE.NS",
+      "symbol": "GSS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1.98,
-      "metric_1": 150,
+      "price_or_rev": 9.18,
+      "metric_1": 4625,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRANDOAK.NS",
+      "symbol": "GTECJAINX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 34.4,
-      "metric_1": 81,
+      "price_or_rev": 32.03,
+      "metric_1": 2305,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRANULES.NS",
+      "symbol": "GTL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 861.9,
-      "metric_1": 5300,
+      "price_or_rev": 6.42,
+      "metric_1": 6069,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRAPHITE.NS",
+      "symbol": "GTLINFRA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 776.9,
-      "metric_1": 6072,
+      "price_or_rev": 1.1,
+      "metric_1": 6040,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRASIM.NS",
+      "symbol": "GTPL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 3148.0,
-      "metric_1": 6070,
+      "price_or_rev": 52.0,
+      "metric_1": 2334,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRAUWEIL.NS",
+      "symbol": "GUFICBIO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 73.91,
-      "metric_1": 748,
+      "price_or_rev": 410.65,
+      "metric_1": 5471,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRAVISSHO.NS",
+      "symbol": "GUJALKALI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 30.99,
-      "metric_1": 80,
+      "price_or_rev": 560.0,
+      "metric_1": 6982,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRAVITA.NS",
+      "symbol": "GUJAPOLLO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-16",
-      "price_or_rev": 1455.0,
-      "metric_1": 3966,
+      "price_or_rev": 302.6,
+      "metric_1": 4817,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "GPTHEALTH.NS",
-    "GPTINFRA.NS",
-    "GRADIENTE.NS",
-    "GRANDOAK.NS",
-    "GRANULES.NS",
-    "GRAPHITE.NS",
-    "GRASIM.NS",
-    "GRAUWEIL.NS",
-    "GRAVISSHO.NS",
-    "GRAVITA.NS"
+    "GSPCROP.NS",
+    "GSPLTRANS.NS",
+    "GSS.NS",
+    "GTECJAINX.NS",
+    "GTL.NS",
+    "GTLINFRA.NS",
+    "GTPL.NS",
+    "GUFICBIO.NS",
+    "GUJALKALI.NS",
+    "GUJAPOLLO.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
