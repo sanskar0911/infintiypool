@@ -12,6 +12,28 @@
   "last_stats": {},
   "recent_batches": [
     {
+      "batch_no": 30,
+      "total_batches": 199,
+      "pct": 15.1,
+      "stage": "scrape_ohlcv",
+      "source": "ui_webhook",
+      "count": 25,
+      "sample_symbols": [
+        "ETERNAL.NS",
+        "ETHOSLTD.NS",
+        "EUREKAFORB.NS",
+        "EUROBOND.NS",
+        "EUROPRATIK.NS",
+        "EUROTEXIND.NS",
+        "EVEREADY.NS",
+        "EVERESTIND.NS",
+        "EVONILE.NS",
+        "EXCELINDUS.NS"
+      ],
+      "timestamp": "2026-12-16T10:14:41",
+      "github_status": "queued (#1 in FIFO)"
+    },
+    {
       "batch_no": 29,
       "total_batches": 199,
       "pct": 14.6,
@@ -31,7 +53,7 @@
         "ENTERO.NS"
       ],
       "timestamp": "2026-12-16T10:14:36",
-      "github_status": "pushing to GitHub (FIFO queue)..."
+      "github_status": "git_cli: OK"
     },
     {
       "batch_no": 28,
@@ -538,28 +560,6 @@
       ],
       "timestamp": "2026-12-16T10:12:12",
       "github_status": "git_cli: OK"
-    },
-    {
-      "batch_no": 5,
-      "total_batches": 199,
-      "pct": 2.5,
-      "stage": "scrape_ohlcv",
-      "source": "ui_webhook",
-      "count": 25,
-      "sample_symbols": [
-        "AIROLAM.NS",
-        "AJANTPHARM.NS",
-        "AJAXENGG.NS",
-        "AJMERA.NS",
-        "AJOONI.NS",
-        "AKASH.NS",
-        "AKCAPIT.NS",
-        "AKG.NS",
-        "AKI.NS",
-        "AKSHAR.NS"
-      ],
-      "timestamp": "2026-12-16T10:12:06",
-      "github_status": "git_cli: OK"
     }
   ],
   "terminal_logs": [
@@ -621,13 +621,14 @@
     "[10:14:36] [BATCH 29/199] Yahoo OHLCV: 725/4972 (14.6% done | ok=724, fail=1)",
     "[10:14:36] [GITHUB QUEUE #27] git_cli: OK",
     "[10:14:41] [BATCH 30/199] Yahoo OHLCV: 750/4972 (15.1% done | ok=749, fail=1)",
-    "[10:14:41] [GITHUB QUEUE #28] git_cli: OK"
+    "[10:14:41] [GITHUB QUEUE #28] git_cli: OK",
+    "[10:14:46] [GITHUB QUEUE #29] git_cli: OK"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "git_cli",
-    "message": "To https://github.com/sanskar0911/infintiypool.git\n   ded8144..3435b94  main -> main",
-    "at": "2026-12-16T10:14:41"
+    "message": "To https://github.com/sanskar0911/infintiypool.git\n   3435b94..721ce37  main -> main",
+    "at": "2026-12-16T10:14:46"
   },
   "recent_batch_rows": [
     {
