@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 49,
+  "batch_no": 53,
   "total_batches": 214,
-  "batch_pct": 23.0,
+  "batch_pct": 24.9,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 49/214] Yahoo OHLCV: 1225/5329 (23.0% done | ok=1225, fail=0)",
+  "last_message": "[BATCH 53/214] Yahoo OHLCV: 1325/5329 (24.9% done | ok=1325, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 52,
+      "total_batches": 214,
+      "pct": 24.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "KMEW.NS",
+        "KMSUGAR.NS",
+        "KNACK.NS",
+        "KNAGRI.NS",
+        "KNRCON.NS",
+        "KOHINOOR.NS",
+        "KOKUYOCMLN.NS",
+        "KOLTEPATIL.NS",
+        "KOPRAN.NS",
+        "KOTAKBANK.NS"
+      ],
+      "timestamp": "2026-12-27T05:02:47",
+      "github_status": "queued (#39 in FIFO)"
+    },
+    {
+      "batch_no": 51,
+      "total_batches": 214,
+      "pct": 23.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "KEYFINSERV.NS",
+        "KFINTECH.NS",
+        "KHADIM.NS",
+        "KHAICHEM.NS",
+        "KHAITANLTD.NS",
+        "KHANDSE.NS",
+        "KHAZANCHI.NS",
+        "KICL.NS",
+        "KILITCH.NS",
+        "KIMS.NS"
+      ],
+      "timestamp": "2026-12-27T05:02:39",
+      "github_status": "queued (#38 in FIFO)"
+    },
+    {
+      "batch_no": 50,
+      "total_batches": 214,
+      "pct": 23.5,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "KANCOTEA.NS",
+        "KANOHAR.NS",
+        "KANORICHEM.NS",
+        "KANPRPLA.NS",
+        "KANSAINER.NS",
+        "KAPSTON.NS",
+        "KARAMTARA.NS",
+        "KARMAENG.NS",
+        "KARURVYSYA.NS",
+        "KAUSHALYA.NS"
+      ],
+      "timestamp": "2026-12-27T05:02:31",
+      "github_status": "queued (#37 in FIFO)"
+    },
+    {
+      "batch_no": 49,
+      "total_batches": 214,
+      "pct": 23.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "JUBLFOOD.NS",
+        "JUBLINGREA.NS",
+        "JUBLPHARMA.NS",
+        "JUNIPER.NS",
+        "JUSTDIAL.NS",
+        "JWL.NS",
+        "JYOTHYLAB.NS",
+        "JYOTICNC.NS",
+        "JYOTIRES.NS",
+        "JYOTISTRUC.NS"
+      ],
+      "timestamp": "2026-12-27T05:02:23",
+      "github_status": "queued (#37 in FIFO)"
+    },
     {
       "batch_no": 48,
       "total_batches": 214,
@@ -472,102 +560,9 @@
       ],
       "timestamp": "2026-12-27T04:59:47",
       "github_status": "queued (#21 in FIFO)"
-    },
-    {
-      "batch_no": 27,
-      "total_batches": 214,
-      "pct": 12.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "DSKULKARNI.NS",
-        "DSSL.NS",
-        "DTIL.NS",
-        "DUCON.NS",
-        "DVL.NS",
-        "DWARKESH.NS",
-        "DYCL.NS",
-        "DYNAMATECH.NS",
-        "DYNPRO.NS",
-        "E2E.NS"
-      ],
-      "timestamp": "2026-12-27T04:59:40",
-      "github_status": "queued (#20 in FIFO)"
-    },
-    {
-      "batch_no": 26,
-      "total_batches": 214,
-      "pct": 12.2,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "DISHTV.NS",
-        "DIVGIITTS.NS",
-        "DIVISLAB.NS",
-        "DIXON.NS",
-        "DJML.NS",
-        "DLF.NS",
-        "DLINKINDIA.NS",
-        "DMART.NS",
-        "DMCC.NS",
-        "DNAMEDIA.NS"
-      ],
-      "timestamp": "2026-12-27T04:59:32",
-      "github_status": "queued (#19 in FIFO)"
-    },
-    {
-      "batch_no": 25,
-      "total_batches": 214,
-      "pct": 11.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "DENTA.NS",
-        "DEVIT.NS",
-        "DEVX.NS",
-        "DEVYANI.NS",
-        "DGCONTENT.NS",
-        "DHABRIYA.NS",
-        "DHAMPURSUG.NS",
-        "DHANBANK.NS",
-        "DHANUKA.NS",
-        "DHARAN.NS"
-      ],
-      "timestamp": "2026-12-27T04:59:25",
-      "github_status": "queued (#19 in FIFO)"
-    },
-    {
-      "batch_no": 24,
-      "total_batches": 214,
-      "pct": 11.3,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "DCBBANK.NS",
-        "DCI.NS",
-        "DCM.NS",
-        "DCMFINSERV.NS",
-        "DCMNVL.NS",
-        "DCMSHRIRAM.NS",
-        "DCMSIL.NS",
-        "DCMSRIND.NS",
-        "DCW.NS",
-        "DCXINDIA.NS"
-      ],
-      "timestamp": "2026-12-27T04:59:18",
-      "github_status": "queued (#18 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[04:56:29] [BATCH 1/214] Yahoo OHLCV: 25/5329 (0.5% done | ok=25, fail=0)",
-    "[04:56:36] [BATCH 2/214] Yahoo OHLCV: 50/5329 (0.9% done | ok=50, fail=0)",
-    "[04:56:43] [BATCH 3/214] Yahoo OHLCV: 75/5329 (1.4% done | ok=75, fail=0)",
-    "[04:56:50] [BATCH 4/214] Yahoo OHLCV: 100/5329 (1.9% done | ok=100, fail=0)",
-    "[04:56:55] [GITHUB QUEUE #1] github_api: OK",
     "[04:56:58] [BATCH 5/214] Yahoo OHLCV: 125/5329 (2.3% done | ok=125, fail=0)",
     "[04:57:05] [BATCH 6/214] Yahoo OHLCV: 150/5329 (2.8% done | ok=150, fail=0)",
     "[04:57:13] [BATCH 7/214] Yahoo OHLCV: 175/5329 (3.3% done | ok=175, fail=0)",
@@ -622,7 +617,12 @@
     "[05:02:04] [GITHUB QUEUE #11] github_api: OK",
     "[05:02:08] [BATCH 47/214] Yahoo OHLCV: 1175/5329 (22.0% done | ok=1175, fail=0)",
     "[05:02:15] [BATCH 48/214] Yahoo OHLCV: 1200/5329 (22.5% done | ok=1200, fail=0)",
-    "[05:02:23] [BATCH 49/214] Yahoo OHLCV: 1225/5329 (23.0% done | ok=1225, fail=0)"
+    "[05:02:23] [BATCH 49/214] Yahoo OHLCV: 1225/5329 (23.0% done | ok=1225, fail=0)",
+    "[05:02:30] [GITHUB QUEUE #12] github_api: OK",
+    "[05:02:30] [BATCH 50/214] Yahoo OHLCV: 1250/5329 (23.5% done | ok=1250, fail=0)",
+    "[05:02:39] [BATCH 51/214] Yahoo OHLCV: 1275/5329 (23.9% done | ok=1275, fail=0)",
+    "[05:02:47] [BATCH 52/214] Yahoo OHLCV: 1300/5329 (24.4% done | ok=1300, fail=0)",
+    "[05:02:53] [BATCH 53/214] Yahoo OHLCV: 1325/5329 (24.9% done | ok=1325, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:02:04"
+    "at": "2026-12-27T05:02:30"
   },
   "recent_batch_rows": [
     {
-      "symbol": "JUBLFOOD.NS",
+      "symbol": "KRISHANA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 418.8,
+      "price_or_rev": 247.71,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JUBLINGREA.NS",
+      "symbol": "KRISHIVAL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 630.0,
+      "price_or_rev": 349.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JUBLPHARMA.NS",
+      "symbol": "KRISHNADEF.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1185.0,
+      "price_or_rev": 1547.2,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JUNIPER.NS",
+      "symbol": "KRISHNAGVK.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 217.0,
+      "price_or_rev": 284.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JUSTDIAL.NS",
+      "symbol": "KRITI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 674.0,
+      "price_or_rev": 45.22,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JWL.NS",
+      "symbol": "KRITIKA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 197.54,
+      "price_or_rev": 4.44,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JYOTHYLAB.NS",
+      "symbol": "KRITINUT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 208.0,
+      "price_or_rev": 62.95,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JYOTICNC.NS",
+      "symbol": "KRN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1188.0,
+      "price_or_rev": 1054.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JYOTIRES.NS",
+      "symbol": "KRONOX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 928.4,
+      "price_or_rev": 180.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "JYOTISTRUC.NS",
+      "symbol": "KROSS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 9.24,
+      "price_or_rev": 261.3,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "JUBLFOOD.NS",
-    "JUBLINGREA.NS",
-    "JUBLPHARMA.NS",
-    "JUNIPER.NS",
-    "JUSTDIAL.NS",
-    "JWL.NS",
-    "JYOTHYLAB.NS",
-    "JYOTICNC.NS",
-    "JYOTIRES.NS",
-    "JYOTISTRUC.NS"
+    "KRISHANA.NS",
+    "KRISHIVAL.NS",
+    "KRISHNADEF.NS",
+    "KRISHNAGVK.NS",
+    "KRITI.NS",
+    "KRITIKA.NS",
+    "KRITINUT.NS",
+    "KRN.NS",
+    "KRONOX.NS",
+    "KROSS.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
