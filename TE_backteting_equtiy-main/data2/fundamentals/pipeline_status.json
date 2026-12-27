@@ -2,15 +2,59 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 153,
+  "batch_no": 155,
   "total_batches": 214,
-  "batch_pct": 71.8,
+  "batch_pct": 72.7,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 153/214] Yahoo OHLCV: 3825/5329 (71.8% done | ok=3757, fail=68)",
+  "last_message": "[BATCH 155/214] Yahoo OHLCV: 3875/5329 (72.7% done | ok=3805, fail=70)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 154,
+      "total_batches": 214,
+      "pct": 72.2,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "VIKASPROP.BO",
+        "DESHRAK.BO",
+        "ACESOFT.BO",
+        "SOFTRAKV.BO",
+        "BETALA.BO",
+        "ACCEDERE.BO",
+        "MIZVEN.BO",
+        "MAINFRA.BO",
+        "KOBO.BO",
+        "JHACC.BO"
+      ],
+      "timestamp": "2026-12-27T05:15:52",
+      "github_status": "queued (#111 in FIFO)"
+    },
+    {
+      "batch_no": 153,
+      "total_batches": 214,
+      "pct": 71.8,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "ALCHCORP.BO",
+        "TUNITEX.BO",
+        "RADIXIND.BO",
+        "NARPROP.BO",
+        "MEGACOR.BO",
+        "BMBMUMG.BO",
+        "SYTIXSE.BO",
+        "SUNGOLD.BO",
+        "SAFFRON.BO",
+        "PWASML.BO"
+      ],
+      "timestamp": "2026-12-27T05:15:43",
+      "github_status": "queued (#111 in FIFO)"
+    },
     {
       "batch_no": 152,
       "total_batches": 214,
@@ -516,56 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:12:53",
       "github_status": "queued (#94 in FIFO)"
-    },
-    {
-      "batch_no": 129,
-      "total_batches": 214,
-      "pct": 60.5,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "TAHMARENT.BO",
-        "KSSMART.BO",
-        "NATPLY.BO",
-        "JUMBO.BO",
-        "SANPA.BO",
-        "VENTURA.BO",
-        "SHKARTP.BO",
-        "STHINPA.BO",
-        "FAMILYCARE.BO",
-        "IDM.BO"
-      ],
-      "timestamp": "2026-12-27T05:12:46",
-      "github_status": "queued (#93 in FIFO)"
-    },
-    {
-      "batch_no": 128,
-      "total_batches": 214,
-      "pct": 60.0,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "JAIHIND.BO",
-        "RAGHUSYN.BO",
-        "JATTAINDUS.BO",
-        "KAMADGIRI.BO",
-        "OMNITEX.BO",
-        "PATSPINLTD.BO",
-        "NEOINFRA.BO",
-        "CCME.BO",
-        "EVERFIN.BO",
-        "KRRAIL.BO"
-      ],
-      "timestamp": "2026-12-27T05:12:39",
-      "github_status": "queued (#92 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:09:53] [GITHUB QUEUE #28] github_api: OK",
-    "[05:09:53] [BATCH 108/214] Yahoo OHLCV: 2700/5329 (50.7% done | ok=2679, fail=21)",
-    "[05:10:00] [BATCH 109/214] Yahoo OHLCV: 2725/5329 (51.1% done | ok=2704, fail=21)",
     "[05:10:08] [BATCH 110/214] Yahoo OHLCV: 2750/5329 (51.6% done | ok=2727, fail=23)",
     "[05:10:16] [BATCH 111/214] Yahoo OHLCV: 2775/5329 (52.1% done | ok=2750, fail=25)",
     "[05:10:17] [GITHUB QUEUE #29] github_api: OK",
@@ -622,7 +619,10 @@
     "[05:15:21] [BATCH 150/214] Yahoo OHLCV: 3750/5329 (70.4% done | ok=3682, fail=68)",
     "[05:15:29] [BATCH 151/214] Yahoo OHLCV: 3775/5329 (70.8% done | ok=3707, fail=68)",
     "[05:15:36] [BATCH 152/214] Yahoo OHLCV: 3800/5329 (71.3% done | ok=3732, fail=68)",
-    "[05:15:43] [BATCH 153/214] Yahoo OHLCV: 3825/5329 (71.8% done | ok=3757, fail=68)"
+    "[05:15:43] [BATCH 153/214] Yahoo OHLCV: 3825/5329 (71.8% done | ok=3757, fail=68)",
+    "[05:15:45] [GITHUB QUEUE #42] github_api: OK",
+    "[05:15:52] [BATCH 154/214] Yahoo OHLCV: 3850/5329 (72.2% done | ok=3781, fail=69)",
+    "[05:16:00] [BATCH 155/214] Yahoo OHLCV: 3875/5329 (72.7% done | ok=3805, fail=70)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:15:16"
+    "at": "2026-12-27T05:15:45"
   },
   "recent_batch_rows": [
     {
-      "symbol": "ALCHCORP.BO",
+      "symbol": "MIDPOLY.BO",
+      "stage": "OHLCV",
+      "date_or_fy": "--",
+      "price_or_rev": null,
+      "metric_1": 0,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "GOGIACAPGL.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 43.4,
+      "price_or_rev": 70.45,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "TUNITEX.BO",
+      "symbol": "GORANIN.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1.52,
+      "price_or_rev": 40.94,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RADIXIND.BO",
+      "symbol": "KGPETRO.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 120.7,
+      "price_or_rev": 185.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "NARPROP.BO",
+      "symbol": "UFMINDL.BO",
+      "stage": "OHLCV",
+      "date_or_fy": "1970-01-01",
+      "price_or_rev": 0.0,
+      "metric_1": 1,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "MAL.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 36.03,
+      "price_or_rev": 1.55,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MEGACOR.BO",
+      "symbol": "STARCOM.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1.8,
+      "price_or_rev": 83.63,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BMBMUMG.BO",
+      "symbol": "OROSMITHS.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 7.85,
+      "price_or_rev": 5.66,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SYTIXSE.BO",
+      "symbol": "WEAGRO.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 13.4,
+      "price_or_rev": 50.88,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SUNGOLD.BO",
+      "symbol": "SILVOAK.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 3.39,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "SAFFRON.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 17.5,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "PWASML.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 19.49,
+      "price_or_rev": 74.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "ALCHCORP.BO",
-    "TUNITEX.BO",
-    "RADIXIND.BO",
-    "NARPROP.BO",
-    "MEGACOR.BO",
-    "BMBMUMG.BO",
-    "SYTIXSE.BO",
-    "SUNGOLD.BO",
-    "SAFFRON.BO",
-    "PWASML.BO"
+    "MIDPOLY.BO",
+    "GOGIACAPGL.BO",
+    "GORANIN.BO",
+    "KGPETRO.BO",
+    "UFMINDL.BO",
+    "MAL.BO",
+    "STARCOM.BO",
+    "OROSMITHS.BO",
+    "WEAGRO.BO",
+    "SILVOAK.BO"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
