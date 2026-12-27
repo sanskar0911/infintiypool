@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 80,
+  "batch_no": 84,
   "total_batches": 214,
-  "batch_pct": 37.5,
+  "batch_pct": 39.4,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 80/214] Yahoo OHLCV: 2000/5329 (37.5% done | ok=2000, fail=0)",
+  "last_message": "[BATCH 84/214] Yahoo OHLCV: 2100/5329 (39.4% done | ok=2100, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 83,
+      "total_batches": 214,
+      "pct": 38.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "SBIFUNDS.NS",
+        "SBILIFE.NS",
+        "SBIN.NS",
+        "SCANSTL.NS",
+        "SCHAEFFLER.NS",
+        "SCHAND.NS",
+        "SCHNEIDER.NS",
+        "SCI.NS",
+        "SCILAL.NS",
+        "SCODATUBES.NS"
+      ],
+      "timestamp": "2026-12-27T05:06:36",
+      "github_status": "queued (#62 in FIFO)"
+    },
+    {
+      "batch_no": 82,
+      "total_batches": 214,
+      "pct": 38.5,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "SANDUMA.NS",
+        "SANGAMIND.NS",
+        "SANGHVIMOV.NS",
+        "SANOFI.NS",
+        "SANOFICONR.NS",
+        "SANSERA.NS",
+        "SANSTAR.NS",
+        "SANWARIA.NS",
+        "SAPPHIRE.NS",
+        "SAPPL.NS"
+      ],
+      "timestamp": "2026-12-27T05:06:29",
+      "github_status": "queued (#61 in FIFO)"
+    },
+    {
+      "batch_no": 81,
+      "total_batches": 214,
+      "pct": 38.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "SAGCEM.NS",
+        "SAGILITY.NS",
+        "SAHLIBHFI.NS",
+        "SAHYADRI.NS",
+        "SAICAPI.NS",
+        "SAIL.NS",
+        "SAILIFE.NS",
+        "SAIPARENT.NS",
+        "SAKAR.NS",
+        "SAKHTISUG.NS"
+      ],
+      "timestamp": "2026-12-27T05:06:20",
+      "github_status": "queued (#61 in FIFO)"
+    },
+    {
+      "batch_no": 80,
+      "total_batches": 214,
+      "pct": 37.5,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "RSYSTEMS.NS",
+        "RTNINDIA.NS",
+        "RTNPOWER.NS",
+        "RTSPOWR.NS",
+        "RUBFILA.NS",
+        "RUBICON.NS",
+        "RUBYMILLS.NS",
+        "RUCHINFRA.NS",
+        "RUCHIRA.NS",
+        "RUDRA.NS"
+      ],
+      "timestamp": "2026-12-27T05:06:13",
+      "github_status": "queued (#60 in FIFO)"
+    },
     {
       "batch_no": 79,
       "total_batches": 214,
@@ -472,102 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:03:37",
       "github_status": "queued (#44 in FIFO)"
-    },
-    {
-      "batch_no": 58,
-      "total_batches": 214,
-      "pct": 27.2,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "MANCREDIT.NS",
-        "MANGALAM.NS",
-        "MANGLMCEM.NS",
-        "MANIKA.NS",
-        "MANINDS.NS",
-        "MANINFRA.NS",
-        "MANIPALHOS.NS",
-        "MANKIND.NS",
-        "MANOMAY.NS",
-        "MANORAMA.NS"
-      ],
-      "timestamp": "2026-12-27T05:03:31",
-      "github_status": "queued (#43 in FIFO)"
-    },
-    {
-      "batch_no": 57,
-      "total_batches": 214,
-      "pct": 26.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "MAFATIND.NS",
-        "MAGADSUGAR.NS",
-        "MAGNUM.NS",
-        "MAHABANK.NS",
-        "MAHACOAL.NS",
-        "MAHAPEXLTD.NS",
-        "MAHASTEEL.NS",
-        "MAHEPC.NS",
-        "MAHESHWARI.NS",
-        "MAHLIFE.NS"
-      ],
-      "timestamp": "2026-12-27T05:03:23",
-      "github_status": "queued (#43 in FIFO)"
-    },
-    {
-      "batch_no": 56,
-      "total_batches": 214,
-      "pct": 26.3,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "LOTUSDEV.NS",
-        "LOTUSEYE.NS",
-        "LOVABLE.NS",
-        "LOYALTEX.NS",
-        "LPDC.NS",
-        "LT.NS",
-        "LTF.NS",
-        "LTFOODS.NS",
-        "LTM.NS",
-        "LTTS.NS"
-      ],
-      "timestamp": "2026-12-27T05:03:16",
-      "github_status": "queued (#42 in FIFO)"
-    },
-    {
-      "batch_no": 55,
-      "total_batches": 214,
-      "pct": 25.8,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "LEMERITE.NS",
-        "LEMONTREE.NS",
-        "LENSKART.NS",
-        "LEXUS.NS",
-        "LFIC.NS",
-        "LGBBROSLTD.NS",
-        "LGEINDIA.NS",
-        "LGHL.NS",
-        "LIBAS.NS",
-        "LIBERTSHOE.NS"
-      ],
-      "timestamp": "2026-12-27T05:03:08",
-      "github_status": "queued (#41 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:00:25] [BATCH 33/214] Yahoo OHLCV: 825/5329 (15.5% done | ok=825, fail=0)",
-    "[05:00:31] [GITHUB QUEUE #8] github_api: OK",
-    "[05:00:32] [BATCH 34/214] Yahoo OHLCV: 850/5329 (16.0% done | ok=850, fail=0)",
-    "[05:00:40] [BATCH 35/214] Yahoo OHLCV: 875/5329 (16.4% done | ok=875, fail=0)",
-    "[05:00:47] [BATCH 36/214] Yahoo OHLCV: 900/5329 (16.9% done | ok=900, fail=0)",
     "[05:00:54] [BATCH 37/214] Yahoo OHLCV: 925/5329 (17.4% done | ok=925, fail=0)",
     "[05:00:59] [GITHUB QUEUE #9] github_api: OK",
     "[05:01:01] [BATCH 38/214] Yahoo OHLCV: 950/5329 (17.8% done | ok=950, fail=0)",
@@ -622,7 +617,12 @@
     "[05:05:52] [GITHUB QUEUE #19] github_api: OK",
     "[05:05:58] [BATCH 78/214] Yahoo OHLCV: 1950/5329 (36.6% done | ok=1950, fail=0)",
     "[05:06:05] [BATCH 79/214] Yahoo OHLCV: 1975/5329 (37.1% done | ok=1975, fail=0)",
-    "[05:06:13] [BATCH 80/214] Yahoo OHLCV: 2000/5329 (37.5% done | ok=2000, fail=0)"
+    "[05:06:13] [BATCH 80/214] Yahoo OHLCV: 2000/5329 (37.5% done | ok=2000, fail=0)",
+    "[05:06:20] [BATCH 81/214] Yahoo OHLCV: 2025/5329 (38.0% done | ok=2025, fail=0)",
+    "[05:06:21] [GITHUB QUEUE #20] github_api: OK",
+    "[05:06:29] [BATCH 82/214] Yahoo OHLCV: 2050/5329 (38.5% done | ok=2050, fail=0)",
+    "[05:06:36] [BATCH 83/214] Yahoo OHLCV: 2075/5329 (38.9% done | ok=2075, fail=0)",
+    "[05:06:44] [BATCH 84/214] Yahoo OHLCV: 2100/5329 (39.4% done | ok=2100, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:05:52"
+    "at": "2026-12-27T05:06:21"
   },
   "recent_batch_rows": [
     {
-      "symbol": "RSYSTEMS.NS",
+      "symbol": "SETCO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 250.24,
+      "price_or_rev": 15.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RTNINDIA.NS",
+      "symbol": "SETL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 23.3,
+      "price_or_rev": 561.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RTNPOWER.NS",
+      "symbol": "SETUINFRA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 6.36,
+      "price_or_rev": 0.31,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RTSPOWR.NS",
+      "symbol": "SEYAIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 97.2,
+      "price_or_rev": 10.7,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RUBFILA.NS",
+      "symbol": "SFCTECH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 61.19,
+      "price_or_rev": 471.4,
+      "metric_1": 1,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "SFL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 573.55,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RUBICON.NS",
+      "symbol": "SGFIN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 2147.2,
+      "price_or_rev": 625.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RUBYMILLS.NS",
+      "symbol": "SGIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 392.65,
+      "price_or_rev": 513.25,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RUCHINFRA.NS",
+      "symbol": "SGL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 4.4,
+      "price_or_rev": 8.57,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "RUCHIRA.NS",
+      "symbol": "SGLRES.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 93.25,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "RUDRA.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 14.02,
+      "price_or_rev": 3.26,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "RSYSTEMS.NS",
-    "RTNINDIA.NS",
-    "RTNPOWER.NS",
-    "RTSPOWR.NS",
-    "RUBFILA.NS",
-    "RUBICON.NS",
-    "RUBYMILLS.NS",
-    "RUCHINFRA.NS",
-    "RUCHIRA.NS",
-    "RUDRA.NS"
+    "SETCO.NS",
+    "SETL.NS",
+    "SETUINFRA.NS",
+    "SEYAIND.NS",
+    "SFCTECH.NS",
+    "SFL.NS",
+    "SGFIN.NS",
+    "SGIL.NS",
+    "SGL.NS",
+    "SGLRES.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
