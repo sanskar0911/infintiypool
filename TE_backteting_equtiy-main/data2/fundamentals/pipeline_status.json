@@ -2,15 +2,81 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 11,
+  "batch_no": 14,
   "total_batches": 214,
-  "batch_pct": 5.2,
+  "batch_pct": 6.6,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 11/214] Yahoo OHLCV: 275/5329 (5.2% done | ok=275, fail=0)",
+  "last_message": "[BATCH 14/214] Yahoo OHLCV: 350/5329 (6.6% done | ok=350, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 13,
+      "total_batches": 214,
+      "pct": 6.1,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "BALKRISHNA.NS",
+        "BALKRISIND.NS",
+        "BALMLAWRIE.NS",
+        "BALPHARMA.NS",
+        "BALRAMCHIN.NS",
+        "BALUFORGE.NS",
+        "BANARBEADS.NS",
+        "BANARISUG.NS",
+        "BANCOINDIA.NS",
+        "BANDHANBNK.NS"
+      ],
+      "timestamp": "2026-12-27T04:57:58",
+      "github_status": "queued (#9 in FIFO)"
+    },
+    {
+      "batch_no": 12,
+      "total_batches": 214,
+      "pct": 5.6,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "AYE.NS",
+        "AYMSYNTEX.NS",
+        "AZAD.NS",
+        "AZADIND.NS",
+        "BAFNAPH.NS",
+        "BAGFILMS.NS",
+        "BAHETI.NS",
+        "BAIDFIN.NS",
+        "BAJAJ-AUTO.NS",
+        "BAJAJCON.NS"
+      ],
+      "timestamp": "2026-12-27T04:57:50",
+      "github_status": "queued (#8 in FIFO)"
+    },
+    {
+      "batch_no": 11,
+      "total_batches": 214,
+      "pct": 5.2,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "AURIONPRO.NS",
+        "AUROPHARMA.NS",
+        "AURUM.NS",
+        "AURUS.NS",
+        "AUSOMENT.NS",
+        "AUSTENG.NS",
+        "AUTOAXLES.NS",
+        "AUTOIND.NS",
+        "AVADHSUGAR.NS",
+        "AVALON.NS"
+      ],
+      "timestamp": "2026-12-27T04:57:43",
+      "github_status": "queued (#8 in FIFO)"
+    },
     {
       "batch_no": 10,
       "total_batches": 214,
@@ -163,7 +229,7 @@
         "AGASTYAEN.NS"
       ],
       "timestamp": "2026-12-27T04:56:50",
-      "github_status": "queued (#3 in FIFO)"
+      "github_status": "pushing to GitHub (FIFO queue)..."
     },
     {
       "batch_no": 3,
@@ -185,7 +251,7 @@
         "ADROITIND.NS"
       ],
       "timestamp": "2026-12-27T04:56:43",
-      "github_status": "pushing to GitHub (FIFO queue)..."
+      "github_status": "github_api: OK"
     },
     {
       "batch_no": 2,
@@ -246,7 +312,11 @@
     "[04:57:21] [GITHUB QUEUE #2] github_api: OK",
     "[04:57:29] [BATCH 9/214] Yahoo OHLCV: 225/5329 (4.2% done | ok=225, fail=0)",
     "[04:57:36] [BATCH 10/214] Yahoo OHLCV: 250/5329 (4.7% done | ok=250, fail=0)",
-    "[04:57:43] [BATCH 11/214] Yahoo OHLCV: 275/5329 (5.2% done | ok=275, fail=0)"
+    "[04:57:43] [BATCH 11/214] Yahoo OHLCV: 275/5329 (5.2% done | ok=275, fail=0)",
+    "[04:57:45] [GITHUB QUEUE #3] github_api: OK",
+    "[04:57:50] [BATCH 12/214] Yahoo OHLCV: 300/5329 (5.6% done | ok=300, fail=0)",
+    "[04:57:58] [BATCH 13/214] Yahoo OHLCV: 325/5329 (6.1% done | ok=325, fail=0)",
+    "[04:58:05] [BATCH 14/214] Yahoo OHLCV: 350/5329 (6.6% done | ok=350, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -254,101 +324,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T04:57:21"
+    "at": "2026-12-27T04:57:45"
   },
   "recent_batch_rows": [
     {
-      "symbol": "AURIONPRO.NS",
+      "symbol": "BCG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 519.4,
+      "price_or_rev": 8.05,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AUROPHARMA.NS",
+      "symbol": "BCLIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1938.8,
+      "price_or_rev": 26.11,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AURUM.NS",
+      "symbol": "BCONCEPTS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 209.1,
+      "price_or_rev": 101.71,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AURUS.NS",
+      "symbol": "BCPL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 4.0,
+      "price_or_rev": 62.07,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AUSOMENT.NS",
+      "symbol": "BCSSL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 126.0,
+      "price_or_rev": 80.96,
+      "metric_1": 1,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "BDL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 1124.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AUSTENG.NS",
+      "symbol": "BEARDSELL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 140.5,
+      "price_or_rev": 30.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AUTOAXLES.NS",
+      "symbol": "BECTORFOOD.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1715.8,
+      "price_or_rev": 232.71,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AUTOIND.NS",
+      "symbol": "BEDMUTHA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 73.0,
+      "price_or_rev": 104.86,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AVADHSUGAR.NS",
+      "symbol": "BEEKAY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 839.65,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "AVALON.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 2415.7,
+      "price_or_rev": 375.65,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "AURIONPRO.NS",
-    "AUROPHARMA.NS",
-    "AURUM.NS",
-    "AURUS.NS",
-    "AUSOMENT.NS",
-    "AUSTENG.NS",
-    "AUTOAXLES.NS",
-    "AUTOIND.NS",
-    "AVADHSUGAR.NS",
-    "AVALON.NS"
+    "BCG.NS",
+    "BCLIND.NS",
+    "BCONCEPTS.NS",
+    "BCPL.NS",
+    "BCSSL.NS",
+    "BDL.NS",
+    "BEARDSELL.NS",
+    "BECTORFOOD.NS",
+    "BEDMUTHA.NS",
+    "BEEKAY.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
