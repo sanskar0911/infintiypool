@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:08:56] [BATCH 203/214] Yahoo OHLCV: 5075/5329 (95.2% done | ok=4966, fail=109)",
-    "[15:09:03] [GITHUB QUEUE #20] github_api: OK",
     "[15:09:07] [BATCH 204/214] Yahoo OHLCV: 5100/5329 (95.7% done | ok=4986, fail=114)",
     "[15:09:09] [MERGE QUEUE #20] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:09:15] [BATCH 205/214] Yahoo OHLCV: 5125/5329 (96.2% done | ok=5010, fail=115)",
@@ -950,7 +948,9 @@
     "[15:28:18] [GITHUB QUEUE #41] github_api: OK",
     "[15:28:23] [MERGE QUEUE #41] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:29:09] [GITHUB QUEUE #42] github_api: OK",
-    "[15:29:14] [MERGE QUEUE #42] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:29:14] [MERGE QUEUE #42] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:30:12] [GITHUB QUEUE #43] github_api: OK",
+    "[15:30:19] [MERGE QUEUE #43] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:29:09"
+    "at": "2026-12-27T15:30:12"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "ICICILIFE.NS",
+        "symbol": "IL&FSTRANS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "ICIL.NS",
+        "symbol": "IMAGICAA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "ICRA.NS",
+        "symbol": "IMFA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IDBI.NS",
+        "symbol": "IMPAL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IDEA.NS",
+        "symbol": "IMPEXFERRO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IDEAFORGE.NS",
+        "symbol": "INA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IDFCFIRSTB.NS",
+        "symbol": "INCRDFIN.NS",
+        "total_rows": 1,
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "INCREDIBLE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IEX.NS",
+        "symbol": "INDBANK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IFBAGRO.NS",
+        "symbol": "INDGN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IFBIND.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "IFCI.NS",
-        "total_rows": 6076,
-        "start_date": "2002-01-07",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "IFGLEXPOR.NS",
-        "total_rows": 5678,
-        "start_date": "2004-01-03",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "IGARASHI.NS",
+        "symbol": "INDHOTEL.NS",
         "total_rows": 6080,
         "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IGCL.NS",
-        "total_rows": 365,
-        "start_date": "2025-01-08",
+        "symbol": "INDIACEM.NS",
+        "total_rows": 7769,
+        "start_date": "1996-01-02",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IGIL.NS",
-        "total_rows": 492,
-        "start_date": "2024-12-30",
+        "symbol": "INDIAGLYCO.NS",
+        "total_rows": 6049,
+        "start_date": "2002-01-10",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IGL.NS",
+        "symbol": "INDIAMART.NS",
+        "total_rows": 1847,
+        "start_date": "2019-01-08",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "INDIANB.NS",
+        "total_rows": 4888,
+        "start_date": "2007-01-03",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "INDIANCARD.NS",
+        "total_rows": 6075,
+        "start_date": "2002-01-07",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "INDIANHUME.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IGLSPIRITS.NS",
+        "symbol": "INDIASHLTR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IGPL.NS",
+        "symbol": "INDIGO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IIFL.NS",
+        "symbol": "INDIGOPNTS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IIFLCAPS.NS",
+        "symbol": "INDIQUBE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IIRM.NS",
+        "symbol": "INDNIPPON.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IITL.NS",
+        "symbol": "INDOAMIN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IKIO.NS",
+        "symbol": "INDOBORAX.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "IKS.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "IL&FSENGG.NS",
+        "symbol": "INDOCO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
