@@ -2,15 +2,81 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 84,
+  "batch_no": 87,
   "total_batches": 214,
-  "batch_pct": 39.4,
+  "batch_pct": 40.8,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 84/214] Yahoo OHLCV: 2100/5329 (39.4% done | ok=2100, fail=0)",
+  "last_message": "[BATCH 87/214] Yahoo OHLCV: 2175/5329 (40.8% done | ok=2175, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 86,
+      "total_batches": 214,
+      "pct": 40.3,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "SHREECEM.NS",
+        "SHREEJISPG.NS",
+        "SHREEPUSHK.NS",
+        "SHREERAMA.NS",
+        "SHRENIK.NS",
+        "SHREYANIND.NS",
+        "SHRIKRISH.NS",
+        "SHRINGARMS.NS",
+        "SHRIPISTON.NS",
+        "SHRIRAMFIN.NS"
+      ],
+      "timestamp": "2026-12-27T05:06:59",
+      "github_status": "queued (#64 in FIFO)"
+    },
+    {
+      "batch_no": 85,
+      "total_batches": 214,
+      "pct": 39.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "SHARDACROP.NS",
+        "SHARDAMOTR.NS",
+        "SHARDUL.NS",
+        "SHAREINDIA.NS",
+        "SHBAJRG.NS",
+        "SHEKHAWATI.NS",
+        "SHEMAROO.NS",
+        "SHERVANI.NS",
+        "SHILCTECH.NS",
+        "SHILGRAVQ.NS"
+      ],
+      "timestamp": "2026-12-27T05:06:51",
+      "github_status": "queued (#63 in FIFO)"
+    },
+    {
+      "batch_no": 84,
+      "total_batches": 214,
+      "pct": 39.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "SETCO.NS",
+        "SETL.NS",
+        "SETUINFRA.NS",
+        "SEYAIND.NS",
+        "SFCTECH.NS",
+        "SFL.NS",
+        "SGFIN.NS",
+        "SGIL.NS",
+        "SGL.NS",
+        "SGLRES.NS"
+      ],
+      "timestamp": "2026-12-27T05:06:44",
+      "github_status": "queued (#63 in FIFO)"
+    },
     {
       "batch_no": 83,
       "total_batches": 214,
@@ -494,79 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:03:59",
       "github_status": "queued (#46 in FIFO)"
-    },
-    {
-      "batch_no": 61,
-      "total_batches": 214,
-      "pct": 28.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "MINALIND.NS",
-        "MINDACORP.NS",
-        "MINDTECK.NS",
-        "MIRZAINT.NS",
-        "MITCON.NS",
-        "MITSU.NS",
-        "MKEXIM.NS",
-        "MKJEWELS.NS",
-        "MKPL.NS",
-        "MLKFOOD.NS"
-      ],
-      "timestamp": "2026-12-27T05:03:52",
-      "github_status": "queued (#46 in FIFO)"
-    },
-    {
-      "batch_no": 60,
-      "total_batches": 214,
-      "pct": 28.1,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "MEESHO.NS",
-        "MEGASTAR.NS",
-        "MEHTAHITEC.NS",
-        "MEIL.NS",
-        "MELSTAR.NS",
-        "MENNPIS.NS",
-        "MENONBE.NS",
-        "MEP.NS",
-        "MERCANTILE.NS",
-        "MERCURYEV.NS"
-      ],
-      "timestamp": "2026-12-27T05:03:45",
-      "github_status": "queued (#45 in FIFO)"
-    },
-    {
-      "batch_no": 59,
-      "total_batches": 214,
-      "pct": 27.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "MASTERTR.NS",
-        "MATANGI.NS",
-        "MATRIMONY.NS",
-        "MAWANASUG.NS",
-        "MAXESTATES.NS",
-        "MAXHEALTH.NS",
-        "MAXIND.NS",
-        "MAYURUNIQ.NS",
-        "MAZDA.NS",
-        "MAZDOCK.NS"
-      ],
-      "timestamp": "2026-12-27T05:03:37",
-      "github_status": "queued (#44 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:00:54] [BATCH 37/214] Yahoo OHLCV: 925/5329 (17.4% done | ok=925, fail=0)",
-    "[05:00:59] [GITHUB QUEUE #9] github_api: OK",
-    "[05:01:01] [BATCH 38/214] Yahoo OHLCV: 950/5329 (17.8% done | ok=950, fail=0)",
-    "[05:01:09] [BATCH 39/214] Yahoo OHLCV: 975/5329 (18.3% done | ok=975, fail=0)",
     "[05:01:17] [BATCH 40/214] Yahoo OHLCV: 1000/5329 (18.8% done | ok=1000, fail=0)",
     "[05:01:24] [BATCH 41/214] Yahoo OHLCV: 1025/5329 (19.2% done | ok=1025, fail=0)",
     "[05:01:31] [BATCH 42/214] Yahoo OHLCV: 1050/5329 (19.7% done | ok=1050, fail=0)",
@@ -622,7 +618,11 @@
     "[05:06:21] [GITHUB QUEUE #20] github_api: OK",
     "[05:06:29] [BATCH 82/214] Yahoo OHLCV: 2050/5329 (38.5% done | ok=2050, fail=0)",
     "[05:06:36] [BATCH 83/214] Yahoo OHLCV: 2075/5329 (38.9% done | ok=2075, fail=0)",
-    "[05:06:44] [BATCH 84/214] Yahoo OHLCV: 2100/5329 (39.4% done | ok=2100, fail=0)"
+    "[05:06:44] [BATCH 84/214] Yahoo OHLCV: 2100/5329 (39.4% done | ok=2100, fail=0)",
+    "[05:06:47] [GITHUB QUEUE #21] github_api: OK",
+    "[05:06:51] [BATCH 85/214] Yahoo OHLCV: 2125/5329 (39.9% done | ok=2125, fail=0)",
+    "[05:06:59] [BATCH 86/214] Yahoo OHLCV: 2150/5329 (40.3% done | ok=2150, fail=0)",
+    "[05:07:06] [BATCH 87/214] Yahoo OHLCV: 2175/5329 (40.8% done | ok=2175, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:06:21"
+    "at": "2026-12-27T05:06:47"
   },
   "recent_batch_rows": [
     {
-      "symbol": "SETCO.NS",
+      "symbol": "SIGNPOST.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 15.5,
+      "price_or_rev": 204.06,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SETL.NS",
+      "symbol": "SIKA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 561.8,
+      "price_or_rev": 888.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SETUINFRA.NS",
+      "symbol": "SIKKO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 0.31,
+      "price_or_rev": 6.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SEYAIND.NS",
+      "symbol": "SIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 10.7,
+      "price_or_rev": 14.73,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SFCTECH.NS",
+      "symbol": "SILGO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 471.4,
+      "price_or_rev": 66.47,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "SILINV.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 425.0,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "SILLVERTON.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 71.51,
       "metric_1": 1,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SFL.NS",
+      "symbol": "SILVERTUC.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 573.55,
+      "price_or_rev": 123.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SGFIN.NS",
+      "symbol": "SIMBHALS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 625.0,
+      "price_or_rev": 5.84,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SGIL.NS",
+      "symbol": "SIMPLEXINF.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 513.25,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "SGL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 8.57,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "SGLRES.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 3.26,
+      "price_or_rev": 255.4,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "SETCO.NS",
-    "SETL.NS",
-    "SETUINFRA.NS",
-    "SEYAIND.NS",
-    "SFCTECH.NS",
-    "SFL.NS",
-    "SGFIN.NS",
-    "SGIL.NS",
-    "SGL.NS",
-    "SGLRES.NS"
+    "SIGNPOST.NS",
+    "SIKA.NS",
+    "SIKKO.NS",
+    "SIL.NS",
+    "SILGO.NS",
+    "SILINV.NS",
+    "SILLVERTON.NS",
+    "SILVERTUC.NS",
+    "SIMBHALS.NS",
+    "SIMPLEXINF.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
