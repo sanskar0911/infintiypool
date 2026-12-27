@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:07:36] [GITHUB QUEUE #19] github_api: OK",
-    "[15:07:39] [BATCH 193/214] Yahoo OHLCV: 4825/5329 (90.5% done | ok=4725, fail=100)",
     "[15:07:48] [BATCH 194/214] Yahoo OHLCV: 4850/5329 (91.0% done | ok=4750, fail=100)",
     "[15:07:49] [MERGE QUEUE #19] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:07:55] [BATCH 195/214] Yahoo OHLCV: 4875/5329 (91.5% done | ok=4775, fail=100)",
@@ -950,7 +948,9 @@
     "[15:23:10] [GITHUB QUEUE #35] github_api: OK",
     "[15:23:14] [MERGE QUEUE #35] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:24:00] [GITHUB QUEUE #36] github_api: OK",
-    "[15:24:05] [MERGE QUEUE #36] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:24:05] [MERGE QUEUE #36] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:24:54] [GITHUB QUEUE #37] github_api: OK",
+    "[15:25:01] [MERGE QUEUE #37] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:24:00"
+    "at": "2026-12-27T15:24:54"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "GOODYEAR.NS",
+        "symbol": "GRPLTD.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOPAL.NS",
+        "symbol": "GRSE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOYALALUM.NS",
+        "symbol": "GRWRHITECH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GPIL.NS",
+        "symbol": "GSFC.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GPPL.NS",
+        "symbol": "GSLSU.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GPTHEALTH.NS",
+        "symbol": "GSPCROP.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GPTINFRA.NS",
+        "symbol": "GSPLTRANS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRADIENTE.NS",
+        "symbol": "GSS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRANDOAK.NS",
+        "symbol": "GTECJAINX.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRANULES.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "GRAPHITE.NS",
-        "total_rows": 6078,
+        "symbol": "GTL.NS",
+        "total_rows": 6075,
         "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRASIM.NS",
-        "total_rows": 6076,
-        "start_date": "2002-01-07",
+        "symbol": "GTLINFRA.NS",
+        "total_rows": 6046,
+        "start_date": "2002-01-10",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRAUWEIL.NS",
-        "total_rows": 754,
-        "start_date": "2021-01-09",
+        "symbol": "GTPL.NS",
+        "total_rows": 2340,
+        "start_date": "2017-01-08",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRAVISSHO.NS",
-        "total_rows": 86,
-        "start_date": "2026-01-09",
+        "symbol": "GUFICBIO.NS",
+        "total_rows": 5477,
+        "start_date": "2004-01-11",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRAVITA.NS",
-        "total_rows": 3972,
-        "start_date": "2010-01-12",
+        "symbol": "GUJALKALI.NS",
+        "total_rows": 6988,
+        "start_date": "1999-01-01",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GREAVESCOT.NS",
+        "symbol": "GUJAPOLLO.NS",
+        "total_rows": 4823,
+        "start_date": "2007-01-08",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "GUJENERGY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GREENLAM.NS",
+        "symbol": "GUJRAFFIA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GREENPANEL.NS",
+        "symbol": "GUJTHEM.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GREENPLY.NS",
+        "symbol": "GUJVICTORY.NS",
+        "total_rows": 1,
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "GULFOILLUB.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GREENPOWER.NS",
+        "symbol": "GULFPETRO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRINDWELL.NS",
+        "symbol": "GULPOLY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRINFRA.NS",
+        "symbol": "GVKPIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRMOVER.NS",
+        "symbol": "GVPIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GROBTEA.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "GROWW.NS",
+        "symbol": "GVPTECH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
