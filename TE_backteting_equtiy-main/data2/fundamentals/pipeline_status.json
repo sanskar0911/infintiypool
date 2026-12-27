@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:07:48] [BATCH 194/214] Yahoo OHLCV: 4850/5329 (91.0% done | ok=4750, fail=100)",
-    "[15:07:49] [MERGE QUEUE #19] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:07:55] [BATCH 195/214] Yahoo OHLCV: 4875/5329 (91.5% done | ok=4775, fail=100)",
     "[15:08:02] [BATCH 196/214] Yahoo OHLCV: 4900/5329 (91.9% done | ok=4800, fail=100)",
     "[15:08:10] [BATCH 197/214] Yahoo OHLCV: 4925/5329 (92.4% done | ok=4825, fail=100)",
@@ -950,7 +948,9 @@
     "[15:24:00] [GITHUB QUEUE #36] github_api: OK",
     "[15:24:05] [MERGE QUEUE #36] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:24:54] [GITHUB QUEUE #37] github_api: OK",
-    "[15:25:01] [MERGE QUEUE #37] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:25:01] [MERGE QUEUE #37] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:25:50] [GITHUB QUEUE #38] github_api: OK",
+    "[15:25:55] [MERGE QUEUE #38] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:24:54"
+    "at": "2026-12-27T15:25:50"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "GRPLTD.NS",
+        "symbol": "GVT&D.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRSE.NS",
+        "symbol": "GYFTR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GRWRHITECH.NS",
+        "symbol": "HAL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GSFC.NS",
+        "symbol": "HALDER.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GSLSU.NS",
+        "symbol": "HALDYNGL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GSPCROP.NS",
+        "symbol": "HALEOSLABS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GSPLTRANS.NS",
+        "symbol": "HAMPTON.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GSS.NS",
+        "symbol": "HAPPSTMNDS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GTECJAINX.NS",
+        "symbol": "HAPPYFORGE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GTL.NS",
+        "symbol": "HARDWYN.NS",
+        "total_rows": 6,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HARIOMPIPE.NS",
+        "total_rows": 1159,
+        "start_date": "2022-01-06",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HARRMALAYA.NS",
         "total_rows": 6075,
         "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GTLINFRA.NS",
-        "total_rows": 6046,
-        "start_date": "2002-01-10",
+        "symbol": "HARSHA.NS",
+        "total_rows": 1046,
+        "start_date": "2022-01-11",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GTPL.NS",
-        "total_rows": 2340,
-        "start_date": "2017-01-08",
+        "symbol": "HATHWAY.NS",
+        "total_rows": 4155,
+        "start_date": "2010-01-04",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GUFICBIO.NS",
-        "total_rows": 5477,
-        "start_date": "2004-01-11",
+        "symbol": "HATSUN.NS",
+        "total_rows": 3086,
+        "start_date": "2014-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GUJALKALI.NS",
-        "total_rows": 6988,
-        "start_date": "1999-01-01",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "GUJAPOLLO.NS",
-        "total_rows": 4823,
-        "start_date": "2007-01-08",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "GUJENERGY.NS",
+        "symbol": "HAVELLS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GUJRAFFIA.NS",
+        "symbol": "HAVISHA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GUJTHEM.NS",
+        "symbol": "HAWKINCOOK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GUJVICTORY.NS",
-        "total_rows": 1,
-        "start_date": "2026-12-24",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "GULFOILLUB.NS",
+        "symbol": "HAZOOR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GULFPETRO.NS",
+        "symbol": "HBESD.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GULPOLY.NS",
+        "symbol": "HBLENGINE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GVKPIL.NS",
+        "symbol": "HBPOR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GVPIL.NS",
+        "symbol": "HBSL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GVPTECH.NS",
+        "symbol": "HCC.NS",
+        "total_rows": 6,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HCG.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
