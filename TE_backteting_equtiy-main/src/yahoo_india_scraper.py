@@ -377,6 +377,7 @@ def download_universe(
     limit: Optional[int] = None,
     refresh_catalog: bool = True,
     batch_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
+    stop_check: Optional[Callable[[], bool]] = None,
 ) -> Dict[str, int]:
     """
     Download max-duration OHLCV history for all Indian stocks into data/raw/yahoo_india/.
@@ -419,6 +420,9 @@ def download_universe(
     pbar = tqdm(total=len(pending), desc="Scraping Yahoo Finance (India)", unit="stock")
 
     for b_idx, batch in enumerate(batches):
+        if stop_check and stop_check():
+            logger.info("Stop requested — halting Yahoo Finance scrape loop cleanly.")
+            break
         retry_individually: List[str] = []
         try:
             dl_kwargs = {

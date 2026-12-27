@@ -2254,6 +2254,7 @@
                             <option value="fundamentals_only">Incremental Fundamentals Only</option>
                         </select>
                         <button class="btn btn-primary btn-sm" id="pipeline-run-btn" onclick="triggerDatasetSync()">Trigger n8n Webhook</button>
+                        <button class="btn btn-secondary btn-sm" id="pipeline-stop-btn" onclick="stopDatasetSync()" style="border-color:#dc2626; color:#dc2626;">Stop Pipeline</button>
                     </div>
                 </div>
                 <div class="section-body">
@@ -4876,6 +4877,23 @@
             } catch (err) {
                 alert('Failed to trigger webhook: ' + err.message);
                 if (btn) { btn.disabled = false; btn.innerText = 'Trigger n8n Webhook'; }
+            }
+        }
+
+        async function stopDatasetSync() {
+            const stopBtn = document.getElementById('pipeline-stop-btn');
+            if (stopBtn) { stopBtn.disabled = true; stopBtn.innerText = 'Stopping...'; }
+            try {
+                await fetch('/api/pipeline/stop', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: '{}'
+                });
+                await refreshPipelineStatus();
+            } catch (err) {
+                alert('Failed to stop pipeline: ' + err.message);
+            } finally {
+                if (stopBtn) { stopBtn.disabled = false; stopBtn.innerText = 'Stop Pipeline'; }
             }
         }
     </script>

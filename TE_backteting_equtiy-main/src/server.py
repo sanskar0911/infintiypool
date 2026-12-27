@@ -5297,6 +5297,8 @@ from n8n_pipeline_manager import (
     _get_pipeline_status_payload,
     _build_dataset_zip_bytes,
     _run_pipeline_background,
+    _PIPELINE_STOP_EVENT,
+    request_pipeline_stop,
 )
 
 def sanitize_json_obj(obj: Any) -> Any:
@@ -5985,6 +5987,14 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"status": "ERROR", "message": str(e)}).encode("utf-8"))
             return
 
+        elif path == "/api/pipeline/stop":
+            stop_res = request_pipeline_stop()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj({**stop_res, **_get_pipeline_status_payload()})).encode("utf-8"))
+            return
+
         elif path == "/api/pipeline/run-all":
             expected_key = os.environ.get("QUANTLAB_API_KEY", "").strip()
             # Allow UI local/same-origin triggers without key if no key supplied, or check key when provided
@@ -6223,11 +6233,13 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 src_tag = str(payload.get("source", "n8n"))
                 print(f"[{self.log_date_time_string()}] 📡 [PIPELINE] Scraping Yahoo Finance (exchange={exchange}, incremental={incremental})...")
                 def _do_scrape():
+                    _PIPELINE_STOP_EVENT.clear()
                     _update_pipeline_state(running=True, source=src_tag, stage="scrape_ohlcv", batch_no=0, total_batches=0, batch_pct=0.0, started_at=datetime.now().isoformat(timespec="seconds"), last_message=f"Scraping Yahoo Finance (exchange={exchange})...")
                     _append_terminal_log(f"[{src_tag.upper()}] Started Yahoo Finance OHLCV scrape...")
                     stats = download_universe(
                         exchange=exchange, batch_size=batch_size, delay=delay, incremental=incremental, limit=limit,
                         batch_callback=lambda info: _on_batch_progress(info, src_tag),
+                        stop_check=_PIPELINE_STOP_EVENT.is_set,
                     )
                     _update_pipeline_state(running=False, stage="scrape_done", finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Yahoo Finance OHLCV scrape finished", last_error=None)
                     return stats

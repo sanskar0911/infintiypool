@@ -47,6 +47,7 @@ def sanitize_json_obj(obj: Any) -> Any:
 
 _PIPELINE_LOCK = threading.Lock()
 _GITHUB_PUSH_LOCK = threading.Lock()
+_PIPELINE_STOP_EVENT = threading.Event()
 _PIPELINE_STATE_FILE = os.path.join(BASE_DIR, "data2", "fundamentals", "pipeline_status.json")
 _PIPELINE_STATE: Dict[str, Any] = {
     "running": False,
@@ -248,10 +249,10 @@ def _ensure_github_worker() -> None:
                             pull_from_github=False,
                         )
                         _append_terminal_log(
-                            f"[MERGE QUEUE #{entry['batch_no']}] merged {m_res.get('merged', 0)} ticker(s) -> data/processed/yahoo_india"
+                            f"[MERGE QUEUE #{entry['batch_no']}] merged {m_res.get('merged_count', 0)} ticker(s) -> data/processed/yahoo_india"
                         )
                         with _PIPELINE_LOCK:
-                            entry["merge_status"] = f"merged {m_res.get('merged', 0)}"
+                            entry["merge_status"] = f"merged {m_res.get('merged_count', 0)}"
                             _PIPELINE_STATE["last_merge_sync"] = m_res
                     except Exception as mex:
                         _append_terminal_log(f"[MERGE QUEUE #{entry['batch_no']} WARN] {mex}")
@@ -580,7 +581,37 @@ def _build_dataset_zip_bytes(dataset_kind: str = "bundle") -> bytes:
     return buf.getvalue()
 
 
+def request_pipeline_stop() -> Dict[str, Any]:
+    """Signal active scraper/stage/GitHub workers to stop and drain pending queues."""
+    _PIPELINE_STOP_EVENT.set()
+    drained_stages = 0
+    while not _STAGE_QUEUE.empty():
+        try:
+            _STAGE_QUEUE.get_nowait()
+            _STAGE_QUEUE.task_done()
+            drained_stages += 1
+        except Exception:
+            break
+    drained_gh = 0
+    while not _GITHUB_QUEUE.empty():
+        try:
+            _GITHUB_QUEUE.get_nowait()
+            _GITHUB_QUEUE.task_done()
+            drained_gh += 1
+        except Exception:
+            break
+    _append_terminal_log(f"[PIPELINE] Manual STOP requested (cleared {drained_stages} stage(s), {drained_gh} GitHub batch(es)).")
+    _update_pipeline_state(
+        running=False,
+        stage="stopped",
+        finished_at=datetime.now().isoformat(timespec="seconds"),
+        last_message="Stopped manually from UI.",
+    )
+    return {"status": "STOPPED", "drained_stages": drained_stages, "drained_github": drained_gh}
+
+
 def _run_pipeline_background(mode: str = "full", source: str = "ui_manual", exchange: str = "all", limit: Optional[int] = None, workers: int = 3) -> None:
+    _PIPELINE_STOP_EVENT.clear()
     try:
         stats: Dict[str, Any] = {}
         if mode in ("full", "ohlcv_only"):
@@ -592,7 +623,10 @@ def _run_pipeline_background(mode: str = "full", source: str = "ui_manual", exch
                 incremental=True,
                 limit=limit,
                 batch_callback=lambda info: _on_batch_progress(info, source),
+                stop_check=_PIPELINE_STOP_EVENT.is_set,
             )
+            if _PIPELINE_STOP_EVENT.is_set():
+                return
 
             _update_pipeline_state(stage="preprocess", last_message="Preprocessing raw OHLCV -> data/processed/yahoo_india...")
             from clean_data import clean_all
