@@ -2,15 +2,37 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 106,
+  "batch_no": 107,
   "total_batches": 214,
-  "batch_pct": 49.7,
+  "batch_pct": 50.2,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 106/214] Yahoo OHLCV: 2650/5329 (49.7% done | ok=2650, fail=0)",
+  "last_message": "[BATCH 107/214] Yahoo OHLCV: 2675/5329 (50.2% done | ok=2665, fail=10)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 106,
+      "total_batches": 214,
+      "pct": 49.7,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "WIPRO.NS",
+        "WOCKPHARMA.NS",
+        "WONDERLA.NS",
+        "WORTHPERI.NS",
+        "WPIL.NS",
+        "WSI.NS",
+        "WSTCSTPAPR.NS",
+        "XCHANGING.NS",
+        "XELPMOC.NS",
+        "XPROINDIA.NS"
+      ],
+      "timestamp": "2026-12-27T05:09:27",
+      "github_status": "queued (#79 in FIFO)"
+    },
     {
       "batch_no": 105,
       "total_batches": 214,
@@ -538,33 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:06:29",
       "github_status": "queued (#61 in FIFO)"
-    },
-    {
-      "batch_no": 81,
-      "total_batches": 214,
-      "pct": 38.0,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "SAGCEM.NS",
-        "SAGILITY.NS",
-        "SAHLIBHFI.NS",
-        "SAHYADRI.NS",
-        "SAICAPI.NS",
-        "SAIL.NS",
-        "SAILIFE.NS",
-        "SAIPARENT.NS",
-        "SAKAR.NS",
-        "SAKHTISUG.NS"
-      ],
-      "timestamp": "2026-12-27T05:06:20",
-      "github_status": "queued (#61 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:03:37] [BATCH 59/214] Yahoo OHLCV: 1475/5329 (27.7% done | ok=1475, fail=0)",
-    "[05:03:45] [BATCH 60/214] Yahoo OHLCV: 1500/5329 (28.1% done | ok=1500, fail=0)",
     "[05:03:52] [BATCH 61/214] Yahoo OHLCV: 1525/5329 (28.6% done | ok=1525, fail=0)",
     "[05:03:53] [GITHUB QUEUE #15] github_api: OK",
     "[05:03:59] [BATCH 62/214] Yahoo OHLCV: 1550/5329 (29.1% done | ok=1550, fail=0)",
@@ -622,7 +620,9 @@
     "[05:09:11] [BATCH 104/214] Yahoo OHLCV: 2600/5329 (48.8% done | ok=2600, fail=0)",
     "[05:09:12] [GITHUB QUEUE #26] github_api: OK",
     "[05:09:19] [BATCH 105/214] Yahoo OHLCV: 2625/5329 (49.3% done | ok=2625, fail=0)",
-    "[05:09:27] [BATCH 106/214] Yahoo OHLCV: 2650/5329 (49.7% done | ok=2650, fail=0)"
+    "[05:09:27] [BATCH 106/214] Yahoo OHLCV: 2650/5329 (49.7% done | ok=2650, fail=0)",
+    "[05:09:36] [GITHUB QUEUE #27] github_api: OK",
+    "[05:09:41] [BATCH 107/214] Yahoo OHLCV: 2675/5329 (50.2% done | ok=2665, fail=10)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:09:12"
+    "at": "2026-12-27T05:09:36"
   },
   "recent_batch_rows": [
     {
-      "symbol": "WIPRO.NS",
+      "symbol": "ZENTEC.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 186.8,
+      "price_or_rev": 1974.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "WOCKPHARMA.NS",
+      "symbol": "ZETWERK.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 2283.0,
+      "price_or_rev": 251.0,
+      "metric_1": 1,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ZFCVINDIA.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 1930.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "WONDERLA.NS",
+      "symbol": "ZFSTEERING.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 491.5,
+      "price_or_rev": 700.4,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "WORTHPERI.NS",
+      "symbol": "ZIMLAB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 135.0,
+      "price_or_rev": 173.97,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "WPIL.NS",
+      "symbol": "ZODIAC.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 358.55,
+      "price_or_rev": 184.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "WSI.NS",
+      "symbol": "ZODIACLOTH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 65.97,
+      "price_or_rev": 64.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "WSTCSTPAPR.NS",
+      "symbol": "ZOTA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 652.0,
+      "price_or_rev": 1344.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "XCHANGING.NS",
+      "symbol": "ZSARACOM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 55.0,
+      "price_or_rev": 9258.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "XELPMOC.NS",
+      "symbol": "ZUARI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 76.0,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "XPROINDIA.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 1333.0,
+      "price_or_rev": 176.22,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "WIPRO.NS",
-    "WOCKPHARMA.NS",
-    "WONDERLA.NS",
-    "WORTHPERI.NS",
-    "WPIL.NS",
-    "WSI.NS",
-    "WSTCSTPAPR.NS",
-    "XCHANGING.NS",
-    "XELPMOC.NS",
-    "XPROINDIA.NS"
+    "ZENTEC.NS",
+    "ZETWERK.NS",
+    "ZFCVINDIA.NS",
+    "ZFSTEERING.NS",
+    "ZIMLAB.NS",
+    "ZODIAC.NS",
+    "ZODIACLOTH.NS",
+    "ZOTA.NS",
+    "ZSARACOM.NS",
+    "ZUARI.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
