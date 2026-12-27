@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 68,
+  "batch_no": 72,
   "total_batches": 214,
-  "batch_pct": 31.9,
+  "batch_pct": 33.8,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 68/214] Yahoo OHLCV: 1700/5329 (31.9% done | ok=1700, fail=0)",
+  "last_message": "[BATCH 72/214] Yahoo OHLCV: 1800/5329 (33.8% done | ok=1800, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 71,
+      "total_batches": 214,
+      "pct": 33.3,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "PAUSHAKLTD.NS",
+        "PAVNAIND.NS",
+        "PAYTM.NS",
+        "PBMPOLY.NS",
+        "PCBL.NS",
+        "PCJEWELLER.NS",
+        "PDMJEPAPER.NS",
+        "PDSL.NS",
+        "PEARLPOLY.NS",
+        "PENIND.NS"
+      ],
+      "timestamp": "2026-12-27T05:05:05",
+      "github_status": "queued (#53 in FIFO)"
+    },
+    {
+      "batch_no": 70,
+      "total_batches": 214,
+      "pct": 32.8,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "PALREDTEC.NS",
+        "PANACEABIO.NS",
+        "PANACHE.NS",
+        "PANAMAPET.NS",
+        "PANCHMAHQ.NS",
+        "PANORAMA.NS",
+        "PANSARI.NS",
+        "PAR.NS",
+        "PARACABLES.NS",
+        "PARADEEP.NS"
+      ],
+      "timestamp": "2026-12-27T05:04:57",
+      "github_status": "queued (#52 in FIFO)"
+    },
+    {
+      "batch_no": 69,
+      "total_batches": 214,
+      "pct": 32.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "ORIENTBELL.NS",
+        "ORIENTCABL.NS",
+        "ORIENTCEM.NS",
+        "ORIENTCER.NS",
+        "ORIENTELEC.NS",
+        "ORIENTHOT.NS",
+        "ORIENTLTD.NS",
+        "ORIENTPPR.NS",
+        "ORIENTTECH.NS",
+        "ORIRAIL.NS"
+      ],
+      "timestamp": "2026-12-27T05:04:50",
+      "github_status": "queued (#51 in FIFO)"
+    },
+    {
+      "batch_no": 68,
+      "total_batches": 214,
+      "pct": 31.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "OLAELEC.NS",
+        "OLECTRA.NS",
+        "OLIL.NS",
+        "OMAXAUTO.NS",
+        "OMAXE.NS",
+        "OMFREIGHT.NS",
+        "OMINFRAL.NS",
+        "OMNI.NS",
+        "OMPOWER.NS",
+        "ONEGLOBAL.NS"
+      ],
+      "timestamp": "2026-12-27T05:04:43",
+      "github_status": "queued (#51 in FIFO)"
+    },
     {
       "batch_no": 67,
       "total_batches": 214,
@@ -472,102 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:02:08",
       "github_status": "queued (#35 in FIFO)"
-    },
-    {
-      "batch_no": 46,
-      "total_batches": 214,
-      "pct": 21.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "IRMENERGY.NS",
-        "ISFT.NS",
-        "ISGEC.NS",
-        "ISHANCH.NS",
-        "ISTLTD.NS",
-        "ITC.NS",
-        "ITCHOTELS.NS",
-        "ITDC.NS",
-        "ITI.NS",
-        "ITL.NS"
-      ],
-      "timestamp": "2026-12-27T05:02:01",
-      "github_status": "queued (#35 in FIFO)"
-    },
-    {
-      "batch_no": 45,
-      "total_batches": 214,
-      "pct": 21.1,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "INOXINDIA.NS",
-        "INOXWIND.NS",
-        "INSECTICID.NS",
-        "INSPIRISYS.NS",
-        "INTEGRIS.NS",
-        "INTELLECT.NS",
-        "INTENTECH.NS",
-        "INTERARCH.NS",
-        "INTLCONV.NS",
-        "INVENTURE.NS"
-      ],
-      "timestamp": "2026-12-27T05:01:53",
-      "github_status": "queued (#34 in FIFO)"
-    },
-    {
-      "batch_no": 44,
-      "total_batches": 214,
-      "pct": 20.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "INDOFARM.NS",
-        "INDOKEM.NS",
-        "INDOMIM.NS",
-        "INDORAMA.NS",
-        "INDOSTAR.NS",
-        "INDOTECH.NS",
-        "INDOTHAI.NS",
-        "INDOUS.NS",
-        "INDOWIND.NS",
-        "INDPRUD.NS"
-      ],
-      "timestamp": "2026-12-27T05:01:46",
-      "github_status": "queued (#33 in FIFO)"
-    },
-    {
-      "batch_no": 43,
-      "total_batches": 214,
-      "pct": 20.2,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "IL&FSTRANS.NS",
-        "IMAGICAA.NS",
-        "IMFA.NS",
-        "IMPAL.NS",
-        "IMPEXFERRO.NS",
-        "INA.NS",
-        "INCRDFIN.NS",
-        "INCREDIBLE.NS",
-        "INDBANK.NS",
-        "INDGN.NS"
-      ],
-      "timestamp": "2026-12-27T05:01:39",
-      "github_status": "queued (#32 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[04:58:52] [GITHUB QUEUE #5] github_api: OK",
-    "[04:58:57] [BATCH 21/214] Yahoo OHLCV: 525/5329 (9.9% done | ok=525, fail=0)",
-    "[04:59:04] [BATCH 22/214] Yahoo OHLCV: 550/5329 (10.3% done | ok=550, fail=0)",
-    "[04:59:11] [BATCH 23/214] Yahoo OHLCV: 575/5329 (10.8% done | ok=575, fail=0)",
-    "[04:59:18] [BATCH 24/214] Yahoo OHLCV: 600/5329 (11.3% done | ok=600, fail=0)",
     "[04:59:25] [BATCH 25/214] Yahoo OHLCV: 625/5329 (11.7% done | ok=625, fail=0)",
     "[04:59:25] [GITHUB QUEUE #6] github_api: OK",
     "[04:59:32] [BATCH 26/214] Yahoo OHLCV: 650/5329 (12.2% done | ok=650, fail=0)",
@@ -622,7 +617,12 @@
     "[05:04:22] [BATCH 65/214] Yahoo OHLCV: 1625/5329 (30.5% done | ok=1625, fail=0)",
     "[05:04:29] [BATCH 66/214] Yahoo OHLCV: 1650/5329 (31.0% done | ok=1650, fail=0)",
     "[05:04:36] [BATCH 67/214] Yahoo OHLCV: 1675/5329 (31.4% done | ok=1675, fail=0)",
-    "[05:04:43] [BATCH 68/214] Yahoo OHLCV: 1700/5329 (31.9% done | ok=1700, fail=0)"
+    "[05:04:43] [BATCH 68/214] Yahoo OHLCV: 1700/5329 (31.9% done | ok=1700, fail=0)",
+    "[05:04:48] [GITHUB QUEUE #17] github_api: OK",
+    "[05:04:50] [BATCH 69/214] Yahoo OHLCV: 1725/5329 (32.4% done | ok=1725, fail=0)",
+    "[05:04:57] [BATCH 70/214] Yahoo OHLCV: 1750/5329 (32.8% done | ok=1750, fail=0)",
+    "[05:05:05] [BATCH 71/214] Yahoo OHLCV: 1775/5329 (33.3% done | ok=1775, fail=0)",
+    "[05:05:12] [BATCH 72/214] Yahoo OHLCV: 1800/5329 (33.8% done | ok=1800, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:04:21"
+    "at": "2026-12-27T05:04:48"
   },
   "recent_batch_rows": [
     {
-      "symbol": "OLAELEC.NS",
+      "symbol": "PICCADIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 29.9,
+      "price_or_rev": 426.15,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OLECTRA.NS",
+      "symbol": "PIDILITIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 999.0,
+      "price_or_rev": 1603.2,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OLIL.NS",
+      "symbol": "PIGL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 405.6,
+      "price_or_rev": 84.2,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OMAXAUTO.NS",
+      "symbol": "PIIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 202.45,
+      "price_or_rev": 1291.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OMAXE.NS",
+      "symbol": "PILANIINVS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 85.0,
+      "price_or_rev": 3951.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OMFREIGHT.NS",
+      "symbol": "PILITA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 125.61,
+      "price_or_rev": 7.25,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OMINFRAL.NS",
+      "symbol": "PINELABS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 63.88,
+      "price_or_rev": 157.86,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OMNI.NS",
+      "symbol": "PIONEEREMB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 669.95,
+      "price_or_rev": 16.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "OMPOWER.NS",
+      "symbol": "PIONRINV.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 134.2,
+      "price_or_rev": 60.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ONEGLOBAL.NS",
+      "symbol": "PIRAMALFIN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 364.2,
+      "price_or_rev": 1830.4,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "OLAELEC.NS",
-    "OLECTRA.NS",
-    "OLIL.NS",
-    "OMAXAUTO.NS",
-    "OMAXE.NS",
-    "OMFREIGHT.NS",
-    "OMINFRAL.NS",
-    "OMNI.NS",
-    "OMPOWER.NS",
-    "ONEGLOBAL.NS"
+    "PICCADIL.NS",
+    "PIDILITIND.NS",
+    "PIGL.NS",
+    "PIIND.NS",
+    "PILANIINVS.NS",
+    "PILITA.NS",
+    "PINELABS.NS",
+    "PIONEEREMB.NS",
+    "PIONRINV.NS",
+    "PIRAMALFIN.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
