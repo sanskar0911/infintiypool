@@ -5377,6 +5377,31 @@ def _append_terminal_log(line: str) -> None:
 
 _GITHUB_QUEUE: "queue.Queue[Tuple[Dict[str, Any], List[str], str]]" = queue.Queue()
 _GITHUB_WORKER_STARTED = False
+_STAGE_QUEUE: "queue.Queue[Tuple[str, Any]]" = queue.Queue()
+_STAGE_WORKER_STARTED = False
+
+
+def _enqueue_pipeline_stage(stage_name: str, fn: Any) -> int:
+    """Queue a pipeline stage to run sequentially in the background so n8n HTTP nodes never timeout."""
+    global _STAGE_WORKER_STARTED
+    if not _STAGE_WORKER_STARTED:
+        _STAGE_WORKER_STARTED = True
+
+        def _stage_worker() -> None:
+            while True:
+                s_name, task_fn = _STAGE_QUEUE.get()
+                try:
+                    task_fn()
+                except Exception as ex:
+                    _append_terminal_log(f"[STAGE {s_name} ERROR] {ex}")
+                    _update_pipeline_state(running=False, stage="error", last_error=str(ex), last_message=f"{s_name} error: {ex}")
+                finally:
+                    _STAGE_QUEUE.task_done()
+
+        threading.Thread(target=_stage_worker, daemon=True).start()
+
+    _STAGE_QUEUE.put((stage_name, fn))
+    return _STAGE_QUEUE.qsize()
 
 
 def _ensure_github_worker() -> None:
@@ -6466,6 +6491,13 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 "TE_backteting_equtiy-main/data2/fundamentals/all_backtestable_manifest.json",
             ]
             msg = str(payload.get("message", "n8n automated dataset batch sync"))
+            if bool(payload.get("async", False)):
+                q_pos = _enqueue_pipeline_stage("github_sync", lambda: _update_pipeline_state(last_github_sync=_push_batch_to_github(files, msg)))
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "SUCCESS", "mode": "async_queued", "queue_position": q_pos}).encode("utf-8"))
+                return
             res = _push_batch_to_github(files, msg)
             _update_pipeline_state(last_github_sync=res)
             self.send_response(200)
@@ -6483,18 +6515,28 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
                 return
             try:
-                _update_pipeline_state(running=True, source=str(payload.get("source", "n8n")), stage="technicals", started_at=datetime.now().isoformat(timespec="seconds"), last_message="Computing daily technicals via n8n...")
-                from fetch_all_backtestable_data import run_all_backtestable_collection
+                src_tag = str(payload.get("source", "n8n"))
                 limit = payload.get("limit")
                 limit = int(limit) if limit is not None else None
-                stats = run_all_backtestable_collection(
-                    skip_ohlcv=True,
-                    skip_fundamentals=True,
-                    skip_technicals=False,
-                    limit=limit,
-                    batch_callback=lambda info: _on_batch_progress(info, str(payload.get("source", "n8n"))),
-                )
-                _update_pipeline_state(running=False, stage="completed", batch_pct=100.0, finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Daily technicals updated", last_error=None)
+
+                def _do_tech():
+                    _update_pipeline_state(running=True, source=src_tag, stage="technicals", started_at=datetime.now().isoformat(timespec="seconds"), last_message="Computing daily technicals via n8n...")
+                    from fetch_all_backtestable_data import run_all_backtestable_collection
+                    stats = run_all_backtestable_collection(
+                        skip_ohlcv=True, skip_fundamentals=True, skip_technicals=False, limit=limit,
+                        batch_callback=lambda info: _on_batch_progress(info, src_tag),
+                    )
+                    _update_pipeline_state(running=False, stage="completed", batch_pct=100.0, finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Daily technicals updated", last_error=None)
+                    return stats
+
+                if bool(payload.get("async", False)):
+                    q_pos = _enqueue_pipeline_stage("technicals", _do_tech)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "SUCCESS", "stage": "technicals", "mode": "async_queued", "queue_position": q_pos}).encode("utf-8"))
+                    return
+                stats = _do_tech()
                 res = {"status": "SUCCESS", "stage": "technicals", "stats": stats}
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -6517,20 +6559,29 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"status": "ERROR", "message": "Unauthorized: invalid X-API-Key"}).encode("utf-8"))
                 return
             try:
-                _update_pipeline_state(running=True, source=str(payload.get("source", "n8n")), stage="fundamentals", started_at=datetime.now().isoformat(timespec="seconds"), last_message="Syncing fundamentals via n8n...")
-                from fetch_all_backtestable_data import run_all_backtestable_collection
+                src_tag = str(payload.get("source", "n8n"))
                 limit = payload.get("limit")
                 limit = int(limit) if limit is not None else None
                 workers = int(payload.get("workers", 3))
-                stats = run_all_backtestable_collection(
-                    skip_ohlcv=True,
-                    skip_fundamentals=False,
-                    skip_technicals=True,
-                    limit=limit,
-                    workers=workers,
-                    batch_callback=lambda info: _on_batch_progress(info, str(payload.get("source", "n8n"))),
-                )
-                _update_pipeline_state(running=False, stage="completed", batch_pct=100.0, finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Fundamentals updated", last_error=None)
+
+                def _do_fund():
+                    _update_pipeline_state(running=True, source=src_tag, stage="fundamentals", started_at=datetime.now().isoformat(timespec="seconds"), last_message="Syncing fundamentals via n8n...")
+                    from fetch_all_backtestable_data import run_all_backtestable_collection
+                    stats = run_all_backtestable_collection(
+                        skip_ohlcv=True, skip_fundamentals=False, skip_technicals=True, limit=limit, workers=workers,
+                        batch_callback=lambda info: _on_batch_progress(info, src_tag),
+                    )
+                    _update_pipeline_state(running=False, stage="completed", batch_pct=100.0, finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Fundamentals updated", last_error=None)
+                    return stats
+
+                if bool(payload.get("async", False)):
+                    q_pos = _enqueue_pipeline_stage("fundamentals", _do_fund)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "SUCCESS", "stage": "fundamentals", "mode": "async_queued", "queue_position": q_pos}).encode("utf-8"))
+                    return
+                stats = _do_fund()
                 res = {"status": "SUCCESS", "stage": "fundamentals", "stats": stats}
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -6562,19 +6613,24 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 limit = int(limit) if limit is not None else None
                 src_tag = str(payload.get("source", "n8n"))
                 print(f"[{self.log_date_time_string()}] 📡 [PIPELINE] Scraping Yahoo Finance (exchange={exchange}, incremental={incremental})...")
-                _update_pipeline_state(running=True, source=src_tag, stage="scrape_ohlcv", batch_no=0, total_batches=0, batch_pct=0.0, started_at=datetime.now().isoformat(timespec="seconds"), last_message=f"Scraping Yahoo Finance (exchange={exchange})...")
-                _append_terminal_log(f"[{src_tag.upper()}] Started Yahoo Finance OHLCV scrape...")
-                with _GITHUB_PUSH_LOCK if False else threading.Lock():
-                    pass
-                stats = download_universe(
-                    exchange=exchange,
-                    batch_size=batch_size,
-                    delay=delay,
-                    incremental=incremental,
-                    limit=limit,
-                    batch_callback=lambda info: _on_batch_progress(info, src_tag),
-                )
-                _update_pipeline_state(running=False, stage="scrape_done", finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Yahoo Finance OHLCV scrape finished", last_error=None)
+                def _do_scrape():
+                    _update_pipeline_state(running=True, source=src_tag, stage="scrape_ohlcv", batch_no=0, total_batches=0, batch_pct=0.0, started_at=datetime.now().isoformat(timespec="seconds"), last_message=f"Scraping Yahoo Finance (exchange={exchange})...")
+                    _append_terminal_log(f"[{src_tag.upper()}] Started Yahoo Finance OHLCV scrape...")
+                    stats = download_universe(
+                        exchange=exchange, batch_size=batch_size, delay=delay, incremental=incremental, limit=limit,
+                        batch_callback=lambda info: _on_batch_progress(info, src_tag),
+                    )
+                    _update_pipeline_state(running=False, stage="scrape_done", finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Yahoo Finance OHLCV scrape finished", last_error=None)
+                    return stats
+
+                if bool(payload.get("async", False)):
+                    q_pos = _enqueue_pipeline_stage("scrape_ohlcv", _do_scrape)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "SUCCESS", "stage": "scrape", "mode": "async_queued", "queue_position": q_pos}).encode("utf-8"))
+                    return
+                stats = _do_scrape()
                 res = {"status": "SUCCESS", "stage": "scrape", "raw_dir": "data/raw/yahoo_india", "stats": stats}
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -6600,9 +6656,20 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 source = payload.get("source", "all")
                 force = bool(payload.get("force", False))
                 print(f"[{self.log_date_time_string()}] 🧹 [PIPELINE] Preprocessing raw CSVs -> data/processed (source={source})...")
-                _update_pipeline_state(running=True, source=str(payload.get("source", "n8n")), stage="preprocess", last_message="Preprocessing raw OHLCV -> data/processed...")
-                stats = clean_all(source=source, force=force, quiet=True)
-                _update_pipeline_state(running=False, stage="completed", finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Preprocessing completed", last_error=None)
+                def _do_prep():
+                    _update_pipeline_state(running=True, source=str(payload.get("source", "n8n")), stage="preprocess", last_message="Preprocessing raw OHLCV -> data/processed...")
+                    stats = clean_all(source=source, force=force, quiet=True)
+                    _update_pipeline_state(running=False, stage="completed", finished_at=datetime.now().isoformat(timespec="seconds"), last_message="Preprocessing completed", last_error=None)
+                    return stats
+
+                if bool(payload.get("async", False)):
+                    q_pos = _enqueue_pipeline_stage("preprocess", _do_prep)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "SUCCESS", "stage": "preprocess", "mode": "async_queued", "queue_position": q_pos}).encode("utf-8"))
+                    return
+                stats = _do_prep()
                 res = {"status": "SUCCESS", "stage": "preprocess", "processed_dir": "data/processed", "stats": stats}
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
