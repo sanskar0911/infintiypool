@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:08:24] [BATCH 199/214] Yahoo OHLCV: 4975/5329 (93.4% done | ok=4875, fail=100)",
-    "[15:08:32] [BATCH 200/214] Yahoo OHLCV: 5000/5329 (93.8% done | ok=4900, fail=100)",
     "[15:08:40] [BATCH 201/214] Yahoo OHLCV: 5025/5329 (94.3% done | ok=4923, fail=102)",
     "[15:08:48] [BATCH 202/214] Yahoo OHLCV: 5050/5329 (94.8% done | ok=4944, fail=106)",
     "[15:08:56] [BATCH 203/214] Yahoo OHLCV: 5075/5329 (95.2% done | ok=4966, fail=109)",
@@ -950,7 +948,9 @@
     "[15:26:37] [GITHUB QUEUE #39] github_api: OK",
     "[15:26:41] [MERGE QUEUE #39] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:27:30] [GITHUB QUEUE #40] github_api: OK",
-    "[15:27:37] [MERGE QUEUE #40] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:27:37] [MERGE QUEUE #40] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:28:18] [GITHUB QUEUE #41] github_api: OK",
+    "[15:28:23] [MERGE QUEUE #41] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:27:30"
+    "at": "2026-12-27T15:28:18"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "HGM.NS",
+        "symbol": "HNDFDS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HGS.NS",
+        "symbol": "HOMEFIRST.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HIKAL.NS",
+        "symbol": "HONASA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HILINFRA.NS",
+        "symbol": "HONAUT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HILTON.NS",
+        "symbol": "HONDAPOWER.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HIMATSEIDE.NS",
+        "symbol": "HORIZONIND.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HINDADH.NS",
+        "symbol": "HOTELPOLO.NS",
+        "total_rows": 1,
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HPAL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HINDALCO.NS",
+        "symbol": "HPIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HINDALUMI.NS",
+        "symbol": "HPL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HINDCOMPOS.NS",
+        "symbol": "HRYNSHP.NS",
+        "total_rows": 85,
+        "start_date": "2026-01-09",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HSCL.NS",
+        "total_rows": 4888,
+        "start_date": "2007-01-06",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HTEL.NS",
+        "total_rows": 76,
+        "start_date": "2026-01-09",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HTMEDIA.NS",
+        "total_rows": 5254,
+        "start_date": "2005-01-09",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HUBTOWN.NS",
+        "total_rows": 4903,
+        "start_date": "2007-01-03",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "HUDCO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HINDCON.NS",
-        "total_rows": 2167,
-        "start_date": "2018-01-06",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "HINDCOPPER.NS",
-        "total_rows": 4187,
-        "start_date": "2010-01-02",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "HINDOILEXP.NS",
-        "total_rows": 7771,
-        "start_date": "1996-01-01",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "HINDPETRO.NS",
-        "total_rows": 7770,
-        "start_date": "1996-01-02",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "HINDUNILVR.NS",
-        "total_rows": 7775,
-        "start_date": "1996-01-01",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "HINDZINC.NS",
+        "symbol": "HUHTAMAKI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HIRECT.NS",
+        "symbol": "HYBRIDFIN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HISARMETAL.NS",
+        "symbol": "HYUNDAI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HITECH.NS",
+        "symbol": "IBULLSLTD.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HITECHGEAR.NS",
+        "symbol": "ICDSLTD.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HLEGLAS.NS",
+        "symbol": "ICEMAKE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HLVLTD.NS",
+        "symbol": "ICICIAMC.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HMAAGRO.NS",
+        "symbol": "ICICIBANK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "HMT.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "HMVL.NS",
+        "symbol": "ICICIGI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
