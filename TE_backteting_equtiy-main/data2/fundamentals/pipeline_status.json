@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:09:15] [BATCH 205/214] Yahoo OHLCV: 5125/5329 (96.2% done | ok=5010, fail=115)",
-    "[15:09:24] [BATCH 206/214] Yahoo OHLCV: 5150/5329 (96.6% done | ok=5028, fail=122)",
     "[15:09:33] [BATCH 207/214] Yahoo OHLCV: 5175/5329 (97.1% done | ok=5048, fail=127)",
     "[15:09:41] [BATCH 208/214] Yahoo OHLCV: 5200/5329 (97.6% done | ok=5073, fail=127)",
     "[15:09:48] [BATCH 209/214] Yahoo OHLCV: 5225/5329 (98.0% done | ok=5098, fail=127)",
@@ -950,7 +948,9 @@
     "[15:30:12] [GITHUB QUEUE #43] github_api: OK",
     "[15:30:19] [MERGE QUEUE #43] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:31:08] [GITHUB QUEUE #44] github_api: OK",
-    "[15:31:14] [MERGE QUEUE #44] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:31:14] [MERGE QUEUE #44] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:32:03] [GITHUB QUEUE #45] github_api: OK",
+    "[15:32:10] [MERGE QUEUE #45] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:31:08"
+    "at": "2026-12-27T15:32:03"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "INDOFARM.NS",
+        "symbol": "INOXINDIA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDOKEM.NS",
+        "symbol": "INOXWIND.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDOMIM.NS",
+        "symbol": "INSECTICID.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDORAMA.NS",
+        "symbol": "INSPIRISYS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDOSTAR.NS",
+        "symbol": "INTEGRIS.NS",
+        "total_rows": 1,
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "INTELLECT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDOTECH.NS",
+        "symbol": "INTENTECH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDOTHAI.NS",
+        "symbol": "INTERARCH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDOUS.NS",
+        "symbol": "INTLCONV.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDOWIND.NS",
+        "symbol": "INVENTURE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDPRUD.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
+        "symbol": "INVPRECQ.NS",
+        "total_rows": 86,
+        "start_date": "2026-01-09",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDRAMEDCO.NS",
-        "total_rows": 7421,
-        "start_date": "1997-01-07",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "INDSWFTLAB.NS",
-        "total_rows": 6074,
-        "start_date": "2002-01-07",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "INDTERRAIN.NS",
-        "total_rows": 3891,
-        "start_date": "2011-01-04",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "INDTONER.NS",
-        "total_rows": 36,
-        "start_date": "2026-01-12",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "INDUSINDBK.NS",
+        "symbol": "IOB.NS",
         "total_rows": 6076,
         "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INDUSTOWER.NS",
-        "total_rows": 3451,
-        "start_date": "2012-12-28",
+        "symbol": "IOC.NS",
+        "total_rows": 7697,
+        "start_date": "1996-01-05",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INFINIUM.NS",
+        "symbol": "IOLCP.NS",
+        "total_rows": 3978,
+        "start_date": "2010-01-12",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "IONEXCHANG.NS",
+        "total_rows": 1193,
+        "start_date": "2022-01-04",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "IPCALAB.NS",
+        "total_rows": 7769,
+        "start_date": "1996-01-01",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "IPL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INFOBEAN.NS",
+        "symbol": "IPRINGLTD.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INFOMEDIA.NS",
+        "symbol": "IRB.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INFY.NS",
+        "symbol": "IRCON.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INGERRAND.NS",
+        "symbol": "IRCTC.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INNOVACAP.NS",
+        "symbol": "IREDA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INNOVANA.NS",
+        "symbol": "IRFC.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INNOVISION.NS",
+        "symbol": "IRIS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "INOXGREEN.NS",
+        "symbol": "IRISDOREME.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
