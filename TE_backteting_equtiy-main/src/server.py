@@ -5315,19 +5315,60 @@ def _push_batch_to_github_unlocked(repo_rel_paths: List[str], commit_msg: str) -
             if not os.path.isfile(abs_p):
                 continue
             try:
-                with open(abs_p, "rb") as fh:
-                    b64 = base64.b64encode(fh.read()).decode("ascii")
                 api_url = f"https://api.github.com/repos/{repo_slug}/contents/{rel_norm}"
                 sha = None
+                meta = None
                 try:
                     get_req = urllib.request.Request(
                         f"{api_url}?ref={branch}",
                         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "QUANTLAB-Sync"},
                     )
                     with urllib.request.urlopen(get_req, timeout=12) as r:
-                        sha = json.loads(r.read().decode("utf-8")).get("sha")
+                        meta = json.loads(r.read().decode("utf-8"))
+                        sha = meta.get("sha")
                 except Exception:
                     sha = None
+                    meta = None
+
+                raw_bytes = None
+                is_ohlcv_csv = (
+                    rel_norm.endswith(".csv")
+                    and "data/raw/yahoo_india/" in rel_norm
+                    and not rel_norm.endswith("_universe_catalog.csv")
+                )
+                if is_ohlcv_csv and meta:
+                    try:
+                        import io
+                        import pandas as pd
+                        from merge_github_batch import merge_ohlcv_dataframes
+
+                        gh_bytes = None
+                        if meta.get("content"):
+                            gh_bytes = base64.b64decode(meta["content"])
+                        elif meta.get("download_url"):
+                            dl_req = urllib.request.Request(
+                                meta["download_url"],
+                                headers={"Authorization": f"Bearer {token}", "User-Agent": "QUANTLAB-Sync"},
+                            )
+                            with urllib.request.urlopen(dl_req, timeout=20) as dr:
+                                gh_bytes = dr.read()
+                        if gh_bytes:
+                            gh_df = pd.read_csv(io.BytesIO(gh_bytes))
+                            local_df = pd.read_csv(abs_p)
+                            merged_df = merge_ohlcv_dataframes(gh_df, local_df)
+                            if not merged_df.empty:
+                                merged_csv = merged_df.to_csv(index=True)
+                                raw_bytes = merged_csv.encode("utf-8")
+                                with open(abs_p, "wb") as mfh:
+                                    mfh.write(raw_bytes)
+                    except Exception as merge_ex:
+                        errors.append(f"{rel_norm} merge_warn: {merge_ex}")
+
+                if raw_bytes is None:
+                    with open(abs_p, "rb") as fh:
+                        raw_bytes = fh.read()
+
+                b64 = base64.b64encode(raw_bytes).decode("ascii")
                 body = {"message": commit_msg, "content": b64, "branch": branch}
                 if sha:
                     body["sha"] = sha
@@ -5422,6 +5463,22 @@ def _ensure_github_worker() -> None:
                 with _PIPELINE_LOCK:
                     entry["github_status"] = status_txt
                     _PIPELINE_STATE["last_github_sync"] = res
+                if entry.get("stage") == "scrape_ohlcv" and entry.get("sample_symbols"):
+                    try:
+                        from merge_github_batch import merge_batch_into_full_history
+
+                        m_res = merge_batch_into_full_history(
+                            symbols=entry.get("sample_symbols", []),
+                            pull_from_github=False,
+                        )
+                        _append_terminal_log(
+                            f"[MERGE QUEUE #{entry['batch_no']}] merged {m_res.get('merged', 0)} ticker(s) -> data/processed/yahoo_india"
+                        )
+                        with _PIPELINE_LOCK:
+                            entry["merge_status"] = f"merged {m_res.get('merged', 0)}"
+                            _PIPELINE_STATE["last_merge_sync"] = m_res
+                    except Exception as mex:
+                        _append_terminal_log(f"[MERGE QUEUE #{entry['batch_no']} WARN] {mex}")
                 _update_pipeline_state()
             except Exception as ex:
                 with _PIPELINE_LOCK:
@@ -6504,6 +6561,33 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps(sanitize_json_obj({"status": "SUCCESS" if res.get("ok") else "SKIPPED", "github": res})).encode("utf-8"))
+            return
+        elif path == "/api/pipeline/merge-github":
+            from merge_github_batch import merge_batch_into_full_history
+
+            symbols = payload.get("symbols") or None
+            if isinstance(symbols, str):
+                symbols = [s.strip() for s in symbols.split(",") if s.strip()]
+            pull_from_github = bool(payload.get("pull_from_github", True))
+            if bool(payload.get("async", False)):
+                def _run_merge() -> None:
+                    _append_terminal_log("[MERGE] Started incremental GitHub -> full history merge...")
+                    m_res = merge_batch_into_full_history(symbols=symbols, pull_from_github=pull_from_github)
+                    _append_terminal_log(f"[MERGE] Completed: merged={m_res.get('merged', 0)}, errors={len(m_res.get('errors', []))}")
+                    _update_pipeline_state(last_merge_sync=m_res)
+
+                q_pos = _enqueue_pipeline_stage("merge_github", _run_merge)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "SUCCESS", "mode": "async_queued", "queue_position": q_pos}).encode("utf-8"))
+                return
+            m_res = merge_batch_into_full_history(symbols=symbols, pull_from_github=pull_from_github)
+            _update_pipeline_state(last_merge_sync=m_res)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps(sanitize_json_obj({"status": "SUCCESS", "merge": m_res})).encode("utf-8"))
             return
 
         elif path == "/api/pipeline/technicals":

@@ -1,0 +1,247 @@
+{
+  "name": "QUANTLAB Cloud - GitHub Batch Merge into Full History",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "merge-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        120,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "45 18 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "merge-schedule-trigger",
+      "name": "Schedule Trigger (18:45 Mon-Fri)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "quantlab-merge",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "merge-webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        120,
+        500
+      ],
+      "webhookId": "quantlab-merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "merge-cfg-base",
+              "name": "apiBaseUrl",
+              "value": "https://infintiypool.onrender.com",
+              "type": "string"
+            },
+            {
+              "id": "merge-cfg-pull",
+              "name": "pullFromGithub",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "merge-set-config",
+      "name": "Set Render Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        360,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Set Render Config').item.json.apiBaseUrl }}/health",
+        "options": {
+          "timeout": 90000,
+          "retry": {
+            "maxTries": 3,
+            "waitBetweenTries": 10000
+          }
+        }
+      },
+      "id": "merge-wake-render",
+      "name": "0. Wake Up Render (/health)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        580,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Render Config').item.json.apiBaseUrl }}/api/pipeline/merge-github",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ async: true, pull_from_github: $('Set Render Config').item.json.pullFromGithub }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "merge-github-batch",
+      "name": "1. Merge GitHub Batch into Full History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        820,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Render Config').item.json.apiBaseUrl }}/api/pipeline/technicals",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ async: true }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "merge-recompute-technicals",
+      "name": "2. Recompute Daily Technicals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1060,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const mergeRes = $('1. Merge GitHub Batch into Full History').first().json;\nconst techRes = $('2. Recompute Daily Technicals').first().json;\nreturn [{\n  json: {\n    status: 'MERGE_AND_TECHNICALS_QUEUED',\n    timestamp: new Date().toISOString(),\n    merge_response: mergeRes,\n    technicals_response: techRes\n  }\n}];"
+      },
+      "id": "merge-format-report",
+      "name": "3. Format Merge Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Render Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger (18:45 Mon-Fri)": {
+      "main": [
+        [
+          {
+            "node": "Set Render Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Render Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Render Config": {
+      "main": [
+        [
+          {
+            "node": "0. Wake Up Render (/health)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0. Wake Up Render (/health)": {
+      "main": [
+        [
+          {
+            "node": "1. Merge GitHub Batch into Full History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Merge GitHub Batch into Full History": {
+      "main": [
+        [
+          {
+            "node": "2. Recompute Daily Technicals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Recompute Daily Technicals": {
+      "main": [
+        [
+          {
+            "node": "3. Format Merge Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "tags": [
+    {
+      "name": "QUANTLAB"
+    },
+    {
+      "name": "GitHub Merge"
+    }
+  ]
+}
