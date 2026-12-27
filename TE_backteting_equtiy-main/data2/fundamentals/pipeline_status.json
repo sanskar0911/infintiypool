@@ -1,16 +1,143 @@
 {
   "running": true,
-  "source": "n8n_cloud_schedule",
-  "stage": "scrape_ohlcv",
-  "batch_no": 211,
+  "source": "all",
+  "stage": "preprocess",
+  "batch_no": 214,
   "total_batches": 214,
-  "batch_pct": 99.0,
+  "batch_pct": 100.0,
   "started_at": "2026-12-27T14:43:23",
-  "finished_at": null,
-  "last_message": "[BATCH 211/214] Yahoo OHLCV: 5275/5329 (99.0% done | ok=5140, fail=135)",
+  "finished_at": "2026-12-27T15:10:26",
+  "last_message": "Preprocessing raw OHLCV -> data/processed...",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 214,
+      "total_batches": 214,
+      "pct": 100.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 4,
+      "sample_symbols": [
+        "OLAPP.BO",
+        "INDRAYANIPP.BO",
+        "FRATELLIPP.BO",
+        "EVONILEPP.BO"
+      ],
+      "timestamp": "2026-12-27T15:10:25",
+      "github_status": "queued (#192 in FIFO)"
+    },
+    {
+      "batch_no": 213,
+      "total_batches": 214,
+      "pct": 99.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "MID150BEES.BO",
+        "MOSMALL250.BO",
+        "MOCAPITAL.BO",
+        "MOREALTY.BO",
+        "MOMENTUM50.BO",
+        "MODEFENCE.BO",
+        "MONIFTY500.BO",
+        "ALPHA.BO",
+        "GROWWDEFNC.BO",
+        "GROWWRAIL.BO",
+        "NETF.BO",
+        "MIDAAS-RE.BO",
+        "QDLCCPS.BO",
+        "DHAN-RE.BO",
+        "INDERGR-RE.BO",
+        "OMEAG-RE.BO",
+        "HASJUICE.BO",
+        "WEBSL.BO",
+        "ADHIRAJ.BO",
+        "APLABPP.BO",
+        "SURAJINDPP.BO",
+        "ATLPP.BO",
+        "VERTEXPP.BO",
+        "GSAILPP.BO",
+        "JAYKAYPP.BO"
+      ],
+      "timestamp": "2026-12-27T15:10:23",
+      "github_status": "queued (#191 in FIFO)"
+    },
+    {
+      "batch_no": 212,
+      "total_batches": 214,
+      "pct": 99.5,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "HDFCC30R75.BO",
+        "IVZBSEBK10.BO",
+        "VRCL.BO",
+        "CLOUD.BO",
+        "MOTHERAGRI.BO",
+        "SOBO.BO",
+        "GOVIN.BO",
+        "METATECH.BO",
+        "PAPTECH.BO",
+        "DEFENCBEES.BO",
+        "SENSEXIETF.BO",
+        "NIFTYBEES.BO",
+        "JUNIORBEES.BO",
+        "BANKBEES.BO",
+        "PSUBANK.BO",
+        "PSUBNKBEES.BO",
+        "SHARIABEES.BO",
+        "QNIFTY.BO",
+        "HNGSNGBEES.BO",
+        "MONIFTY.BO",
+        "BANKNIFTY1.BO",
+        "SBIBANKNIF.BO",
+        "SBINIFTY50.BO",
+        "ITBEES.BO",
+        "PHARMABEES.BO"
+      ],
+      "timestamp": "2026-12-27T15:10:14",
+      "github_status": "queued (#191 in FIFO)"
+    },
+    {
+      "batch_no": 211,
+      "total_batches": 214,
+      "pct": 99.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "TNA.BO",
+        "BNKETFAXIS.BO",
+        "NXT100CASE.BO",
+        "HFTSEINDIA.BO",
+        "TAD.BO",
+        "TADP.BO",
+        "TADZ.BO",
+        "TAG.BO",
+        "TAGZ.BO",
+        "SHELLZ.BO",
+        "BIRLATOTAL.BO",
+        "PHARMAIETF.BO",
+        "SBIDEFETF.BO",
+        "CORE4.BO",
+        "WISCON.BO",
+        "BANKCASE.BO",
+        "CRL.BO",
+        "AJWA.BO",
+        "VECTRAS.BO",
+        "JOHNSONCAB.BO",
+        "POWERIETF.BO",
+        "ANTALA.BO",
+        "HDFCC30D50.BO",
+        "HDFCC30R50.BO",
+        "HDFCC30D75.BO"
+      ],
+      "timestamp": "2026-12-27T15:10:04",
+      "github_status": "queued (#190 in FIFO)"
+    },
     {
       "batch_no": 210,
       "total_batches": 214,
@@ -787,162 +914,9 @@
       ],
       "timestamp": "2026-12-27T15:07:18",
       "github_status": "queued (#171 in FIFO)"
-    },
-    {
-      "batch_no": 189,
-      "total_batches": 214,
-      "pct": 88.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "HDFCLOWVOL.BO",
-        "HDFCMOMENT.BO",
-        "PACE.BO",
-        "DAPS.BO",
-        "TECHNOPACK.BO",
-        "HDFCNIFIT.BO",
-        "HDFCPVTBAN.BO",
-        "FINIETF.BO",
-        "AMBOAGRI.BO",
-        "GARGI.BO",
-        "COMMOIETF.BO",
-        "DRONACHRYA.BO",
-        "AVEER.BO",
-        "BANKADD.BO",
-        "REXSEAL.BO",
-        "SVS.BO",
-        "LOGICA.BO",
-        "DHARNI.BO",
-        "TRANSVOY.BO",
-        "EARTH.BO",
-        "INDONG.BO",
-        "HDFCBSE500.BO",
-        "HDFCSML250.BO",
-        "HDFCMID150.BO",
-        "SEALMATIC.BO"
-      ],
-      "timestamp": "2026-12-27T15:07:11",
-      "github_status": "queued (#170 in FIFO)"
-    },
-    {
-      "batch_no": 188,
-      "total_batches": 214,
-      "pct": 88.2,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "MOM30IETF.BO",
-        "HDFCNIF100.BO",
-        "HDFCNEXT50.BO",
-        "INFRAIETF.BO",
-        "NIFTYQLITY.BO",
-        "MOMENTUM.BO",
-        "MOVALUE.BO",
-        "MOQUALITY.BO",
-        "OLATECH.BO",
-        "DPL.BO",
-        "EPBIO.BO",
-        "SISL.BO",
-        "HDFCQUAL.BO",
-        "CONTAINE.BO",
-        "HDFCGROWTH.BO",
-        "HDFCVALUE.BO",
-        "MAFIA.BO",
-        "SRSOLTD.BO",
-        "TLL.BO",
-        "REETECH.BO",
-        "CARGOTRANS.BO",
-        "CNCRD.BO",
-        "CARGOSOL.BO",
-        "STML.BO",
-        "VEDANTASSET.BO"
-      ],
-      "timestamp": "2026-12-27T15:07:02",
-      "github_status": "queued (#169 in FIFO)"
-    },
-    {
-      "batch_no": 187,
-      "total_batches": 214,
-      "pct": 87.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "EKENNIS.BO",
-        "MIDCAPETF.BO",
-        "BCCL.BO",
-        "ACHYUT.BO",
-        "EVOQ.BO",
-        "MOLOWVOL.BO",
-        "SEML.BO",
-        "DHYAANITR.BO",
-        "EIGHTY.BO",
-        "SFSL.BO",
-        "GLHRL.BO",
-        "FONE4.BO",
-        "NVENTURES.BO",
-        "TIERRA.BO",
-        "SILVERPRL.BO",
-        "SCARNOSE.BO",
-        "GOEL.BO",
-        "PGCRL.BO",
-        "SAILANI.BO",
-        "KESAR.BO",
-        "BRRL.BO",
-        "JAYANT.BO",
-        "VEERKRUPA.BO",
-        "HEALTHYLIFE.BO",
-        "MOHEALTH.BO"
-      ],
-      "timestamp": "2026-12-27T15:06:53",
-      "github_status": "queued (#168 in FIFO)"
-    },
-    {
-      "batch_no": 186,
-      "total_batches": 214,
-      "pct": 87.3,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "ADISHAKTI.BO",
-        "CWD.BO",
-        "CONSUMIETF.BO",
-        "EQUAL50ADD.BO",
-        "SGFRL.BO",
-        "OMNIPOTENT.BO",
-        "DMR.BO",
-        "MAHKTECH.BO",
-        "CLARA.BO",
-        "WITS.BO",
-        "MONQ50.BO",
-        "MIDQ50ADD.BO",
-        "NIFTYADD.BO",
-        "ASCENSIVE.BO",
-        "FABINO.BO",
-        "AUTOIETF.BO",
-        "ALKOSIGN.BO",
-        "MAKEINDIA.BO",
-        "QRIL.BO",
-        "SSTL.BO",
-        "SPITZE.BO",
-        "MOMOMENTUM.BO",
-        "TECH.BO",
-        "HEALTHY.BO",
-        "BSLNIFTY.BO"
-      ],
-      "timestamp": "2026-12-27T15:06:45",
-      "github_status": "queued (#167 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[15:03:39] [BATCH 162/214] Yahoo OHLCV: 4050/5329 (76.0% done | ok=3976, fail=74)",
-    "[15:03:46] [BATCH 163/214] Yahoo OHLCV: 4075/5329 (76.5% done | ok=4001, fail=74)",
-    "[15:03:48] [GITHUB QUEUE #16] github_api: OK",
-    "[15:03:54] [BATCH 164/214] Yahoo OHLCV: 4100/5329 (76.9% done | ok=4026, fail=74)",
-    "[15:04:00] [MERGE QUEUE #16] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:04:02] [BATCH 165/214] Yahoo OHLCV: 4125/5329 (77.4% done | ok=4051, fail=74)",
     "[15:04:09] [BATCH 166/214] Yahoo OHLCV: 4150/5329 (77.9% done | ok=4076, fail=74)",
     "[15:04:17] [BATCH 167/214] Yahoo OHLCV: 4175/5329 (78.3% done | ok=4100, fail=75)",
@@ -997,7 +971,12 @@
     "[15:09:41] [BATCH 208/214] Yahoo OHLCV: 5200/5329 (97.6% done | ok=5073, fail=127)",
     "[15:09:48] [BATCH 209/214] Yahoo OHLCV: 5225/5329 (98.0% done | ok=5098, fail=127)",
     "[15:09:55] [BATCH 210/214] Yahoo OHLCV: 5250/5329 (98.5% done | ok=5123, fail=127)",
-    "[15:10:04] [BATCH 211/214] Yahoo OHLCV: 5275/5329 (99.0% done | ok=5140, fail=135)"
+    "[15:10:04] [BATCH 211/214] Yahoo OHLCV: 5275/5329 (99.0% done | ok=5140, fail=135)",
+    "[15:10:09] [GITHUB QUEUE #21] github_api: OK",
+    "[15:10:14] [BATCH 212/214] Yahoo OHLCV: 5300/5329 (99.5% done | ok=5164, fail=136)",
+    "[15:10:19] [MERGE QUEUE #21] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:10:23] [BATCH 213/214] Yahoo OHLCV: 5325/5329 (99.9% done | ok=5184, fail=141)",
+    "[15:10:25] [BATCH 214/214] Yahoo OHLCV: 5329/5329 (100.0% done | ok=5188, fail=141)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -1005,236 +984,47 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:09:03"
+    "at": "2026-12-27T15:10:09"
   },
   "recent_batch_rows": [
     {
-      "symbol": "TNA.BO",
+      "symbol": "OLAPP.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 40.0,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BNKETFAXIS.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-14",
-      "price_or_rev": 662.0,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "NXT100CASE.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 10.94,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "HFTSEINDIA.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 33.11,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "TAD.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "TADP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "TADZ.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "TAG.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-11-12",
-      "price_or_rev": 9.74,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "TAGZ.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "SHELLZ.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 179.5,
+      "price_or_rev": 17.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BIRLATOTAL.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-23",
-      "price_or_rev": 10.87,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "PHARMAIETF.BO",
+      "symbol": "INDRAYANIPP.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 31.72,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "SBIDEFETF.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 82.56,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CORE4.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "WISCON.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 210.0,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BANKCASE.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 117.38,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CRL.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 105.0,
+      "price_or_rev": 1.16,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "AJWA.BO",
+      "symbol": "FRATELLIPP.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 45.6,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "VECTRAS.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 106.0,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "JOHNSONCAB.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 267.5,
+      "price_or_rev": 54.69,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "POWERIETF.BO",
+      "symbol": "EVONILEPP.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 71.7,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANTALA.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 24.4,
+      "price_or_rev": 1185.0,
       "metric_1": 6,
       "metric_2": "Saved"
-    },
-    {
-      "symbol": "HDFCC30D50.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "HDFCC30R50.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "HDFCC30D75.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
     }
   ],
   "recent_batch_symbols": [
-    "TNA.BO",
-    "BNKETFAXIS.BO",
-    "NXT100CASE.BO",
-    "HFTSEINDIA.BO",
-    "TAD.BO",
-    "TADP.BO",
-    "TADZ.BO",
-    "TAG.BO",
-    "TAGZ.BO",
-    "SHELLZ.BO",
-    "BIRLATOTAL.BO",
-    "PHARMAIETF.BO",
-    "SBIDEFETF.BO",
-    "CORE4.BO",
-    "WISCON.BO",
-    "BANKCASE.BO",
-    "CRL.BO",
-    "AJWA.BO",
-    "VECTRAS.BO",
-    "JOHNSONCAB.BO",
-    "POWERIETF.BO",
-    "ANTALA.BO",
-    "HDFCC30D50.BO",
-    "HDFCC30R50.BO",
-    "HDFCC30D75.BO"
+    "OLAPP.BO",
+    "INDRAYANIPP.BO",
+    "FRATELLIPP.BO",
+    "EVONILEPP.BO"
   ],
   "recent_batch_stage": "scrape_ohlcv",
   "last_merge_sync": {
@@ -1242,151 +1032,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "CGVAK.NS",
+        "symbol": "CMPDI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHALET.NS",
+        "symbol": "CMRGREEN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHAMBLFERT.NS",
+        "symbol": "CMSINFO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHEMBOND.NS",
+        "symbol": "CNL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHEMBONDCH.NS",
+        "symbol": "COALINDIA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHEMCON.NS",
+        "symbol": "COASTCORP.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHEMCRUX.NS",
+        "symbol": "COCHINSHIP.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHEMFAB.NS",
+        "symbol": "COCKERILL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHEMPLASTS.NS",
+        "symbol": "COFFEEDAY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHENNPETRO.NS",
+        "symbol": "COFORGE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHEVIOT.NS",
-        "total_rows": 1115,
-        "start_date": "2022-01-07",
+        "symbol": "COHANCE.NS",
+        "total_rows": 1681,
+        "start_date": "2020-01-04",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CHOICEIN.NS",
-        "total_rows": 1163,
-        "start_date": "2022-01-06",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CHOLAFIN.NS",
-        "total_rows": 6075,
-        "start_date": "2002-01-07",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CHOLAHLDNG.NS",
+        "symbol": "COLPAL.NS",
         "total_rows": 6079,
         "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CIEINDIA.NS",
+        "symbol": "COMFINTE.NS",
+        "total_rows": 87,
+        "start_date": "2026-01-09",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "COMPEAU.NS",
+        "total_rows": 86,
+        "start_date": "2026-01-09",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "COMPUSOFT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CIFL.NS",
+        "symbol": "COMSYN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CINELINE.NS",
+        "symbol": "CONCOR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CINEVISTA.NS",
+        "symbol": "CONCORDBIO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CIPLA.NS",
+        "symbol": "CONFIPET.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CLCIND.NS",
+        "symbol": "CONSOFINVT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CLEAN.NS",
+        "symbol": "CONTROLPR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CLEANMAX.NS",
+        "symbol": "CORALFINAC.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CLEDUCATE.NS",
+        "symbol": "CORDELIA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CLSEL.NS",
+        "symbol": "CORDSCABLE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CMLL.NS",
+        "symbol": "COROMANDEL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
