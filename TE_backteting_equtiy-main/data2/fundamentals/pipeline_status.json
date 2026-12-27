@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:06:53] [BATCH 187/214] Yahoo OHLCV: 4675/5329 (87.7% done | ok=4575, fail=100)",
-    "[15:07:02] [BATCH 188/214] Yahoo OHLCV: 4700/5329 (88.2% done | ok=4600, fail=100)",
     "[15:07:11] [BATCH 189/214] Yahoo OHLCV: 4725/5329 (88.7% done | ok=4625, fail=100)",
     "[15:07:18] [BATCH 190/214] Yahoo OHLCV: 4750/5329 (89.1% done | ok=4650, fail=100)",
     "[15:07:24] [BATCH 191/214] Yahoo OHLCV: 4775/5329 (89.6% done | ok=4675, fail=100)",
@@ -950,7 +948,9 @@
     "[15:20:35] [GITHUB QUEUE #32] github_api: OK",
     "[15:20:40] [MERGE QUEUE #32] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:21:26] [GITHUB QUEUE #33] github_api: OK",
-    "[15:21:30] [MERGE QUEUE #33] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:21:30] [MERGE QUEUE #33] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:22:17] [GITHUB QUEUE #34] github_api: OK",
+    "[15:22:21] [MERGE QUEUE #34] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:21:26"
+    "at": "2026-12-27T15:22:17"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "GANESHHOU.NS",
+        "symbol": "GHCLTEXTIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GANGAFORGE.NS",
+        "symbol": "GICHSGFIN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GANGESSECU.NS",
+        "symbol": "GICL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GARFIBRES.NS",
+        "symbol": "GICRE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GARUDA.NS",
+        "symbol": "GILLANDERS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GATECH.NS",
+        "symbol": "GILLETTE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GATECHDVR.NS",
+        "symbol": "GINNIFILA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GATEWAY.NS",
+        "symbol": "GIPCL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GAUDIUMIVF.NS",
+        "symbol": "GKB.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GAYAHWS.NS",
+        "symbol": "GKENERGY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GAYAPROJ.NS",
-        "total_rows": 3781,
-        "start_date": "2011-01-11",
+        "symbol": "GKSL.NS",
+        "total_rows": 242,
+        "start_date": "2025-12-30",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GCSL.NS",
-        "total_rows": 320,
-        "start_date": "2025-01-10",
+        "symbol": "GKWLIMITED.NS",
+        "total_rows": 6076,
+        "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GEECEE.NS",
-        "total_rows": 4985,
-        "start_date": "2006-01-11",
+        "symbol": "GLAND.NS",
+        "total_rows": 1504,
+        "start_date": "2020-01-12",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GEEKAYWIRE.NS",
-        "total_rows": 2303,
-        "start_date": "2017-01-09",
+        "symbol": "GLASSWALL.NS",
+        "total_rows": 67,
+        "start_date": "2026-01-10",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GEMAROMA.NS",
-        "total_rows": 327,
-        "start_date": "2025-01-09",
+        "symbol": "GLAXO.NS",
+        "total_rows": 6076,
+        "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GENCON.NS",
+        "symbol": "GLENMARK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GENESYS.NS",
+        "symbol": "GLFL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GENSOL.NS",
+        "symbol": "GLOBAL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GENUSPAPER.NS",
+        "symbol": "GLOBALE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GENUSPOWER.NS",
+        "symbol": "GLOBALVECT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GEOJITFSL.NS",
+        "symbol": "GLOBE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GERMAN.NS",
-        "total_rows": 1,
-        "start_date": "2026-12-24",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "GESHIP.NS",
+        "symbol": "GLOBECIVIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GFLLIMITED.NS",
+        "symbol": "GLOBUSSPR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GHCL.NS",
+        "symbol": "GLOSTERLTD.NS",
+        "total_rows": 6,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "GLOTTIS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
