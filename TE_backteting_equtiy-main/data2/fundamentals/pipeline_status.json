@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 20,
+  "batch_no": 24,
   "total_batches": 214,
-  "batch_pct": 9.4,
+  "batch_pct": 11.3,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 20/214] Yahoo OHLCV: 500/5329 (9.4% done | ok=500, fail=0)",
+  "last_message": "[BATCH 24/214] Yahoo OHLCV: 600/5329 (11.3% done | ok=600, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 23,
+      "total_batches": 214,
+      "pct": 10.8,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "CUBEXTUB.NS",
+        "CUMMINSIND.NS",
+        "CUPID.NS",
+        "CURAA.NS",
+        "CYBERMEDIA.NS",
+        "CYBERTECH.NS",
+        "CYIENT.NS",
+        "CYIENTDLM.NS",
+        "DABUR.NS",
+        "DAICHI.NS"
+      ],
+      "timestamp": "2026-12-27T04:59:11",
+      "github_status": "queued (#17 in FIFO)"
+    },
+    {
+      "batch_no": 22,
+      "total_batches": 214,
+      "pct": 10.3,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "CORONA.NS",
+        "COSMOFIRST.NS",
+        "COUNCODOS.NS",
+        "CPCAP.NS",
+        "CPEDU.NS",
+        "CPL.NS",
+        "CPPLUS.NS",
+        "CRAFTSMAN.NS",
+        "CRAMC.NS",
+        "CRAVATEX.NS"
+      ],
+      "timestamp": "2026-12-27T04:59:04",
+      "github_status": "queued (#16 in FIFO)"
+    },
+    {
+      "batch_no": 21,
+      "total_batches": 214,
+      "pct": 9.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "CMPDI.NS",
+        "CMRGREEN.NS",
+        "CMSINFO.NS",
+        "CNL.NS",
+        "COALINDIA.NS",
+        "COASTCORP.NS",
+        "COCHINSHIP.NS",
+        "COCKERILL.NS",
+        "COFFEEDAY.NS",
+        "COFORGE.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:57",
+      "github_status": "queued (#15 in FIFO)"
+    },
+    {
+      "batch_no": 20,
+      "total_batches": 214,
+      "pct": 9.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "CGVAK.NS",
+        "CHALET.NS",
+        "CHAMBLFERT.NS",
+        "CHEMBOND.NS",
+        "CHEMBONDCH.NS",
+        "CHEMCON.NS",
+        "CHEMCRUX.NS",
+        "CHEMFAB.NS",
+        "CHEMPLASTS.NS",
+        "CHENNPETRO.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:49",
+      "github_status": "queued (#15 in FIFO)"
+    },
     {
       "batch_no": 19,
       "total_batches": 214,
@@ -317,7 +405,7 @@
         "AMANTA.NS"
       ],
       "timestamp": "2026-12-27T04:57:05",
-      "github_status": "queued (#4 in FIFO)"
+      "github_status": "pushing to GitHub (FIFO queue)..."
     },
     {
       "batch_no": 5,
@@ -339,7 +427,7 @@
         "AKSHAR.NS"
       ],
       "timestamp": "2026-12-27T04:56:58",
-      "github_status": "pushing to GitHub (FIFO queue)..."
+      "github_status": "github_api: OK"
     },
     {
       "batch_no": 4,
@@ -455,7 +543,12 @@
     "[04:58:28] [BATCH 17/214] Yahoo OHLCV: 425/5329 (8.0% done | ok=425, fail=0)",
     "[04:58:35] [BATCH 18/214] Yahoo OHLCV: 450/5329 (8.4% done | ok=450, fail=0)",
     "[04:58:42] [BATCH 19/214] Yahoo OHLCV: 475/5329 (8.9% done | ok=475, fail=0)",
-    "[04:58:49] [BATCH 20/214] Yahoo OHLCV: 500/5329 (9.4% done | ok=500, fail=0)"
+    "[04:58:49] [BATCH 20/214] Yahoo OHLCV: 500/5329 (9.4% done | ok=500, fail=0)",
+    "[04:58:52] [GITHUB QUEUE #5] github_api: OK",
+    "[04:58:57] [BATCH 21/214] Yahoo OHLCV: 525/5329 (9.9% done | ok=525, fail=0)",
+    "[04:59:04] [BATCH 22/214] Yahoo OHLCV: 550/5329 (10.3% done | ok=550, fail=0)",
+    "[04:59:11] [BATCH 23/214] Yahoo OHLCV: 575/5329 (10.8% done | ok=575, fail=0)",
+    "[04:59:18] [BATCH 24/214] Yahoo OHLCV: 600/5329 (11.3% done | ok=600, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -463,101 +556,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T04:58:14"
+    "at": "2026-12-27T04:58:52"
   },
   "recent_batch_rows": [
     {
-      "symbol": "CGVAK.NS",
+      "symbol": "DCBBANK.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 151.0,
+      "price_or_rev": 207.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHALET.NS",
+      "symbol": "DCI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 940.15,
+      "price_or_rev": 307.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHAMBLFERT.NS",
+      "symbol": "DCM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 334.1,
+      "price_or_rev": 71.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMBOND.NS",
+      "symbol": "DCMFINSERV.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 206.3,
+      "price_or_rev": 4.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMBONDCH.NS",
+      "symbol": "DCMNVL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 242.0,
+      "price_or_rev": 165.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMCON.NS",
+      "symbol": "DCMSHRIRAM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 168.3,
+      "price_or_rev": 818.3,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMCRUX.NS",
+      "symbol": "DCMSIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 81.12,
+      "price_or_rev": 50.41,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMFAB.NS",
+      "symbol": "DCMSRIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 298.9,
+      "price_or_rev": 68.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHEMPLASTS.NS",
+      "symbol": "DCW.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 338.4,
+      "price_or_rev": 46.3,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CHENNPETRO.NS",
+      "symbol": "DCXINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1169.0,
+      "price_or_rev": 147.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "CGVAK.NS",
-    "CHALET.NS",
-    "CHAMBLFERT.NS",
-    "CHEMBOND.NS",
-    "CHEMBONDCH.NS",
-    "CHEMCON.NS",
-    "CHEMCRUX.NS",
-    "CHEMFAB.NS",
-    "CHEMPLASTS.NS",
-    "CHENNPETRO.NS"
+    "DCBBANK.NS",
+    "DCI.NS",
+    "DCM.NS",
+    "DCMFINSERV.NS",
+    "DCMNVL.NS",
+    "DCMSHRIRAM.NS",
+    "DCMSIL.NS",
+    "DCMSRIND.NS",
+    "DCW.NS",
+    "DCXINDIA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
