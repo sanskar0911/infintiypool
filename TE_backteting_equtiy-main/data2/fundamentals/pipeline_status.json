@@ -2,15 +2,81 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 100,
+  "batch_no": 103,
   "total_batches": 214,
-  "batch_pct": 46.9,
+  "batch_pct": 48.3,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 100/214] Yahoo OHLCV: 2500/5329 (46.9% done | ok=2500, fail=0)",
+  "last_message": "[BATCH 103/214] Yahoo OHLCV: 2575/5329 (48.3% done | ok=2575, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 102,
+      "total_batches": 214,
+      "pct": 47.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "VEEDOL.NS",
+        "VEEFIN.NS",
+        "VEEGALAND.NS",
+        "VELJAN.NS",
+        "VENKEYS.NS",
+        "VENTIVE.NS",
+        "VENUSPIPES.NS",
+        "VENUSREM.NS",
+        "VERANDA.NS",
+        "VERITASFIN.NS"
+      ],
+      "timestamp": "2026-12-27T05:08:57",
+      "github_status": "queued (#76 in FIFO)"
+    },
+    {
+      "batch_no": 101,
+      "total_batches": 214,
+      "pct": 47.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "UTKARSHBNK.NS",
+        "UTLSOLAR.NS",
+        "UTTAMSUGAR.NS",
+        "UYFINCORP.NS",
+        "V2RETAIL.NS",
+        "VADILALIND.NS",
+        "VADILENT.NS",
+        "VAIBHAVGBL.NS",
+        "VAISHALI.NS",
+        "VAKRANGEE.NS"
+      ],
+      "timestamp": "2026-12-27T05:08:49",
+      "github_status": "queued (#75 in FIFO)"
+    },
+    {
+      "batch_no": 100,
+      "total_batches": 214,
+      "pct": 46.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "UMESLTD.NS",
+        "UNICHEMLAB.NS",
+        "UNIDT.NS",
+        "UNIECOM.NS",
+        "UNIENTER.NS",
+        "UNIINFO.NS",
+        "UNIMECH.NS",
+        "UNIONBANK.NS",
+        "UNIPARTS.NS",
+        "UNITDSPR.NS"
+      ],
+      "timestamp": "2026-12-27T05:08:41",
+      "github_status": "queued (#75 in FIFO)"
+    },
     {
       "batch_no": 99,
       "total_batches": 214,
@@ -494,79 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:05:58",
       "github_status": "queued (#58 in FIFO)"
-    },
-    {
-      "batch_no": 77,
-      "total_batches": 214,
-      "pct": 36.1,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "RANASUG.NS",
-        "RANEHOLDIN.NS",
-        "RATEGAIN.NS",
-        "RATNAMANI.NS",
-        "RATNAVEER.NS",
-        "RAYMOND.NS",
-        "RAYMONDLSL.NS",
-        "RAYMONDREL.NS",
-        "RBA.NS",
-        "RBLBANK.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:50",
-      "github_status": "queued (#58 in FIFO)"
-    },
-    {
-      "batch_no": 76,
-      "total_batches": 214,
-      "pct": 35.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "RADIANTCMS.NS",
-        "RADICO.NS",
-        "RADIOCITY.NS",
-        "RAILTEL.NS",
-        "RAIN.NS",
-        "RAINBOW.NS",
-        "RAJCC.NS",
-        "RAJESHEXPO.NS",
-        "RAJMET.NS",
-        "RAJOOENG.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:43",
-      "github_status": "queued (#57 in FIFO)"
-    },
-    {
-      "batch_no": 75,
-      "total_batches": 214,
-      "pct": 35.2,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "PRUDENT.NS",
-        "PRUDMOULI.NS",
-        "PSB.NS",
-        "PSPPROJECT.NS",
-        "PTC.NS",
-        "PTCIL.NS",
-        "PTL.NS",
-        "PUNJABCHEM.NS",
-        "PURVA.NS",
-        "PVP.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:35",
-      "github_status": "queued (#56 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:02:53] [BATCH 53/214] Yahoo OHLCV: 1325/5329 (24.9% done | ok=1325, fail=0)",
-    "[05:02:58] [GITHUB QUEUE #13] github_api: OK",
-    "[05:03:01] [BATCH 54/214] Yahoo OHLCV: 1350/5329 (25.3% done | ok=1350, fail=0)",
-    "[05:03:08] [BATCH 55/214] Yahoo OHLCV: 1375/5329 (25.8% done | ok=1375, fail=0)",
     "[05:03:16] [BATCH 56/214] Yahoo OHLCV: 1400/5329 (26.3% done | ok=1400, fail=0)",
     "[05:03:23] [BATCH 57/214] Yahoo OHLCV: 1425/5329 (26.7% done | ok=1425, fail=0)",
     "[05:03:25] [GITHUB QUEUE #14] github_api: OK",
@@ -622,7 +618,11 @@
     "[05:08:20] [BATCH 97/214] Yahoo OHLCV: 2425/5329 (45.5% done | ok=2425, fail=0)",
     "[05:08:27] [BATCH 98/214] Yahoo OHLCV: 2450/5329 (46.0% done | ok=2450, fail=0)",
     "[05:08:34] [BATCH 99/214] Yahoo OHLCV: 2475/5329 (46.4% done | ok=2475, fail=0)",
-    "[05:08:41] [BATCH 100/214] Yahoo OHLCV: 2500/5329 (46.9% done | ok=2500, fail=0)"
+    "[05:08:41] [BATCH 100/214] Yahoo OHLCV: 2500/5329 (46.9% done | ok=2500, fail=0)",
+    "[05:08:44] [GITHUB QUEUE #25] github_api: OK",
+    "[05:08:49] [BATCH 101/214] Yahoo OHLCV: 2525/5329 (47.4% done | ok=2525, fail=0)",
+    "[05:08:57] [BATCH 102/214] Yahoo OHLCV: 2550/5329 (47.9% done | ok=2550, fail=0)",
+    "[05:09:04] [BATCH 103/214] Yahoo OHLCV: 2575/5329 (48.3% done | ok=2575, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:08:17"
+    "at": "2026-12-27T05:08:44"
   },
   "recent_batch_rows": [
     {
-      "symbol": "UMESLTD.NS",
+      "symbol": "VIKRAMSOLR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 4.1,
+      "price_or_rev": 143.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNICHEMLAB.NS",
+      "symbol": "VIKRAN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 522.45,
+      "price_or_rev": 48.7,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNIDT.NS",
+      "symbol": "VIMTALABS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 158.0,
+      "price_or_rev": 440.7,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNIECOM.NS",
+      "symbol": "VINATIORGA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 79.2,
+      "price_or_rev": 1122.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNIENTER.NS",
+      "symbol": "VINCOFE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 103.0,
+      "price_or_rev": 151.91,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNIINFO.NS",
+      "symbol": "VINDHYATEL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 10.2,
+      "price_or_rev": 2172.4,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNIMECH.NS",
+      "symbol": "VINEETLAB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 2050.0,
+      "price_or_rev": 36.48,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNIONBANK.NS",
+      "symbol": "VINNY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 196.76,
+      "price_or_rev": 0.97,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNIPARTS.NS",
+      "symbol": "VINYLINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 659.2,
+      "price_or_rev": 266.75,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "UNITDSPR.NS",
+      "symbol": "VIPCLOTHNG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1366.0,
+      "price_or_rev": 15.39,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "UMESLTD.NS",
-    "UNICHEMLAB.NS",
-    "UNIDT.NS",
-    "UNIECOM.NS",
-    "UNIENTER.NS",
-    "UNIINFO.NS",
-    "UNIMECH.NS",
-    "UNIONBANK.NS",
-    "UNIPARTS.NS",
-    "UNITDSPR.NS"
+    "VIKRAMSOLR.NS",
+    "VIKRAN.NS",
+    "VIMTALABS.NS",
+    "VINATIORGA.NS",
+    "VINCOFE.NS",
+    "VINDHYATEL.NS",
+    "VINEETLAB.NS",
+    "VINNY.NS",
+    "VINYLINDIA.NS",
+    "VIPCLOTHNG.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
