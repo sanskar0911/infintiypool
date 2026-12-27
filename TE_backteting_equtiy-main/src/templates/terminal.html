@@ -1512,7 +1512,7 @@
                     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
                         <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-secondary); flex:1; min-width:260px;">
                             Optional n8n Webhook URL:
-                            <input type="text" id="pipeline-n8n-webhook" placeholder="http://localhost:5678/webhook/quantlab-sync (leave empty for direct server sync)" style="flex:1; padding:5px 8px; font-size:12px;">
+                            <input type="text" id="pipeline-n8n-webhook-u1" value="https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c" placeholder="https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c" style="flex:1; padding:5px 8px; font-size:12px;">
                         </label>
                     </div>
 
@@ -1781,7 +1781,7 @@
                     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
                         <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-secondary); flex:1; min-width:260px;">
                             Optional n8n Webhook URL:
-                            <input type="text" id="pipeline-n8n-webhook" placeholder="http://localhost:5678/webhook/quantlab-sync (leave empty for direct server sync)" style="flex:1; padding:5px 8px; font-size:12px;">
+                            <input type="text" id="pipeline-n8n-webhook-u1" value="https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c" placeholder="https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c" style="flex:1; padding:5px 8px; font-size:12px;">
                         </label>
                     </div>
 
@@ -2252,7 +2252,7 @@
                     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
                         <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-secondary); flex:1; min-width:260px;">
                             n8n Webhook URL:
-                            <input type="text" id="pipeline-n8n-webhook" value="http://localhost:5678/webhook/quantlab-sync" placeholder="http://localhost:5678/webhook/quantlab-sync" style="flex:1; padding:5px 8px; font-size:12px;">
+                            <input type="text" id="pipeline-n8n-webhook" value="https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c" placeholder="https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c" style="flex:1; padding:5px 8px; font-size:12px;">
                         </label>
                     </div>
 
@@ -2547,7 +2547,7 @@
             } else if (targetView === 'n8n-sync') {
                 const wbEl = document.getElementById('pipeline-n8n-webhook');
             if (wbEl && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-                wbEl.value = 'https://infinitypool-quantlab.app.n8n.cloud/webhook/6b6fda22-e784-483e-937a-6415da645c4d';
+                wbEl.value = 'https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c';
             }
             refreshPipelineStatus();
             } else if (targetView === 'backtest') {
@@ -4598,7 +4598,7 @@
 
             const wbEl = document.getElementById('pipeline-n8n-webhook');
             if (wbEl && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-                wbEl.value = 'https://infinitypool-quantlab.app.n8n.cloud/webhook/6b6fda22-e784-483e-937a-6415da645c4d';
+                wbEl.value = 'https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c';
             }
             refreshPipelineStatus();
             setInterval(refreshPipelineStatus, 5000);
