@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 7,
+  "batch_no": 11,
   "total_batches": 214,
-  "batch_pct": 3.3,
+  "batch_pct": 5.2,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 7/214] Yahoo OHLCV: 175/5329 (3.3% done | ok=175, fail=0)",
+  "last_message": "[BATCH 11/214] Yahoo OHLCV: 275/5329 (5.2% done | ok=275, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 10,
+      "total_batches": 214,
+      "pct": 4.7,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "ASIANTNE.NS",
+        "ASKAUTOLTD.NS",
+        "ASMS.NS",
+        "ASPINWALL.NS",
+        "ASSAMENT.NS",
+        "ASTAR.NS",
+        "ASTEC.NS",
+        "ASTERDM.NS",
+        "ASTRAL.NS",
+        "ASTRAMICRO.NS"
+      ],
+      "timestamp": "2026-12-27T04:57:36",
+      "github_status": "queued (#7 in FIFO)"
+    },
+    {
+      "batch_no": 9,
+      "total_batches": 214,
+      "pct": 4.2,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "ARROWGREEN.NS",
+        "ARSHIYA.NS",
+        "ARSSBL.NS",
+        "ARTEMISMED.NS",
+        "ARTNIRMAN.NS",
+        "ARVEE.NS",
+        "ARVIND.NS",
+        "ARVINDFASN.NS",
+        "ARVSMART.NS",
+        "ARYAMAN.NS"
+      ],
+      "timestamp": "2026-12-27T04:57:29",
+      "github_status": "queued (#6 in FIFO)"
+    },
+    {
+      "batch_no": 8,
+      "total_batches": 214,
+      "pct": 3.8,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "APOLSINHOT.NS",
+        "APOORVA.NS",
+        "APPLCONTNR.NS",
+        "APTECHT.NS",
+        "APTUS.NS",
+        "AQYLON.NS",
+        "ARCHIDPLY.NS",
+        "ARCHIES.NS",
+        "ARCIL.NS",
+        "ARCL.NS"
+      ],
+      "timestamp": "2026-12-27T04:57:21",
+      "github_status": "queued (#6 in FIFO)"
+    },
+    {
+      "batch_no": 7,
+      "total_batches": 214,
+      "pct": 3.3,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "ANGELONE.NS",
+        "ANIKINDS.NS",
+        "ANKITMETAL.NS",
+        "ANMOL.NS",
+        "ANNAPURNA.NS",
+        "ANNU.NS",
+        "ANSALAPI.NS",
+        "ANSALBU.NS",
+        "ANTELOPUS.NS",
+        "ANTGRAPHIC.NS"
+      ],
+      "timestamp": "2026-12-27T04:57:13",
+      "github_status": "queued (#5 in FIFO)"
+    },
     {
       "batch_no": 6,
       "total_batches": 214,
@@ -97,7 +185,7 @@
         "ADROITIND.NS"
       ],
       "timestamp": "2026-12-27T04:56:43",
-      "github_status": "queued (#2 in FIFO)"
+      "github_status": "pushing to GitHub (FIFO queue)..."
     },
     {
       "batch_no": 2,
@@ -119,7 +207,7 @@
         "ABMINTLLTD.NS"
       ],
       "timestamp": "2026-12-27T04:56:36",
-      "github_status": "pushing to GitHub (FIFO queue)..."
+      "github_status": "github_api: OK"
     },
     {
       "batch_no": 1,
@@ -153,7 +241,12 @@
     "[04:56:55] [GITHUB QUEUE #1] github_api: OK",
     "[04:56:58] [BATCH 5/214] Yahoo OHLCV: 125/5329 (2.3% done | ok=125, fail=0)",
     "[04:57:05] [BATCH 6/214] Yahoo OHLCV: 150/5329 (2.8% done | ok=150, fail=0)",
-    "[04:57:13] [BATCH 7/214] Yahoo OHLCV: 175/5329 (3.3% done | ok=175, fail=0)"
+    "[04:57:13] [BATCH 7/214] Yahoo OHLCV: 175/5329 (3.3% done | ok=175, fail=0)",
+    "[04:57:21] [BATCH 8/214] Yahoo OHLCV: 200/5329 (3.8% done | ok=200, fail=0)",
+    "[04:57:21] [GITHUB QUEUE #2] github_api: OK",
+    "[04:57:29] [BATCH 9/214] Yahoo OHLCV: 225/5329 (4.2% done | ok=225, fail=0)",
+    "[04:57:36] [BATCH 10/214] Yahoo OHLCV: 250/5329 (4.7% done | ok=250, fail=0)",
+    "[04:57:43] [BATCH 11/214] Yahoo OHLCV: 275/5329 (5.2% done | ok=275, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -161,101 +254,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T04:56:55"
+    "at": "2026-12-27T04:57:21"
   },
   "recent_batch_rows": [
     {
-      "symbol": "ANGELONE.NS",
+      "symbol": "AURIONPRO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 379.35,
+      "price_or_rev": 519.4,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANIKINDS.NS",
+      "symbol": "AUROPHARMA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 36.26,
+      "price_or_rev": 1938.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANKITMETAL.NS",
+      "symbol": "AURUM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1.59,
+      "price_or_rev": 209.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANMOL.NS",
+      "symbol": "AURUS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 10.42,
+      "price_or_rev": 4.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANNAPURNA.NS",
+      "symbol": "AUSOMENT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 84.06,
+      "price_or_rev": 126.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANNU.NS",
+      "symbol": "AUSTENG.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 35.42,
+      "price_or_rev": 140.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANSALAPI.NS",
+      "symbol": "AUTOAXLES.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 4.09,
+      "price_or_rev": 1715.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANSALBU.NS",
+      "symbol": "AUTOIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 65.95,
+      "price_or_rev": 73.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANTELOPUS.NS",
+      "symbol": "AVADHSUGAR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 791.25,
+      "price_or_rev": 839.65,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ANTGRAPHIC.NS",
+      "symbol": "AVALON.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 0.63,
+      "price_or_rev": 2415.7,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "ANGELONE.NS",
-    "ANIKINDS.NS",
-    "ANKITMETAL.NS",
-    "ANMOL.NS",
-    "ANNAPURNA.NS",
-    "ANNU.NS",
-    "ANSALAPI.NS",
-    "ANSALBU.NS",
-    "ANTELOPUS.NS",
-    "ANTGRAPHIC.NS"
+    "AURIONPRO.NS",
+    "AUROPHARMA.NS",
+    "AURUM.NS",
+    "AURUS.NS",
+    "AUSOMENT.NS",
+    "AUSTENG.NS",
+    "AUTOAXLES.NS",
+    "AUTOIND.NS",
+    "AVADHSUGAR.NS",
+    "AVALON.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
