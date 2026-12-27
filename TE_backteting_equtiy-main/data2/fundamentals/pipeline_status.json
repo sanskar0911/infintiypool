@@ -2,15 +2,81 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 103,
+  "batch_no": 106,
   "total_batches": 214,
-  "batch_pct": 48.3,
+  "batch_pct": 49.7,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 103/214] Yahoo OHLCV: 2575/5329 (48.3% done | ok=2575, fail=0)",
+  "last_message": "[BATCH 106/214] Yahoo OHLCV: 2650/5329 (49.7% done | ok=2650, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 105,
+      "total_batches": 214,
+      "pct": 49.3,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "WAKEFIT.NS",
+        "WALCHANNAG.NS",
+        "WANBURY.NS",
+        "WATERBASE.NS",
+        "WCIL.NS",
+        "WEALTH.NS",
+        "WEBELSOLAR.NS",
+        "WEIZMANIND.NS",
+        "WEL.NS",
+        "WELCORP.NS"
+      ],
+      "timestamp": "2026-12-27T05:09:19",
+      "github_status": "queued (#78 in FIFO)"
+    },
+    {
+      "batch_no": 104,
+      "total_batches": 214,
+      "pct": 48.8,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "VIYASH.NS",
+        "VLEGOV.NS",
+        "VLSFINANCE.NS",
+        "VMART.NS",
+        "VMM.NS",
+        "VMSTMT.NS",
+        "VNL.NS",
+        "VOEPL.NS",
+        "VOGL.NS",
+        "VOITHPAPR.NS"
+      ],
+      "timestamp": "2026-12-27T05:09:11",
+      "github_status": "queued (#78 in FIFO)"
+    },
+    {
+      "batch_no": 103,
+      "total_batches": 214,
+      "pct": 48.3,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "VIKRAMSOLR.NS",
+        "VIKRAN.NS",
+        "VIMTALABS.NS",
+        "VINATIORGA.NS",
+        "VINCOFE.NS",
+        "VINDHYATEL.NS",
+        "VINEETLAB.NS",
+        "VINNY.NS",
+        "VINYLINDIA.NS",
+        "VIPCLOTHNG.NS"
+      ],
+      "timestamp": "2026-12-27T05:09:04",
+      "github_status": "queued (#77 in FIFO)"
+    },
     {
       "batch_no": 102,
       "total_batches": 214,
@@ -494,79 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:06:20",
       "github_status": "queued (#61 in FIFO)"
-    },
-    {
-      "batch_no": 80,
-      "total_batches": 214,
-      "pct": 37.5,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "RSYSTEMS.NS",
-        "RTNINDIA.NS",
-        "RTNPOWER.NS",
-        "RTSPOWR.NS",
-        "RUBFILA.NS",
-        "RUBICON.NS",
-        "RUBYMILLS.NS",
-        "RUCHINFRA.NS",
-        "RUCHIRA.NS",
-        "RUDRA.NS"
-      ],
-      "timestamp": "2026-12-27T05:06:13",
-      "github_status": "queued (#60 in FIFO)"
-    },
-    {
-      "batch_no": 79,
-      "total_batches": 214,
-      "pct": 37.1,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "RMDRIP.NS",
-        "RML.NS",
-        "RNBDENIMS.NS",
-        "ROHLTD.NS",
-        "ROLEXRINGS.NS",
-        "ROLLT.NS",
-        "ROSSARI.NS",
-        "ROSSELLIND.NS",
-        "ROSSTECH.NS",
-        "ROTO.NS"
-      ],
-      "timestamp": "2026-12-27T05:06:05",
-      "github_status": "queued (#59 in FIFO)"
-    },
-    {
-      "batch_no": 78,
-      "total_batches": 214,
-      "pct": 36.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "RELTD.NS",
-        "REMSONSIND.NS",
-        "RENTOMOJO.NS",
-        "RENUKA.NS",
-        "REPCOHOME.NS",
-        "REPL.NS",
-        "REPRO.NS",
-        "RESPONIND.NS",
-        "RETAIL.NS",
-        "RGL.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:58",
-      "github_status": "queued (#58 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:03:16] [BATCH 56/214] Yahoo OHLCV: 1400/5329 (26.3% done | ok=1400, fail=0)",
-    "[05:03:23] [BATCH 57/214] Yahoo OHLCV: 1425/5329 (26.7% done | ok=1425, fail=0)",
-    "[05:03:25] [GITHUB QUEUE #14] github_api: OK",
-    "[05:03:31] [BATCH 58/214] Yahoo OHLCV: 1450/5329 (27.2% done | ok=1450, fail=0)",
     "[05:03:37] [BATCH 59/214] Yahoo OHLCV: 1475/5329 (27.7% done | ok=1475, fail=0)",
     "[05:03:45] [BATCH 60/214] Yahoo OHLCV: 1500/5329 (28.1% done | ok=1500, fail=0)",
     "[05:03:52] [BATCH 61/214] Yahoo OHLCV: 1525/5329 (28.6% done | ok=1525, fail=0)",
@@ -622,7 +618,11 @@
     "[05:08:44] [GITHUB QUEUE #25] github_api: OK",
     "[05:08:49] [BATCH 101/214] Yahoo OHLCV: 2525/5329 (47.4% done | ok=2525, fail=0)",
     "[05:08:57] [BATCH 102/214] Yahoo OHLCV: 2550/5329 (47.9% done | ok=2550, fail=0)",
-    "[05:09:04] [BATCH 103/214] Yahoo OHLCV: 2575/5329 (48.3% done | ok=2575, fail=0)"
+    "[05:09:04] [BATCH 103/214] Yahoo OHLCV: 2575/5329 (48.3% done | ok=2575, fail=0)",
+    "[05:09:11] [BATCH 104/214] Yahoo OHLCV: 2600/5329 (48.8% done | ok=2600, fail=0)",
+    "[05:09:12] [GITHUB QUEUE #26] github_api: OK",
+    "[05:09:19] [BATCH 105/214] Yahoo OHLCV: 2625/5329 (49.3% done | ok=2625, fail=0)",
+    "[05:09:27] [BATCH 106/214] Yahoo OHLCV: 2650/5329 (49.7% done | ok=2650, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:08:44"
+    "at": "2026-12-27T05:09:12"
   },
   "recent_batch_rows": [
     {
-      "symbol": "VIKRAMSOLR.NS",
+      "symbol": "WIPRO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 143.0,
+      "price_or_rev": 186.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VIKRAN.NS",
+      "symbol": "WOCKPHARMA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 48.7,
+      "price_or_rev": 2283.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VIMTALABS.NS",
+      "symbol": "WONDERLA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 440.7,
+      "price_or_rev": 491.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VINATIORGA.NS",
+      "symbol": "WORTHPERI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1122.1,
+      "price_or_rev": 135.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VINCOFE.NS",
+      "symbol": "WPIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 151.91,
+      "price_or_rev": 358.55,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VINDHYATEL.NS",
+      "symbol": "WSI.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 2172.4,
+      "price_or_rev": 65.97,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VINEETLAB.NS",
+      "symbol": "WSTCSTPAPR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 36.48,
+      "price_or_rev": 652.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VINNY.NS",
+      "symbol": "XCHANGING.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 0.97,
+      "price_or_rev": 55.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VINYLINDIA.NS",
+      "symbol": "XELPMOC.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 266.75,
+      "price_or_rev": 76.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "VIPCLOTHNG.NS",
+      "symbol": "XPROINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 15.39,
+      "price_or_rev": 1333.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "VIKRAMSOLR.NS",
-    "VIKRAN.NS",
-    "VIMTALABS.NS",
-    "VINATIORGA.NS",
-    "VINCOFE.NS",
-    "VINDHYATEL.NS",
-    "VINEETLAB.NS",
-    "VINNY.NS",
-    "VINYLINDIA.NS",
-    "VIPCLOTHNG.NS"
+    "WIPRO.NS",
+    "WOCKPHARMA.NS",
+    "WONDERLA.NS",
+    "WORTHPERI.NS",
+    "WPIL.NS",
+    "WSI.NS",
+    "WSTCSTPAPR.NS",
+    "XCHANGING.NS",
+    "XELPMOC.NS",
+    "XPROINDIA.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
