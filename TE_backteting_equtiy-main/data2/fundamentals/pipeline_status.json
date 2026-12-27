@@ -1,262 +1,47 @@
 {
-  "running": true,
-  "source": "n8n_cloud_schedule",
-  "stage": "scrape_ohlcv",
-  "batch_no": 7,
-  "total_batches": 213,
-  "batch_pct": 3.3,
-  "started_at": "2026-12-16T05:14:25",
-  "finished_at": null,
-  "last_message": "[BATCH 7/213] Yahoo OHLCV: 175/5321 (3.3% done | ok=175, fail=0)",
+  "running": false,
+  "source": "diag",
+  "stage": "scrape_done",
+  "batch_no": 1,
+  "total_batches": 1,
+  "batch_pct": 100.0,
+  "started_at": "2026-12-27T04:38:59",
+  "finished_at": "2026-12-27T04:39:15",
+  "last_message": "Yahoo Finance OHLCV scrape finished",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
     {
-      "batch_no": 6,
-      "total_batches": 213,
-      "pct": 2.8,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "ALLTIME.NS",
-        "ALMONDZ.NS",
-        "ALOKINDS.NS",
-        "ALPA.NS",
-        "ALPHAGEO.NS",
-        "ALPINETEX.NS",
-        "ALUFLUOR.NS",
-        "AMAGI.NS",
-        "AMAL.NS",
-        "AMANTA.NS"
-      ],
-      "timestamp": "2026-12-16T05:15:08",
-      "github_status": "queued (#4 in FIFO)"
-    },
-    {
-      "batch_no": 5,
-      "total_batches": 213,
-      "pct": 2.3,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "AIROLAM.NS",
-        "AJANTPHARM.NS",
-        "AJAXENGG.NS",
-        "AJMERA.NS",
-        "AJOONI.NS",
-        "AKASH.NS",
-        "AKCAPIT.NS",
-        "AKG.NS",
-        "AKI.NS",
-        "AKSHAR.NS"
-      ],
-      "timestamp": "2026-12-16T05:15:01",
-      "github_status": "queued (#3 in FIFO)"
-    },
-    {
-      "batch_no": 4,
-      "total_batches": 213,
-      "pct": 1.9,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "AEROPLANE.NS",
-        "AETHER.NS",
-        "AFCONS.NS",
-        "AFFLE.NS",
-        "AFFORDABLE.NS",
-        "AFIL.NS",
-        "AFSL.NS",
-        "AGARIND.NS",
-        "AGARWALEYE.NS",
-        "AGASTYAEN.NS"
-      ],
-      "timestamp": "2026-12-16T05:14:54",
-      "github_status": "queued (#3 in FIFO)"
-    },
-    {
-      "batch_no": 3,
-      "total_batches": 213,
-      "pct": 1.4,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "ADANIENSOL.NS",
-        "ADANIENT.NS",
-        "ADANIGREEN.NS",
-        "ADANIPORTS.NS",
-        "ADANIPOWER.NS",
-        "ADDIND.NS",
-        "ADFFOODS.NS",
-        "ADL.NS",
-        "ADOR.NS",
-        "ADROITIND.NS"
-      ],
-      "timestamp": "2026-12-16T05:14:47",
-      "github_status": "queued (#2 in FIFO)"
-    },
-    {
-      "batch_no": 2,
-      "total_batches": 213,
-      "pct": 0.9,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "ABANSENT.NS",
-        "ABB.NS",
-        "ABBOTINDIA.NS",
-        "ABCAPITAL.NS",
-        "ABCIND.NS",
-        "ABDL.NS",
-        "ABFRL.NS",
-        "ABINFRA.NS",
-        "ABLBL.NS",
-        "ABMINTLLTD.NS"
-      ],
-      "timestamp": "2026-12-16T05:14:39",
-      "github_status": "pushing to GitHub (FIFO queue)..."
-    },
-    {
       "batch_no": 1,
-      "total_batches": 213,
-      "pct": 0.5,
+      "total_batches": 1,
+      "pct": 100.0,
       "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
+      "source": "diag",
+      "count": 1,
       "sample_symbols": [
-        "20MICRONS.NS",
-        "21STCENMGM.NS",
-        "360ONE.NS",
-        "3BBLACKBIO.NS",
-        "3IINFOLTD.NS",
-        "3MINDIA.NS",
-        "3PLAND.NS",
-        "5PAISA.NS",
-        "63MOONS.NS",
-        "A2ZINFRA.NS"
+        "20MICRONS.NS"
       ],
-      "timestamp": "2026-12-16T05:14:32",
-      "github_status": "github_api: OK"
+      "timestamp": "2026-12-27T04:39:15",
+      "github_status": "pushing to GitHub (FIFO queue)..."
     }
   ],
   "terminal_logs": [
-    "[05:14:24] [UI WEBHOOK] Triggered n8n workflow (200)",
-    "[05:14:25] [N8N_CLOUD_SCHEDULE] Started Yahoo Finance OHLCV scrape...",
-    "[05:14:32] [BATCH 1/213] Yahoo OHLCV: 25/5321 (0.5% done | ok=25, fail=0)",
-    "[05:14:39] [BATCH 2/213] Yahoo OHLCV: 50/5321 (0.9% done | ok=50, fail=0)",
-    "[05:14:47] [BATCH 3/213] Yahoo OHLCV: 75/5321 (1.4% done | ok=75, fail=0)",
-    "[05:14:54] [BATCH 4/213] Yahoo OHLCV: 100/5321 (1.9% done | ok=100, fail=0)",
-    "[05:14:56] [GITHUB QUEUE #1] github_api: OK",
-    "[05:15:01] [BATCH 5/213] Yahoo OHLCV: 125/5321 (2.3% done | ok=125, fail=0)",
-    "[05:15:08] [BATCH 6/213] Yahoo OHLCV: 150/5321 (2.8% done | ok=150, fail=0)",
-    "[05:15:15] [BATCH 7/213] Yahoo OHLCV: 175/5321 (3.3% done | ok=175, fail=0)"
+    "[04:38:59] [DIAG] Started Yahoo Finance OHLCV scrape...",
+    "[04:39:15] [BATCH 1/1] Yahoo OHLCV: 1/1 (100.0% done | ok=1, fail=0)"
   ],
-  "last_github_sync": {
-    "ok": true,
-    "method": "github_api",
-    "pushed": 11,
-    "message": "pushed 11 file(s)",
-    "errors": [],
-    "at": "2026-12-16T05:14:56"
-  },
+  "last_github_sync": null,
   "recent_batch_rows": [
     {
-      "symbol": "ANGELONE.NS",
+      "symbol": "20MICRONS.NS",
       "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 400.0,
-      "metric_1": 8,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANIKINDS.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 37.05,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANKITMETAL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 1.56,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANMOL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 10.62,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANNAPURNA.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 100.78,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANNU.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 38.38,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANSALAPI.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 3.66,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANSALBU.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 78.8,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANTELOPUS.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 737.2,
-      "metric_1": 7,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ANTGRAPHIC.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-16",
-      "price_or_rev": 0.67,
-      "metric_1": 7,
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 169.98,
+      "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "ANGELONE.NS",
-    "ANIKINDS.NS",
-    "ANKITMETAL.NS",
-    "ANMOL.NS",
-    "ANNAPURNA.NS",
-    "ANNU.NS",
-    "ANSALAPI.NS",
-    "ANSALBU.NS",
-    "ANTELOPUS.NS",
-    "ANTGRAPHIC.NS"
+    "20MICRONS.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
