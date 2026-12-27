@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:06:22] [MERGE QUEUE #18] merged 25 ticker(s) -> data/processed/yahoo_india",
-    "[15:06:30] [BATCH 184/214] Yahoo OHLCV: 4600/5329 (86.3% done | ok=4501, fail=99)",
     "[15:06:38] [BATCH 185/214] Yahoo OHLCV: 4625/5329 (86.8% done | ok=4526, fail=99)",
     "[15:06:45] [BATCH 186/214] Yahoo OHLCV: 4650/5329 (87.3% done | ok=4551, fail=99)",
     "[15:06:53] [BATCH 187/214] Yahoo OHLCV: 4675/5329 (87.7% done | ok=4575, fail=100)",
@@ -950,7 +948,9 @@
     "[15:18:58] [GITHUB QUEUE #30] github_api: OK",
     "[15:19:03] [MERGE QUEUE #30] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:19:51] [GITHUB QUEUE #31] github_api: OK",
-    "[15:19:55] [MERGE QUEUE #31] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:19:55] [MERGE QUEUE #31] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:20:35] [GITHUB QUEUE #32] github_api: OK",
+    "[15:20:40] [MERGE QUEUE #32] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:19:51"
+    "at": "2026-12-27T15:20:35"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "FDC.NS",
+        "symbol": "FMNL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FEDDERSHOL.NS",
+        "symbol": "FOCUS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FEDERALBNK.NS",
+        "symbol": "FOODLINK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FEDFINA.NS",
+        "symbol": "FOODSIN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FEL.NS",
+        "symbol": "FORCEMOT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FELDVR.NS",
+        "symbol": "FORTIS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FERMENTA.NS",
+        "symbol": "FOSECOIND.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FIBE.NS",
-        "total_rows": 1,
-        "start_date": "2026-12-24",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "FIBERWEB.NS",
+        "symbol": "FRACTAL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FIEMIND.NS",
+        "symbol": "FREDUN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FILATEX.NS",
-        "total_rows": 3776,
-        "start_date": "2011-01-11",
+        "symbol": "FRONTSP.NS",
+        "total_rows": 6,
+        "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FILATFASH.NS",
-        "total_rows": 653,
-        "start_date": "2024-01-07",
+        "symbol": "FSL.NS",
+        "total_rows": 4894,
+        "start_date": "2007-01-03",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FINCABLES.NS",
-        "total_rows": 6079,
+        "symbol": "FUSION.NS",
+        "total_rows": 1013,
+        "start_date": "2022-01-12",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "FUSIONCX.NS",
+        "total_rows": 37,
+        "start_date": "2026-01-12",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "GABRIEL.NS",
+        "total_rows": 5351,
+        "start_date": "2005-01-06",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "GAEL.NS",
+        "total_rows": 6078,
         "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FINEORG.NS",
-        "total_rows": 2092,
-        "start_date": "2018-01-08",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "FINKURVE.NS",
-        "total_rows": 299,
-        "start_date": "2025-01-12",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "FINOPB.NS",
+        "symbol": "GAIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FINPIPE.NS",
+        "symbol": "GAJA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FIRSTCRY.NS",
+        "symbol": "GALAPREC.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FISCHER.NS",
+        "symbol": "GALAXYSURF.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FIVESTAR.NS",
+        "symbol": "GALLANTT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FLAIR.NS",
+        "symbol": "GANDHAR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FLEXITUFF.NS",
+        "symbol": "GANDHITUBE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FLFL.NS",
+        "symbol": "GANECOS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FLUOROCHEM.NS",
+        "symbol": "GANESHBE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "FMGOETZE.NS",
+        "symbol": "GANESHCP.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
