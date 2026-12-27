@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:07:24] [BATCH 191/214] Yahoo OHLCV: 4775/5329 (89.6% done | ok=4675, fail=100)",
-    "[15:07:31] [BATCH 192/214] Yahoo OHLCV: 4800/5329 (90.1% done | ok=4700, fail=100)",
     "[15:07:36] [GITHUB QUEUE #19] github_api: OK",
     "[15:07:39] [BATCH 193/214] Yahoo OHLCV: 4825/5329 (90.5% done | ok=4725, fail=100)",
     "[15:07:48] [BATCH 194/214] Yahoo OHLCV: 4850/5329 (91.0% done | ok=4750, fail=100)",
@@ -950,7 +948,9 @@
     "[15:22:17] [GITHUB QUEUE #34] github_api: OK",
     "[15:22:21] [MERGE QUEUE #34] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:23:10] [GITHUB QUEUE #35] github_api: OK",
-    "[15:23:14] [MERGE QUEUE #35] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:23:14] [MERGE QUEUE #35] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:24:00] [GITHUB QUEUE #36] github_api: OK",
+    "[15:24:05] [MERGE QUEUE #36] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -958,7 +958,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:23:10"
+    "at": "2026-12-27T15:24:00"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "GMBREW.NS",
+        "symbol": "GOODYEAR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GMDCLTD.NS",
+        "symbol": "GOPAL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GMMPFAUDLR.NS",
+        "symbol": "GOYALALUM.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GMRAIRPORT.NS",
+        "symbol": "GPIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GMRP&UI.NS",
+        "symbol": "GPPL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GNA.NS",
+        "symbol": "GPTHEALTH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GNFC.NS",
+        "symbol": "GPTINFRA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GNRL.NS",
+        "symbol": "GRADIENTE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOACARBON.NS",
+        "symbol": "GRANDOAK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOCLCORP.NS",
+        "symbol": "GRANULES.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOCOLORS.NS",
-        "total_rows": 1252,
-        "start_date": "2021-01-12",
+        "symbol": "GRAPHITE.NS",
+        "total_rows": 6078,
+        "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GODAVARIB.NS",
-        "total_rows": 533,
-        "start_date": "2024-01-11",
+        "symbol": "GRASIM.NS",
+        "total_rows": 6076,
+        "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GODFRYPHLP.NS",
-        "total_rows": 6986,
-        "start_date": "1999-01-02",
+        "symbol": "GRAUWEIL.NS",
+        "total_rows": 754,
+        "start_date": "2021-01-09",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GODIGIT.NS",
-        "total_rows": 641,
-        "start_date": "2024-01-07",
+        "symbol": "GRAVISSHO.NS",
+        "total_rows": 86,
+        "start_date": "2026-01-09",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GODREJAGRO.NS",
-        "total_rows": 2270,
-        "start_date": "2017-01-11",
+        "symbol": "GRAVITA.NS",
+        "total_rows": 3972,
+        "start_date": "2010-01-12",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GODREJCP.NS",
+        "symbol": "GREAVESCOT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GODREJIND.NS",
+        "symbol": "GREENLAM.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GODREJPROP.NS",
+        "symbol": "GREENPANEL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOKEX.NS",
+        "symbol": "GREENPLY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOKUL.NS",
+        "symbol": "GREENPOWER.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOKULAGRO.NS",
+        "symbol": "GRINDWELL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOLDENTOBC.NS",
+        "symbol": "GRINFRA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOLDIAM.NS",
+        "symbol": "GRMOVER.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOLDTECH.NS",
+        "symbol": "GROBTEA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "GOODLUCK.NS",
+        "symbol": "GROWW.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
