@@ -891,8 +891,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:05:15] [BATCH 175/214] Yahoo OHLCV: 4375/5329 (82.1% done | ok=4294, fail=81)",
-    "[15:05:23] [BATCH 176/214] Yahoo OHLCV: 4400/5329 (82.6% done | ok=4318, fail=82)",
     "[15:05:30] [BATCH 177/214] Yahoo OHLCV: 4425/5329 (83.0% done | ok=4343, fail=82)",
     "[15:05:38] [BATCH 178/214] Yahoo OHLCV: 4450/5329 (83.5% done | ok=4368, fail=82)",
     "[15:05:47] [BATCH 179/214] Yahoo OHLCV: 4475/5329 (84.0% done | ok=4391, fail=84)",
@@ -950,15 +948,17 @@
     "[15:15:56] [BATCH 1/2] Technicals: 500/501 stocks (99.8% done)",
     "[15:15:56] [BATCH 2/2] Technicals: 501/501 stocks (100.0% done)",
     "[15:16:06] [GITHUB QUEUE #26] github_api: OK",
-    "[15:16:10] [MERGE QUEUE #26] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:16:10] [MERGE QUEUE #26] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:16:49] [GITHUB QUEUE #27] github_api: OK",
+    "[15:16:52] [MERGE QUEUE #27] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
     "method": "github_api",
-    "pushed": 3,
-    "message": "pushed 3 file(s)",
+    "pushed": 26,
+    "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:16:12"
+    "at": "2026-12-27T15:16:49"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -968,151 +968,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "DISHTV.NS",
+        "symbol": "DSKULKARNI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DIVGIITTS.NS",
+        "symbol": "DSSL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DIVISLAB.NS",
+        "symbol": "DTIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DIXON.NS",
+        "symbol": "DUCON.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DJML.NS",
+        "symbol": "DVL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DLF.NS",
+        "symbol": "DWARKESH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DLINKINDIA.NS",
+        "symbol": "DYCL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DMART.NS",
+        "symbol": "DYNAMATECH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DMCC.NS",
+        "symbol": "DYNPRO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DNAMEDIA.NS",
+        "symbol": "E2E.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DODLA.NS",
-        "total_rows": 1356,
-        "start_date": "2021-01-07",
+        "symbol": "EASEMYTRIP.NS",
+        "total_rows": 1423,
+        "start_date": "2021-01-04",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DOLATALGO.NS",
-        "total_rows": 1817,
-        "start_date": "2019-01-10",
+        "symbol": "EASTSILK.NS",
+        "total_rows": 6076,
+        "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DOLLAR.NS",
-        "total_rows": 2390,
-        "start_date": "2017-01-06",
+        "symbol": "EASTWEST.NS",
+        "total_rows": 86,
+        "start_date": "2026-01-09",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DOLLEX.NS",
-        "total_rows": 981,
-        "start_date": "2022-12-28",
+        "symbol": "EBGNG.NS",
+        "total_rows": 345,
+        "start_date": "2025-01-08",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DOLPHIN.NS",
+        "symbol": "EBIX.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DOMS.NS",
+        "symbol": "ECLERX.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DONEAR.NS",
+        "symbol": "ECORECO.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DPABHUSHAN.NS",
+        "symbol": "ECOSMOBLTY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DPSCLTD.NS",
+        "symbol": "EDELALTS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DPWIRES.NS",
+        "symbol": "EDELWEISS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DRCSYSTEMS.NS",
+        "symbol": "EFCIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DREAMFOLKS.NS",
+        "symbol": "EICHERMOT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DREDGECORP.NS",
+        "symbol": "EIDPARRY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DRREDDY.NS",
+        "symbol": "EIEL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DSFCL.NS",
+        "symbol": "EIFFL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
