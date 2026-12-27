@@ -2,15 +2,81 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 142,
+  "batch_no": 145,
   "total_batches": 214,
-  "batch_pct": 66.6,
+  "batch_pct": 68.0,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 142/214] Yahoo OHLCV: 3550/5329 (66.6% done | ok=3482, fail=68)",
+  "last_message": "[BATCH 145/214] Yahoo OHLCV: 3625/5329 (68.0% done | ok=3557, fail=68)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 144,
+      "total_batches": 214,
+      "pct": 67.6,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "VIVANZA.BO",
+        "YASHRAJC.BO",
+        "LORDSHOTL.BO",
+        "PURETROP.BO",
+        "ANUPAM.BO",
+        "RAJPACK.BO",
+        "NATRAJPR.BO",
+        "SAMRATPH.BO",
+        "NPRFIN.BO",
+        "AMCOIND.BO"
+      ],
+      "timestamp": "2026-12-27T05:14:37",
+      "github_status": "queued (#104 in FIFO)"
+    },
+    {
+      "batch_no": 143,
+      "total_batches": 214,
+      "pct": 67.1,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "INTECCAP.BO",
+        "RAJSEC.BO",
+        "SIDDHEGA.BO",
+        "INDOCRED.BO",
+        "MKTCREAT.BO",
+        "HFIL.BO",
+        "SONALAD.BO",
+        "PADMAIND.BO",
+        "KALIND.BO",
+        "VAICC.BO"
+      ],
+      "timestamp": "2026-12-27T05:14:29",
+      "github_status": "queued (#103 in FIFO)"
+    },
+    {
+      "batch_no": 142,
+      "total_batches": 214,
+      "pct": 66.6,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "RAYALEMA.BO",
+        "TIRTPLS.BO",
+        "ECOPLAST.BO",
+        "ELEMARB.BO",
+        "BITS.BO",
+        "ADARSHPL.BO",
+        "HPBL.BO",
+        "GARNET.BO",
+        "SHAWGELTIN.BO",
+        "PGFOILQ.BO"
+      ],
+      "timestamp": "2026-12-27T05:14:22",
+      "github_status": "queued (#103 in FIFO)"
+    },
     {
       "batch_no": 141,
       "total_batches": 214,
@@ -494,79 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:11:29",
       "github_status": "queued (#87 in FIFO)"
-    },
-    {
-      "batch_no": 119,
-      "total_batches": 214,
-      "pct": 55.8,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "RJSHAH.BO",
-        "SHAHCON.BO",
-        "SINNAR.BO",
-        "HINDMILL.BO",
-        "ZSOUTGAS.BO",
-        "TECHCON.BO",
-        "TRADWIN.BO",
-        "SWASTIVI.BO",
-        "MSLGLOBAL.BO",
-        "YAMNINV.BO"
-      ],
-      "timestamp": "2026-12-27T05:11:22",
-      "github_status": "queued (#87 in FIFO)"
-    },
-    {
-      "batch_no": 118,
-      "total_batches": 214,
-      "pct": 55.4,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "SULABEN.BO",
-        "TRANOCE.BO",
-        "THAKRAL.BO",
-        "GOLDLEG.BO",
-        "VJTFEDU.BO",
-        "VOLLF.BO",
-        "NETLINK.BO",
-        "TRILIANCE.BO",
-        "INDINFO.BO",
-        "BANASFN.BO"
-      ],
-      "timestamp": "2026-12-27T05:11:12",
-      "github_status": "queued (#86 in FIFO)"
-    },
-    {
-      "batch_no": 117,
-      "total_batches": 214,
-      "pct": 54.9,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "COMPUPN.BO",
-        "ASHNOOR.BO",
-        "EASTBUILD.BO",
-        "MNPLFIN.BO",
-        "KIDUJA.BO",
-        "KEYCORP.BO",
-        "SHIKHARLETR.BO",
-        "GUJHOTE.BO",
-        "FYNX.BO",
-        "RASRESOR.BO"
-      ],
-      "timestamp": "2026-12-27T05:11:04",
-      "github_status": "queued (#85 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:08:20] [BATCH 97/214] Yahoo OHLCV: 2425/5329 (45.5% done | ok=2425, fail=0)",
-    "[05:08:27] [BATCH 98/214] Yahoo OHLCV: 2450/5329 (46.0% done | ok=2450, fail=0)",
-    "[05:08:34] [BATCH 99/214] Yahoo OHLCV: 2475/5329 (46.4% done | ok=2475, fail=0)",
-    "[05:08:41] [BATCH 100/214] Yahoo OHLCV: 2500/5329 (46.9% done | ok=2500, fail=0)",
     "[05:08:44] [GITHUB QUEUE #25] github_api: OK",
     "[05:08:49] [BATCH 101/214] Yahoo OHLCV: 2525/5329 (47.4% done | ok=2525, fail=0)",
     "[05:08:57] [BATCH 102/214] Yahoo OHLCV: 2550/5329 (47.9% done | ok=2550, fail=0)",
@@ -622,7 +618,11 @@
     "[05:14:00] [BATCH 139/214] Yahoo OHLCV: 3475/5329 (65.2% done | ok=3408, fail=67)",
     "[05:14:07] [BATCH 140/214] Yahoo OHLCV: 3500/5329 (65.7% done | ok=3432, fail=68)",
     "[05:14:14] [BATCH 141/214] Yahoo OHLCV: 3525/5329 (66.1% done | ok=3457, fail=68)",
-    "[05:14:22] [BATCH 142/214] Yahoo OHLCV: 3550/5329 (66.6% done | ok=3482, fail=68)"
+    "[05:14:22] [BATCH 142/214] Yahoo OHLCV: 3550/5329 (66.6% done | ok=3482, fail=68)",
+    "[05:14:25] [GITHUB QUEUE #39] github_api: OK",
+    "[05:14:29] [BATCH 143/214] Yahoo OHLCV: 3575/5329 (67.1% done | ok=3507, fail=68)",
+    "[05:14:37] [BATCH 144/214] Yahoo OHLCV: 3600/5329 (67.6% done | ok=3532, fail=68)",
+    "[05:14:44] [BATCH 145/214] Yahoo OHLCV: 3625/5329 (68.0% done | ok=3557, fail=68)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:13:59"
+    "at": "2026-12-27T05:14:25"
   },
   "recent_batch_rows": [
     {
-      "symbol": "RAYALEMA.BO",
+      "symbol": "KINGSINFR.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 23.95,
+      "price_or_rev": 57.4,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "TIRTPLS.BO",
+      "symbol": "SWOJAS.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 24.63,
+      "price_or_rev": 5.89,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ECOPLAST.BO",
+      "symbol": "NUTRICIRCLE.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 445.35,
+      "price_or_rev": 259.35,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ELEMARB.BO",
+      "symbol": "SUBSM.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 168.5,
+      "price_or_rev": 39.41,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BITS.BO",
+      "symbol": "AUROLAB.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 6.15,
+      "price_or_rev": 249.9,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "ADARSHPL.BO",
+      "symbol": "RISAINTL.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 20.5,
+      "price_or_rev": 0.38,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "HPBL.BO",
+      "symbol": "RAJTUBE.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 220.8,
+      "price_or_rev": 8.38,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GARNET.BO",
+      "symbol": "KAYPOWR.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 32.3,
+      "price_or_rev": 11.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "SHAWGELTIN.BO",
+      "symbol": "INTSTOIL.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 437.0,
+      "price_or_rev": 40.71,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "PGFOILQ.BO",
+      "symbol": "GLOBALCA.BO",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 174.35,
+      "price_or_rev": 0.45,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "RAYALEMA.BO",
-    "TIRTPLS.BO",
-    "ECOPLAST.BO",
-    "ELEMARB.BO",
-    "BITS.BO",
-    "ADARSHPL.BO",
-    "HPBL.BO",
-    "GARNET.BO",
-    "SHAWGELTIN.BO",
-    "PGFOILQ.BO"
+    "KINGSINFR.BO",
+    "SWOJAS.BO",
+    "NUTRICIRCLE.BO",
+    "SUBSM.BO",
+    "AUROLAB.BO",
+    "RISAINTL.BO",
+    "RAJTUBE.BO",
+    "KAYPOWR.BO",
+    "INTSTOIL.BO",
+    "GLOBALCA.BO"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
