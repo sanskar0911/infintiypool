@@ -1,16 +1,64 @@
 {
-  "running": true,
-  "source": "all",
-  "stage": "preprocess",
-  "batch_no": 214,
-  "total_batches": 214,
+  "running": false,
+  "source": "n8n_cloud_schedule",
+  "stage": "completed",
+  "batch_no": 2,
+  "total_batches": 2,
   "batch_pct": 100.0,
-  "started_at": "2026-12-27T14:43:23",
-  "finished_at": "2026-12-27T15:10:26",
-  "last_message": "Preprocessing raw OHLCV -> data/processed...",
+  "started_at": "2026-12-27T15:15:56",
+  "finished_at": "2026-12-27T15:16:00",
+  "last_message": "Fundamentals updated",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 2,
+      "total_batches": 2,
+      "pct": 100.0,
+      "stage": "technicals",
+      "source": "n8n_cloud_schedule",
+      "count": 0,
+      "sample_symbols": [],
+      "timestamp": "2026-12-27T15:15:56",
+      "github_status": "queued (#190 in FIFO)"
+    },
+    {
+      "batch_no": 1,
+      "total_batches": 2,
+      "pct": 99.8,
+      "stage": "technicals",
+      "source": "n8n_cloud_schedule",
+      "count": 45,
+      "sample_symbols": [
+        "CENTURYTEX",
+        "CHOLAFIN",
+        "CHOLAHLDNG",
+        "COLPAL",
+        "CREDITACC",
+        "DABUR",
+        "DALBHARAT",
+        "GLS",
+        "GMRINFRA",
+        "GUJGASLTD",
+        "IBULHSGFIN",
+        "IDFC",
+        "INFIBEAM",
+        "ISEC",
+        "L&TFH",
+        "LAXMIMACH",
+        "LTIM",
+        "MCDOWELL-N",
+        "PEL",
+        "SUVENPHAR",
+        "SWANENERGY",
+        "TATAMOTORS",
+        "TATAMTRDVR",
+        "TV18BRDCST",
+        "ZOMATO"
+      ],
+      "timestamp": "2026-12-27T15:15:56",
+      "github_status": "queued (#189 in FIFO)"
+    },
     {
       "batch_no": 214,
       "total_batches": 214,
@@ -840,87 +888,9 @@
       ],
       "timestamp": "2026-12-27T15:07:31",
       "github_status": "queued (#173 in FIFO)"
-    },
-    {
-      "batch_no": 191,
-      "total_batches": 214,
-      "pct": 89.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "ASIAN.BO",
-        "COSMICCRF.BO",
-        "MACIND.BO",
-        "ITADD.BO",
-        "ALPHAIND.BO",
-        "ACCELERATE.BO",
-        "KAKA.BO",
-        "AHASOLAR.BO",
-        "ASARFI.BO",
-        "BANKETF.BO",
-        "SENSEXADD.BO",
-        "PSUBANKADD.BO",
-        "PVTBANKADD.BO",
-        "QUAL30IETF.BO",
-        "SHELTER.BO",
-        "SHOORA.BO",
-        "MIDCAPBETA.BO",
-        "SHRAAITECH.BO",
-        "KAHAN.BO",
-        "QUESTFLOW.BO",
-        "TECHKGREEN.BO",
-        "ORGANICREC.BO",
-        "SENSEXETF.BO",
-        "CCAL.BO",
-        "SUNITATOOL.BO"
-      ],
-      "timestamp": "2026-12-27T15:07:24",
-      "github_status": "queued (#172 in FIFO)"
-    },
-    {
-      "batch_no": 190,
-      "total_batches": 214,
-      "pct": 89.1,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "ROBU.BO",
-        "PATRON.BO",
-        "SVJ.BO",
-        "AMANAYA.BO",
-        "RESGEN.BO",
-        "ITCONS.BO",
-        "PCL.BO",
-        "PSUBNKIETF.BO",
-        "LABELKRAFT.BO",
-        "COMMAND.BO",
-        "DEVLAB.BO",
-        "SENSEXAXIS.BO",
-        "LOWVOL.BO",
-        "JAFINANCE.BO",
-        "MAIDEN.BO",
-        "EXHICON.BO",
-        "SANCODE.BO",
-        "RETINA.BO",
-        "INNOKAIZ.BO",
-        "SWATIPRO.BO",
-        "HSIL.BO",
-        "CFF.BO",
-        "COMRADE.BO",
-        "SONALIS.BO",
-        "BIZOTIC.BO"
-      ],
-      "timestamp": "2026-12-27T15:07:18",
-      "github_status": "queued (#171 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[15:04:44] [BATCH 171/214] Yahoo OHLCV: 4275/5329 (80.2% done | ok=4198, fail=77)",
-    "[15:04:52] [BATCH 172/214] Yahoo OHLCV: 4300/5329 (80.7% done | ok=4221, fail=79)",
-    "[15:04:59] [GITHUB QUEUE #17] github_api: OK",
-    "[15:04:59] [BATCH 173/214] Yahoo OHLCV: 4325/5329 (81.2% done | ok=4245, fail=80)",
     "[15:05:07] [MERGE QUEUE #17] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:05:08] [BATCH 174/214] Yahoo OHLCV: 4350/5329 (81.6% done | ok=4269, fail=81)",
     "[15:05:15] [BATCH 175/214] Yahoo OHLCV: 4375/5329 (82.1% done | ok=4294, fail=81)",
@@ -976,7 +946,11 @@
     "[15:12:36] [GITHUB QUEUE #23] github_api: OK",
     "[15:12:45] [MERGE QUEUE #23] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:13:39] [GITHUB QUEUE #24] github_api: OK",
-    "[15:13:46] [MERGE QUEUE #24] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:13:46] [MERGE QUEUE #24] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:14:42] [GITHUB QUEUE #25] github_api: OK",
+    "[15:14:48] [MERGE QUEUE #25] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:15:56] [BATCH 1/2] Technicals: 500/501 stocks (99.8% done)",
+    "[15:15:56] [BATCH 2/2] Technicals: 501/501 stocks (100.0% done)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -984,199 +958,161 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:13:39"
+    "at": "2026-12-27T15:14:42"
   },
-  "recent_batch_rows": [
-    {
-      "symbol": "OLAPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 17.5,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "INDRAYANIPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 1.16,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "FRATELLIPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 54.69,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "EVONILEPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 1185.0,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    }
-  ],
-  "recent_batch_symbols": [
-    "OLAPP.BO",
-    "INDRAYANIPP.BO",
-    "FRATELLIPP.BO",
-    "EVONILEPP.BO"
-  ],
-  "recent_batch_stage": "scrape_ohlcv",
+  "recent_batch_rows": [],
+  "recent_batch_symbols": [],
+  "recent_batch_stage": "technicals",
   "last_merge_sync": {
     "status": "SUCCESS",
     "merged_count": 25,
     "details": [
       {
-        "symbol": "DCBBANK.NS",
+        "symbol": "DENTA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCI.NS",
+        "symbol": "DEVIT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCM.NS",
+        "symbol": "DEVX.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCMFINSERV.NS",
+        "symbol": "DEVYANI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCMNVL.NS",
+        "symbol": "DGCONTENT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCMSHRIRAM.NS",
+        "symbol": "DHABRIYA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCMSIL.NS",
+        "symbol": "DHAMPURSUG.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCMSRIND.NS",
+        "symbol": "DHANBANK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCW.NS",
+        "symbol": "DHANUKA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCXINDIA.NS",
+        "symbol": "DHARAN.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DDEVPLSTIK.NS",
-        "total_rows": 478,
-        "start_date": "2025-01-02",
+        "symbol": "DHARMAJ.NS",
+        "total_rows": 997,
+        "start_date": "2022-08-12",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DECCANCE.NS",
-        "total_rows": 6047,
-        "start_date": "2002-01-10",
+        "symbol": "DHATRE.NS",
+        "total_rows": 86,
+        "start_date": "2026-01-09",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DECNGOLD.NS",
+        "symbol": "DHOOTTRANS.NS",
         "total_rows": 87,
         "start_date": "2026-01-09",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DEEDEV.NS",
-        "total_rows": 617,
-        "start_date": "2024-01-07",
+        "symbol": "DHRUV.NS",
+        "total_rows": 1255,
+        "start_date": "2021-01-12",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DEEP.NS",
+        "symbol": "DHUNINV.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DEEPA.NS",
+        "symbol": "DIACABS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DEEPAKFERT.NS",
+        "symbol": "DIAMINESQ.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DEEPAKNTR.NS",
+        "symbol": "DIAMONDYD.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DEEPINDS.NS",
+        "symbol": "DICIND.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DELHIVERY.NS",
+        "symbol": "DIFFNKG.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DELPHIFX.NS",
+        "symbol": "DIGIDRIVE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DELTACORP.NS",
+        "symbol": "DIGISPICE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DELTAMAGNT.NS",
+        "symbol": "DIGITIDE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DEN.NS",
+        "symbol": "DIGJAMLMTD.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DENORA.NS",
+        "symbol": "DISAQ.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
