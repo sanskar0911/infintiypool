@@ -495,7 +495,7 @@ def download_universe(
                 "total": len(pending),
                 "pct": pct_n,
                 "count": len(batch),
-                "sample_symbols": batch[:10],
+                "sample_symbols": list(batch),
                 "log_line": msg,
             })
 

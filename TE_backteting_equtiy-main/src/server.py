@@ -5510,7 +5510,7 @@ def _record_pipeline_batch(
         "stage": stage,
         "source": source,
         "count": count,
-        "sample_symbols": sample_symbols[:10],
+        "sample_symbols": list(sample_symbols[:25]),
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "github_status": f"queued (#{q_pos} in FIFO)" if github_files else "local_only",
     }
@@ -5537,10 +5537,12 @@ def _build_recent_batch_rows(stage: str, symbols: List[str]) -> List[Dict[str, A
     syms_clean = [str(s).strip().upper() for s in symbols[:25]]
     if stage == "scrape_ohlcv":
         raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
-        for sym in syms_clean[:10]:
+        for sym in syms_clean[:25]:
             fp = os.path.join(raw_y_dir, f"{sym}.csv")
             last_date, last_close, bars = "", None, 0
+            status_lbl = "Delisted/Empty"
             if os.path.isfile(fp):
+                status_lbl = "Saved"
                 try:
                     with open(fp, "r", encoding="utf-8", errors="ignore") as fh:
                         lines = [ln.strip() for ln in fh if ln.strip()]
@@ -5556,13 +5558,13 @@ def _build_recent_batch_rows(stage: str, symbols: List[str]) -> List[Dict[str, A
                                 continue
                 except Exception:
                     pass
-            rows.append({"symbol": sym, "stage": "OHLCV", "date_or_fy": last_date or "--", "price_or_rev": last_close, "metric_1": bars, "metric_2": "Saved"})
+            rows.append({"symbol": sym, "stage": "OHLCV", "date_or_fy": last_date or "--", "price_or_rev": last_close, "metric_1": bars, "metric_2": status_lbl})
     elif stage == "technicals":
         fp = os.path.join(BASE_DIR, "data2", "fundamentals", "all_backtestable_technicals.csv")
         if os.path.isfile(fp):
             try:
                 df = pd.read_csv(fp)
-                sub = df[df["symbol"].astype(str).str.upper().isin(syms_clean)].tail(10)
+                sub = df[df["symbol"].astype(str).str.upper().isin(syms_clean)].tail(25)
                 for _, r in sub.iterrows():
                     rows.append({"symbol": r.get("symbol"), "stage": "Technicals", "date_or_fy": r.get("last_date"), "price_or_rev": r.get("current_price"), "metric_1": r.get("day_rsi"), "metric_2": r.get("day_adx")})
             except Exception:
@@ -5572,7 +5574,7 @@ def _build_recent_batch_rows(stage: str, symbols: List[str]) -> List[Dict[str, A
         if os.path.isfile(fp):
             try:
                 df = pd.read_csv(fp)
-                sub = df[df["symbol"].astype(str).str.upper().isin(syms_clean)].tail(10)
+                sub = df[df["symbol"].astype(str).str.upper().isin(syms_clean)].tail(25)
                 for _, r in sub.iterrows():
                     rows.append({"symbol": r.get("symbol"), "stage": "Fundamentals", "date_or_fy": r.get("latest_fy"), "price_or_rev": r.get("total_revenue_annual_cr"), "metric_1": r.get("roe_annual_pct"), "metric_2": r.get("fcf_annual_cr")})
             except Exception:

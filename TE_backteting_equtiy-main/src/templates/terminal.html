@@ -4650,7 +4650,7 @@
                 let rows = Array.isArray(p.recent_batch_rows) && p.recent_batch_rows.length > 0 ? p.recent_batch_rows : [];
                 if (rows.length === 0) {
                     const prev = data.preview || {};
-                    rows = (prev.ohlcv || []).slice(0, 10).map(r => ({
+                    rows = (prev.ohlcv || []).slice(0, 25).map(r => ({
                         symbol: r.symbol,
                         stage: 'OHLCV',
                         date_or_fy: r.last_date,

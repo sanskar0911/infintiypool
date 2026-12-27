@@ -622,7 +622,7 @@ def compute_all_backtestable_technicals(
                     "total": total,
                     "pct": pct,
                     "count": len(batch_rows),
-                    "sample_symbols": [r["symbol"] for r in batch_rows[-10:]],
+                    "sample_symbols": [r["symbol"] for r in batch_rows[-25:]],
                     "log_line": msg,
                 })
 
@@ -698,7 +698,7 @@ def run_all_backtestable_collection(
                                 "total": total_p,
                                 "pct": pct,
                                 "count": len(batch_syms),
-                                "sample_symbols": batch_syms[-10:],
+                                "sample_symbols": batch_syms[-25:],
                                 "log_line": msg,
                             })
                         batch_syms = []
