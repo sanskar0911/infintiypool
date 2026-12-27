@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 96,
+  "batch_no": 100,
   "total_batches": 214,
-  "batch_pct": 45.0,
+  "batch_pct": 46.9,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 96/214] Yahoo OHLCV: 2400/5329 (45.0% done | ok=2400, fail=0)",
+  "last_message": "[BATCH 100/214] Yahoo OHLCV: 2500/5329 (46.9% done | ok=2500, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 99,
+      "total_batches": 214,
+      "pct": 46.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "TURTLEMINT.NS",
+        "TUTIALKA.NS",
+        "TVSELECT.NS",
+        "TVSHLTD.NS",
+        "TVSMOTOR.NS",
+        "TVSSCS.NS",
+        "TVSSRICHAK.NS",
+        "TVTODAY.NS",
+        "TVVISION.NS",
+        "UBL.NS"
+      ],
+      "timestamp": "2026-12-27T05:08:34",
+      "github_status": "queued (#74 in FIFO)"
+    },
+    {
+      "batch_no": 98,
+      "total_batches": 214,
+      "pct": 46.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "TRACXN.NS",
+        "TRANSCOR.NS",
+        "TRANSPEK.NS",
+        "TRANSRAILL.NS",
+        "TRANSWORLD.NS",
+        "TRAVELFOOD.NS",
+        "TRAVELPLUS.NS",
+        "TREEHOUSE.NS",
+        "TREJHARA.NS",
+        "TREL.NS"
+      ],
+      "timestamp": "2026-12-27T05:08:27",
+      "github_status": "queued (#73 in FIFO)"
+    },
+    {
+      "batch_no": 97,
+      "total_batches": 214,
+      "pct": 45.5,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "TIMKEN.NS",
+        "TINNARUBR.NS",
+        "TIPSFILMS.NS",
+        "TIPSMUSIC.NS",
+        "TIRUMALCHM.NS",
+        "TIRUPATIFL.NS",
+        "TITAGARH.NS",
+        "TITAN.NS",
+        "TMB.NS",
+        "TMCINDIA.NS"
+      ],
+      "timestamp": "2026-12-27T05:08:20",
+      "github_status": "queued (#72 in FIFO)"
+    },
+    {
+      "batch_no": 96,
+      "total_batches": 214,
+      "pct": 45.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "TFL.NS",
+        "TGBHOTELS.NS",
+        "TGVSL.NS",
+        "THACKER.NS",
+        "THAKDEV.NS",
+        "THANGAMAYL.NS",
+        "THEINVEST.NS",
+        "THEJO.NS",
+        "THELEELA.NS",
+        "THEMISMED.NS"
+      ],
+      "timestamp": "2026-12-27T05:08:12",
+      "github_status": "queued (#72 in FIFO)"
+    },
     {
       "batch_no": 95,
       "total_batches": 214,
@@ -472,102 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:05:35",
       "github_status": "queued (#56 in FIFO)"
-    },
-    {
-      "batch_no": 74,
-      "total_batches": 214,
-      "pct": 34.7,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "PRAVEG.NS",
-        "PRAXIS.NS",
-        "PRECAM.NS",
-        "PRECOT.NS",
-        "PRECWIRE.NS",
-        "PREMCO.NS",
-        "PREMEXPLN.NS",
-        "PREMIER.NS",
-        "PREMIERENE.NS",
-        "PREMIERPOL.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:28",
-      "github_status": "queued (#55 in FIFO)"
-    },
-    {
-      "batch_no": 73,
-      "total_batches": 214,
-      "pct": 34.2,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "PODDARMENT.NS",
-        "POEL.NS",
-        "POKARNA.NS",
-        "POLICYBZR.NS",
-        "POLYCAB.NS",
-        "POLYMED.NS",
-        "POLYPLEX.NS",
-        "POLYSPIN.NS",
-        "PONNIERODE.NS",
-        "POONAWALLA.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:19",
-      "github_status": "queued (#55 in FIFO)"
-    },
-    {
-      "batch_no": 72,
-      "total_batches": 214,
-      "pct": 33.8,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "PICCADIL.NS",
-        "PIDILITIND.NS",
-        "PIGL.NS",
-        "PIIND.NS",
-        "PILANIINVS.NS",
-        "PILITA.NS",
-        "PINELABS.NS",
-        "PIONEEREMB.NS",
-        "PIONRINV.NS",
-        "PIRAMALFIN.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:12",
-      "github_status": "queued (#54 in FIFO)"
-    },
-    {
-      "batch_no": 71,
-      "total_batches": 214,
-      "pct": 33.3,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "PAUSHAKLTD.NS",
-        "PAVNAIND.NS",
-        "PAYTM.NS",
-        "PBMPOLY.NS",
-        "PCBL.NS",
-        "PCJEWELLER.NS",
-        "PDMJEPAPER.NS",
-        "PDSL.NS",
-        "PEARLPOLY.NS",
-        "PENIND.NS"
-      ],
-      "timestamp": "2026-12-27T05:05:05",
-      "github_status": "queued (#53 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[05:02:23] [BATCH 49/214] Yahoo OHLCV: 1225/5329 (23.0% done | ok=1225, fail=0)",
-    "[05:02:30] [GITHUB QUEUE #12] github_api: OK",
-    "[05:02:30] [BATCH 50/214] Yahoo OHLCV: 1250/5329 (23.5% done | ok=1250, fail=0)",
-    "[05:02:39] [BATCH 51/214] Yahoo OHLCV: 1275/5329 (23.9% done | ok=1275, fail=0)",
-    "[05:02:47] [BATCH 52/214] Yahoo OHLCV: 1300/5329 (24.4% done | ok=1300, fail=0)",
     "[05:02:53] [BATCH 53/214] Yahoo OHLCV: 1325/5329 (24.9% done | ok=1325, fail=0)",
     "[05:02:58] [GITHUB QUEUE #13] github_api: OK",
     "[05:03:01] [BATCH 54/214] Yahoo OHLCV: 1350/5329 (25.3% done | ok=1350, fail=0)",
@@ -622,111 +617,114 @@
     "[05:07:49] [BATCH 93/214] Yahoo OHLCV: 2325/5329 (43.6% done | ok=2325, fail=0)",
     "[05:07:57] [BATCH 94/214] Yahoo OHLCV: 2350/5329 (44.1% done | ok=2350, fail=0)",
     "[05:08:05] [BATCH 95/214] Yahoo OHLCV: 2375/5329 (44.6% done | ok=2375, fail=0)",
-    "[05:08:12] [BATCH 96/214] Yahoo OHLCV: 2400/5329 (45.0% done | ok=2400, fail=0)"
+    "[05:08:12] [BATCH 96/214] Yahoo OHLCV: 2400/5329 (45.0% done | ok=2400, fail=0)",
+    "[05:08:17] [GITHUB QUEUE #24] github_api: OK",
+    "[05:08:20] [BATCH 97/214] Yahoo OHLCV: 2425/5329 (45.5% done | ok=2425, fail=0)",
+    "[05:08:27] [BATCH 98/214] Yahoo OHLCV: 2450/5329 (46.0% done | ok=2450, fail=0)",
+    "[05:08:34] [BATCH 99/214] Yahoo OHLCV: 2475/5329 (46.4% done | ok=2475, fail=0)",
+    "[05:08:41] [BATCH 100/214] Yahoo OHLCV: 2500/5329 (46.9% done | ok=2500, fail=0)"
   ],
   "last_github_sync": {
-    "ok": false,
+    "ok": true,
     "method": "github_api",
-    "pushed": 10,
-    "message": "TE_backteting_equtiy-main/data/raw/yahoo_india/DABUR.NS.csv: HTTP Error 422: Unprocessable Entity",
-    "errors": [
-      "TE_backteting_equtiy-main/data/raw/yahoo_india/DABUR.NS.csv: HTTP Error 422: Unprocessable Entity"
-    ],
-    "at": "2026-12-27T05:07:47"
+    "pushed": 11,
+    "message": "pushed 11 file(s)",
+    "errors": [],
+    "at": "2026-12-27T05:08:17"
   },
   "recent_batch_rows": [
     {
-      "symbol": "TFL.NS",
+      "symbol": "UMESLTD.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 12.0,
+      "price_or_rev": 4.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "TGBHOTELS.NS",
+      "symbol": "UNICHEMLAB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 8.1,
+      "price_or_rev": 522.45,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "TGVSL.NS",
+      "symbol": "UNIDT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 111.05,
+      "price_or_rev": 158.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "THACKER.NS",
+      "symbol": "UNIECOM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 979.75,
+      "price_or_rev": 79.2,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "THAKDEV.NS",
+      "symbol": "UNIENTER.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 120.0,
+      "price_or_rev": 103.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "THANGAMAYL.NS",
+      "symbol": "UNIINFO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 3421.7,
+      "price_or_rev": 10.2,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "THEINVEST.NS",
+      "symbol": "UNIMECH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 83.0,
+      "price_or_rev": 2050.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "THEJO.NS",
+      "symbol": "UNIONBANK.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1950.6,
+      "price_or_rev": 196.76,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "THELEELA.NS",
+      "symbol": "UNIPARTS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 765.35,
+      "price_or_rev": 659.2,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "THEMISMED.NS",
+      "symbol": "UNITDSPR.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 84.0,
+      "price_or_rev": 1366.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "TFL.NS",
-    "TGBHOTELS.NS",
-    "TGVSL.NS",
-    "THACKER.NS",
-    "THAKDEV.NS",
-    "THANGAMAYL.NS",
-    "THEINVEST.NS",
-    "THEJO.NS",
-    "THELEELA.NS",
-    "THEMISMED.NS"
+    "UMESLTD.NS",
+    "UNICHEMLAB.NS",
+    "UNIDT.NS",
+    "UNIECOM.NS",
+    "UNIENTER.NS",
+    "UNIINFO.NS",
+    "UNIMECH.NS",
+    "UNIONBANK.NS",
+    "UNIPARTS.NS",
+    "UNITDSPR.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
