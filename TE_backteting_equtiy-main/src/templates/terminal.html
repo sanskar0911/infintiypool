@@ -1016,6 +1016,34 @@
             background: linear-gradient(90deg, #3b82f6, #22c55e);
             animation: n8nSlide 1.4s infinite linear;
         }
+        .sb-workspace { display:grid; grid-template-columns:minmax(260px,330px) minmax(0,1fr); gap:18px; align-items:start; }
+        .sb-catalogue-panel { min-width:0; position:sticky; top:88px; }
+        .sb-catalogue-panel .section-header { padding:16px 17px; }
+        .sb-catalogue-panel .section-body { padding:14px 12px 12px; }
+        .sb-filter-bar { display:grid; gap:9px; margin-bottom:12px; padding:0 3px; }
+        .sb-filter-bar input,.sb-filter-bar select { width:100%; min-height:38px; }
+        .sb-catalogue { display:flex; flex-direction:column; gap:18px; max-height:min(620px,calc(100vh - 285px)); min-height:150px; overflow-y:auto; padding:3px 5px 8px 3px; }
+        .sb-category-heading { display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:650; padding:0 3px 6px; }
+        .sb-category-heading small { font-size:11px; color:var(--text-secondary); font-weight:500; }
+        .sb-category-cards { display:flex; flex-direction:column; gap:7px; }
+        .sb-strategy-card { text-align:left; color:var(--text-primary); border:1px solid var(--border-color); border-radius:9px; padding:12px; cursor:pointer; font:inherit; display:flex; flex-direction:column; gap:4px; background:var(--surface-primary); }
+        .sb-strategy-card:hover,.sb-strategy-card[aria-pressed="true"] { border-color:var(--accent-blue); background:var(--surface-secondary); }
+        .sb-strategy-card strong { font-size:13px; line-height:1.4; }
+        .sb-strategy-card span { font-size:11.5px; color:var(--text-secondary); line-height:1.45; }
+        .sb-main-column { min-width:0; }
+        .sb-empty-detail { padding:56px 24px; text-align:center; min-height:250px; display:grid; place-items:center; }
+        .sb-context { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:12px; margin-bottom:14px; }
+        .sb-context > div { border:1px solid var(--border-subtle); padding:12px; border-radius:10px; min-width:0; }
+        .sb-context p { margin-top:5px; font-size:13px; line-height:1.6; color:var(--text-secondary); overflow-wrap:anywhere; }
+        .sb-subheading { border-top:1px solid var(--border-subtle); padding-top:15px; margin:20px 0 10px; font-size:15px; }
+        .sb-rule-list { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+        .sb-rule { font-size:12.5px; padding:8px 9px; border:1px solid var(--border-color); border-radius:7px; overflow-wrap:anywhere; }
+        .sb-rule-join { font-size:10px; font-weight:700; text-align:center; line-height:1; }
+        .sb-action-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+        .sb-preview-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:12px 0; }
+        .sb-preview-summary > div { padding:10px; background:var(--surface-secondary); border-radius:8px; }
+        .sb-preview-summary strong { display:block; font-size:18px; }
+        @media(max-width:860px){ .sb-workspace { grid-template-columns:1fr; } .sb-catalogue-panel { position:static; } }
     </style>
     <script src="/static/echarts.min.js"></script>
     <script>
@@ -1039,6 +1067,7 @@
             <button class="mode-nav-btn" id="mode-btn-signalgen" onclick="navigateTo('signalgen')">2. Strategy, Loop &amp; Signal Gen</button>
             <button class="mode-nav-btn" id="mode-btn-backtest" onclick="navigateTo('backtest')">3. Backtesting, Visuals &amp; Audit</button>
             <button class="mode-nav-btn" id="mode-btn-n8n" onclick="navigateTo('n8n-sync')"><span class="n8n-dot hidden" id="nav-n8n-dot"></span>4. n8n Data Sync</button>
+            <button class="mode-nav-btn" id="mode-btn-strategy-builder" onclick="navigateTo('strategy-builder')">5. Strategy Builder</button>
         </nav>
     </header>
 
@@ -2339,6 +2368,71 @@
                 </div>
             </div>
         </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 5: STRATEGY BUILDER (IPM11.5 - 32 PRESETS & 25 INDICATORS)     -->
+        <!-- =================================================================== -->
+        <section id="strategy-builder-view" class="hidden">
+            <div class="workspace-heading"><h1>Strategy Builder</h1><p>Select a ready-made equity strategy, configure its parameters and preview historical signals.</p></div>
+            <div class="sb-workspace">
+                <aside class="section-panel sb-catalogue-panel" aria-label="Ready-made strategy catalogue">
+                    <div class="section-header"><div class="section-title-group"><h2 class="section-title">Ready-made strategies</h2><span class="section-subtitle" id="sb-catalogue-status" role="status">Loading strategy catalogue…</span></div></div>
+                    <div class="section-body">
+                        <div class="sb-filter-bar">
+                            <input id="sb-search" type="search" aria-label="Search strategies" placeholder="Search strategy or indicator…" oninput="sbRenderCatalogue()">
+                            <select id="sb-category" aria-label="Strategy category" onchange="sbRenderCatalogue()"><option value="">All categories</option></select>
+                        </div>
+                        <div id="sb-catalogue" class="sb-catalogue"></div>
+                    </div>
+                </aside>
+                <div class="sb-main-column">
+                    <div class="section-panel sb-empty-detail" id="sb-empty-detail">
+                        <div><h2>Choose a ready-made strategy</h2><p>Select a strategy to review its entry and exit rules, customize parameters and preview historical signals.</p></div>
+                    </div>
+                    <div class="section-panel hidden" id="sb-detail">
+                        <div class="section-header"><div class="section-title-group"><div class="sb-detail-meta" id="sb-selected-category"></div><h2 class="section-title" id="sb-name"></h2><span class="section-subtitle" id="sb-description"></span></div><button class="btn btn-secondary" onclick="sbReset()">Reset defaults</button></div>
+                        <div class="section-body">
+                            <div class="sb-context"><div><strong>Strategy logic</strong><p id="sb-intent"></p></div><div><strong>Limitations</strong><p id="sb-limitation"></p></div></div>
+                            <h3 class="sb-subheading">Indicator parameters and thresholds</h3>
+                            <div id="sb-parameters" class="param-grid"></div>
+                            <h3 class="sb-subheading">Entry and exit conditions</h3>
+                            <div class="sb-context"><div class="sb-rule-entry"><strong>Entry conditions</strong><div id="sb-entry" class="sb-rule-list"></div></div><div class="sb-rule-exit"><strong>Exit conditions</strong><div id="sb-exit" class="sb-rule-list"></div></div></div>
+                            <h3 class="sb-subheading">Trade rules and position sizing</h3>
+                            <div class="param-grid">
+                                <label class="field-group">Entry execution<select id="sb-entry-price"><option value="next_open">Next trading bar open</option><option value="close">Signal bar close (optimistic)</option></select></label>
+                                <label class="field-group">Exit execution<select id="sb-exit-price"><option value="next_open">Next trading bar open</option><option value="close">Signal bar close (optimistic)</option></select></label>
+                                <label class="field-group">Stop loss (%)<input type="number" id="sb-stop" step="any" min="0" max="99.99" placeholder="Optional"></label>
+                                <label class="field-group">Profit target (%)<input type="number" id="sb-target" step="any" min="0" placeholder="Optional"></label>
+                                <label class="field-group">Maximum holding bars<input type="number" id="sb-hold" step="1" min="1" placeholder="Optional"></label>
+                                <label class="field-group">Position size (% of available cash)<input type="number" id="sb-size" min="0.01" max="100" step="0.01"></label>
+                                <label class="field-group">Initial capital (INR)<input type="number" id="sb-capital" min="1" step="1" value="10000000"></label>
+                                <label class="field-group">Annual risk-free rate (%)<input type="number" id="sb-risk-free" min="-99" step="any" value="6"></label>
+                            </div>
+                            <p class="field-hint">IPM8 reserves buy charges inside the available-cash allocation. Active trades and pending orders remain separate from realized backtest metrics.</p>
+                            <div class="sb-action-bar">
+                                <button class="btn btn-secondary" id="sb-save" onclick="sbSaveStrategy()">Save as custom strategy</button>
+                                <button class="btn btn-primary" id="sb-use" onclick="sbUseStrategy()">Use in Signal Generation &rarr;</button>
+                            </div>
+                            <div id="sb-config-status" role="status" class="text-sec" style="margin-top:8px"></div>
+                        </div>
+                    </div>
+                    <div class="section-panel hidden" id="sb-preview-panel">
+                        <div class="section-header"><div class="section-title-group"><h2 class="section-title">Historical preview</h2><span class="section-subtitle">Single-stock signals and realized IPM8 performance; not a prediction.</span></div></div>
+                        <div class="section-body">
+                            <div class="param-grid">
+                                <label class="field-group">Stock symbol<input id="sb-symbol" value="RELIANCE" list="sb-symbols"><datalist id="sb-symbols"></datalist></label>
+                                <label class="field-group">Start date<input id="sb-start" type="date" value="2020-01-01"></label>
+                                <label class="field-group">End date<input id="sb-end" type="date"></label>
+                            </div>
+                            <button class="btn btn-primary" id="sb-preview-btn" onclick="sbPreview()">Preview strategy</button>
+                            <div id="sb-preview-status" class="text-sec" role="status" style="margin-top:10px"></div>
+                            <div id="sb-preview-summary" class="sb-preview-summary"></div>
+                            <div id="sb-preview-chart" style="width:100%;height:380px;display:none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script>
@@ -2475,6 +2569,7 @@
         function routeToView(pathname) {
             if (pathname === '/signal-generation/strategy-config') return 'strategy-config';
             if (pathname === '/signal-generation') return 'signalgen';
+            if (pathname === '/strategy-builder') return 'strategy-builder';
             if (pathname === '/equity-backtesting') return 'backtest';
             if (pathname === '/n8n-sync') return 'n8n-sync';
             return 'screener';
@@ -2483,6 +2578,7 @@
         function viewToRoute(view) {
             if (view === 'strategy-config') return '/signal-generation/strategy-config';
             if (view === 'signalgen') return '/signal-generation';
+            if (view === 'strategy-builder') return '/strategy-builder';
             if (view === 'backtest') return '/equity-backtesting';
             if (view === 'n8n-sync') return '/n8n-sync';
             return '/screener';
@@ -2518,16 +2614,19 @@
             const btnSig = document.getElementById('mode-btn-signalgen');
             const btnBt = document.getElementById('mode-btn-backtest');
             const btnN8n = document.getElementById('mode-btn-n8n');
+            const btnSb = document.getElementById('mode-btn-strategy-builder');
             if (btnScr) btnScr.classList.toggle('active', targetView === 'screener');
             if (btnSig) btnSig.classList.toggle('active', targetView === 'signalgen' || targetView === 'strategy-config');
             if (btnBt) btnBt.classList.toggle('active', targetView === 'backtest');
             if (btnN8n) btnN8n.classList.toggle('active', targetView === 'n8n-sync');
+            if (btnSb) btnSb.classList.toggle('active', targetView === 'strategy-builder');
 
             document.getElementById('screener-view')?.classList.toggle('hidden', targetView !== 'screener');
             document.getElementById('signalgen-view')?.classList.toggle('hidden', targetView !== 'signalgen');
             document.getElementById('strategy-config-view')?.classList.toggle('hidden', targetView !== 'strategy-config');
             document.getElementById('terminal-view')?.classList.toggle('hidden', targetView !== 'backtest');
             document.getElementById('n8n-sync-view')?.classList.toggle('hidden', targetView !== 'n8n-sync');
+            document.getElementById('strategy-builder-view')?.classList.toggle('hidden', targetView !== 'strategy-builder');
 
             if (pushHistory && window.history && window.history.pushState) {
                 const targetPath = viewToRoute(targetView);
@@ -2550,6 +2649,9 @@
                 wbEl.value = 'https://infinitypool-quantlab.app.n8n.cloud/webhook/fd41d49c-cdb2-4ab8-a8cd-51b355204b4c';
             }
             refreshPipelineStatus();
+            } else if (targetView === 'strategy-builder') {
+                if (typeof sbInit === 'function') sbInit();
+                window.scrollTo({ top: 0, behavior: 'instant' });
             } else if (targetView === 'backtest') {
                 setTimeout(() => {
                     if (sgEchartInstances[sgCurrentChart]) sgEchartInstances[sgCurrentChart].resize();
@@ -4777,5 +4879,6 @@
             }
         }
     </script>
+    <script src="/static/strategy_builder.js"></script>
 </body>
 </html>

@@ -1,0 +1,777 @@
+S. No,Category,Parameter,Classification,Underlying_Fields,Dependencies,Formula
+1,Balance Sheet,Total Debt Annual,RAW_DOWNLOADABLE,Total Debt Annual,balance_sheet: [Liabilities],
+2825,Balance Sheet,Total Assets Annual,RAW_DOWNLOADABLE,Total Assets Annual,balance_sheet: [Assets],
+2826,Balance Sheet,Total Current Assets Annual,RAW_DOWNLOADABLE,Total Current Assets Annual,balance_sheet: [Assets],
+2827,Balance Sheet,Total Non Current Assets Annual,RAW_DOWNLOADABLE,Total Non Current Assets Annual,balance_sheet: [Assets],
+2828,Balance Sheet,Fixed Assets Annual,RAW_DOWNLOADABLE,Fixed Assets Annual,balance_sheet: [Assets],
+2829,Balance Sheet,Trade Receivables Annual,RAW_DOWNLOADABLE,Trade Receivables Annual,balance_sheet: [Assets],
+2830,Balance Sheet,Investments Annual,RAW_DOWNLOADABLE,Investments Annual,balance_sheet: [Assets],
+2831,Balance Sheet,Inventories Annual,RAW_DOWNLOADABLE,Inventories Annual,balance_sheet: [Assets],
+2832,Balance Sheet,Tangible Assets Annual,RAW_DOWNLOADABLE,Tangible Assets Annual,balance_sheet: [Assets],
+2833,Balance Sheet,Intangible Assets Annual,RAW_DOWNLOADABLE,Intangible Assets Annual,balance_sheet: [Assets],
+2834,Balance Sheet,Other Current Assets Annual,RAW_DOWNLOADABLE,Other Current Assets Annual,balance_sheet: [Assets],
+2835,Balance Sheet,Current Investments Annual,RAW_DOWNLOADABLE,Current Investments Annual,balance_sheet: [Assets],
+2836,Balance Sheet,Non Current Investments Annual,RAW_DOWNLOADABLE,Non Current Investments Annual,balance_sheet: [Assets],
+2837,Balance Sheet,Other Non Current Assets Annual,RAW_DOWNLOADABLE,Other Non Current Assets Annual,balance_sheet: [Assets],
+2838,Balance Sheet,Deposits Annual,RAW_DOWNLOADABLE,Deposits Annual,,
+2839,Balance Sheet,Intangible Assets Under Development Annual,RAW_DOWNLOADABLE,Intangible Assets Under Development Annual,balance_sheet: [Assets],
+2841,Balance Sheet,Imported Raw Materials Annual,RAW_DOWNLOADABLE,Imported Raw Materials Annual,balance_sheet: [Assets],
+2842,Balance Sheet,Indigenous Raw Materials Annual,RAW_DOWNLOADABLE,Indigenous Raw Materials Annual,balance_sheet: [Assets],
+2843,Balance Sheet,Total Current Liabilities Annual,RAW_DOWNLOADABLE,Total Current Liabilities Annual,balance_sheet: [Liabilities],
+2844,Balance Sheet,Total Non Current Liabilities Annual,RAW_DOWNLOADABLE,Total Non Current Liabilities Annual,balance_sheet: [Liabilities],
+2845,Balance Sheet,Other Current Liabilities Annual,RAW_DOWNLOADABLE,Other Current Liabilities Annual,balance_sheet: [Liabilities],
+2846,Balance Sheet,Trade Payables Annual,RAW_DOWNLOADABLE,Trade Payables Annual,balance_sheet: [Liabilities],
+2847,Balance Sheet,Long Term Debt Annual,RAW_DOWNLOADABLE,Long Term Debt Annual,balance_sheet: [Liabilities],
+2848,Balance Sheet,Short Term Debt Annual,RAW_DOWNLOADABLE,Short Term Debt Annual,balance_sheet: [Liabilities],
+2849,Balance Sheet,Borrowings Annual,RAW_DOWNLOADABLE,Borrowings Annual,balance_sheet: [Liabilities],
+2850,Balance Sheet,Total ShareHolders Funds Annual,RAW_DOWNLOADABLE,Total ShareHolders Funds Annual,balance_sheet: [Share Capital],
+2851,Balance Sheet,Equity Share Capital Annual,RAW_DOWNLOADABLE,Equity Share Capital Annual,balance_sheet: [Share Capital],
+2852,Balance Sheet,Total Share Capital Annual,RAW_DOWNLOADABLE,Total Share Capital Annual,balance_sheet: [Share Capital],
+2853,Balance Sheet,Preference Capital Annual,RAW_DOWNLOADABLE,Preference Capital Annual,balance_sheet: [Share Capital],
+2854,Balance Sheet,Reserves Plus Surplus Annual,RAW_DOWNLOADABLE,Reserves Plus Surplus Annual,balance_sheet: [Reserves],
+2855,Balance Sheet,Total Reserves Plus Surplus Annual,RAW_DOWNLOADABLE,Total Reserves Plus Surplus Annual,balance_sheet: [Reserves],
+2856,Balance Sheet,Revaluation Reserves Annual,RAW_DOWNLOADABLE,Revaluation Reserves Annual,balance_sheet: [Balance Sheet Others],
+2857,Balance Sheet,Cash Plus Cash Equivalents Annual,RAW_DOWNLOADABLE,Cash Plus Cash Equivalents Annual,balance_sheet: [Balance Sheet Others],
+2858,Balance Sheet,Long Term Provisions Annual,RAW_DOWNLOADABLE,Long Term Provisions Annual,balance_sheet: [Balance Sheet Others],
+2859,Balance Sheet,Short Term Provisions Annual,RAW_DOWNLOADABLE,Short Term Provisions Annual,balance_sheet: [Balance Sheet Others],
+2860,Balance Sheet,ESOPs Annual,RAW_DOWNLOADABLE,ESOPs Annual,balance_sheet: [Balance Sheet Others],
+2861,Balance Sheet,Total Capital Plus Liabilities Annual,RAW_DOWNLOADABLE,Total Capital Plus Liabilities Annual,balance_sheet: [Balance Sheet Others],
+2862,Balance Sheet,Deferred Tax Liabilities Annual,RAW_DOWNLOADABLE,Deferred Tax Liabilities Annual,balance_sheet: [Balance Sheet Others],
+2863,Balance Sheet,Deferred Tax Assets Annual,RAW_DOWNLOADABLE,Deferred Tax Assets Annual,balance_sheet: [Balance Sheet Others],
+2864,Balance Sheet,Capital Work In Progress Annual,RAW_DOWNLOADABLE,Capital Work In Progress Annual,balance_sheet: [Balance Sheet Others],
+2865,Balance Sheet,Cost Of Materials Consumed Annual,RAW_DOWNLOADABLE,Cost Of Materials Consumed Annual,balance_sheet: [Balance Sheet Others],
+2866,Balance Sheet,Number Of Shares Current Adjusted,RAW_DOWNLOADABLE,Number Of Shares Current Adjusted,balance_sheet: [Balance Sheet Others],
+2867,Balance Sheet,Number Of Shares Qtr End Adjusted,RAW_DOWNLOADABLE,Number Of Shares Qtr End Adjusted,balance_sheet: [Balance Sheet Others],
+2868,Balance Sheet,Number Of Shares Qtr End,RAW_DOWNLOADABLE,Number Of Shares Qtr End,balance_sheet: [Balance Sheet Others],
+2869,Balance Sheet,Profit From Continuing Operations Annual,RAW_DOWNLOADABLE,Profit From Continuing Operations Annual,balance_sheet: [Balance Sheet Others],
+2870,Balance Sheet,Profit From Discontinuing Operations Annual,RAW_DOWNLOADABLE,Profit From Discontinuing Operations Annual,balance_sheet: [Balance Sheet Others],
+2871,Balance Sheet,Net Profit From Discontinuing Operations Annual,RAW_DOWNLOADABLE,Net Profit From Discontinuing Operations Annual,balance_sheet: [Balance Sheet Others],
+2872,Balance Sheet,Tax on Discontinuing Operations Annual,RAW_DOWNLOADABLE,Tax on Discontinuing Operations Annual,balance_sheet: [Balance Sheet Others],
+2873,Balance Sheet,Short Term Loans Plus Advances Annual,RAW_DOWNLOADABLE,Short Term Loans Plus Advances Annual,balance_sheet: [Balance Sheet Others],
+2874,Balance Sheet,Minority Interest Income Annual,RAW_DOWNLOADABLE,Minority Interest Income Annual,balance_sheet: [Balance Sheet Others],
+2875,Balance Sheet,Bills For Collection Annual,RAW_DOWNLOADABLE,Bills For Collection Annual,balance_sheet: [Balance Sheet Others],
+2876,Balance Sheet,Long Term Loans Plus Advances Annual,RAW_DOWNLOADABLE,Long Term Loans Plus Advances Annual,balance_sheet: [Balance Sheet Others],
+2877,Balance Sheet,Forex Expenses Annual,RAW_DOWNLOADABLE,Forex Expenses Annual,balance_sheet: [Balance Sheet Others],
+2878,Balance Sheet,Purchase Of Stock In Trade Annual,RAW_DOWNLOADABLE,Purchase Of Stock In Trade Annual,balance_sheet: [Balance Sheet Others],
+2879,Balance Sheet,Cost Of Fuel Annual,RAW_DOWNLOADABLE,Cost Of Fuel Annual,balance_sheet: [Balance Sheet Others],
+2880,Balance Sheet,Money Against Share Warrants Annual,RAW_DOWNLOADABLE,Money Against Share Warrants Annual,balance_sheet: [Balance Sheet Others],
+2881,Balance Sheet,Cost Of Power Purchased Annual,RAW_DOWNLOADABLE,Cost Of Power Purchased Annual,balance_sheet: [Balance Sheet Others],
+2882,Balance Sheet,Total ShareHolders Funds Annual 1Yr ago,RAW_DOWNLOADABLE,Total ShareHolders Funds Annual 1Yr ago,balance_sheet: [Share Capital],
+2883,Balance Sheet,Total ShareHolders Funds Annual 2Yr ago,RAW_DOWNLOADABLE,Total ShareHolders Funds Annual 2Yr ago,balance_sheet: [Share Capital],
+2884,Balance Sheet,Total ShareHolders Funds Annual 3Yr ago,RAW_DOWNLOADABLE,Total ShareHolders Funds Annual 3Yr ago,balance_sheet: [Share Capital],
+2885,Balance Sheet,Total ShareHolders Funds Annual 4Yr ago,RAW_DOWNLOADABLE,Total ShareHolders Funds Annual 4Yr ago,balance_sheet: [Share Capital],
+2886,Balance Sheet,Total ShareHolders Funds Annual 5Yr ago,RAW_DOWNLOADABLE,Total ShareHolders Funds Annual 5Yr ago,balance_sheet: [Share Capital],
+2887,Balance Sheet,Equity Share Application Money Annual,RAW_DOWNLOADABLE,Equity Share Application Money Annual,balance_sheet: [Balance Sheet Others],
+2888,Balance Sheet,Preference Share Application Money Annual,RAW_DOWNLOADABLE,Preference Share Application Money Annual,balance_sheet: [Balance Sheet Others],
+2890,Balance Sheet,Advances Annual,RAW_DOWNLOADABLE,Advances Annual,balance_sheet: [Liabilities],
+2891,Balance Sheet,Other LongTerm Liabilities Annual,RAW_DOWNLOADABLE,Other LongTerm Liabilities Annual,balance_sheet: [Liabilities],
+2892,Balance Sheet,Contingent Liabilities plus Commitments Annual,RAW_DOWNLOADABLE,Contingent Liabilities plus Commitments Annual,balance_sheet: [Liabilities],
+2894,Balance Sheet,Total Current Liabilities Annual 1Yr Ago,RAW_DOWNLOADABLE,Total Current Liabilities Annual 1Yr Ago,balance_sheet: [Liabilities],
+2895,Balance Sheet,Balances With Banks Money At Call Annual,RAW_DOWNLOADABLE,Balances With Banks Money At Call Annual,balance_sheet: [Balance Sheet Others],
+2896,Balance Sheet,Imported Stores Plus Spares Annual,RAW_DOWNLOADABLE,Imported Stores Plus Spares Annual,balance_sheet: [Assets],
+2897,Balance Sheet,Indigenous Stores Plus Spares Annual,RAW_DOWNLOADABLE,Indigenous Stores Plus Spares Annual,balance_sheet: [Assets],
+2898,Balance Sheet,Total Assets Annual 1Yr Ago,RAW_DOWNLOADABLE,Total Assets Annual 1Yr Ago,balance_sheet: [Assets],
+2899,Balance Sheet,Total Assets Annual 2Yr Ago,RAW_DOWNLOADABLE,Total Assets Annual 2Yr Ago,balance_sheet: [Assets],
+2900,Balance Sheet,Total Assets Annual 3Yr Ago,RAW_DOWNLOADABLE,Total Assets Annual 3Yr Ago,balance_sheet: [Assets],
+2901,Balance Sheet,Total Assets Annual 4Yr Ago,RAW_DOWNLOADABLE,Total Assets Annual 4Yr Ago,balance_sheet: [Assets],
+2902,Balance Sheet,Total Assets Annual 5Yr Ago,RAW_DOWNLOADABLE,Total Assets Annual 5Yr Ago,balance_sheet: [Assets],
+2935,Balance Sheet,Bonus Equity Share Capital Annual,RAW_DOWNLOADABLE,Bonus Equity Share Capital Annual,balance_sheet: [Share Capital],
+2936,Balance Sheet,Share Of Profit Loss From Associate Annual,RAW_DOWNLOADABLE,Share Of Profit Loss From Associate Annual,balance_sheet: [Balance Sheet Others],
+2937,Balance Sheet,ProfitLoss After MI Plus Associates Annual,RAW_DOWNLOADABLE,ProfitLoss After MI Plus Associates Annual,balance_sheet: [Balance Sheet Others],
+2942,Balance Sheet,Minority Interest Liability Annual,RAW_DOWNLOADABLE,Minority Interest Liability Annual,balance_sheet: [Balance Sheet Others],
+2943,Balance Sheet,Policy Holders Funds Annual,RAW_DOWNLOADABLE,Policy Holders Funds Annual,balance_sheet: [Balance Sheet Others],
+2946,Balance Sheet,Assets Held For Sale Annual,RAW_DOWNLOADABLE,Assets Held For Sale Annual,balance_sheet: [Assets],
+2947,Balance Sheet,Cost Of Materials Consumed Annual 1Yr ago,RAW_DOWNLOADABLE,Cost Of Materials Consumed Annual 1Yr ago,balance_sheet: [Balance Sheet Others],
+2948,Balance Sheet,Share Capital Suspense Annual,RAW_DOWNLOADABLE,Share Capital Suspense Annual,balance_sheet: [Share Capital],
+2949,Balance Sheet,Minority Interest Assets Annual,RAW_DOWNLOADABLE,Minority Interest Assets Annual,balance_sheet: [Balance Sheet Others],
+2951,Balance Sheet,Bills For Collection Annual 1Yr ago,RAW_DOWNLOADABLE,Bills For Collection Annual 1Yr ago,balance_sheet: [Balance Sheet Others],
+2953,Balance Sheet,Liability Group Share In Joint Ventures Annual,RAW_DOWNLOADABLE,Liability Group Share In Joint Ventures Annual,balance_sheet: [Balance Sheet Others],
+2955,Balance Sheet,Inventories Changes Of FGWIP Plus Stock In Trade Annual,RAW_DOWNLOADABLE,Inventories Changes Of FGWIP Plus Stock In Trade Annual,balance_sheet: [Balance Sheet Others],
+2956,Balance Sheet,CIF Value Of Raw Materials Annual,RAW_DOWNLOADABLE,CIF Value Of Raw Materials Annual,,
+2957,Balance Sheet,CIF Value Of Stores Spares & Loose Tools Annual,RAW_DOWNLOADABLE,CIF Value Of Stores Spares & Loose Tools Annual,,
+2958,Balance Sheet,CIF Value Of Other Goods Annual,RAW_DOWNLOADABLE,CIF Value Of Other Goods Annual,,
+2959,Balance Sheet,CIF Value Of Capital Goods Annual,RAW_DOWNLOADABLE,CIF Value Of Capital Goods Annual,,
+2960,Balance Sheet,Asset Group Share In Joint Ventures Annual,RAW_DOWNLOADABLE,Asset Group Share In Joint Ventures Annual,balance_sheet: [Balance Sheet Others],
+2961,Balance Sheet,Dividend Remittance In Forex Annual,RAW_DOWNLOADABLE,Dividend Remittance In Forex Annual,balance_sheet: [Dividend],
+2962,Balance Sheet,Cost Of Fuel Annual 1Yr ago,RAW_DOWNLOADABLE,Cost Of Fuel Annual 1Yr ago,balance_sheet: [Balance Sheet Others],
+2963,Balance Sheet,Foreign Exchange FOB Annual,RAW_DOWNLOADABLE,Foreign Exchange FOB Annual,balance_sheet: [Balance Sheet Others],
+2964,Balance Sheet,Foreign Exchange Other Earnings Annual,RAW_DOWNLOADABLE,Foreign Exchange Other Earnings Annual,balance_sheet: [Balance Sheet Others],
+2967,Balance Sheet,Hybrid Debt Other Securities Annual,RAW_DOWNLOADABLE,Hybrid Debt Other Securities Annual,balance_sheet: [Balance Sheet Others],
+2968,Balance Sheet,Forex Expenses Annual 1Yr ago,RAW_DOWNLOADABLE,Forex Expenses Annual 1Yr ago,balance_sheet: [Balance Sheet Others],
+2969,Balance Sheet,Dividend Remittance In Forex Annual 1Yr ago,RAW_DOWNLOADABLE,Dividend Remittance In Forex Annual 1Yr ago,balance_sheet: [Dividend],
+2970,Balance Sheet,Imported Raw Materials Annual 1Yr ago,RAW_DOWNLOADABLE,Imported Raw Materials Annual 1Yr ago,balance_sheet: [Assets],
+2971,Balance Sheet,Government Other Grants Annual,RAW_DOWNLOADABLE,Government Other Grants Annual,balance_sheet: [Balance Sheet Others],
+2972,Balance Sheet,Total Non Current Liabilities Annual 1Yr ago,RAW_DOWNLOADABLE,Total Non Current Liabilities Annual 1Yr ago,balance_sheet: [Liabilities],
+2973,Balance Sheet,Indigenous Raw Materials Annual 1Yr ago,RAW_DOWNLOADABLE,Indigenous Raw Materials Annual 1Yr ago,balance_sheet: [Assets],
+2974,Balance Sheet,Short Term Debt Annual 1Yr ago,RAW_DOWNLOADABLE,Short Term Debt Annual 1Yr ago,balance_sheet: [Liabilities],
+2975,Balance Sheet,Short Term Provisions Annual 1Yr ago,RAW_DOWNLOADABLE,Short Term Provisions Annual 1Yr ago,balance_sheet: [Balance Sheet Others],
+2976,Balance Sheet,Capital Work In Progress Annual 1yr ago,RAW_DOWNLOADABLE,Capital Work In Progress Annual 1yr ago,balance_sheet: [Balance Sheet Others],
+2977,Balance Sheet,Statutory Consumer Reserves Annual,RAW_DOWNLOADABLE,Statutory Consumer Reserves Annual,balance_sheet: [Reserves],
+2978,Balance Sheet,Special Apprn Towards Project Cost Annual,RAW_DOWNLOADABLE,Special Apprn Towards Project Cost Annual,balance_sheet: [Balance Sheet Others],
+2979,Balance Sheet,Service Line Contribution From Consumers Annual,RAW_DOWNLOADABLE,Service Line Contribution From Consumers Annual,,
+2980,Balance Sheet,Total Current Assets Annual 1Yr Ago,RAW_DOWNLOADABLE,Total Current Assets Annual 1Yr Ago,balance_sheet: [Assets],
+2981,Balance Sheet,Non Current Investments Quoted MarketValue Annual,RAW_DOWNLOADABLE,Non Current Investments Quoted MarketValue Annual,balance_sheet: [Assets],
+2982,Balance Sheet,Non Current Investments Unquoted BookValue Annual,RAW_DOWNLOADABLE,Non Current Investments Unquoted BookValue Annual,balance_sheet: [Assets],
+2983,Balance Sheet,Current Investments Quoted MarketValue Annual,RAW_DOWNLOADABLE,Current Investments Quoted MarketValue Annual,balance_sheet: [Assets],
+2984,Balance Sheet,Current Investments Unquoted BookValue Annual,RAW_DOWNLOADABLE,Current Investments Unquoted BookValue Annual,balance_sheet: [Assets],
+2985,Balance Sheet,Other Assets Annual,RAW_DOWNLOADABLE,Other Assets Annual,balance_sheet: [Assets],
+2986,Balance Sheet,Adjustments On Amalgamation Merger Demerger Others,RAW_DOWNLOADABLE,Adjustments On Amalgamation Merger Demerger Others,balance_sheet: [Balance Sheet Others],
+3009,Balance Sheet,ForeignCurrencyMonetaryItemTranslationDifferenceLiabilityAccount Annual,RAW_DOWNLOADABLE,ForeignCurrencyMonetaryItemTranslationDifferenceLiabilityAccount Annual,balance_sheet: [Balance Sheet Others],
+3031,Balance Sheet,Construction Stores Annual,RAW_DOWNLOADABLE,Construction Stores Annual,balance_sheet: [Balance Sheet Others],
+3033,Balance Sheet,Mining Development Expenditure Annual,RAW_DOWNLOADABLE,Mining Development Expenditure Annual,,
+3035,Balance Sheet,Foreign Currency Monetary Item Translation Diff Account Annual,RAW_DOWNLOADABLE,Foreign Currency Monetary Item Translation Diff Account Annual,balance_sheet: [Balance Sheet Others],
+3056,Balance Sheet,Group Share In Joint Ventures In Expenditure Annual,RAW_DOWNLOADABLE,Group Share In Joint Ventures In Expenditure Annual,balance_sheet: [Balance Sheet Others],
+3066,Balance Sheet,Number of ATMs Annual,RAW_DOWNLOADABLE,Number of ATMs Annual,,
+3073,Balance Sheet,Borrowings Annual 1Yr ago,RAW_DOWNLOADABLE,Borrowings Annual 1Yr ago,balance_sheet: [Liabilities],
+2,Cash Flow,Free Cash Flow Annual Cr,DERIVED_CALCULATED,Free Cash Flow Annual Cr,"cash_flow: [cfo, capex]",FCF = Operating Cash Flow - Capital Expenditure (Purchase of PPE/Fixed Assets)
+3,Cash Flow,Free Cash Flow Annual one Year Ago Cr,DERIVED_CALCULATED,Free Cash Flow Annual one Year Ago Cr,"cash_flow: [cfo, capex]",FCF = Operating Cash Flow - Capital Expenditure (Purchase of PPE/Fixed Assets)
+4,Cash Flow,Free Cash Flow Annual two Years Ago Cr,DERIVED_CALCULATED,Free Cash Flow Annual two Years Ago Cr,"cash_flow: [cfo, capex]",FCF = Operating Cash Flow - Capital Expenditure (Purchase of PPE/Fixed Assets)
+5,Cash Flow,Free Cash Flow Annual three Years Ago Cr,DERIVED_CALCULATED,Free Cash Flow Annual three Years Ago Cr,"cash_flow: [cfo, capex]",FCF = Operating Cash Flow - Capital Expenditure (Purchase of PPE/Fixed Assets)
+6,Cash Flow,Free Cash Flow Annual four Years Ago Cr,DERIVED_CALCULATED,Free Cash Flow Annual four Years Ago Cr,"cash_flow: [cfo, capex]",FCF = Operating Cash Flow - Capital Expenditure (Purchase of PPE/Fixed Assets)
+7,Cash Flow,Free Cash Flow Annual five Years Ago Cr,DERIVED_CALCULATED,Free Cash Flow Annual five Years Ago Cr,"cash_flow: [cfo, capex]",FCF = Operating Cash Flow - Capital Expenditure (Purchase of PPE/Fixed Assets)
+2903,Cash Flow,Cash from Operating Activity Annual,RAW_DOWNLOADABLE,Cash from Operating Activity Annual,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2904,Cash Flow,Cash from Operating Activity Annual 1Yr Ago,RAW_DOWNLOADABLE,Cash from Operating Activity Annual 1Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2905,Cash Flow,Cash from Operating Activity Annual 2Yr Ago,RAW_DOWNLOADABLE,Cash from Operating Activity Annual 2Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2906,Cash Flow,Cash from Operating Activity Annual 3Yr Ago,RAW_DOWNLOADABLE,Cash from Operating Activity Annual 3Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2907,Cash Flow,Cash from Operating Activity Annual 4Yr Ago,RAW_DOWNLOADABLE,Cash from Operating Activity Annual 4Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2908,Cash Flow,Cash from Operating Activity Annual 5Yr Ago,RAW_DOWNLOADABLE,Cash from Operating Activity Annual 5Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2909,Cash Flow,Cash from Investing Activity Annual,RAW_DOWNLOADABLE,Cash from Investing Activity Annual,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2910,Cash Flow,Cash from Investing Activity Annual 1Yr Ago,RAW_DOWNLOADABLE,Cash from Investing Activity Annual 1Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2911,Cash Flow,Cash from Investing Activity Annual 2Yr Ago,RAW_DOWNLOADABLE,Cash from Investing Activity Annual 2Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2912,Cash Flow,Cash from Investing Activity Annual 3Yr Ago,RAW_DOWNLOADABLE,Cash from Investing Activity Annual 3Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2913,Cash Flow,Cash from Investing Activity Annual 4Yr Ago,RAW_DOWNLOADABLE,Cash from Investing Activity Annual 4Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2914,Cash Flow,Cash from Investing Activity Annual 5Yr Ago,RAW_DOWNLOADABLE,Cash from Investing Activity Annual 5Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2915,Cash Flow,Cash from Financing Annual Activity,RAW_DOWNLOADABLE,Cash from Financing Annual Activity,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2916,Cash Flow,Cash from Financing Activity Annual 1Yr Ago,RAW_DOWNLOADABLE,Cash from Financing Activity Annual 1Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2917,Cash Flow,Cash from Financing Activity Annual 2Yr Ago,RAW_DOWNLOADABLE,Cash from Financing Activity Annual 2Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2918,Cash Flow,Cash Flow Financing Activity Annual 3Yr ago,RAW_DOWNLOADABLE,Cash Flow Financing Activity Annual 3Yr ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2919,Cash Flow,Cash from Financing Activity Annual 4Yr Ago,RAW_DOWNLOADABLE,Cash from Financing Activity Annual 4Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2920,Cash Flow,Cash from Financing Activity Annual 5Yr Ago,RAW_DOWNLOADABLE,Cash from Financing Activity Annual 5Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2921,Cash Flow,Net Increase In Cash Plus Cash Equivalents Annual,RAW_DOWNLOADABLE,Net Increase In Cash Plus Cash Equivalents Annual,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2922,Cash Flow,Cash Plus Cash Equivalent Begin Of Year Annual,RAW_DOWNLOADABLE,Cash Plus Cash Equivalent Begin Of Year Annual,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+2923,Cash Flow,Cash Plus Cash Equivalent End Of Year Annual,RAW_DOWNLOADABLE,Cash Plus Cash Equivalent End Of Year Annual,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+3097,Cash Flow,Dividend in past 12M,FILING_EVENT_DERIVED,Dividend in past 12M,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend in past 12M'
+3098,Cash Flow,Dividend 1Yr adjusted,FILING_EVENT_DERIVED,Dividend 1Yr adjusted,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend 1Yr adjusted'
+3099,Cash Flow,Dividend Sum 2Yr adjusted,FILING_EVENT_DERIVED,Dividend Sum 2Yr adjusted,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend Sum 2Yr adjusted'
+3100,Cash Flow,Dividend Sum 3Yr adjusted,FILING_EVENT_DERIVED,Dividend Sum 3Yr adjusted,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend Sum 3Yr adjusted'
+3101,Cash Flow,Dividend Sum 5Yr adjusted,FILING_EVENT_DERIVED,Dividend Sum 5Yr adjusted,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend Sum 5Yr adjusted'
+3102,Cash Flow,Dividend 1year,FILING_EVENT_DERIVED,Dividend 1year,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend 1year'
+3103,Cash Flow,Dividend Sum 2Yr,FILING_EVENT_DERIVED,Dividend Sum 2Yr,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend Sum 2Yr'
+3104,Cash Flow,Dividend Sum 3Yr,FILING_EVENT_DERIVED,Dividend Sum 3Yr,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend Sum 3Yr'
+3105,Cash Flow,Dividend Sum 5Yr,FILING_EVENT_DERIVED,Dividend Sum 5Yr,"corporate_actions: [ex_date, dividend_amount], cash_flow: [dividend_paid]",Rolling/annual sum of dividends from corporate actions for 'Dividend Sum 5Yr'
+3118,Cash Flow,Net Cash Flow Annual,RAW_DOWNLOADABLE,Net Cash Flow Annual,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+3119,Cash Flow,Net Cash Flow Annual 1Yr Ago,RAW_DOWNLOADABLE,Net Cash Flow Annual 1Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+3120,Cash Flow,Net Cash Flow Annual 2Yr Ago,RAW_DOWNLOADABLE,Net Cash Flow Annual 2Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+3121,Cash Flow,Net Cash Flow Annual 3Yr Ago,RAW_DOWNLOADABLE,Net Cash Flow Annual 3Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+3122,Cash Flow,Net Cash Flow Annual 4Yr Ago,RAW_DOWNLOADABLE,Net Cash Flow Annual 4Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+3123,Cash Flow,Net Cash Flow Annual 5Yr Ago,RAW_DOWNLOADABLE,Net Cash Flow Annual 5Yr Ago,"cash_flow: [cfo, cfi, cff, net_cash_flow, cash_begin, cash_end]",
+3134,Cash Flow,Working Capital Turnover Annual,DERIVED_CALCULATED,Working Capital Turnover Annual,"income_statement: [revenue], balance_sheet: [current_assets, current_liabilities]",Revenue / (Current Assets - Current Liabilities)
+2188,Financial Ratios,Operating Cash Flow YoY Growth %,DERIVED_CALCULATED,Operating Cash Flow YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Cash Flow YoY Growth %' using PIT-aligned statement inputs
+2638,Financial Ratios,Operating Revenue growth TTM %,DERIVED_CALCULATED,Operating Revenue growth TTM %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Revenue growth TTM %' using PIT-aligned statement inputs
+2989,Financial Ratios,ROE Annual %,DERIVED_CALCULATED,ROE Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual %' using PIT-aligned statement inputs
+2990,Financial Ratios,ROCE Annual %,DERIVED_CALCULATED,ROCE Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROCE Annual %' using PIT-aligned statement inputs
+2991,Financial Ratios,RoA Annual %,DERIVED_CALCULATED,RoA Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual %' using PIT-aligned statement inputs
+2992,Financial Ratios,ROIC Annual %,DERIVED_CALCULATED,ROIC Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROIC Annual %' using PIT-aligned statement inputs
+2993,Financial Ratios,Long Term Debt To Equity Annual,DERIVED_CALCULATED,Long Term Debt To Equity Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Long Term Debt To Equity Annual' using PIT-aligned statement inputs
+2994,Financial Ratios,Revenue QoQ Growth %,DERIVED_CALCULATED,Revenue QoQ Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Revenue QoQ Growth %' using PIT-aligned statement inputs
+2995,Financial Ratios,Operating Profit Annual YoY Growth %,DERIVED_CALCULATED,Operating Profit Annual YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Profit Annual YoY Growth %' using PIT-aligned statement inputs
+2996,Financial Ratios,Net Profit QoQ Growth %,DERIVED_CALCULATED,Net Profit QoQ Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit QoQ Growth %' using PIT-aligned statement inputs
+2997,Financial Ratios,EBITDA Qtr YoY Growth %,DERIVED_CALCULATED,EBITDA Qtr YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EBITDA Qtr YoY Growth %' using PIT-aligned statement inputs
+2998,Financial Ratios,EBITDA Qtr growth YoY %,DERIVED_CALCULATED,EBITDA Qtr growth YoY %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EBITDA Qtr growth YoY %' using PIT-aligned statement inputs
+2999,Financial Ratios,Net Cash Flow YoY Growth %,DERIVED_CALCULATED,Net Cash Flow YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Cash Flow YoY Growth %' using PIT-aligned statement inputs
+3000,Financial Ratios,Cash EPS 1Yr Growth %,DERIVED_CALCULATED,Cash EPS 1Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash EPS 1Yr Growth %' using PIT-aligned statement inputs
+3001,Financial Ratios,Cash EPS 3Yr Growth %,DERIVED_CALCULATED,Cash EPS 3Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash EPS 3Yr Growth %' using PIT-aligned statement inputs
+3002,Financial Ratios,Cash EPS 5Yr Growth %,DERIVED_CALCULATED,Cash EPS 5Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash EPS 5Yr Growth %' using PIT-aligned statement inputs
+3003,Financial Ratios,EPS TTM Growth %,DERIVED_CALCULATED,EPS TTM Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EPS TTM Growth %' using PIT-aligned statement inputs
+3004,Financial Ratios,EPS Qtr YoY Growth %,DERIVED_CALCULATED,EPS Qtr YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EPS Qtr YoY Growth %' using PIT-aligned statement inputs
+3005,Financial Ratios,Basic EPS QoQ Growth %,DERIVED_CALCULATED,Basic EPS QoQ Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Basic EPS QoQ Growth %' using PIT-aligned statement inputs
+3006,Financial Ratios,Interest Coverage Ratio Annual,DERIVED_CALCULATED,Interest Coverage Ratio Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Interest Coverage Ratio Annual' using PIT-aligned statement inputs
+3007,Financial Ratios,Asset Turnover Annual %,DERIVED_CALCULATED,Asset Turnover Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Asset Turnover Annual %' using PIT-aligned statement inputs
+3008,Financial Ratios,Cash Turnover Annual,DERIVED_CALCULATED,Cash Turnover Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash Turnover Annual' using PIT-aligned statement inputs
+3010,Financial Ratios,Price To Sales Annual,DERIVED_CALCULATED,Price To Sales Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Price To Sales Annual' using PIT-aligned statement inputs
+3011,Financial Ratios,Market Cap Per Sales Annual,DERIVED_CALCULATED,Market Cap Per Sales Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Market Cap Per Sales Annual' using PIT-aligned statement inputs
+3013,Financial Ratios,Operting Profit Margin Annual %,DERIVED_CALCULATED,Operting Profit Margin Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operting Profit Margin Annual %' using PIT-aligned statement inputs
+3014,Financial Ratios,EBITDA Annual Per Share,DERIVED_CALCULATED,EBITDA Annual Per Share,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EBITDA Annual Per Share' using PIT-aligned statement inputs
+3015,Financial Ratios,EBIT Annual Per Share,DERIVED_CALCULATED,EBIT Annual Per Share,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EBIT Annual Per Share' using PIT-aligned statement inputs
+3016,Financial Ratios,PBT Annual Per Share,DERIVED_CALCULATED,PBT Annual Per Share,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'PBT Annual Per Share' using PIT-aligned statement inputs
+3017,Financial Ratios,EBITDA Annual Margin %,DERIVED_CALCULATED,EBITDA Annual Margin %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EBITDA Annual Margin %' using PIT-aligned statement inputs
+3018,Financial Ratios,Net Profit After MI Margin Annual %,DERIVED_CALCULATED,Net Profit After MI Margin Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit After MI Margin Annual %' using PIT-aligned statement inputs
+3019,Financial Ratios,Net Profit Margin Annual %,DERIVED_CALCULATED,Net Profit Margin Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit Margin Annual %' using PIT-aligned statement inputs
+3020,Financial Ratios,PBT Annual Margin %,DERIVED_CALCULATED,PBT Annual Margin %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'PBT Annual Margin %' using PIT-aligned statement inputs
+3021,Financial Ratios,EBIT Annual Margin %,DERIVED_CALCULATED,EBIT Annual Margin %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EBIT Annual Margin %' using PIT-aligned statement inputs
+3022,Financial Ratios,NIM Annual %,DERIVED_CALCULATED,NIM Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3023,Financial Ratios,CASA Ratio Annual %,DERIVED_CALCULATED,CASA Ratio Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3024,Financial Ratios,Book Value Per Share Annual,DERIVED_CALCULATED,Book Value Per Share Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Book Value Per Share Annual' using PIT-aligned statement inputs
+3025,Financial Ratios,Book Value Per Share Annual Adjusted,DERIVED_CALCULATED,Book Value Per Share Annual Adjusted,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Book Value Per Share Annual Adjusted' using PIT-aligned statement inputs
+3026,Financial Ratios,Book Value Per Share Annual 1Yr Ago,DERIVED_CALCULATED,Book Value Per Share Annual 1Yr Ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Book Value Per Share Annual 1Yr Ago' using PIT-aligned statement inputs
+3027,Financial Ratios,Book Value Per Share Annual 2Yr Ago,DERIVED_CALCULATED,Book Value Per Share Annual 2Yr Ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Book Value Per Share Annual 2Yr Ago' using PIT-aligned statement inputs
+3028,Financial Ratios,Dividend Per Share Annual,DERIVED_CALCULATED,Dividend Per Share Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Dividend Per Share Annual' using PIT-aligned statement inputs
+3029,Financial Ratios,Operating Revenue Per Share Annual,DERIVED_CALCULATED,Operating Revenue Per Share Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Revenue Per Share Annual' using PIT-aligned statement inputs
+3030,Financial Ratios,Net Profit Per Share Annual,DERIVED_CALCULATED,Net Profit Per Share Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit Per Share Annual' using PIT-aligned statement inputs
+3036,Financial Ratios,NP After MI Per Employee Annual,NEEDS_DEFINITION,NP After MI Per Employee Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3037,Financial Ratios,NP After MI Per Branch Annual,NEEDS_DEFINITION,NP After MI Per Branch Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3039,Financial Ratios,RoA Annual 1Yr Ago %,DERIVED_CALCULATED,RoA Annual 1Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual 1Yr Ago %' using PIT-aligned statement inputs
+3040,Financial Ratios,RoA Annual 2Yr Ago %,DERIVED_CALCULATED,RoA Annual 2Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual 2Yr Ago %' using PIT-aligned statement inputs
+3041,Financial Ratios,RoA Annual 3Yr Ago %,DERIVED_CALCULATED,RoA Annual 3Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual 3Yr Ago %' using PIT-aligned statement inputs
+3042,Financial Ratios,RoA Annual 4Yr Ago %,DERIVED_CALCULATED,RoA Annual 4Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual 4Yr Ago %' using PIT-aligned statement inputs
+3043,Financial Ratios,RoA Annual 5Yr Ago %,DERIVED_CALCULATED,RoA Annual 5Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual 5Yr Ago %' using PIT-aligned statement inputs
+3044,Financial Ratios,RoA Annual 3Yr Avg %,DERIVED_CALCULATED,RoA Annual 3Yr Avg %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual 3Yr Avg %' using PIT-aligned statement inputs
+3045,Financial Ratios,RoA Annual 5Yr Avg %,DERIVED_CALCULATED,RoA Annual 5Yr Avg %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'RoA Annual 5Yr Avg %' using PIT-aligned statement inputs
+3046,Financial Ratios,ROE Annual 3Yr Avg %,DERIVED_CALCULATED,ROE Annual 3Yr Avg %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual 3Yr Avg %' using PIT-aligned statement inputs
+3047,Financial Ratios,ROE Annual 5Yr Avg %,DERIVED_CALCULATED,ROE Annual 5Yr Avg %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual 5Yr Avg %' using PIT-aligned statement inputs
+3048,Financial Ratios,ROE Annual 1Yr Ago %,DERIVED_CALCULATED,ROE Annual 1Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual 1Yr Ago %' using PIT-aligned statement inputs
+3049,Financial Ratios,ROE Annual 2Yr Ago %,DERIVED_CALCULATED,ROE Annual 2Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual 2Yr Ago %' using PIT-aligned statement inputs
+3050,Financial Ratios,ROE Annual 3Yr Ago %,DERIVED_CALCULATED,ROE Annual 3Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual 3Yr Ago %' using PIT-aligned statement inputs
+3051,Financial Ratios,ROE Annual 4Yr Ago %,DERIVED_CALCULATED,ROE Annual 4Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual 4Yr Ago %' using PIT-aligned statement inputs
+3052,Financial Ratios,ROE Annual 5Yr Ago %,DERIVED_CALCULATED,ROE Annual 5Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROE Annual 5Yr Ago %' using PIT-aligned statement inputs
+3053,Financial Ratios,Operating Profit from Earning Assets Annual %,DERIVED_CALCULATED,Operating Profit from Earning Assets Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3054,Financial Ratios,Dividend Payout to CP Annual,DERIVED_CALCULATED,Dividend Payout to CP Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Dividend Payout to CP Annual' using PIT-aligned statement inputs
+3055,Financial Ratios,Non Interest Income from Earning Assets Annual %,DERIVED_CALCULATED,Non Interest Income from Earning Assets Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3057,Financial Ratios,EnterpriseValue Annual,DERIVED_CALCULATED,EnterpriseValue Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EnterpriseValue Annual' using PIT-aligned statement inputs
+3058,Financial Ratios,EV Per Net Sales Annual,DERIVED_CALCULATED,EV Per Net Sales Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EV Per Net Sales Annual' using PIT-aligned statement inputs
+3059,Financial Ratios,ROCE Annual 3Yr Avg %,DERIVED_CALCULATED,ROCE Annual 3Yr Avg %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROCE Annual 3Yr Avg %' using PIT-aligned statement inputs
+3060,Financial Ratios,ROCE Annual 5Yr Avg %,DERIVED_CALCULATED,ROCE Annual 5Yr Avg %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROCE Annual 5Yr Avg %' using PIT-aligned statement inputs
+3061,Financial Ratios,ROCE Annual 1Yr Ago %,DERIVED_CALCULATED,ROCE Annual 1Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'ROCE Annual 1Yr Ago %' using PIT-aligned statement inputs
+3062,Financial Ratios,Long Term Debt To Equity Annual 1Yr Ago,DERIVED_CALCULATED,Long Term Debt To Equity Annual 1Yr Ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Long Term Debt To Equity Annual 1Yr Ago' using PIT-aligned statement inputs
+3063,Financial Ratios,Total Debt to Total Equity Annual,DERIVED_CALCULATED,Total Debt to Total Equity Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Total Debt to Total Equity Annual' using PIT-aligned statement inputs
+3064,Financial Ratios,Asset Turnover Annual 1Yr Ago %,DERIVED_CALCULATED,Asset Turnover Annual 1Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Asset Turnover Annual 1Yr Ago %' using PIT-aligned statement inputs
+3065,Financial Ratios,Dividend Payout to NP Annual,DERIVED_CALCULATED,Dividend Payout to NP Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Dividend Payout to NP Annual' using PIT-aligned statement inputs
+3067,Financial Ratios,Earning Retention Annual %,DERIVED_CALCULATED,Earning Retention Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Earning Retention Annual %' using PIT-aligned statement inputs
+3068,Financial Ratios,Cash Earning Retention Annual %,DERIVED_CALCULATED,Cash Earning Retention Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash Earning Retention Annual %' using PIT-aligned statement inputs
+3069,Financial Ratios,Interest Coverage Ratio Annual 1Yr Ago,DERIVED_CALCULATED,Interest Coverage Ratio Annual 1Yr Ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Interest Coverage Ratio Annual 1Yr Ago' using PIT-aligned statement inputs
+3070,Financial Ratios,Interest Coverage Post Tax Annual %,DERIVED_CALCULATED,Interest Coverage Post Tax Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Interest Coverage Post Tax Annual %' using PIT-aligned statement inputs
+3071,Financial Ratios,EV Per EBITDA Annual,DERIVED_CALCULATED,EV Per EBITDA Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'EV Per EBITDA Annual' using PIT-aligned statement inputs
+3072,Financial Ratios,CASA Ratio Annual 1Yr Ago %,DERIVED_CALCULATED,CASA Ratio Annual 1Yr Ago %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3107,Financial Ratios,Book Value per Share Annual 3Yr ago,DERIVED_CALCULATED,Book Value per Share Annual 3Yr ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Book Value per Share Annual 3Yr ago' using PIT-aligned statement inputs
+3108,Financial Ratios,Cash EPS Annual 3Yr ago,DERIVED_CALCULATED,Cash EPS Annual 3Yr ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash EPS Annual 3Yr ago' using PIT-aligned statement inputs
+3109,Financial Ratios,Cash EPS Annual 5Yr ago,DERIVED_CALCULATED,Cash EPS Annual 5Yr ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash EPS Annual 5Yr ago' using PIT-aligned statement inputs
+3115,Financial Ratios,Cash Flow Return on Assets Annual,DERIVED_CALCULATED,Cash Flow Return on Assets Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash Flow Return on Assets Annual' using PIT-aligned statement inputs
+3116,Financial Ratios,Cash Flow Return on Assets Annual 1Yr ago,DERIVED_CALCULATED,Cash Flow Return on Assets Annual 1Yr ago,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash Flow Return on Assets Annual 1Yr ago' using PIT-aligned statement inputs
+3117,Financial Ratios,CRATIO_A_mY_1,DERIVED_CALCULATED,CRATIO_A_mY_1,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Current Ratio Annual (1Yr Ago) = Current_Assets[t-1] / Current_Liabilities[t-1]
+3135,Financial Ratios,Book Value Per Share Latest,DERIVED_CALCULATED,Book Value Per Share Latest,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Book Value Per Share Latest' using PIT-aligned statement inputs
+3136,Financial Ratios,BVSH YoY Growth %,DERIVED_CALCULATED,BVSH YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'BVSH YoY Growth %' using PIT-aligned statement inputs
+3137,Financial Ratios,BVSH 3Yr Growth %,DERIVED_CALCULATED,BVSH 3Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'BVSH 3Yr Growth %' using PIT-aligned statement inputs
+3138,Financial Ratios,Net Cash Flow 3Yr Growth %,DERIVED_CALCULATED,Net Cash Flow 3Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Cash Flow 3Yr Growth %' using PIT-aligned statement inputs
+3139,Financial Ratios,Net Profit 3Yr Growth %,DERIVED_CALCULATED,Net Profit 3Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit 3Yr Growth %' using PIT-aligned statement inputs
+3140,Financial Ratios,Net Profit 5Yr Growth %,DERIVED_CALCULATED,Net Profit 5Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit 5Yr Growth %' using PIT-aligned statement inputs
+3141,Financial Ratios,Net Profit 2Yr QoQ Growth %,DERIVED_CALCULATED,Net Profit 2Yr QoQ Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit 2Yr QoQ Growth %' using PIT-aligned statement inputs
+3142,Financial Ratios,Net Profit Annual YoY Growth %,DERIVED_CALCULATED,Net Profit Annual YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit Annual YoY Growth %' using PIT-aligned statement inputs
+3143,Financial Ratios,Net Profit Qtr Growth YoY %,DERIVED_CALCULATED,Net Profit Qtr Growth YoY %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit Qtr Growth YoY %' using PIT-aligned statement inputs
+3144,Financial Ratios,Net Profit TTM Growth %,DERIVED_CALCULATED,Net Profit TTM Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit TTM Growth %' using PIT-aligned statement inputs
+3145,Financial Ratios,Operating Cash Flow 3Yr Growth %,DERIVED_CALCULATED,Operating Cash Flow 3Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Cash Flow 3Yr Growth %' using PIT-aligned statement inputs
+3146,Financial Ratios,Operating Cash Flow 5Yr Growth %,DERIVED_CALCULATED,Operating Cash Flow 5Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Cash Flow 5Yr Growth %' using PIT-aligned statement inputs
+3147,Financial Ratios,Operating Profit Margin TTM %,DERIVED_CALCULATED,Operating Profit Margin TTM %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Profit Margin TTM %' using PIT-aligned statement inputs
+3148,Financial Ratios,Operating Profit TTM YoY Growth %,DERIVED_CALCULATED,Operating Profit TTM YoY Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Operating Profit TTM YoY Growth %' using PIT-aligned statement inputs
+3149,Financial Ratios,Revenue Annual 2Yr Growth %,DERIVED_CALCULATED,Revenue Annual 2Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Revenue Annual 2Yr Growth %' using PIT-aligned statement inputs
+3150,Financial Ratios,Revenue Qtr 2Yr QoQ Growth %,DERIVED_CALCULATED,Revenue Qtr 2Yr QoQ Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Revenue Qtr 2Yr QoQ Growth %' using PIT-aligned statement inputs
+3152,Financial Ratios,Revenue Growth Qtr YoY %,DERIVED_CALCULATED,Revenue Growth Qtr YoY %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Revenue Growth Qtr YoY %' using PIT-aligned statement inputs
+3153,Financial Ratios,Revenue Growth Annual YoY %,DERIVED_CALCULATED,Revenue Growth Annual YoY %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Revenue Growth Annual YoY %' using PIT-aligned statement inputs
+3154,Financial Ratios,Revenue Annual 3Yr Growth %,DERIVED_CALCULATED,Revenue Annual 3Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Revenue Annual 3Yr Growth %' using PIT-aligned statement inputs
+3155,Financial Ratios,Revenue Annual 5Yr Growth %,DERIVED_CALCULATED,Revenue Annual 5Yr Growth %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Revenue Annual 5Yr Growth %' using PIT-aligned statement inputs
+3156,Financial Ratios,Interest Income from Earning Assets Annual %,DERIVED_CALCULATED,Interest Income from Earning Assets Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3178,Financial Ratios,Operating Expenses from Earning Assets Annual %,DERIVED_CALCULATED,Operating Expenses from Earning Assets Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3214,Financial Ratios,Interest Expenses from Earning Assets Annual %,DERIVED_CALCULATED,Interest Expenses from Earning Assets Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",
+3216,Financial Ratios,Sloan Ratio,DERIVED_CALCULATED,Sloan Ratio,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Sloan Ratio' using PIT-aligned statement inputs
+3217,Financial Ratios,Sloan Ratio Preceding FY,DERIVED_CALCULATED,Sloan Ratio Preceding FY,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Sloan Ratio Preceding FY' using PIT-aligned statement inputs
+3218,Financial Ratios,Current Ratio Annual,DERIVED_CALCULATED,Current Ratio Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Current Ratio Annual' using PIT-aligned statement inputs
+3219,Financial Ratios,Quick Ratio Annual,DERIVED_CALCULATED,Quick Ratio Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Quick Ratio Annual' using PIT-aligned statement inputs
+3220,Financial Ratios,Inventory Turnover Ratio Annual,DERIVED_CALCULATED,Inventory Turnover Ratio Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Inventory Turnover Ratio Annual' using PIT-aligned statement inputs
+3221,Financial Ratios,Earnings Yield Annual,DERIVED_CALCULATED,Earnings Yield Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Earnings Yield Annual' using PIT-aligned statement inputs
+3222,Financial Ratios,Retention Ratio Annual %,DERIVED_CALCULATED,Retention Ratio Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Retention Ratio Annual %' using PIT-aligned statement inputs
+3223,Financial Ratios,Cash Return on Capital Invested,DERIVED_CALCULATED,Cash Return on Capital Invested,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cash Return on Capital Invested' using PIT-aligned statement inputs
+3224,Financial Ratios,Cost To Income Annual %,DERIVED_CALCULATED,Cost To Income Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Cost To Income Annual %' using PIT-aligned statement inputs
+3225,Financial Ratios,NP Margin After MI Annual %,DERIVED_CALCULATED,NP Margin After MI Annual %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'NP Margin After MI Annual %' using PIT-aligned statement inputs
+3226,Financial Ratios,Book Value Inc Reval Reserve Annual,DERIVED_CALCULATED,Book Value Inc Reval Reserve Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Book Value Inc Reval Reserve Annual' using PIT-aligned statement inputs
+3227,Financial Ratios,Goodwill On Consolidation Annual,DERIVED_CALCULATED,Goodwill On Consolidation Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Goodwill On Consolidation Annual' using PIT-aligned statement inputs
+3228,Financial Ratios,Net Profit After MI Per Share Annual,DERIVED_CALCULATED,Net Profit After MI Per Share Annual,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Net Profit After MI Per Share Annual' using PIT-aligned statement inputs
+2183,Income Statement,Earning Per Share Adjusted Annual 1Yr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted Annual 1Yr Ago,income_statement: [Earnings],
+2184,Income Statement,Earning Per Share Adjusted Annual 2Yr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted Annual 2Yr Ago,income_statement: [Earnings],
+2185,Income Statement,Earning Per Share Adjusted Annual 3Yr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted Annual 3Yr Ago,income_statement: [Earnings],
+2186,Income Statement,Earning Per Share Adjusted Annual 4Yr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted Annual 4Yr Ago,income_statement: [Earnings],
+2187,Income Statement,Earning Per Share Adjusted Annual 5Yr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted Annual 5Yr Ago,income_statement: [Earnings],
+2619,Income Statement,Operating Revenue Qtr,RAW_DOWNLOADABLE,Operating Revenue Qtr,income_statement: [Revenue],
+2620,Income Statement,Operating Revenue 1Qtr Ago,RAW_DOWNLOADABLE,Operating Revenue 1Qtr Ago,income_statement: [Revenue],
+2621,Income Statement,Total Revenue Annual,RAW_DOWNLOADABLE,Total Revenue Annual,income_statement: [Revenue],
+2622,Income Statement,Total Revenue Annual 1Yr Ago,RAW_DOWNLOADABLE,Total Revenue Annual 1Yr Ago,income_statement: [Revenue],
+2623,Income Statement,Operating Revenue 2Qtrs ago,RAW_DOWNLOADABLE,Operating Revenue 2Qtrs ago,income_statement: [Revenue],
+2624,Income Statement,Operating Revenue 3Qtrs ago,RAW_DOWNLOADABLE,Operating Revenue 3Qtrs ago,income_statement: [Revenue],
+2625,Income Statement,Operating Revenue Qtr 1Yr ago,RAW_DOWNLOADABLE,Operating Revenue Qtr 1Yr ago,income_statement: [Revenue],
+2626,Income Statement,Operating Revenue 5Qtrs ago,RAW_DOWNLOADABLE,Operating Revenue 5Qtrs ago,income_statement: [Revenue],
+2627,Income Statement,Operating Revenue 6Qtrs ago,RAW_DOWNLOADABLE,Operating Revenue 6Qtrs ago,income_statement: [Revenue],
+2628,Income Statement,Operating Revenue 7Qtrs ago,RAW_DOWNLOADABLE,Operating Revenue 7Qtrs ago,income_statement: [Revenue],
+2629,Income Statement,Operating Revenue Qtr 2Yr ago,RAW_DOWNLOADABLE,Operating Revenue Qtr 2Yr ago,income_statement: [Revenue],
+2630,Income Statement,Operating Revenue TTM,RAW_DOWNLOADABLE,Operating Revenue TTM,income_statement: [Revenue],
+2631,Income Statement,Operating Revenue TTM 1Yr Ago,RAW_DOWNLOADABLE,Operating Revenue TTM 1Yr Ago,income_statement: [Revenue],
+2632,Income Statement,Total Revenue Qtr,RAW_DOWNLOADABLE,Total Revenue Qtr,income_statement: [Revenue],
+2633,Income Statement,Total Revenue Annual avg 5Yr,RAW_DOWNLOADABLE,Total Revenue Annual avg 5Yr,income_statement: [Revenue],
+2634,Income Statement,Revenue Annual 2Yr ago,RAW_DOWNLOADABLE,Revenue Annual 2Yr ago,income_statement: [Revenue],
+2635,Income Statement,Revenue Annual 3Yr ago,RAW_DOWNLOADABLE,Revenue Annual 3Yr ago,income_statement: [Revenue],
+2636,Income Statement,Revenue Annual 4Yr ago,RAW_DOWNLOADABLE,Revenue Annual 4Yr ago,income_statement: [Revenue],
+2637,Income Statement,Revenue Annual 5Yr ago,RAW_DOWNLOADABLE,Revenue Annual 5Yr ago,income_statement: [Revenue],
+2639,Income Statement,Total Revenue 1Qtr ago,RAW_DOWNLOADABLE,Total Revenue 1Qtr ago,income_statement: [Revenue],
+2640,Income Statement,Total Revenue 2Qtr ago,RAW_DOWNLOADABLE,Total Revenue 2Qtr ago,income_statement: [Revenue],
+2641,Income Statement,Total Revenue 3Qtr ago,RAW_DOWNLOADABLE,Total Revenue 3Qtr ago,income_statement: [Revenue],
+2642,Income Statement,Total Revenue 1Year ago,RAW_DOWNLOADABLE,Total Revenue 1Year ago,income_statement: [Revenue],
+2643,Income Statement,Operating Profit 5Qtr Ago,RAW_DOWNLOADABLE,Operating Profit 5Qtr Ago,income_statement: [Profit],
+2644,Income Statement,Operating Profit 6Qtr Ago,RAW_DOWNLOADABLE,Operating Profit 6Qtr Ago,income_statement: [Profit],
+2645,Income Statement,Operating Profit 7Qtr Ago,RAW_DOWNLOADABLE,Operating Profit 7Qtr Ago,income_statement: [Profit],
+2646,Income Statement,Operating Profit Annual 3Yr Ago,RAW_DOWNLOADABLE,Operating Profit Annual 3Yr Ago,income_statement: [Profit],
+2647,Income Statement,Operating Profit Annual 4Yr Ago,RAW_DOWNLOADABLE,Operating Profit Annual 4Yr Ago,income_statement: [Profit],
+2648,Income Statement,Operating Profit Annual 5Yr Ago,RAW_DOWNLOADABLE,Operating Profit Annual 5Yr Ago,income_statement: [Profit],
+2649,Income Statement,Operating Expenses Qtr,RAW_DOWNLOADABLE,Operating Expenses Qtr,income_statement: [Expenses],
+2650,Income Statement,Interest Qtr,RAW_DOWNLOADABLE,Interest Qtr,income_statement: [Expenses],
+2651,Income Statement,EBITDA Qtr,RAW_DOWNLOADABLE,EBITDA Qtr,income_statement: [Earnings],
+2652,Income Statement,EBITDA 1Qtr Ago,RAW_DOWNLOADABLE,EBITDA 1Qtr Ago,income_statement: [Earnings],
+2653,Income Statement,EBITDA 2Qtr Ago,RAW_DOWNLOADABLE,EBITDA 2Qtr Ago,income_statement: [Earnings],
+2654,Income Statement,EBITDA 3Qtr Ago,RAW_DOWNLOADABLE,EBITDA 3Qtr Ago,income_statement: [Earnings],
+2655,Income Statement,EBITDA Qtr 1Yr Ago,RAW_DOWNLOADABLE,EBITDA Qtr 1Yr Ago,income_statement: [Earnings],
+2656,Income Statement,EBITDA Annual,RAW_DOWNLOADABLE,EBITDA Annual,income_statement: [Earnings],
+2657,Income Statement,EBITDA Annual 1Yr Ago,RAW_DOWNLOADABLE,EBITDA Annual 1Yr Ago,income_statement: [Earnings],
+2658,Income Statement,EBITDA TTM,RAW_DOWNLOADABLE,EBITDA TTM,income_statement: [Earnings],
+2659,Income Statement,EBITDA Annual margin %,DERIVED_CALCULATED,EBITDA Annual margin %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'EBITDA Annual margin %'
+2660,Income Statement,Basic EPS TTM 1Yr Ago,RAW_DOWNLOADABLE,Basic EPS TTM 1Yr Ago,income_statement: [Earnings],
+2661,Income Statement,Basic EPS Qtr,RAW_DOWNLOADABLE,Basic EPS Qtr,income_statement: [Earnings],
+2662,Income Statement,Basic EPS TTM,RAW_DOWNLOADABLE,Basic EPS TTM,income_statement: [Earnings],
+2663,Income Statement,Basic EPS Annual,RAW_DOWNLOADABLE,Basic EPS Annual,income_statement: [Earnings],
+2664,Income Statement,Basic EPS Annual 1Yr Ago,RAW_DOWNLOADABLE,Basic EPS Annual 1Yr Ago,income_statement: [Earnings],
+2665,Income Statement,Basic EPS Annual 2Yr Ago,RAW_DOWNLOADABLE,Basic EPS Annual 2Yr Ago,income_statement: [Earnings],
+2666,Income Statement,Basic EPS Annual 3Yr Ago,RAW_DOWNLOADABLE,Basic EPS Annual 3Yr Ago,income_statement: [Earnings],
+2667,Income Statement,Basic EPS Annual 4Yr Ago,RAW_DOWNLOADABLE,Basic EPS Annual 4Yr Ago,income_statement: [Earnings],
+2668,Income Statement,Basic EPS Annual 5Yr Ago,RAW_DOWNLOADABLE,Basic EPS Annual 5Yr Ago,income_statement: [Earnings],
+2669,Income Statement,Diluted EPS Qtr,RAW_DOWNLOADABLE,Diluted EPS Qtr,income_statement: [Earnings],
+2670,Income Statement,Operating Profit Margin Qtr %,DERIVED_CALCULATED,Operating Profit Margin Qtr %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Profit Margin Qtr %'
+2671,Income Statement,Net Profit Qtr,RAW_DOWNLOADABLE,Net Profit Qtr,income_statement: [Profit],
+2675,Income Statement,Tax Qtr,RAW_DOWNLOADABLE,Tax Qtr,income_statement: [Taxes],
+2676,Income Statement,Reserves Plus Surplus Qtr,RAW_DOWNLOADABLE,Reserves Plus Surplus Qtr,income_statement: [Reserves],
+2677,Income Statement,Bank Provisions Made Qtr,RAW_DOWNLOADABLE,Bank Provisions Made Qtr,,
+2678,Income Statement,Income From Investment Qtr,RAW_DOWNLOADABLE,Income From Investment Qtr,income_statement: [Income Statement Others],
+2679,Income Statement,Other Interest Earned Qtr,RAW_DOWNLOADABLE,Other Interest Earned Qtr,income_statement: [Income Statement Others],
+2680,Income Statement,Tax 1Qtr Ago,RAW_DOWNLOADABLE,Tax 1Qtr Ago,income_statement: [Taxes],
+2681,Income Statement,Tax 2Qtr Ago,RAW_DOWNLOADABLE,Tax 2Qtr Ago,income_statement: [Taxes],
+2682,Income Statement,Tax 3Qtr Ago,RAW_DOWNLOADABLE,Tax 3Qtr Ago,income_statement: [Taxes],
+2683,Income Statement,Tax Qtr 1Yr ago,RAW_DOWNLOADABLE,Tax Qtr 1Yr ago,income_statement: [Taxes],
+2684,Income Statement,Tax Annual,RAW_DOWNLOADABLE,Tax Annual,income_statement: [Taxes],
+2685,Income Statement,Tax Annual 1Yr Ago,RAW_DOWNLOADABLE,Tax Annual 1Yr Ago,income_statement: [Taxes],
+2686,Income Statement,TAX TTM,RAW_DOWNLOADABLE,TAX TTM,income_statement: [Taxes],
+2687,Income Statement,Tax On Dividend Annual,RAW_DOWNLOADABLE,Tax On Dividend Annual,income_statement: [Taxes],
+2688,Income Statement,Excise Qtr,RAW_DOWNLOADABLE,Excise Qtr,income_statement: [Taxes],
+2689,Income Statement,Operating Revenue Annual,RAW_DOWNLOADABLE,Operating Revenue Annual,income_statement: [Revenue],
+2690,Income Statement,Other Operating Income Qtr,RAW_DOWNLOADABLE,Other Operating Income Qtr,income_statement: [Revenue],
+2691,Income Statement,Other Interest Earned Annual,RAW_DOWNLOADABLE,Other Interest Earned Annual,income_statement: [Income Statement Others],
+2700,Income Statement,Net NPA % Annual %,RAW_DOWNLOADABLE,Net NPA % Annual %,,
+2701,Income Statement,Other Income Qtr,RAW_DOWNLOADABLE,Other Income Qtr,income_statement: [Revenue],
+2702,Income Statement,Other Income 1Qtr Ago,RAW_DOWNLOADABLE,Other Income 1Qtr Ago,income_statement: [Revenue],
+2703,Income Statement,Other Income 2Qtr Ago,RAW_DOWNLOADABLE,Other Income 2Qtr Ago,income_statement: [Revenue],
+2704,Income Statement,Other Income 3Qtr Ago,RAW_DOWNLOADABLE,Other Income 3Qtr Ago,income_statement: [Revenue],
+2705,Income Statement,Other Income Qtr 1Yr Ago,RAW_DOWNLOADABLE,Other Income Qtr 1Yr Ago,income_statement: [Revenue],
+2706,Income Statement,Purchase Of Traded Goods Qtr,RAW_DOWNLOADABLE,Purchase Of Traded Goods Qtr,income_statement: [Income Statement Others],
+2707,Income Statement,Exceptional Items Qtr,RAW_DOWNLOADABLE,Exceptional Items Qtr,income_statement: [Income Statement Others],
+2708,Income Statement,Other Provisions Plus Contingencies Annual,RAW_DOWNLOADABLE,Other Provisions Plus Contingencies Annual,income_statement: [Income Statement Others],
+2709,Income Statement,Provisions Plus Contingencies Annual,RAW_DOWNLOADABLE,Provisions Plus Contingencies Annual,income_statement: [Income Statement Others],
+2710,Income Statement,Forex Gains Losses Annual,RAW_DOWNLOADABLE,Forex Gains Losses Annual,income_statement: [Income Statement Others],
+2711,Income Statement,Operating Expenses Excluding Employee Cost & Depreciation Annual,RAW_DOWNLOADABLE,Operating Expenses Excluding Employee Cost & Depreciation Annual,income_statement: [Expenses],
+2712,Income Statement,RoA Qtr %,DERIVED_CALCULATED,RoA Qtr %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'RoA Qtr %'
+2713,Income Statement,Stock Adjustments Qtr,RAW_DOWNLOADABLE,Stock Adjustments Qtr,income_statement: [Income Statement Others],
+2715,Income Statement,Basic EPS 1Qtr Ago,RAW_DOWNLOADABLE,Basic EPS 1Qtr Ago,income_statement: [Earnings],
+2716,Income Statement,Basic EPS 2Qtr Ago,RAW_DOWNLOADABLE,Basic EPS 2Qtr Ago,income_statement: [Earnings],
+2717,Income Statement,Basic EPS 3Qtr Ago,RAW_DOWNLOADABLE,Basic EPS 3Qtr Ago,income_statement: [Earnings],
+2718,Income Statement,Basic EPS Qtr 1Yr Ago,RAW_DOWNLOADABLE,Basic EPS Qtr 1Yr Ago,income_statement: [Earnings],
+2719,Income Statement,Basic EPS After ExtraOrdinary Qtr,RAW_DOWNLOADABLE,Basic EPS After ExtraOrdinary Qtr,income_statement: [Earnings],
+2720,Income Statement,Diluted EPS After ExtraOrdinary Qtr,RAW_DOWNLOADABLE,Diluted EPS After ExtraOrdinary Qtr,income_statement: [Earnings],
+2721,Income Statement,Encumbered Number of Shares Qtr,RAW_DOWNLOADABLE,Encumbered Number of Shares Qtr,income_statement: [Income Statement Others],
+2722,Income Statement,Minority Interest Qtr,RAW_DOWNLOADABLE,Minority Interest Qtr,income_statement: [Income Statement Others],
+2723,Income Statement,Share Of P&L From Associates Qtr,RAW_DOWNLOADABLE,Share Of P&L From Associates Qtr,income_statement: [Income Statement Others],
+2724,Income Statement,Net P&L After MI Associates Qtr,RAW_DOWNLOADABLE,Net P&L After MI Associates Qtr,income_statement: [Income Statement Others],
+2725,Income Statement,Reported PAT Qtr,RAW_DOWNLOADABLE,Reported PAT Qtr,income_statement: [Profit],
+2726,Income Statement,Purchase Of Traded Goods 1Qtr ago,RAW_DOWNLOADABLE,Purchase Of Traded Goods 1Qtr ago,income_statement: [Income Statement Others],
+2727,Income Statement,Net Profit Annual,RAW_DOWNLOADABLE,Net Profit Annual,income_statement: [Profit],
+2728,Income Statement,Net Profit Annual 1Yr Ago,RAW_DOWNLOADABLE,Net Profit Annual 1Yr Ago,income_statement: [Profit],
+2729,Income Statement,Net Profit Annual 2Yr ago,RAW_DOWNLOADABLE,Net Profit Annual 2Yr ago,income_statement: [Profit],
+2730,Income Statement,Net Profit Annual 3Yr Ago,RAW_DOWNLOADABLE,Net Profit Annual 3Yr Ago,income_statement: [Profit],
+2731,Income Statement,Net Profit Annual 4Yr Ago,RAW_DOWNLOADABLE,Net Profit Annual 4Yr Ago,income_statement: [Profit],
+2732,Income Statement,Net Profit Annual 5Yr Ago,RAW_DOWNLOADABLE,Net Profit Annual 5Yr Ago,income_statement: [Profit],
+2733,Income Statement,Operating Profit Qtr,RAW_DOWNLOADABLE,Operating Profit Qtr,income_statement: [Profit],
+2734,Income Statement,Operating Profit 1Qtr Ago,RAW_DOWNLOADABLE,Operating Profit 1Qtr Ago,income_statement: [Profit],
+2735,Income Statement,Operating Profit 2Qtr Ago,RAW_DOWNLOADABLE,Operating Profit 2Qtr Ago,income_statement: [Profit],
+2736,Income Statement,Operating Profit 3Qtr Ago,RAW_DOWNLOADABLE,Operating Profit 3Qtr Ago,income_statement: [Profit],
+2737,Income Statement,Operating Profit Qtr 1Yr Ago,RAW_DOWNLOADABLE,Operating Profit Qtr 1Yr Ago,income_statement: [Profit],
+2738,Income Statement,Operating Expenses 1Qtr Ago,RAW_DOWNLOADABLE,Operating Expenses 1Qtr Ago,income_statement: [Expenses],
+2739,Income Statement,Operating Expenses 2Qtr Ago,RAW_DOWNLOADABLE,Operating Expenses 2Qtr Ago,income_statement: [Expenses],
+2740,Income Statement,Operating Expenses 3Qtr Ago,RAW_DOWNLOADABLE,Operating Expenses 3Qtr Ago,income_statement: [Expenses],
+2741,Income Statement,Operating Expenses Qtr 1Yr Ago,RAW_DOWNLOADABLE,Operating Expenses Qtr 1Yr Ago,income_statement: [Expenses],
+2742,Income Statement,Operating Expenses 5Qtr Ago,RAW_DOWNLOADABLE,Operating Expenses 5Qtr Ago,income_statement: [Expenses],
+2743,Income Statement,Operating Expenses 6Qtr Ago,RAW_DOWNLOADABLE,Operating Expenses 6Qtr Ago,income_statement: [Expenses],
+2744,Income Statement,Operating Expenses 7Qtr Ago,RAW_DOWNLOADABLE,Operating Expenses 7Qtr Ago,income_statement: [Expenses],
+2745,Income Statement,Operating Expenses Qtr 2Yr Ago,RAW_DOWNLOADABLE,Operating Expenses Qtr 2Yr Ago,income_statement: [Expenses],
+2746,Income Statement,Face Value Qtr,RAW_DOWNLOADABLE,Face Value Qtr,income_statement: [Income Statement Others],
+2747,Income Statement,Working Capital Annual,DERIVED_CALCULATED,Working Capital Annual,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Working Capital Annual'
+2748,Income Statement,Operating Profit Growth Qtr YoY %,DERIVED_CALCULATED,Operating Profit Growth Qtr YoY %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Profit Growth Qtr YoY %'
+2749,Income Statement,Operating Profit Annual,RAW_DOWNLOADABLE,Operating Profit Annual,income_statement: [Profit],
+2750,Income Statement,Operating Profit Annual 1Yr Ago,RAW_DOWNLOADABLE,Operating Profit Annual 1Yr Ago,income_statement: [Profit],
+2751,Income Statement,Operating Profit Annual 2Yr Ago,RAW_DOWNLOADABLE,Operating Profit Annual 2Yr Ago,income_statement: [Profit],
+2752,Income Statement,Operating Profit TTM 1Yr Ago,RAW_DOWNLOADABLE,Operating Profit TTM 1Yr Ago,income_statement: [Profit],
+2753,Income Statement,Cash Accruals Annual,DERIVED_CALCULATED,Cash Accruals Annual,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Cash Accruals Annual'
+2754,Income Statement,Cash Accruals Annual 1Yr Ago,DERIVED_CALCULATED,Cash Accruals Annual 1Yr Ago,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Cash Accruals Annual 1Yr Ago'
+2755,Income Statement,Revenue Gross From Operations Annual,RAW_DOWNLOADABLE,Revenue Gross From Operations Annual,income_statement: [Revenue],
+2756,Income Statement,Excise Service Tax Other Levies Annual,RAW_DOWNLOADABLE,Excise Service Tax Other Levies Annual,income_statement: [Taxes],
+2757,Income Statement,Revenue Net From Operations Annual,RAW_DOWNLOADABLE,Revenue Net From Operations Annual,income_statement: [Revenue],
+2758,Income Statement,Other Operating Revenue Annual,RAW_DOWNLOADABLE,Other Operating Revenue Annual,income_statement: [Revenue],
+2759,Income Statement,Income From Investments Annual,RAW_DOWNLOADABLE,Income From Investments Annual,income_statement: [Revenue],
+2760,Income Statement,Other Income Annual,RAW_DOWNLOADABLE,Other Income Annual,income_statement: [Revenue],
+2761,Income Statement,Other Income Annual 1Yr Ago,RAW_DOWNLOADABLE,Other Income Annual 1Yr Ago,income_statement: [Revenue],
+2762,Income Statement,Operating Income Qtr,RAW_DOWNLOADABLE,Operating Income Qtr,income_statement: [Revenue],
+2763,Income Statement,Operating Expenses Annual,RAW_DOWNLOADABLE,Operating Expenses Annual,income_statement: [Expenses],
+2764,Income Statement,Interest Annual,RAW_DOWNLOADABLE,Interest Annual,income_statement: [Expenses],
+2765,Income Statement,Interest Annual 1Yr Ago,RAW_DOWNLOADABLE,Interest Annual 1Yr Ago,income_statement: [Expenses],
+2766,Income Statement,Interest Annual 2Yr Ago,RAW_DOWNLOADABLE,Interest Annual 2Yr Ago,income_statement: [Expenses],
+2767,Income Statement,Interest Annual 3Yr Ago,RAW_DOWNLOADABLE,Interest Annual 3Yr Ago,income_statement: [Expenses],
+2768,Income Statement,Interest Annual 4Yr Ago,RAW_DOWNLOADABLE,Interest Annual 4Yr Ago,income_statement: [Expenses],
+2769,Income Statement,Interest Annual 5Yr Ago,RAW_DOWNLOADABLE,Interest Annual 5Yr Ago,income_statement: [Expenses],
+2770,Income Statement,Interest TTM,RAW_DOWNLOADABLE,Interest TTM,income_statement: [Expenses],
+2771,Income Statement,Depreciation,RAW_DOWNLOADABLE,Depreciation,income_statement: [Expenses],
+2772,Income Statement,Employee Expenses Annual,RAW_DOWNLOADABLE,Employee Expenses Annual,income_statement: [Expenses],
+2773,Income Statement,Depreciation Annual 1Yr Ago,RAW_DOWNLOADABLE,Depreciation Annual 1Yr Ago,income_statement: [Expenses],
+2774,Income Statement,Depreciation Annual 2Yr Ago,RAW_DOWNLOADABLE,Depreciation Annual 2Yr Ago,income_statement: [Expenses],
+2775,Income Statement,Depreciation Annual 3Yr Ago,RAW_DOWNLOADABLE,Depreciation Annual 3Yr Ago,income_statement: [Expenses],
+2776,Income Statement,Depreciation Annual 4Yr Ago,RAW_DOWNLOADABLE,Depreciation Annual 4Yr Ago,income_statement: [Expenses],
+2777,Income Statement,Depreciation Annual 5Yr Ago,RAW_DOWNLOADABLE,Depreciation Annual 5Yr Ago,income_statement: [Expenses],
+2778,Income Statement,Depreciation On Leased Assets Annual,RAW_DOWNLOADABLE,Depreciation On Leased Assets Annual,income_statement: [Income Statement Others],
+2779,Income Statement,Depreciation TTM,RAW_DOWNLOADABLE,Depreciation TTM,income_statement: [Expenses],
+2780,Income Statement,Stock Adjustments 1Qtr ago,RAW_DOWNLOADABLE,Stock Adjustments 1Qtr ago,income_statement: [Income Statement Others],
+2781,Income Statement,Operating Expenses Annual 1Yr Ago,RAW_DOWNLOADABLE,Operating Expenses Annual 1Yr Ago,income_statement: [Expenses],
+2782,Income Statement,Operating Expenses Annual 2Yr Ago,RAW_DOWNLOADABLE,Operating Expenses Annual 2Yr Ago,income_statement: [Expenses],
+2783,Income Statement,Operating Expenses Annual 3Yr Ago,RAW_DOWNLOADABLE,Operating Expenses Annual 3Yr Ago,income_statement: [Expenses],
+2784,Income Statement,Operating Expenses Annual 4Yr Ago,RAW_DOWNLOADABLE,Operating Expenses Annual 4Yr Ago,income_statement: [Expenses],
+2785,Income Statement,Operating Expenses Annual 5Yr Ago,RAW_DOWNLOADABLE,Operating Expenses Annual 5Yr Ago,income_statement: [Expenses],
+2786,Income Statement,Operating Expense Qtr Growth QoQ %,DERIVED_CALCULATED,Operating Expense Qtr Growth QoQ %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Expense Qtr Growth QoQ %'
+2787,Income Statement,Current Tax Annual,RAW_DOWNLOADABLE,Current Tax Annual,income_statement: [Taxes],
+2788,Income Statement,Deferred Tax Annual,RAW_DOWNLOADABLE,Deferred Tax Annual,income_statement: [Taxes],
+2789,Income Statement,Other Direct Taxes Annual,RAW_DOWNLOADABLE,Other Direct Taxes Annual,income_statement: [Taxes],
+2790,Income Statement,Misc Expended written Off Annual,RAW_DOWNLOADABLE,Misc Expended written Off Annual,income_statement: [Expenses],
+2791,Income Statement,Other Expenses Annual,RAW_DOWNLOADABLE,Other Expenses Annual,income_statement: [Expenses],
+2792,Income Statement,Less Inter Unit Segment Division Transfer Annual,RAW_DOWNLOADABLE,Less Inter Unit Segment Division Transfer Annual,income_statement: [Income Statement Others],
+2793,Income Statement,Less Transfer To From Investment Fixed Assets Others Annual,RAW_DOWNLOADABLE,Less Transfer To From Investment Fixed Assets Others Annual,income_statement: [Income Statement Others],
+2794,Income Statement,Less Amounts Transfer To Capital Accounts Annual,RAW_DOWNLOADABLE,Less Amounts Transfer To Capital Accounts Annual,income_statement: [Income Statement Others],
+2795,Income Statement,Less Share Of Loss From Partnership Firm Annual,RAW_DOWNLOADABLE,Less Share Of Loss From Partnership Firm Annual,income_statement: [Income Statement Others],
+2796,Income Statement,Total Expenses Annual,RAW_DOWNLOADABLE,Total Expenses Annual,income_statement: [Expenses],
+2797,Income Statement,Operating Profit TTM,RAW_DOWNLOADABLE,Operating Profit TTM,income_statement: [Profit],
+2798,Income Statement,Prior Period Items Annual,RAW_DOWNLOADABLE,Prior Period Items Annual,income_statement: [Income Statement Others],
+2799,Income Statement,Extraordinary Items Annual,RAW_DOWNLOADABLE,Extraordinary Items Annual,income_statement: [Income Statement Others],
+2800,Income Statement,Extraordinary Items Annual 1Yr ago,RAW_DOWNLOADABLE,Extraordinary Items Annual 1Yr ago,income_statement: [Income Statement Others],
+2801,Income Statement,Extraordinary Items Annual 2Yr ago,RAW_DOWNLOADABLE,Extraordinary Items Annual 2Yr ago,income_statement: [Income Statement Others],
+2802,Income Statement,Extraordinary Items Annual 3Yr ago,RAW_DOWNLOADABLE,Extraordinary Items Annual 3Yr ago,income_statement: [Income Statement Others],
+2803,Income Statement,Extraordinary Items Annual 4Yr ago,RAW_DOWNLOADABLE,Extraordinary Items Annual 4Yr ago,income_statement: [Income Statement Others],
+2804,Income Statement,Extraordinary Items Annual 5Yr ago,RAW_DOWNLOADABLE,Extraordinary Items Annual 5Yr ago,income_statement: [Income Statement Others],
+2805,Income Statement,Exceptional Items Annual,RAW_DOWNLOADABLE,Exceptional Items Annual,income_statement: [Income Statement Others],
+2806,Income Statement,Profit Before Tax Qtr,RAW_DOWNLOADABLE,Profit Before Tax Qtr,income_statement: [Profit],
+2807,Income Statement,Profit Before Tax 1Qtr Ago,RAW_DOWNLOADABLE,Profit Before Tax 1Qtr Ago,income_statement: [Profit],
+2808,Income Statement,Profit Before Tax Qtr 1Yr Ago,RAW_DOWNLOADABLE,Profit Before Tax Qtr 1Yr Ago,income_statement: [Profit],
+2809,Income Statement,Profit Before Tax Annual,RAW_DOWNLOADABLE,Profit Before Tax Annual,income_statement: [Profit],
+2810,Income Statement,Profit Before Tax Annual 1Yr Ago,RAW_DOWNLOADABLE,Profit Before Tax Annual 1Yr Ago,income_statement: [Profit],
+2811,Income Statement,PL Brought Forward Annual,RAW_DOWNLOADABLE,PL Brought Forward Annual,income_statement: [Income Statement Others],
+2812,Income Statement,Power Plus Fuel 1Qtr ago,RAW_DOWNLOADABLE,Power Plus Fuel 1Qtr ago,income_statement: [Expenses],
+2813,Income Statement,Total Profit Loss Annual,RAW_DOWNLOADABLE,Total Profit Loss Annual,income_statement: [Profit],
+2814,Income Statement,Transfer To From Reserve Fund Annual,RAW_DOWNLOADABLE,Transfer To From Reserve Fund Annual,income_statement: [Reserves],
+2815,Income Statement,Excise 1Qtr ago,RAW_DOWNLOADABLE,Excise 1Qtr ago,income_statement: [Taxes],
+2816,Income Statement,Transfer To From Capital Reserve Annual,RAW_DOWNLOADABLE,Transfer To From Capital Reserve Annual,income_statement: [Reserves],
+2817,Income Statement,Transfer To From Investment Reserve Annual,RAW_DOWNLOADABLE,Transfer To From Investment Reserve Annual,income_statement: [Reserves],
+2818,Income Statement,Transfer To From Revenue Plus Other Reserves Annual,RAW_DOWNLOADABLE,Transfer To From Revenue Plus Other Reserves Annual,income_statement: [Reserves],
+2819,Income Statement,Transfer To From Statutory Reserve Annual,RAW_DOWNLOADABLE,Transfer To From Statutory Reserve Annual,income_statement: [Reserves],
+2820,Income Statement,Transfer To From Special Reserve Annual,RAW_DOWNLOADABLE,Transfer To From Special Reserve Annual,income_statement: [Reserves],
+2821,Income Statement,Tax For Earlier Years Annual,RAW_DOWNLOADABLE,Tax For Earlier Years Annual,income_statement: [Taxes],
+2822,Income Statement,Preference Share Dividend Annual,RAW_DOWNLOADABLE,Preference Share Dividend Annual,income_statement: [Income Statement Others],
+2823,Income Statement,Balance Carried Over Annual,RAW_DOWNLOADABLE,Balance Carried Over Annual,income_statement: [Income Statement Others],
+2824,Income Statement,Total Appropriations Annual,RAW_DOWNLOADABLE,Total Appropriations Annual,income_statement: [Income Statement Others],
+2840,Income Statement,RnD Expenses 1Qtr ago,RAW_DOWNLOADABLE,RnD Expenses 1Qtr ago,income_statement: [Expenses],
+2889,Income Statement,Expenses Capitalised 1Qtr ago,RAW_DOWNLOADABLE,Expenses Capitalised 1Qtr ago,income_statement: [Expenses],
+2893,Income Statement,Reserves Written Back Qtr,RAW_DOWNLOADABLE,Reserves Written Back Qtr,income_statement: [Reserves],
+2924,Income Statement,EPS Annual,RAW_DOWNLOADABLE,EPS Annual,income_statement: [Earnings],
+2925,Income Statement,Diluted EPS Annual,RAW_DOWNLOADABLE,Diluted EPS Annual,income_statement: [Earnings],
+2930,Income Statement,Cost Of Investment In Subsidiary Qtr,RAW_DOWNLOADABLE,Cost Of Investment In Subsidiary Qtr,income_statement: [Income Statement Others],
+2934,Income Statement,Transferred On Amalgamation Annual,RAW_DOWNLOADABLE,Transferred On Amalgamation Annual,income_statement: [Income Statement Others],
+2938,Income Statement,Profit For The Period Annual,RAW_DOWNLOADABLE,Profit For The Period Annual,income_statement: [Profit],
+2939,Income Statement,ProfitLoss Before Exceptional ExtraOrdinary Items & Tax Annual,RAW_DOWNLOADABLE,ProfitLoss Before Exceptional ExtraOrdinary Items & Tax Annual,income_statement: [Profit],
+2940,Income Statement,PAT Before ExtraOrdinary Items Annual,RAW_DOWNLOADABLE,PAT Before ExtraOrdinary Items Annual,income_statement: [Profit],
+2941,Income Statement,Net Profit For The Period After EI Annual,RAW_DOWNLOADABLE,Net Profit For The Period After EI Annual,income_statement: [Profit],
+2944,Income Statement,Transfer To From General Reserve Annual,RAW_DOWNLOADABLE,Transfer To From General Reserve Annual,income_statement: [Reserves],
+2945,Income Statement,Interest Discount On Advances Bills Annual,RAW_DOWNLOADABLE,Interest Discount On Advances Bills Annual,income_statement: [Banking Parameters],
+2950,Income Statement,Aircraft Fuel Expenses Annual,RAW_DOWNLOADABLE,Aircraft Fuel Expenses Annual,,
+2952,Income Statement,Aircraft Lease Rentals Annual,RAW_DOWNLOADABLE,Aircraft Lease Rentals Annual,,
+2954,Income Statement,Operating Plus Direct Expenses Annual,RAW_DOWNLOADABLE,Operating Plus Direct Expenses Annual,income_statement: [Expenses],
+2965,Income Statement,Aircraft Fuel Expenses Annual 1Yr ago,RAW_DOWNLOADABLE,Aircraft Fuel Expenses Annual 1Yr ago,,
+2966,Income Statement,Aircraft Lease Rentals Annual 1Yr ago,RAW_DOWNLOADABLE,Aircraft Lease Rentals Annual 1Yr ago,,
+2987,Income Statement,Cash EPS Annual,DERIVED_CALCULATED,Cash EPS Annual,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Cash EPS Annual'
+2988,Income Statement,Cash EPS Annual 1Yr Ago,DERIVED_CALCULATED,Cash EPS Annual 1Yr Ago,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Cash EPS Annual 1Yr Ago'
+3012,Income Statement,IntOrDiscOnAdvOrBills Qtr,RAW_DOWNLOADABLE,IntOrDiscOnAdvOrBills Qtr,income_statement: [Banking Parameters],
+3111,Income Statement,Operating Profit Margin 1Qtr ago %,DERIVED_CALCULATED,Operating Profit Margin 1Qtr ago %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Profit Margin 1Qtr ago %'
+3112,Income Statement,Operating Profit Margin Qtr 1Yr ago %,DERIVED_CALCULATED,Operating Profit Margin Qtr 1Yr ago %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Profit Margin Qtr 1Yr ago %'
+3124,Income Statement,Operating Profit Qtr Margin% YoY Change,DERIVED_CALCULATED,Operating Profit Qtr Margin% YoY Change,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Profit Qtr Margin% YoY Change'
+3125,Income Statement,Operating Profit Margin Annual %,DERIVED_CALCULATED,Operating Profit Margin Annual %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Profit Margin Annual %'
+3126,Income Statement,Operating Profit Margin Annual 1Yr ago %,DERIVED_CALCULATED,Operating Profit Margin Annual 1Yr ago %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Profit Margin Annual 1Yr ago %'
+3127,Income Statement,Net Profit Margin Qtr %,DERIVED_CALCULATED,Net Profit Margin Qtr %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Net Profit Margin Qtr %'
+3128,Income Statement,Net Profit Margin 1Qtr ago %,DERIVED_CALCULATED,Net Profit Margin 1Qtr ago %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Net Profit Margin 1Qtr ago %'
+3129,Income Statement,Net Profit Margin Qtr 1Yr ago %,DERIVED_CALCULATED,Net Profit Margin Qtr 1Yr ago %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Net Profit Margin Qtr 1Yr ago %'
+3130,Income Statement,Net Profit Margin Annual 1Yr ago %,DERIVED_CALCULATED,Net Profit Margin Annual 1Yr ago %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Net Profit Margin Annual 1Yr ago %'
+3131,Income Statement,Net Profit Margin TTM %,DERIVED_CALCULATED,Net Profit Margin TTM %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Net Profit Margin TTM %'
+3132,Income Statement,Operating Expense Qtr Growth YoY %,DERIVED_CALCULATED,Operating Expense Qtr Growth YoY %,"income_statement, balance_sheet, cash_flow",Derived from normalized statement line items for 'Operating Expense Qtr Growth YoY %'
+3133,Income Statement,Other Income TTM,RAW_DOWNLOADABLE,Other Income TTM,income_statement: [Revenue],
+3157,Income Statement,Interest 1Qtr Ago,RAW_DOWNLOADABLE,Interest 1Qtr Ago,income_statement: [Expenses],
+3158,Income Statement,Interest 2Qtr Ago,RAW_DOWNLOADABLE,Interest 2Qtr Ago,income_statement: [Expenses],
+3159,Income Statement,Interest 3Qtr Ago,RAW_DOWNLOADABLE,Interest 3Qtr Ago,income_statement: [Expenses],
+3160,Income Statement,Interest Qtr 1Yr Ago,RAW_DOWNLOADABLE,Interest Qtr 1Yr Ago,income_statement: [Expenses],
+3161,Income Statement,Interest 5Qtr Ago,RAW_DOWNLOADABLE,Interest 5Qtr Ago,income_statement: [Expenses],
+3162,Income Statement,Interest 6Qtr Ago,RAW_DOWNLOADABLE,Interest 6Qtr Ago,income_statement: [Expenses],
+3163,Income Statement,Interest 7Qtr Ago,RAW_DOWNLOADABLE,Interest 7Qtr Ago,income_statement: [Expenses],
+3164,Income Statement,Interest Qtr 2Yr Ago,RAW_DOWNLOADABLE,Interest Qtr 2Yr Ago,income_statement: [Expenses],
+3165,Income Statement,Depreciation Qtr,RAW_DOWNLOADABLE,Depreciation Qtr,income_statement: [Expenses],
+3166,Income Statement,Raw Material Consumed Qtr,RAW_DOWNLOADABLE,Raw Material Consumed Qtr,income_statement: [Expenses],
+3167,Income Statement,Raw Material Consumed 1Qtr ago,RAW_DOWNLOADABLE,Raw Material Consumed 1Qtr ago,income_statement: [Expenses],
+3168,Income Statement,Power Plus Fuel Qtr,RAW_DOWNLOADABLE,Power Plus Fuel Qtr,income_statement: [Expenses],
+3170,Income Statement,Employee Expenses Qtr,RAW_DOWNLOADABLE,Employee Expenses Qtr,income_statement: [Expenses],
+3171,Income Statement,Employee Expenses 1Qtr ago,RAW_DOWNLOADABLE,Employee Expenses 1Qtr ago,income_statement: [Expenses],
+3173,Income Statement,Admin Plus Selling Expenses Qtr,RAW_DOWNLOADABLE,Admin Plus Selling Expenses Qtr,income_statement: [Expenses],
+3174,Income Statement,Admin Plus Selling Expenses 1Qtr ago,RAW_DOWNLOADABLE,Admin Plus Selling Expenses 1Qtr ago,income_statement: [Expenses],
+3175,Income Statement,RnD Expenses Qtr,RAW_DOWNLOADABLE,RnD Expenses Qtr,income_statement: [Expenses],
+3177,Income Statement,Expenses Capitalised Qtr,RAW_DOWNLOADABLE,Expenses Capitalised Qtr,income_statement: [Expenses],
+3179,Income Statement,Other Expenses Qtr,RAW_DOWNLOADABLE,Other Expenses Qtr,income_statement: [Expenses],
+3180,Income Statement,Other Expenses 1Qtr ago,RAW_DOWNLOADABLE,Other Expenses 1Qtr ago,income_statement: [Expenses],
+3181,Income Statement,Depreciation 1Qtr Ago,RAW_DOWNLOADABLE,Depreciation 1Qtr Ago,income_statement: [Expenses],
+3182,Income Statement,Depreciation 2Qtr Ago,RAW_DOWNLOADABLE,Depreciation 2Qtr Ago,income_statement: [Expenses],
+3183,Income Statement,Depreciation 3Qtr Ago,RAW_DOWNLOADABLE,Depreciation 3Qtr Ago,income_statement: [Expenses],
+3184,Income Statement,Depreciation Qtr 1Yr Ago,RAW_DOWNLOADABLE,Depreciation Qtr 1Yr Ago,income_statement: [Expenses],
+3185,Income Statement,Depreciation 5Qtr Ago,RAW_DOWNLOADABLE,Depreciation 5Qtr Ago,income_statement: [Expenses],
+3186,Income Statement,Depreciation 6Qtr Ago,RAW_DOWNLOADABLE,Depreciation 6Qtr Ago,income_statement: [Expenses],
+3187,Income Statement,Depreciation 7Qtr Ago,RAW_DOWNLOADABLE,Depreciation 7Qtr Ago,income_statement: [Expenses],
+3188,Income Statement,Depreciation Qtr 2Yr Ago,RAW_DOWNLOADABLE,Depreciation Qtr 2Yr Ago,income_statement: [Expenses],
+3189,Income Statement,Bank Provisions Made 1Qtr ago,RAW_DOWNLOADABLE,Bank Provisions Made 1Qtr ago,,
+3190,Income Statement,PAT From Ordinary Activities Qtr,RAW_DOWNLOADABLE,PAT From Ordinary Activities Qtr,income_statement: [Income Statement Others],
+3191,Income Statement,ExtraOrdinary Items Qtr,RAW_DOWNLOADABLE,ExtraOrdinary Items Qtr,income_statement: [Income Statement Others],
+3192,Income Statement,ExtraOrdinary Items 1Qtr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items 1Qtr ago,income_statement: [Income Statement Others],
+3193,Income Statement,ExtraOrdinary Items 2Qtr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items 2Qtr ago,income_statement: [Income Statement Others],
+3194,Income Statement,ExtraOrdinary Items 3Qtr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items 3Qtr ago,income_statement: [Income Statement Others],
+3195,Income Statement,ExtraOrdinary Items Qtr 1Yr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items Qtr 1Yr ago,income_statement: [Income Statement Others],
+3196,Income Statement,ExtraOrdinary Items 5Qtr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items 5Qtr ago,income_statement: [Income Statement Others],
+3197,Income Statement,ExtraOrdinary Items 6Qtr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items 6Qtr ago,income_statement: [Income Statement Others],
+3198,Income Statement,ExtraOrdinary Items 7Qtr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items 7Qtr ago,income_statement: [Income Statement Others],
+3199,Income Statement,ExtraOrdinary Items Qtr 2Yr ago,RAW_DOWNLOADABLE,ExtraOrdinary Items Qtr 2Yr ago,income_statement: [Income Statement Others],
+3200,Income Statement,Net Profit 1Qtr Ago,RAW_DOWNLOADABLE,Net Profit 1Qtr Ago,income_statement: [Profit],
+3201,Income Statement,Net Profit 2Qtr Ago,RAW_DOWNLOADABLE,Net Profit 2Qtr Ago,income_statement: [Profit],
+3202,Income Statement,Net Profit 3Qtr Ago,RAW_DOWNLOADABLE,Net Profit 3Qtr Ago,income_statement: [Profit],
+3203,Income Statement,Net Profit Qtr 1Yr Ago,RAW_DOWNLOADABLE,Net Profit Qtr 1Yr Ago,income_statement: [Profit],
+3204,Income Statement,Net Profit 5Qtr Ago,RAW_DOWNLOADABLE,Net Profit 5Qtr Ago,income_statement: [Profit],
+3205,Income Statement,Net Profit 6Qtr Ago,RAW_DOWNLOADABLE,Net Profit 6Qtr Ago,income_statement: [Profit],
+3206,Income Statement,Net Profit 7Qtr Ago,RAW_DOWNLOADABLE,Net Profit 7Qtr Ago,income_statement: [Profit],
+3207,Income Statement,Net Profit Qtr 2Yr Ago,RAW_DOWNLOADABLE,Net Profit Qtr 2Yr Ago,income_statement: [Profit],
+3208,Income Statement,Prior Year Adj Qtr,RAW_DOWNLOADABLE,Prior Year Adj Qtr,income_statement: [Income Statement Others],
+3209,Income Statement,Net profit TTM,RAW_DOWNLOADABLE,Net profit TTM,income_statement: [Profit],
+3210,Income Statement,Equity Capital Qtr,RAW_DOWNLOADABLE,Equity Capital Qtr,income_statement: [Income Statement Others],
+3211,Income Statement,Equity Capital 1Qtr Ago,RAW_DOWNLOADABLE,Equity Capital 1Qtr Ago,income_statement: [Income Statement Others],
+3212,Income Statement,Equity Capital Qtr 1Yr Ago,RAW_DOWNLOADABLE,Equity Capital Qtr 1Yr Ago,income_statement: [Income Statement Others],
+3213,Income Statement,Reserves Plus Surplus 1Qtr ago,RAW_DOWNLOADABLE,Reserves Plus Surplus 1Qtr ago,income_statement: [Reserves],
+3229,Income Statement,Gross NPA ratio % Qtr QoQ change,RAW_DOWNLOADABLE,Gross NPA ratio % Qtr QoQ change,,
+3230,Income Statement,Net NPA ratio % Qtr QoQ change,RAW_DOWNLOADABLE,Net NPA ratio % Qtr QoQ change,,
+3231,Income Statement,Interest On Balance With RBI Plus Other InterBank Funds Annual,RAW_DOWNLOADABLE,Interest On Balance With RBI Plus Other InterBank Funds Annual,,
+3232,Income Statement,Int On Balances With RBI Qtr,RAW_DOWNLOADABLE,Int On Balances With RBI Qtr,,
+3236,Income Statement,Net Profit TTM 1Qtr Ago,RAW_DOWNLOADABLE,Net Profit TTM 1Qtr Ago,income_statement: [Profit],
+3237,Income Statement,Net Profit TTM 2Qtr Ago,RAW_DOWNLOADABLE,Net Profit TTM 2Qtr Ago,income_statement: [Profit],
+3238,Income Statement,Net Profit TTM 3Qtr Ago,RAW_DOWNLOADABLE,Net Profit TTM 3Qtr Ago,income_statement: [Profit],
+3239,Income Statement,Net Profit TTM 4Qtr Ago,RAW_DOWNLOADABLE,Net Profit TTM 4Qtr Ago,income_statement: [Profit],
+3240,Income Statement,Net Profit TTM 5Qtr Ago,RAW_DOWNLOADABLE,Net Profit TTM 5Qtr Ago,income_statement: [Profit],
+3241,Income Statement,Earning Per Share Adjusted TTM,RAW_DOWNLOADABLE,Earning Per Share Adjusted TTM,income_statement: [Earnings],
+3242,Income Statement,Earning Per Share Adjusted TTM 1Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted TTM 1Qtr Ago,income_statement: [Earnings],
+3243,Income Statement,Earning Per Share Adjusted TTM 2Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted TTM 2Qtr Ago,income_statement: [Earnings],
+3244,Income Statement,Earning Per Share Adjusted TTM 3Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted TTM 3Qtr Ago,income_statement: [Earnings],
+3245,Income Statement,Earning Per Share Adjusted TTM 4Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted TTM 4Qtr Ago,income_statement: [Earnings],
+3246,Income Statement,Earning Per Share Adjusted TTM 5Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted TTM 5Qtr Ago,income_statement: [Earnings],
+3247,Income Statement,Earning Per Share Adjusted latest Qtr,RAW_DOWNLOADABLE,Earning Per Share Adjusted latest Qtr,income_statement: [Earnings],
+3248,Income Statement,Earning Per Share Adjusted 1Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 1Qtr Ago,income_statement: [Earnings],
+3249,Income Statement,Earning Per Share Adjusted 2Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 2Qtr Ago,income_statement: [Earnings],
+3250,Income Statement,Earning Per Share Adjusted 3Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 3Qtr Ago,income_statement: [Earnings],
+3251,Income Statement,Earning Per Share Adjusted 4Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 4Qtr Ago,income_statement: [Earnings],
+3252,Income Statement,Earning Per Share Adjusted 5Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 5Qtr Ago,income_statement: [Earnings],
+3253,Income Statement,Earning Per Share Adjusted 6Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 6Qtr Ago,income_statement: [Earnings],
+3254,Income Statement,Earning Per Share Adjusted 7Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 7Qtr Ago,income_statement: [Earnings],
+3255,Income Statement,Earning Per Share Adjusted 8Qtr Ago,RAW_DOWNLOADABLE,Earning Per Share Adjusted 8Qtr Ago,income_statement: [Earnings],
+3256,Income Statement,Earning Per Share Adjusted Annual,RAW_DOWNLOADABLE,Earning Per Share Adjusted Annual,income_statement: [Earnings],
+2257,Insider Trades,SAST Buys Today,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2258,Insider Trades,SAST Buys Last Week,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2259,Insider Trades,SAST Buys Last Month,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2260,Insider Trades,SAST Sells Today,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+2261,Insider Trades,SAST Sells Last Week,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+2262,Insider Trades,SAST Sells Last Month,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+2263,Insider Trades,SAST Buys as %Total Shares Today,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2264,Insider Trades,SAST Buys as %Total Shares Last Week,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2265,Insider Trades,SAST Buys as %Total Shares Last Month,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2266,Insider Trades,SAST Sells as %Total Shares Today,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+2267,Insider Trades,SAST Sells as %Total Shares Last Week,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+2268,Insider Trades,SAST Sells as %Total Shares Last Month,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+2269,Insider Trades,SAST Buys Last Quarter,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2270,Insider Trades,SAST Sells Last Quarter,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+2271,Insider Trades,SAST Buys as %Total Shares Last Quarter,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+2272,Insider Trades,SAST Sells as %Total Shares Last Quarter,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+3114,Others,Latest Balance Sheet Date,METADATA,Latest Balance Sheet Date,"balance_sheet: [period_end, publication_date]",MAX(period_end) of published balance sheet as of backtest date
+2274,Price & Volume,Date of 52W High,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Date of 52W High'
+2275,Price & Volume,Date of 52W Low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Date of 52W Low'
+3284,Price & Volume,Delivery volume 3Month Highest,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery volume 3Month Highest'
+3285,Price & Volume,Delivery volume 6Month Highest,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery volume 6Month Highest'
+3286,Price & Volume,Delivery volume end of day,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3287,Price & Volume,Delivery volume Prev end of day,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery volume Prev end of day'
+3288,Price & Volume,Delivery volume Avg Week,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery volume Avg Week'
+3289,Price & Volume,Delivery volume Avg Month,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery volume Avg Month'
+3290,Price & Volume,Delivery volume Avg 6Month,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery volume Avg 6Month'
+3291,Price & Volume,Delivery% volume end of day,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3292,Price & Volume,Delivery% volume Prev end of day,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery% volume Prev end of day'
+3293,Price & Volume,Delivery% volume Avg Week,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery% volume Avg Week'
+3294,Price & Volume,Delivery% volume Avg Month,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery% volume Avg Month'
+3295,Price & Volume,Delivery% volume Avg 6Month,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Delivery% volume Avg 6Month'
+3327,Price & Volume,Current Price,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3328,Price & Volume,Day Low,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3329,Price & Volume,Day High,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3330,Price & Volume,Week Low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Week Low'
+3331,Price & Volume,Week High,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Week High'
+3332,Price & Volume,Week Close,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Week Close'
+3333,Price & Volume,Prev Day Close,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3336,Price & Volume,Month Low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Month Low'
+3337,Price & Volume,Month High,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Month High'
+3338,Price & Volume,Month Close,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Month Close'
+3339,Price & Volume,Qtr Low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Qtr Low'
+3340,Price & Volume,Qtr High,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Qtr High'
+3341,Price & Volume,Qtr Close,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Qtr Close'
+3342,Price & Volume,Half Yr Low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Half Yr Low'
+3343,Price & Volume,Half Yr High,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Half Yr High'
+3344,Price & Volume,Half Yr Close,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Half Yr Close'
+3345,Price & Volume,1Yr Low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '1Yr Low'
+3346,Price & Volume,1Yr High,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '1Yr High'
+3347,Price & Volume,1Yr Close,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '1Yr Close'
+3359,Price & Volume,Day Open,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3360,Price & Volume,Two day previous close price,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Two day previous close price'
+3362,Price & Volume,Spread 52Week High Low %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Spread 52Week High Low %'
+3363,Price & Volume,Discount to 52Week High %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Discount to 52Week High %'
+3364,Price & Volume,Premium to 52Week Low %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Premium to 52Week Low %'
+3365,Price & Volume,% Distance from 52week high,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '% Distance from 52week high'
+3366,Price & Volume,% Distance from 52week low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '% Distance from 52week low'
+3367,Price & Volume,% Distance from week high,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '% Distance from week high'
+3386,Price & Volume,% Distance from week low,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '% Distance from week low'
+3389,Price & Volume,Day change %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Day change %'
+3390,Price & Volume,Week change %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Week change %'
+3391,Price & Volume,Month Change %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Month Change %'
+3392,Price & Volume,Qtr Change %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Qtr Change %'
+3393,Price & Volume,Half Yr Change %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Half Yr Change %'
+3397,Price & Volume,1Yr change %,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '1Yr change %'
+3398,Price & Volume,Week change,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Week change'
+3399,Price & Volume,Month change,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Month change'
+3400,Price & Volume,Year change,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Year change'
+3402,Price & Volume,Day Change,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Day Change'
+3403,Price & Volume,Consolidated volume 3Month Highest,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Consolidated volume 3Month Highest'
+3404,Price & Volume,Consolidated volume 6Month Highest,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Consolidated volume 6Month Highest'
+3405,Price & Volume,Day Volume,RAW_DOWNLOADABLE,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",
+3406,Price & Volume,Week Volume Avg,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Week Volume Avg'
+3407,Price & Volume,Month Volume Avg,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Month Volume Avg'
+3408,Price & Volume,3Month Volume Avg,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '3Month Volume Avg'
+3409,Price & Volume,6Month Volume Avg,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for '6Month Volume Avg'
+3410,Price & Volume,Year Volume Avg,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Year Volume Avg'
+3411,Price & Volume,Consolidated end of day volume,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Consolidated end of day volume'
+3412,Price & Volume,Consolidated previous end of day volume,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Consolidated previous end of day volume'
+3413,Price & Volume,Consolidated 5day average end of day volume,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Consolidated 5day average end of day volume'
+3414,Price & Volume,Consolidated 30day average end of day volume,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Consolidated 30day average end of day volume'
+3415,Price & Volume,Consolidated 6M average end of day volume,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Consolidated 6M average end of day volume'
+3416,Price & Volume,Day volume multiple of week,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Day volume multiple of week'
+3418,Price & Volume,Day Week Volume Ratio,DERIVED_CALCULATED,Daily OHLCV + Delivery,"prices_daily: [open, high, low, close, volume, prev_close, delivery_qty, delivery_pct]",Rolling/window aggregation on daily OHLCV/delivery bars for 'Day Week Volume Ratio'
+3374,Ratios,Dividend payout ratio TTM %,DERIVED_CALCULATED,Dividend payout ratio TTM %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Dividend payout ratio TTM %' using PIT-aligned statement inputs
+3375,Ratios,Dividend payout ratio preceding TTM %,DERIVED_CALCULATED,Dividend payout ratio preceding TTM %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Dividend payout ratio preceding TTM %' using PIT-aligned statement inputs
+3376,Ratios,Dividend payout ratio 2Yr %,DERIVED_CALCULATED,Dividend payout ratio 2Yr %,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Dividend payout ratio 2Yr %' using PIT-aligned statement inputs
+3377,Ratios,PE TTM Price to Earnings,DERIVED_CALCULATED,PE TTM Price to Earnings,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'PE TTM Price to Earnings' using PIT-aligned statement inputs
+3378,Ratios,PEG TTM PE to Growth,DERIVED_CALCULATED,PEG TTM PE to Growth,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'PEG TTM PE to Growth' using PIT-aligned statement inputs
+3379,Ratios,Market Capitalization,DERIVED_CALCULATED,Market Capitalization,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Market Capitalization' using PIT-aligned statement inputs
+3380,Ratios,Free Float Market Cap,DERIVED_CALCULATED,Free Float Market Cap,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Free Float Market Cap' using PIT-aligned statement inputs
+3381,Ratios,Price to Book Value,DERIVED_CALCULATED,Price to Book Value,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Price to Book Value' using PIT-aligned statement inputs
+3382,Ratios,Graham Ratio,DERIVED_CALCULATED,Graham Ratio,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Graham Ratio' using PIT-aligned statement inputs
+3383,Ratios,Price to Cashflow from Operations,DERIVED_CALCULATED,Price to Cashflow from Operations,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Price to Cashflow from Operations' using PIT-aligned statement inputs
+3384,Ratios,Price to Sales TTM,DERIVED_CALCULATED,Price to Sales TTM,"income_statement, balance_sheet, cash_flow, prices_daily, shares_outstanding",Standard financial ratio formula for 'Price to Sales TTM' using PIT-aligned statement inputs
+3106,Scores,Piotroski Score,DERIVED_CALCULATED,Piotroski Score,"income_statement, balance_sheet, cash_flow, shares_outstanding","Piotroski F-Score (0-9): 9 binary criteria across Profitability (4), Leverage/Liquidity (3), Operating Efficiency (2)"
+3113,Scores,Graham Number,DERIVED_CALCULATED,Graham Number,"income_statement, balance_sheet, cash_flow, shares_outstanding",Graham Number = sqrt(22.5 * EPS_Annual * BVPS_Annual)
+3075,Shareholding,Promoter holding latest %,RAW_DOWNLOADABLE,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",
+3076,Shareholding,Promoter holding change QoQ %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Promoter holding change QoQ %'
+3077,Shareholding,Promoter holding change 4Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Promoter holding change 4Qtr %'
+3078,Shareholding,Promoter holding change 8Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Promoter holding change 8Qtr %'
+3079,Shareholding,Public holding current Qtr %,RAW_DOWNLOADABLE,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",
+3080,Shareholding,Public holding change QoQ %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Public holding change QoQ %'
+3081,Shareholding,Public holding change 4Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Public holding change 4Qtr %'
+3082,Shareholding,Public holding change 8Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Public holding change 8Qtr %'
+3083,Shareholding,Promoter holding pledge percentage % Qtr,RAW_DOWNLOADABLE,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",
+3084,Shareholding,Promoter pledge change QoQ %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Promoter pledge change QoQ %'
+3085,Shareholding,FII holding current Qtr %,RAW_DOWNLOADABLE,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",
+3086,Shareholding,FII holding change QoQ %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'FII holding change QoQ %'
+3087,Shareholding,FII holding change 4Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'FII holding change 4Qtr %'
+3088,Shareholding,FII holding change 8Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'FII holding change 8Qtr %'
+3089,Shareholding,MF holding current Qtr %,RAW_DOWNLOADABLE,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",
+3090,Shareholding,MF holding change QoQ %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'MF holding change QoQ %'
+3091,Shareholding,MF holding change 4Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'MF holding change 4Qtr %'
+3092,Shareholding,MF holding change 8Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'MF holding change 8Qtr %'
+3093,Shareholding,Institutional holding current Qtr %,RAW_DOWNLOADABLE,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",
+3094,Shareholding,Institutional holding change QoQ %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Institutional holding change QoQ %'
+3095,Shareholding,Institutional holding change 4Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Institutional holding change 4Qtr %'
+3096,Shareholding,Institutional holding change 8Qtr %,DERIVED_CALCULATED,"Promoter, Public, FII/FPI, MF, Institutional, Pledge share counts & %","shareholding: [as_on_date, filing_date, promoter_pct, public_pct, fii_pct, mf_pct, inst_pct, pledge_pct]",Quarter-over-quarter / 4Q / 8Q change in shareholding category for 'Institutional holding change 8Qtr %'
+3233,Shareholding,SAST Buys Yesterday,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Buys relative to disclosure_date
+3234,Shareholding,SAST Sells Yesterday,FILING_EVENT_DERIVED,"SAST Reg 29 transaction disclosures (transaction_date, disclosure_date, qty, total_shares)","insider_trades: [symbol, transaction_date, disclosure_date, trans_type, qty, post_holding_pct]",Rolling window sum of SAST Sells relative to disclosure_date
+1805,Technicals - Daily OHLC,Prev Day Commodity Channel Index,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Prev Day Commodity Channel Index'
+1811,Technicals - Daily OHLC,Prev Day MFI,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Prev Day MFI'
+1817,Technicals - Daily OHLC,Prev Day RSI,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Prev Day RSI'
+1861,Technicals - Daily OHLC,Prev Day Williams %R,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Prev Day Williams %R'
+2363,Technicals - Daily OHLC,% LTP Above 30D SMA,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for '% LTP Above 30D SMA'
+2364,Technicals - Daily OHLC,% LTP Above 50D SMA,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for '% LTP Above 50D SMA'
+2365,Technicals - Daily OHLC,% LTP Above 200D SMA,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for '% LTP Above 200D SMA'
+2366,Technicals - Daily OHLC,% Distance 30D SMA over 200D SMA,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for '% Distance 30D SMA over 200D SMA'
+2367,Technicals - Daily OHLC,% Distance 50D SMA over 200D SMA,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for '% Distance 50D SMA over 200D SMA'
+2368,Technicals - Daily OHLC,Day SMA5,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA5'
+2369,Technicals - Daily OHLC,Day SMA10,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA10'
+2370,Technicals - Daily OHLC,Day SMA20,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA20'
+2371,Technicals - Daily OHLC,Day SMA30,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA30'
+2372,Technicals - Daily OHLC,Day SMA50,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA50'
+2373,Technicals - Daily OHLC,Day SMA100,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA100'
+2374,Technicals - Daily OHLC,Day SMA150,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA150'
+2375,Technicals - Daily OHLC,Day SMA200,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day SMA200'
+2378,Technicals - Daily OHLC,Day EMA5,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA5'
+2379,Technicals - Daily OHLC,Day EMA10,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA10'
+2380,Technicals - Daily OHLC,Day EMA12,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA12'
+2381,Technicals - Daily OHLC,Day EMA20,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA20'
+2382,Technicals - Daily OHLC,Day EMA26,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA26'
+2383,Technicals - Daily OHLC,Day EMA50,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA50'
+2384,Technicals - Daily OHLC,Day EMA100,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA100'
+2385,Technicals - Daily OHLC,Day EMA200,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day EMA200'
+2418,Technicals - Daily OHLC,Day ADX,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day ADX'
+2421,Technicals - Daily OHLC,Day ADXR,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day ADXR'
+2422,Technicals - Daily OHLC,Day ATR,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day ATR'
+2440,Technicals - Daily OHLC,Day Commodity Channel Index,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day Commodity Channel Index'
+2446,Technicals - Daily OHLC,Day MFI,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day MFI'
+2452,Technicals - Daily OHLC,Day RSI,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day RSI'
+2473,Technicals - Daily OHLC,Day MACD,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day MACD'
+2474,Technicals - Daily OHLC,Day MACD Signal Line,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day MACD Signal Line'
+2479,Technicals - Daily OHLC,Day ROC125,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day ROC125'
+2480,Technicals - Daily OHLC,Day ROC21,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day ROC21'
+2498,Technicals - Daily OHLC,Day Williams %R,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard technical indicator formula for 'Day Williams %R'
+2499,Technicals - Daily OHLC,Day Abandoned Baby Bottom,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Abandoned Baby Bottom' (parity vs Trendlyne to be validated)
+2500,Technicals - Daily OHLC,Day Abandoned Baby Top,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Abandoned Baby Top' (parity vs Trendlyne to be validated)
+2506,Technicals - Daily OHLC,Day Bullish Kicking,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Bullish Kicking' (parity vs Trendlyne to be validated)
+2513,Technicals - Daily OHLC,Day Darkcloud cover,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Darkcloud cover' (parity vs Trendlyne to be validated)
+2514,Technicals - Daily OHLC,Day Doji,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Doji' (parity vs Trendlyne to be validated)
+2517,Technicals - Daily OHLC,Day Downside Tasuki Gap,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Downside Tasuki Gap' (parity vs Trendlyne to be validated)
+2518,Technicals - Daily OHLC,Day Dragonfly Doji,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Dragonfly Doji' (parity vs Trendlyne to be validated)
+2519,Technicals - Daily OHLC,Day Bearish Engulfing,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Bearish Engulfing' (parity vs Trendlyne to be validated)
+2520,Technicals - Daily OHLC,Day Bullish Engulfing,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Bullish Engulfing' (parity vs Trendlyne to be validated)
+2527,Technicals - Daily OHLC,Day Hammer,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Hammer' (parity vs Trendlyne to be validated)
+2528,Technicals - Daily OHLC,Day Hanging Man,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Hanging Man' (parity vs Trendlyne to be validated)
+2529,Technicals - Daily OHLC,Day Bearish Harami,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Bearish Harami' (parity vs Trendlyne to be validated)
+2530,Technicals - Daily OHLC,Day Bullish Harami,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Bullish Harami' (parity vs Trendlyne to be validated)
+2531,Technicals - Daily OHLC,Day Bullish Harami Cross,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Bullish Harami Cross' (parity vs Trendlyne to be validated)
+2532,Technicals - Daily OHLC,Day Bearish Harami Cross,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Bearish Harami Cross' (parity vs Trendlyne to be validated)
+2533,Technicals - Daily OHLC,Day Identical Three Crows,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Identical Three Crows' (parity vs Trendlyne to be validated)
+2544,Technicals - Daily OHLC,Day Inverted Hammer,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Inverted Hammer' (parity vs Trendlyne to be validated)
+2554,Technicals - Daily OHLC,Day Black Marubozu,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Black Marubozu' (parity vs Trendlyne to be validated)
+2555,Technicals - Daily OHLC,Day White Marubozu,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day White Marubozu' (parity vs Trendlyne to be validated)
+2560,Technicals - Daily OHLC,Day Morning Star,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Morning Star' (parity vs Trendlyne to be validated)
+2563,Technicals - Daily OHLC,Day Candlestick Strength [Bullish minus Bearish],DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Candlestick Strength [Bullish minus Bearish]' (parity vs Trendlyne to be validated)
+2565,Technicals - Daily OHLC,Day Piercing Line,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Piercing Line' (parity vs Trendlyne to be validated)
+2572,Technicals - Daily OHLC,Day Shooting Star,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Shooting Star' (parity vs Trendlyne to be validated)
+2583,Technicals - Daily OHLC,Day Three White Soldiers,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Three White Soldiers' (parity vs Trendlyne to be validated)
+2596,Technicals - Daily OHLC,Day Upside Tasuki Gap,DERIVED_CALCULATED,Adjusted Daily OHLCV,"prices_daily: [open, high, low, close, volume]",Standard OHLC candlestick pattern rule for 'Day Upside Tasuki Gap' (parity vs Trendlyne to be validated)

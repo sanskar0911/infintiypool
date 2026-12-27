@@ -1,0 +1,777 @@
+S. No,Category,Sub-Category,Parameter,Frequency,Unit_Type,Currency_Or_Symbol,Details
+1,Balance Sheet,Liabilities,Total Debt Annual,annual,INR_Crores,INR Cr,
+2825,Balance Sheet,Assets,Total Assets Annual,annual,INR_Crores,INR Cr,"This represents a summation of the current and long-term assets of a company. As per the accounting equation, total assets = total liabilities + shareholder's equity"
+2826,Balance Sheet,Assets,Total Current Assets Annual,annual,INR_Crores,INR Cr,
+2827,Balance Sheet,Assets,Total Non Current Assets Annual,annual,INR_Crores,INR Cr,
+2828,Balance Sheet,Assets,Fixed Assets Annual,annual,INR_Crores,INR Cr,Line within the balance sheet which represents the monetary value forth long-term tangible pieces of property that a company owns and uses in the production of its income and is not expected to be consumed or converted into cash any sooner than at least one year's time
+2829,Balance Sheet,Assets,Trade Receivables Annual,annual,INR_Crores,INR Cr,
+2830,Balance Sheet,Assets,Investments Annual,annual,INR_Crores,INR Cr,"Line within the balance sheet of the company which represents innvestments that management does not expect to sell within the year. These investments can include bonds, common stock, long-term notes, investments in tangible fixed assets not currently used in operations"
+2831,Balance Sheet,Assets,Inventories Annual,annual,INR_Crores,INR Cr,
+2832,Balance Sheet,Assets,Tangible Assets Annual,annual,INR_Crores,INR Cr,
+2833,Balance Sheet,Assets,Intangible Assets Annual,annual,INR_Crores,INR Cr,
+2834,Balance Sheet,Assets,Other Current Assets Annual,annual,INR_Crores,INR Cr,
+2835,Balance Sheet,Assets,Current Investments Annual,annual,INR_Crores,INR Cr,
+2836,Balance Sheet,Assets,Non Current Investments Annual,annual,INR_Crores,INR Cr,
+2837,Balance Sheet,Assets,Other Non Current Assets Annual,annual,INR_Crores,INR Cr,
+2838,Balance Sheet,Assets,Deposits Annual,annual,INR_Crores,INR Cr,Total amount held by banks via deposits from account holders
+2839,Balance Sheet,Assets,Intangible Assets Under Development Annual,annual,INR_Crores,INR Cr,
+2841,Balance Sheet,Assets,Imported Raw Materials Annual,annual,INR_Crores,INR Cr,
+2842,Balance Sheet,Assets,Indigenous Raw Materials Annual,annual,INR_Crores,INR Cr,
+2843,Balance Sheet,Liabilities,Total Current Liabilities Annual,annual,INR_Crores,INR Cr,"This typically covers liabilities such as small accounts payable, and liabilities and prioisions that do not incur interest and are to be paidover a period longer than one year."
+2844,Balance Sheet,Liabilities,Total Non Current Liabilities Annual,annual,INR_Crores,INR Cr,
+2845,Balance Sheet,Liabilities,Other Current Liabilities Annual,annual,INR_Crores,INR Cr,
+2846,Balance Sheet,Liabilities,Trade Payables Annual,annual,INR_Crores,INR Cr,
+2847,Balance Sheet,Liabilities,Long Term Debt Annual,annual,INR_Crores,INR Cr,
+2848,Balance Sheet,Liabilities,Short Term Debt Annual,annual,INR_Crores,INR Cr,
+2849,Balance Sheet,Liabilities,Borrowings Annual,annual,INR_Crores,INR Cr,The amount of money the company has borrowed. This will show up under liabilities within the balance sheet.
+2850,Balance Sheet,Share Capital,Total ShareHolders Funds Annual,annual,INR_Crores,INR Cr,Shareholders' funds is the balance sheet value of the shareholders' interest in a company. For company (as opposed to group) accounts it is simply all assets less all liabilities. For consolidated group accounts the the value of minority interests should also be excluded.
+2851,Balance Sheet,Share Capital,Equity Share Capital Annual,annual,INR_Crores,INR Cr,"Invested money that, is not repaid to the investors in the normal course of business. It represents the capital staked by the owners through purchase of a company's common stock"
+2852,Balance Sheet,Share Capital,Total Share Capital Annual,annual,INR_Crores,INR Cr,The summation of the equity capital and preference capital of the company.
+2853,Balance Sheet,Share Capital,Preference Capital Annual,annual,INR_Crores,INR Cr,The Preference Capital is that portion of capital which is raised through the issue of the preference shares.
+2854,Balance Sheet,Reserves,Reserves Plus Surplus Annual,annual,INR_Crores,INR Cr,Reserves and surplus of the company
+2855,Balance Sheet,Reserves,Total Reserves Plus Surplus Annual,annual,INR_Crores,INR Cr,Total reserves and surplus of the company
+2856,Balance Sheet,Balance Sheet Others,Revaluation Reserves Annual,annual,INR_Crores,INR Cr,The revaluation reserve is an accounting term used when a company has to enter a line item on its balance sheet due to a revaluation performed on an asset. This line item is used when the revaluation finds the current and probable future value of the asset is higher than the recorded historic cost of the same asset.
+2857,Balance Sheet,Balance Sheet Others,Cash Plus Cash Equivalents Annual,annual,INR_Crores,INR Cr,Cash and balances retained with the RBI.
+2858,Balance Sheet,Balance Sheet Others,Long Term Provisions Annual,annual,INR_Crores,INR Cr,
+2859,Balance Sheet,Balance Sheet Others,Short Term Provisions Annual,annual,INR_Crores,INR Cr,
+2860,Balance Sheet,Balance Sheet Others,ESOPs Annual,annual,INR_Crores,INR Cr,"The value a stock option granted to specified employees of a company. Employee Stock Options offer the options holder the right to buy a certain amount of company shares at a predetermined price for a specific period of time. A stock option is a privilege, sold by one party to another, that gives the buyer the right, but not the obligation, to buy or sell a stock at an agreed-upon price within a certain period of time."
+2861,Balance Sheet,Balance Sheet Others,Total Capital Plus Liabilities Annual,annual,INR_Crores,INR Cr,"The summation of total capital and total liabilities of the company. Total capital refers to the sum of long-term debt and total shareholder equity; both of these items can be found on the company's balance sheet. Total liabilities refer to the aggregate of all debts an individual or company is liable for and can be easily calculated by summing all short-term and long-term liabilities, along with any off balance sheet liabilities that corporations may incur."
+2862,Balance Sheet,Balance Sheet Others,Deferred Tax Liabilities Annual,annual,INR_Crores,INR Cr,
+2863,Balance Sheet,Balance Sheet Others,Deferred Tax Assets Annual,annual,INR_Crores,INR Cr,
+2864,Balance Sheet,Balance Sheet Others,Capital Work In Progress Annual,annual,INR_Crores,INR Cr,
+2865,Balance Sheet,Balance Sheet Others,Cost Of Materials Consumed Annual,annual,INR_Crores,INR Cr,
+2866,Balance Sheet,Balance Sheet Others,Number Of Shares Current Adjusted,annual,count,count,Number Of Shares Current Adjusted
+2867,Balance Sheet,Balance Sheet Others,Number Of Shares Qtr End Adjusted,quarterly,count,count,Number Of Shares Qtr End Adjusted
+2868,Balance Sheet,Balance Sheet Others,Number Of Shares Qtr End,quarterly,count,count,Number Of Shares Qtr End
+2869,Balance Sheet,Balance Sheet Others,Profit From Continuing Operations Annual,annual,INR_Crores,INR Cr,
+2870,Balance Sheet,Balance Sheet Others,Profit From Discontinuing Operations Annual,annual,INR_Crores,INR Cr,
+2871,Balance Sheet,Balance Sheet Others,Net Profit From Discontinuing Operations Annual,annual,INR_Crores,INR Cr,
+2872,Balance Sheet,Balance Sheet Others,Tax on Discontinuing Operations Annual,annual,INR_Crores,INR Cr,
+2873,Balance Sheet,Balance Sheet Others,Short Term Loans Plus Advances Annual,annual,INR_Crores,INR Cr,
+2874,Balance Sheet,Balance Sheet Others,Minority Interest Income Annual,annual,INR_Crores,INR Cr,"A minority interest, which is also referred to as noncontrolling interest (NCI), is ownership of less than 50% of a company's equity by an investor or another company. A proportional share of income shows up on the parent company's income statement attributable to the minority interest."
+2875,Balance Sheet,Balance Sheet Others,Bills For Collection Annual,annual,INR_Crores,INR Cr,
+2876,Balance Sheet,Balance Sheet Others,Long Term Loans Plus Advances Annual,annual,INR_Crores,INR Cr,
+2877,Balance Sheet,Balance Sheet Others,Forex Expenses Annual,annual,INR_Crores,INR Cr,
+2878,Balance Sheet,Balance Sheet Others,Purchase Of Stock In Trade Annual,annual,INR_Crores,INR Cr,
+2879,Balance Sheet,Balance Sheet Others,Cost Of Fuel Annual,annual,INR_Crores,INR Cr,
+2880,Balance Sheet,Balance Sheet Others,Money Against Share Warrants Annual,annual,INR_Crores,INR Cr,"This is the money received by selling share warrants of the company. Share warrants are instruments that show the holder of the same has ownership of the shares of the company. The money on sale of shares shall be payable to the holder of the share warrant, irrespective of the fact whether the holder is the real holder or not."
+2881,Balance Sheet,Balance Sheet Others,Cost Of Power Purchased Annual,annual,INR_Crores,INR Cr,
+2882,Balance Sheet,Share Capital,Total ShareHolders Funds Annual 1Yr ago,annual,INR_Crores,INR Cr,Shareholders' funds is the balance sheet value of the shareholders' interest in a company. For company (as opposed to group) accounts it is simply all assets less all liabilities. For consolidated group accounts the the value of minority interests should also be excluded.
+2883,Balance Sheet,Share Capital,Total ShareHolders Funds Annual 2Yr ago,annual,INR_Crores,INR Cr,Shareholders' funds is the balance sheet value of the shareholders' interest in a company. For company (as opposed to group) accounts it is simply all assets less all liabilities. For consolidated group accounts the the value of minority interests should also be excluded.
+2884,Balance Sheet,Share Capital,Total ShareHolders Funds Annual 3Yr ago,annual,INR_Crores,INR Cr,Shareholders' funds is the balance sheet value of the shareholders' interest in a company. For company (as opposed to group) accounts it is simply all assets less all liabilities. For consolidated group accounts the the value of minority interests should also be excluded.
+2885,Balance Sheet,Share Capital,Total ShareHolders Funds Annual 4Yr ago,annual,INR_Crores,INR Cr,Shareholders' funds is the balance sheet value of the shareholders' interest in a company. For company (as opposed to group) accounts it is simply all assets less all liabilities. For consolidated group accounts the the value of minority interests should also be excluded.
+2886,Balance Sheet,Share Capital,Total ShareHolders Funds Annual 5Yr ago,annual,INR_Crores,INR Cr,Shareholders' funds is the balance sheet value of the shareholders' interest in a company. For company (as opposed to group) accounts it is simply all assets less all liabilities. For consolidated group accounts the the value of minority interests should also be excluded.
+2887,Balance Sheet,Balance Sheet Others,Equity Share Application Money Annual,annual,INR_Crores,INR Cr,"Money received by a company during an Initial Public Offering (IPO) for purchase of an equity share. Payments received for a subscription of an equity share is normally received over the IPO life. The amounts received would be carried as a current liability until such time as the stock is issued, then it would be considered as part of equity."
+2888,Balance Sheet,Balance Sheet Others,Preference Share Application Money Annual,annual,INR_Crores,INR Cr,Money received by a company during an Initial Public Offering (IPO) for purchase of a preferred share.
+2890,Balance Sheet,Liabilities,Advances Annual,annual,INR_Crores,INR Cr,"Line within the balance sheet which represents the sums paid or received prior to the fulfillment of an obligation, such as supply of goods or provision of services."
+2891,Balance Sheet,Liabilities,Other LongTerm Liabilities Annual,annual,INR_Crores,INR Cr,
+2892,Balance Sheet,Liabilities,Contingent Liabilities plus Commitments Annual,annual,INR_Crores,INR Cr,"The line within the balance sheet wihich represents the potential liabilities that may occur, depending on the outcome of an uncertain future event. A contingent liability is recorded in the accounting records if the contingency is probable and the amount of the liability can be reasonably estimated."
+2894,Balance Sheet,Liabilities,Total Current Liabilities Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2895,Balance Sheet,Balance Sheet Others,Balances With Banks Money At Call Annual,annual,INR_Crores,INR Cr,Balances retained by banks for emergency funds
+2896,Balance Sheet,Assets,Imported Stores Plus Spares Annual,annual,INR_Crores,INR Cr,
+2897,Balance Sheet,Assets,Indigenous Stores Plus Spares Annual,annual,INR_Crores,INR Cr,
+2898,Balance Sheet,Assets,Total Assets Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2899,Balance Sheet,Assets,Total Assets Annual 2Yr Ago,annual,INR_Crores,INR Cr,
+2900,Balance Sheet,Assets,Total Assets Annual 3Yr Ago,annual,INR_Crores,INR Cr,
+2901,Balance Sheet,Assets,Total Assets Annual 4Yr Ago,annual,INR_Crores,INR Cr,
+2902,Balance Sheet,Assets,Total Assets Annual 5Yr Ago,annual,INR_Crores,INR Cr,
+2935,Balance Sheet,Share Capital,Bonus Equity Share Capital Annual,annual,INR_Crores,INR Cr,"Capital from additional shares given by the company to the current shareholders without any additional cost, based upon the number of shares that a shareholder owns."
+2936,Balance Sheet,Balance Sheet Others,Share Of Profit Loss From Associate Annual,annual,INR_Crores,INR Cr,"The proportion of profit/loss within the company's financial statements attributable to Associate Company. An associate company, in a broad sense, is a corporation in which a parent company possesses a stake. Usually, the parent company only owns a minority stake in the associate company."
+2937,Balance Sheet,Balance Sheet Others,ProfitLoss After MI Plus Associates Annual,annual,INR_Crores,INR Cr,P&L post P&L attributed to Minority Interests and Associates
+2942,Balance Sheet,Balance Sheet Others,Minority Interest Liability Annual,annual,INR_Crores,INR Cr,"The noncurrent liability on the balance sheet of companies with a majority interest in a company, representing the proportion of its subsidiaries owned by minority shareholders."
+2943,Balance Sheet,Balance Sheet Others,Policy Holders Funds Annual,annual,INR_Crores,INR Cr,The allocated (invested) portions of the premiums after deducting for all the charges and premium for risk cover in a particular fund
+2946,Balance Sheet,Assets,Assets Held For Sale Annual,annual,INR_Crores,INR Cr,
+2947,Balance Sheet,Balance Sheet Others,Cost Of Materials Consumed Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2948,Balance Sheet,Share Capital,Share Capital Suspense Annual,annual,INR_Crores,INR Cr,A suspense account is the section of a company's books where it records its unclassified debits and credits. The suspense account temporarily holds these unclassified transactions while the company makes a decision about their classification. Transactions in the suspense account continue to appear in the general ledger for the company.
+2949,Balance Sheet,Balance Sheet Others,Minority Interest Assets Annual,annual,INR_Crores,INR Cr,A portion of a subsidiary company that's owned by someone else.
+2951,Balance Sheet,Balance Sheet Others,Bills For Collection Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2953,Balance Sheet,Balance Sheet Others,Liability Group Share In Joint Ventures Annual,annual,INR_Crores,INR Cr,The liabilities of a company listed in its financial statement which are attributed to the group's share in joint ventures.
+2955,Balance Sheet,Balance Sheet Others,Inventories Changes Of FGWIP Plus Stock In Trade Annual,annual,INR_per_share,INR,
+2956,Balance Sheet,Balance Sheet Others,CIF Value Of Raw Materials Annual,annual,INR_Crores,INR Cr,
+2957,Balance Sheet,Balance Sheet Others,CIF Value Of Stores Spares & Loose Tools Annual,annual,INR_Crores,INR Cr,
+2958,Balance Sheet,Balance Sheet Others,CIF Value Of Other Goods Annual,annual,INR_Crores,INR Cr,
+2959,Balance Sheet,Balance Sheet Others,CIF Value Of Capital Goods Annual,annual,INR_Crores,INR Cr,
+2960,Balance Sheet,Balance Sheet Others,Asset Group Share In Joint Ventures Annual,annual,INR_Crores,INR Cr,The assets of a company listed in its financial statement which are attributed to the group's share in joint ventures.
+2961,Balance Sheet,Dividend,Dividend Remittance In Forex Annual,annual,INR_Crores,INR Cr,
+2962,Balance Sheet,Balance Sheet Others,Cost Of Fuel Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2963,Balance Sheet,Balance Sheet Others,Foreign Exchange FOB Annual,annual,INR_per_share,INR,
+2964,Balance Sheet,Balance Sheet Others,Foreign Exchange Other Earnings Annual,annual,INR_per_share,INR,
+2967,Balance Sheet,Balance Sheet Others,Hybrid Debt Other Securities Annual,annual,INR_Crores,INR Cr,
+2968,Balance Sheet,Balance Sheet Others,Forex Expenses Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2969,Balance Sheet,Dividend,Dividend Remittance In Forex Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2970,Balance Sheet,Assets,Imported Raw Materials Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2971,Balance Sheet,Balance Sheet Others,Government Other Grants Annual,annual,INR_Crores,INR Cr,
+2972,Balance Sheet,Liabilities,Total Non Current Liabilities Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2973,Balance Sheet,Assets,Indigenous Raw Materials Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2974,Balance Sheet,Liabilities,Short Term Debt Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2975,Balance Sheet,Balance Sheet Others,Short Term Provisions Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2976,Balance Sheet,Balance Sheet Others,Capital Work In Progress Annual 1yr ago,annual,INR_Crores,INR Cr,
+2977,Balance Sheet,Reserves,Statutory Consumer Reserves Annual,annual,INR_Crores,INR Cr,
+2978,Balance Sheet,Balance Sheet Others,Special Apprn Towards Project Cost Annual,annual,INR_Crores,INR Cr,
+2979,Balance Sheet,Balance Sheet Others,Service Line Contribution From Consumers Annual,annual,INR_Crores,INR Cr,
+2980,Balance Sheet,Assets,Total Current Assets Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2981,Balance Sheet,Assets,Non Current Investments Quoted MarketValue Annual,annual,INR_Crores,INR Cr,
+2982,Balance Sheet,Assets,Non Current Investments Unquoted BookValue Annual,annual,INR_Crores,INR Cr,
+2983,Balance Sheet,Assets,Current Investments Quoted MarketValue Annual,annual,INR_Crores,INR Cr,
+2984,Balance Sheet,Assets,Current Investments Unquoted BookValue Annual,annual,INR_Crores,INR Cr,
+2985,Balance Sheet,Assets,Other Assets Annual,annual,INR_Crores,INR Cr,"Line within the balance sheet which represents assets which fall under a special classification for unusual items that cannot be included in one of the other asset categories. Examples include deferred charges (long-term prepaid expenses), non-current receivables and advances to subsidiaries."
+2986,Balance Sheet,Balance Sheet Others,Adjustments On Amalgamation Merger Demerger Others,annual,INR_Crores,INR Cr,
+3009,Balance Sheet,Balance Sheet Others,ForeignCurrencyMonetaryItemTranslationDifferenceLiabilityAccount Annual,annual,INR_Crores,INR Cr,
+3031,Balance Sheet,Balance Sheet Others,Construction Stores Annual,annual,INR_Crores,INR Cr,
+3033,Balance Sheet,Balance Sheet Others,Mining Development Expenditure Annual,annual,INR_Crores,INR Cr,
+3035,Balance Sheet,Balance Sheet Others,Foreign Currency Monetary Item Translation Diff Account Annual,annual,INR_Crores,INR Cr,
+3056,Balance Sheet,Balance Sheet Others,Group Share In Joint Ventures In Expenditure Annual,annual,INR_Crores,INR Cr,
+3066,Balance Sheet,Balance Sheet Others,Number of ATMs Annual,annual,count,count,
+3073,Balance Sheet,Liabilities,Borrowings Annual 1Yr ago,annual,INR_Crores,INR Cr,The amount of money the company has borrowed. This will show up under liabilities within the balance sheet.
+2,Cash Flow,Free Cash Flow,Free Cash Flow Annual Cr,annual,INR_per_share,INR,
+3,Cash Flow,Free Cash Flow,Free Cash Flow Annual one Year Ago Cr,annual,INR_per_share,INR,
+4,Cash Flow,Free Cash Flow,Free Cash Flow Annual two Years Ago Cr,annual,INR_per_share,INR,
+5,Cash Flow,Free Cash Flow,Free Cash Flow Annual three Years Ago Cr,annual,INR_per_share,INR,
+6,Cash Flow,Free Cash Flow,Free Cash Flow Annual four Years Ago Cr,annual,INR_per_share,INR,
+7,Cash Flow,Free Cash Flow,Free Cash Flow Annual five Years Ago Cr,annual,INR_per_share,INR,
+2903,Cash Flow,Cash Flow From Operating Activities,Cash from Operating Activity Annual,annual,INR_Crores,INR Cr,"Cash from operating activities usually refers to the net cash inflow reported in the first section of the statement of cash flows. Cash from operating activities focuses on the cash inflows and outflows from a company's main business activities of buying and selling merchandise, providing services, etc."
+2904,Cash Flow,Cash Flow From Operating Activities,Cash from Operating Activity Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2905,Cash Flow,Cash Flow From Operating Activities,Cash from Operating Activity Annual 2Yr Ago,annual,INR_Crores,INR Cr,
+2906,Cash Flow,Cash Flow From Operating Activities,Cash from Operating Activity Annual 3Yr Ago,annual,INR_Crores,INR Cr,
+2907,Cash Flow,Cash Flow From Operating Activities,Cash from Operating Activity Annual 4Yr Ago,annual,INR_Crores,INR Cr,
+2908,Cash Flow,Cash Flow From Operating Activities,Cash from Operating Activity Annual 5Yr Ago,annual,INR_Crores,INR Cr,
+2909,Cash Flow,Cash Flow From Investing Activities,Cash from Investing Activity Annual,annual,INR_Crores,INR Cr,Value on the Cash Flow representing the aggregate change in a company's cash position resulting from any gains (or losses) from investments in the financial markets and operating subsidiaries and changes resulting from amounts spent on investments in capital assets such as plant and equipment.
+2910,Cash Flow,Cash Flow From Investing Activities,Cash from Investing Activity Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2911,Cash Flow,Cash Flow From Investing Activities,Cash from Investing Activity Annual 2Yr Ago,annual,INR_Crores,INR Cr,
+2912,Cash Flow,Cash Flow From Investing Activities,Cash from Investing Activity Annual 3Yr Ago,annual,INR_Crores,INR Cr,
+2913,Cash Flow,Cash Flow From Investing Activities,Cash from Investing Activity Annual 4Yr Ago,annual,INR_Crores,INR Cr,
+2914,Cash Flow,Cash Flow From Investing Activities,Cash from Investing Activity Annual 5Yr Ago,annual,INR_Crores,INR Cr,
+2915,Cash Flow,Cash Flow From Financing Activities,Cash from Financing Annual Activity,annual,INR_Crores,INR Cr,"The item on the cash flow statement accounting for the inflows and outflows of cash resulting from debt issuance and financing, the issuance of any new stock, dividend payments, and any repurchase of existing stock."
+2916,Cash Flow,Cash Flow From Financing Activities,Cash from Financing Activity Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2917,Cash Flow,Cash Flow From Financing Activities,Cash from Financing Activity Annual 2Yr Ago,annual,INR_Crores,INR Cr,
+2918,Cash Flow,Cash Flow From Financing Activities,Cash Flow Financing Activity Annual 3Yr ago,annual,INR_per_share,INR,
+2919,Cash Flow,Cash Flow From Financing Activities,Cash from Financing Activity Annual 4Yr Ago,annual,INR_Crores,INR Cr,
+2920,Cash Flow,Cash Flow From Financing Activities,Cash from Financing Activity Annual 5Yr Ago,annual,INR_Crores,INR Cr,
+2921,Cash Flow,Cash Equivalents,Net Increase In Cash Plus Cash Equivalents Annual,annual,INR_Crores,INR Cr,"The increase or decrease in cash and cash equivalents from the beginning to the end of a year. It is equal to the net change in cash and cash equivalents as a result of the company's operating, investing and financing activities."
+2922,Cash Flow,Cash Equivalents,Cash Plus Cash Equivalent Begin Of Year Annual,annual,INR_Crores,INR Cr,The value of cash and cash equivalents of the company recorded at the beginning of the current fiscal year.
+2923,Cash Flow,Cash Equivalents,Cash Plus Cash Equivalent End Of Year Annual,annual,INR_Crores,INR Cr,The value of cash and cash equivalents of the company recorded at the end of the current fiscal year.
+3097,Cash Flow,Dividends,Dividend in past 12M,annual,INR_Crores,INR Cr,
+3098,Cash Flow,Dividends,Dividend 1Yr adjusted,annual,INR_Crores,INR Cr,
+3099,Cash Flow,Dividends,Dividend Sum 2Yr adjusted,annual,INR_Crores,INR Cr,
+3100,Cash Flow,Dividends,Dividend Sum 3Yr adjusted,annual,INR_Crores,INR Cr,
+3101,Cash Flow,Dividends,Dividend Sum 5Yr adjusted,annual,INR_Crores,INR Cr,
+3102,Cash Flow,Dividends,Dividend 1year,annual,INR_Crores,INR Cr,
+3103,Cash Flow,Dividends,Dividend Sum 2Yr,annual,INR_Crores,INR Cr,
+3104,Cash Flow,Dividends,Dividend Sum 3Yr,annual,INR_Crores,INR Cr,
+3105,Cash Flow,Dividends,Dividend Sum 5Yr,annual,INR_Crores,INR Cr,
+3118,Cash Flow,Net Cash Flow,Net Cash Flow Annual,annual,INR_per_share,INR,
+3119,Cash Flow,Net Cash Flow,Net Cash Flow Annual 1Yr Ago,annual,INR_per_share,INR,
+3120,Cash Flow,Net Cash Flow,Net Cash Flow Annual 2Yr Ago,annual,INR_per_share,INR,
+3121,Cash Flow,Net Cash Flow,Net Cash Flow Annual 3Yr Ago,annual,INR_per_share,INR,
+3122,Cash Flow,Net Cash Flow,Net Cash Flow Annual 4Yr Ago,annual,INR_per_share,INR,
+3123,Cash Flow,Net Cash Flow,Net Cash Flow Annual 5Yr Ago,annual,INR_per_share,INR,
+3134,Cash Flow,Efficiency Ratios,Working Capital Turnover Annual,annual,INR_Crores,INR Cr,
+2188,Financial Ratios,Operating Cash Flow Growth,Operating Cash Flow YoY Growth %,annual,percentage,%,
+2638,Financial Ratios,Revenue Growth,Operating Revenue growth TTM %,quarterly,percentage,%,Percentage growth in operating revenue over the trailing twelve months compared to the previous trailing twelve months.
+2989,Financial Ratios,Return on Equity,ROE Annual %,annual,percentage,%,Return on equity. The amount of net income returned as a percentage of shareholders equity. It measures a corporation's profitability by revealing how much profit a company generates with the money shareholders have invested. It is calculated using the formula ROE = Net Income/Shareholder's Equity
+2990,Financial Ratios,ROCE,ROCE Annual %,annual,percentage,%,
+2991,Financial Ratios,Return on Assets,RoA Annual %,annual,percentage,%,Return on assets. An indicator of how profitable a company is relative to its total assets. It provides an insight into how efficient a company's management is at using its assets to generate earnings and is displayed as a percentage. It is calculated using the formula ROA = Net Income / Total Assets
+2992,Financial Ratios,ROIC,ROIC Annual %,annual,percentage,%,
+2993,Financial Ratios,Debt To Equity,Long Term Debt To Equity Annual,annual,INR_Crores,INR Cr,
+2994,Financial Ratios,Revenue Growth,Revenue QoQ Growth %,quarterly,percentage,%,
+2995,Financial Ratios,Operating Profit Growth,Operating Profit Annual YoY Growth %,annual,percentage,%,
+2996,Financial Ratios,Net Profit Growth,Net Profit QoQ Growth %,quarterly,percentage,%,
+2997,Financial Ratios,EBITDA Growth,EBITDA Qtr YoY Growth %,quarterly,percentage,%,
+2998,Financial Ratios,EBITDA Growth,EBITDA Qtr growth YoY %,quarterly,percentage,%,
+2999,Financial Ratios,Net Cash Flow Growth,Net Cash Flow YoY Growth %,annual,percentage,%,
+3000,Financial Ratios,EPS,Cash EPS 1Yr Growth %,annual,percentage,%,
+3001,Financial Ratios,EPS,Cash EPS 3Yr Growth %,annual,percentage,%,
+3002,Financial Ratios,EPS,Cash EPS 5Yr Growth %,annual,percentage,%,
+3003,Financial Ratios,EPS,EPS TTM Growth %,quarterly,percentage,%,
+3004,Financial Ratios,EPS,EPS Qtr YoY Growth %,quarterly,percentage,%,
+3005,Financial Ratios,EPS,Basic EPS QoQ Growth %,quarterly,percentage,%,
+3006,Financial Ratios,Interest Coverage Ratio,Interest Coverage Ratio Annual,annual,ratio,N/A,
+3007,Financial Ratios,Asset Turnover %,Asset Turnover Annual %,annual,percentage,%,
+3008,Financial Ratios,Cash Turnover,Cash Turnover Annual,annual,INR_Crores,INR Cr,
+3010,Financial Ratios,Price To Sales,Price To Sales Annual,annual,INR_per_share,INR,A valuation ratio that compares a company's stock price to its revenue which is used as an indicator of the value placed on each dollar of a company's sales or revenues. It is calculated by using the formula P/S Ratio = Market Capitalisation/Total Sales (over a 12 month period)
+3011,Financial Ratios,Market Cap Per Sales,Market Cap Per Sales Annual,annual,INR_Crores,INR Cr,
+3013,Financial Ratios,Operating Profit Margin,Operting Profit Margin Annual %,annual,percentage,%,"Operating profit margin. A ratio which indicates how much profit a company makes after paying for variable costs of production such as wages, raw materials, etc. It is also expressed as a percentage of sales and then shows the efficiency of a company controlling the costs and expenses associated with business operations.It is calculated using the formula OPM = Operating income / Total revenue"
+3014,Financial Ratios,EBITDA Per Share,EBITDA Annual Per Share,annual,INR_per_share,INR,
+3015,Financial Ratios,EBIT Per Share,EBIT Annual Per Share,annual,INR_per_share,INR,
+3016,Financial Ratios,PBT Annual Per Share,PBT Annual Per Share,annual,INR_per_share,INR,
+3017,Financial Ratios,EBITDA Margin,EBITDA Annual Margin %,annual,percentage,%,
+3018,Financial Ratios,Net Profit After MI Margin,Net Profit After MI Margin Annual %,annual,percentage,%,
+3019,Financial Ratios,Net Profit Margin,Net Profit Margin Annual %,annual,percentage,%,
+3020,Financial Ratios,PBT Margin,PBT Annual Margin %,annual,percentage,%,
+3021,Financial Ratios,EBIT Margin,EBIT Annual Margin %,annual,percentage,%,
+3022,Financial Ratios,NIM,NIM Annual %,annual,percentage,%,Net interest margin. A ratio that measures how successful a firm is at investing its funds in comparison to its expenses on the same investments. Negative values denote that the firm hasn't made an optimal investment decision because interest expenses exceed the amount of returns generated by investments. It is calculated using the formula NIM = (Investment returns - interest expenses)/Average Earning Assets
+3023,Financial Ratios,CASA Ratio,CASA Ratio Annual %,annual,percentage,%,
+3024,Financial Ratios,Book Value,Book Value Per Share Annual,annual,INR_per_share,INR,The book value per share not including the revaluation reserve. Book value per share is a measure used by owners of shares in a firm to determine the level of safety associated with each individual share after all debts are paid accordingly.
+3025,Financial Ratios,Book Value,Book Value Per Share Annual Adjusted,annual,INR_per_share,INR,
+3026,Financial Ratios,Book Value,Book Value Per Share Annual 1Yr Ago,annual,INR_per_share,INR,
+3027,Financial Ratios,Book Value,Book Value Per Share Annual 2Yr Ago,annual,INR_per_share,INR,
+3028,Financial Ratios,Dividend,Dividend Per Share Annual,annual,INR_per_share,INR,"Sum of declared dividends issued by a company for every ordinary share outstanding. The figure is calculated by dividing the total dividends paid out by a business, including interim dividends, over a period of time by the number of outstanding ordinary shares issued."
+3029,Financial Ratios,Operating Revenue Per Share,Operating Revenue Per Share Annual,annual,INR_per_share,INR,Operating revenue per share.
+3030,Financial Ratios,Net Profit Per Share,Net Profit Per Share Annual,annual,INR_per_share,INR,Net profit per share.
+3036,Financial Ratios,Per Employee,NP After MI Per Employee Annual,annual,INR_Crores,INR Cr,Amount of revenue per employee
+3037,Financial Ratios,Per Branch,NP After MI Per Branch Annual,annual,INR_Crores,INR Cr,
+3039,Financial Ratios,Return on Assets,RoA Annual 1Yr Ago %,annual,percentage,%,
+3040,Financial Ratios,Return on Assets,RoA Annual 2Yr Ago %,annual,percentage,%,
+3041,Financial Ratios,Return on Assets,RoA Annual 3Yr Ago %,annual,percentage,%,
+3042,Financial Ratios,Return on Assets,RoA Annual 4Yr Ago %,annual,percentage,%,
+3043,Financial Ratios,Return on Assets,RoA Annual 5Yr Ago %,annual,percentage,%,
+3044,Financial Ratios,Return on Assets,RoA Annual 3Yr Avg %,annual,percentage,%,
+3045,Financial Ratios,Return on Assets,RoA Annual 5Yr Avg %,annual,percentage,%,
+3046,Financial Ratios,Return on Equity,ROE Annual 3Yr Avg %,annual,percentage,%,
+3047,Financial Ratios,Return on Equity,ROE Annual 5Yr Avg %,annual,percentage,%,
+3048,Financial Ratios,Return on Equity,ROE Annual 1Yr Ago %,annual,percentage,%,
+3049,Financial Ratios,Return on Equity,ROE Annual 2Yr Ago %,annual,percentage,%,
+3050,Financial Ratios,Return on Equity,ROE Annual 3Yr Ago %,annual,percentage,%,
+3051,Financial Ratios,Return on Equity,ROE Annual 4Yr Ago %,annual,percentage,%,
+3052,Financial Ratios,Return on Equity,ROE Annual 5Yr Ago %,annual,percentage,%,
+3053,Financial Ratios,Earning Assets,Operating Profit from Earning Assets Annual %,annual,percentage,%,
+3054,Financial Ratios,Dividend,Dividend Payout to CP Annual,annual,INR_Crores,INR Cr,
+3055,Financial Ratios,Earning Assets,Non Interest Income from Earning Assets Annual %,annual,percentage,%,A ratio which is calculated by dividing the non-interest income by average earning assets of a company. Non-interest income is bank and creditor income derived primarily from fees
+3057,Financial Ratios,Enterprise Value,EnterpriseValue Annual,annual,INR_Crores,INR Cr,"A measure of a company's total value, often used as a more comprehensive alternative to equity market capitalization. It is calculated using the formula EV = market value of common stock + market value of preferred equity + market value of debt + minority interest - cash and investments."
+3058,Financial Ratios,Enterprise Value,EV Per Net Sales Annual,annual,INR_Crores,INR Cr,"A valuation measure that compares the enterprise value (EV) of a company to the company's sales, giving investors a quantifiable metric of how much it costs to purchase the company's sales. It is calculated using the formula EV/Sales = (Market Capitalisation+Debt+Preferred Shares-Cash and Cash Equivalents)/Annual Sales"
+3059,Financial Ratios,ROCE,ROCE Annual 3Yr Avg %,annual,percentage,%,
+3060,Financial Ratios,ROCE,ROCE Annual 5Yr Avg %,annual,percentage,%,
+3061,Financial Ratios,ROCE,ROCE Annual 1Yr Ago %,annual,percentage,%,
+3062,Financial Ratios,Debt To Equity,Long Term Debt To Equity Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+3063,Financial Ratios,Debt To Equity,Total Debt to Total Equity Annual,annual,INR_Crores,INR Cr,
+3064,Financial Ratios,Asset Turnover %,Asset Turnover Annual 1Yr Ago %,annual,percentage,%,
+3065,Financial Ratios,Dividend,Dividend Payout to NP Annual,annual,INR_Crores,INR Cr,
+3067,Financial Ratios,Earning Retention,Earning Retention Annual %,annual,percentage,%,
+3068,Financial Ratios,Earning Retention,Cash Earning Retention Annual %,annual,percentage,%,
+3069,Financial Ratios,Interest Coverage Ratio,Interest Coverage Ratio Annual 1Yr Ago,annual,ratio,N/A,
+3070,Financial Ratios,Interest Coverage Ratio,Interest Coverage Post Tax Annual %,annual,percentage,%,
+3071,Financial Ratios,Enterprise Value,EV Per EBITDA Annual,annual,INR_Crores,INR Cr,
+3072,Financial Ratios,CASA Ratio,CASA Ratio Annual 1Yr Ago %,annual,percentage,%,
+3107,Financial Ratios,Book Value,Book Value per Share Annual 3Yr ago,annual,INR_per_share,INR,
+3108,Financial Ratios,Cash EPS,Cash EPS Annual 3Yr ago,annual,INR_per_share,INR,
+3109,Financial Ratios,Cash EPS,Cash EPS Annual 5Yr ago,annual,INR_per_share,INR,
+3115,Financial Ratios,Cash Flow Return on Assets,Cash Flow Return on Assets Annual,annual,INR_per_share,INR,
+3116,Financial Ratios,Cash Flow Return on Assets,Cash Flow Return on Assets Annual 1Yr ago,annual,INR_per_share,INR,
+3117,Financial Ratios,CRATIO,CRATIO_A_mY_1,annual,INR_Crores,INR Cr,
+3135,Financial Ratios,Book Value,Book Value Per Share Latest,annual,INR_per_share,INR,
+3136,Financial Ratios,BVSH Growth,BVSH YoY Growth %,annual,percentage,%,
+3137,Financial Ratios,BVSH Growth,BVSH 3Yr Growth %,annual,percentage,%,
+3138,Financial Ratios,Net Cash Flow Growth,Net Cash Flow 3Yr Growth %,annual,percentage,%,
+3139,Financial Ratios,Net Profit Growth,Net Profit 3Yr Growth %,annual,percentage,%,
+3140,Financial Ratios,Net Profit Growth,Net Profit 5Yr Growth %,annual,percentage,%,
+3141,Financial Ratios,Net Profit Growth,Net Profit 2Yr QoQ Growth %,quarterly,percentage,%,
+3142,Financial Ratios,Net Profit Growth,Net Profit Annual YoY Growth %,annual,percentage,%,
+3143,Financial Ratios,Net Profit Growth,Net Profit Qtr Growth YoY %,quarterly,percentage,%,
+3144,Financial Ratios,Net Profit Growth,Net Profit TTM Growth %,quarterly,percentage,%,
+3145,Financial Ratios,Operating Cash Flow Growth,Operating Cash Flow 3Yr Growth %,annual,percentage,%,
+3146,Financial Ratios,Operating Cash Flow Growth,Operating Cash Flow 5Yr Growth %,annual,percentage,%,
+3147,Financial Ratios,Operating Profit Margin,Operating Profit Margin TTM %,quarterly,percentage,%,
+3148,Financial Ratios,Operating Profit Growth,Operating Profit TTM YoY Growth %,quarterly,percentage,%,
+3149,Financial Ratios,Revenue Growth,Revenue Annual 2Yr Growth %,annual,percentage,%,
+3150,Financial Ratios,Revenue Growth,Revenue Qtr 2Yr QoQ Growth %,quarterly,percentage,%,
+3152,Financial Ratios,Revenue Growth,Revenue Growth Qtr YoY %,quarterly,percentage,%,
+3153,Financial Ratios,Revenue Growth,Revenue Growth Annual YoY %,annual,percentage,%,
+3154,Financial Ratios,Revenue Growth,Revenue Annual 3Yr Growth %,annual,percentage,%,
+3155,Financial Ratios,Revenue Growth,Revenue Annual 5Yr Growth %,annual,percentage,%,
+3156,Financial Ratios,Earning Assets,Interest Income from Earning Assets Annual %,annual,percentage,%,A ratio which is calculated by dividing the interest income by the average earning assets of the company.
+3178,Financial Ratios,Earning Assets,Operating Expenses from Earning Assets Annual %,annual,percentage,%,
+3214,Financial Ratios,Earning Assets,Interest Expenses from Earning Assets Annual %,annual,percentage,%,
+3216,Financial Ratios,Sloan Ratio,Sloan Ratio,annual,INR_Crores,INR Cr,"If the Sloan Ratio is between -10% and 10%, the company is in the safe zone and there is no funny business with accruals.<br>If the Sloan Ratio is less than between -25% and -10% on the negative side, and between 10% and 25% on the positive side, this is a warning stage of accrual build up.<br>If the Sloan Ratio is less than -25% or greater than 25%, and this ratio is consistent over several periods, be careful. Earnings are highly likely to be made up of accruals."
+3217,Financial Ratios,Sloan Ratio,Sloan Ratio Preceding FY,annual,INR_Crores,INR Cr,"If the Sloan Ratio is between -10% and 10%, the company is in the safe zone and there is no funny business with accruals.<br>If the Sloan Ratio is less than between -25% and -10% on the negative side, and between 10% and 25% on the positive side, this is a warning stage of accrual build up.<br>If the Sloan Ratio is less than -25% or greater than 25%, and this ratio is consistent over several periods, be careful. Earnings are highly likely to be made up of accruals."
+3218,Financial Ratios,Other Financial Ratios,Current Ratio Annual,annual,ratio,N/A,
+3219,Financial Ratios,Other Financial Ratios,Quick Ratio Annual,annual,ratio,N/A,
+3220,Financial Ratios,Other Financial Ratios,Inventory Turnover Ratio Annual,annual,INR_Crores,INR Cr,
+3221,Financial Ratios,Other Financial Ratios,Earnings Yield Annual,annual,percentage,%,"A ratio which shows the percentage of each dollar/rupee invested in the stock that was earned by the company. Considered to be the inverse of the P/E ratio, it is used to to determine optimal asset allocations."
+3222,Financial Ratios,Other Financial Ratios,Retention Ratio Annual %,annual,percentage,%,The proportion of earnings kept back in the business as retained earnings and is considered the opposite of Payout Ratio. It is calculated using the formula Retention Ratio = (Net Income - Dividends) / Net Income
+3223,Financial Ratios,Other Financial Ratios,Cash Return on Capital Invested,annual,INR_Crores,INR Cr,
+3224,Financial Ratios,Other Financial Ratios,Cost To Income Annual %,annual,percentage,%,A ratio which shows a company's costs in relation to its income. It is calculated using the formula Cost to Income Ratio = Operating Costs/Operating Income
+3225,Financial Ratios,Other Financial Ratios,NP Margin After MI Annual %,annual,percentage,%,
+3226,Financial Ratios,Other Financial Ratios,Book Value Inc Reval Reserve Annual,annual,INR_Crores,INR Cr,The book value per share including the revaluation reserve.
+3227,Financial Ratios,Other Financial Ratios,Goodwill On Consolidation Annual,annual,INR_Crores,INR Cr,
+3228,Financial Ratios,Other Financial Ratios,Net Profit After MI Per Share Annual,annual,INR_per_share,INR,
+2183,Income Statement,Earnings,Earning Per Share Adjusted Annual 1Yr Ago,annual,INR_per_share,INR,
+2184,Income Statement,Earnings,Earning Per Share Adjusted Annual 2Yr Ago,annual,INR_per_share,INR,
+2185,Income Statement,Earnings,Earning Per Share Adjusted Annual 3Yr Ago,annual,INR_per_share,INR,
+2186,Income Statement,Earnings,Earning Per Share Adjusted Annual 4Yr Ago,annual,INR_per_share,INR,
+2187,Income Statement,Earnings,Earning Per Share Adjusted Annual 5Yr Ago,annual,INR_per_share,INR,
+2619,Income Statement,Revenue,Operating Revenue Qtr,quarterly,INR_Crores,INR Cr,"Revenue earned from the company’s primary business operations during the most recent reported quarter, excluding non-operating income."
+2620,Income Statement,Revenue,Operating Revenue 1Qtr Ago,quarterly,INR_Crores,INR Cr,Revenue from core operations reported in the quarter immediately preceding the latest reported quarter.
+2621,Income Statement,Revenue,Total Revenue Annual,annual,INR_Crores,INR Cr,"Total income earned in a financial year from both operating and non-operating activities, before deducting any expenses."
+2622,Income Statement,Revenue,Total Revenue Annual 1Yr Ago,annual,INR_Crores,INR Cr,Total revenue generated during the complete financial year that ended one year prior to the current financial year.
+2623,Income Statement,Revenue,Operating Revenue 2Qtrs ago,quarterly,INR_Crores,INR Cr,Revenue from the company’s main operations reported two quarters before the current quarter.
+2624,Income Statement,Revenue,Operating Revenue 3Qtrs ago,quarterly,INR_Crores,INR Cr,Revenue from core operational activities reported three quarters prior to the latest financial quarter.
+2625,Income Statement,Revenue,Operating Revenue Qtr 1Yr ago,quarterly,INR_Crores,INR Cr,"Operating revenue generated during the same quarter in the previous financial year, used for year-over-year comparison."
+2626,Income Statement,Revenue,Operating Revenue 5Qtrs ago,quarterly,INR_Crores,INR Cr,Revenue reported from core operations five quarters earlier from the current reporting period.
+2627,Income Statement,Revenue,Operating Revenue 6Qtrs ago,quarterly,INR_Crores,INR Cr,"Operating revenue recorded six quarters ago, reflecting business performance 1.5 years back."
+2628,Income Statement,Revenue,Operating Revenue 7Qtrs ago,quarterly,INR_Crores,INR Cr,"Revenue from operations reported seven quarters before the current quarter, useful for historical trend analysis."
+2629,Income Statement,Revenue,Operating Revenue Qtr 2Yr ago,quarterly,INR_Crores,INR Cr,"Operating revenue generated exactly two years ago in the same quarter, helpful for multi-year comparison."
+2630,Income Statement,Revenue,Operating Revenue TTM,quarterly,INR_Crores,INR Cr,"Cumulative operating revenue generated over the trailing twelve months (last four quarters), providing a rolling annual figure."
+2631,Income Statement,Revenue,Operating Revenue TTM 1Yr Ago,quarterly,INR_Crores,INR Cr,"Trailing twelve months' operating revenue measured from one year back, helpful for analyzing growth trends."
+2632,Income Statement,Revenue,Total Revenue Qtr,quarterly,INR_Crores,INR Cr,Total income from all business activities and sources earned during the latest reported quarter.
+2633,Income Statement,Revenue,Total Revenue Annual avg 5Yr,annual,INR_Crores,INR Cr,"Average total revenue per year over the last five financial years, helping to understand long-term revenue stability."
+2634,Income Statement,Revenue,Revenue Annual 2Yr ago,annual,INR_Crores,INR Cr,Total revenue recorded during the financial year that ended two years ago from the current financial year.
+2635,Income Statement,Revenue,Revenue Annual 3Yr ago,annual,INR_Crores,INR Cr,"Total annual revenue reported three financial years ago, useful for assessing historical business performance."
+2636,Income Statement,Revenue,Revenue Annual 4Yr ago,annual,INR_Crores,INR Cr,"Total revenue generated during the financial year that concluded four years ago, used for historical trend analysis."
+2637,Income Statement,Revenue,Revenue Annual 5Yr ago,annual,INR_Crores,INR Cr,"Annual revenue reported five years ago, useful for evaluating long-term business growth and patterns."
+2639,Income Statement,Revenue,Total Revenue 1Qtr ago,quarterly,INR_Crores,INR Cr,Total revenue reported during the quarter immediately before the current quarter.
+2640,Income Statement,Revenue,Total Revenue 2Qtr ago,quarterly,INR_Crores,INR Cr,Total income recorded from all business activities two quarters prior to the current reporting quarter.
+2641,Income Statement,Revenue,Total Revenue 3Qtr ago,quarterly,INR_Crores,INR Cr,"Total revenue reported three quarters ago, providing a historical view of quarterly performance."
+2642,Income Statement,Revenue,Total Revenue 1Year ago,annual,INR_Crores,INR Cr,"Total revenue earned during the same quarter one year earlier, helping analyze year-over-year growth."
+2643,Income Statement,Profit,Operating Profit 5Qtr Ago,quarterly,INR_Crores,INR Cr,
+2644,Income Statement,Profit,Operating Profit 6Qtr Ago,quarterly,INR_Crores,INR Cr,
+2645,Income Statement,Profit,Operating Profit 7Qtr Ago,quarterly,INR_Crores,INR Cr,
+2646,Income Statement,Profit,Operating Profit Annual 3Yr Ago,annual,INR_Crores,INR Cr,
+2647,Income Statement,Profit,Operating Profit Annual 4Yr Ago,annual,INR_Crores,INR Cr,
+2648,Income Statement,Profit,Operating Profit Annual 5Yr Ago,annual,INR_Crores,INR Cr,
+2649,Income Statement,Expenses,Operating Expenses Qtr,quarterly,INR_Crores,INR Cr,
+2650,Income Statement,Expenses,Interest Qtr,quarterly,INR_Crores,INR Cr,Interest levied on business
+2651,Income Statement,Earnings,EBITDA Qtr,quarterly,INR_Crores,INR Cr,
+2652,Income Statement,Earnings,EBITDA 1Qtr Ago,quarterly,INR_Crores,INR Cr,
+2653,Income Statement,Earnings,EBITDA 2Qtr Ago,quarterly,INR_Crores,INR Cr,
+2654,Income Statement,Earnings,EBITDA 3Qtr Ago,quarterly,INR_Crores,INR Cr,
+2655,Income Statement,Earnings,EBITDA Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,
+2656,Income Statement,Earnings,EBITDA Annual,annual,INR_Crores,INR Cr,
+2657,Income Statement,Earnings,EBITDA Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2658,Income Statement,Earnings,EBITDA TTM,quarterly,INR_Crores,INR Cr,
+2659,Income Statement,Earnings,EBITDA Annual margin %,annual,percentage,%,
+2660,Income Statement,Earnings,Basic EPS TTM 1Yr Ago,quarterly,INR_per_share,INR,
+2661,Income Statement,Earnings,Basic EPS Qtr,quarterly,INR_per_share,INR,
+2662,Income Statement,Earnings,Basic EPS TTM,quarterly,INR_per_share,INR,
+2663,Income Statement,Earnings,Basic EPS Annual,annual,INR_per_share,INR,Basic EPS - Basic earnings per share represents the amount of a company's profit or loss for a reporting period that is available to the shares of its common stock that are outstanding during the reporting period. It is a useful measure of performance for companies with simplified capital structures.
+2664,Income Statement,Earnings,Basic EPS Annual 1Yr Ago,annual,INR_per_share,INR,
+2665,Income Statement,Earnings,Basic EPS Annual 2Yr Ago,annual,INR_per_share,INR,
+2666,Income Statement,Earnings,Basic EPS Annual 3Yr Ago,annual,INR_per_share,INR,
+2667,Income Statement,Earnings,Basic EPS Annual 4Yr Ago,annual,INR_per_share,INR,
+2668,Income Statement,Earnings,Basic EPS Annual 5Yr Ago,annual,INR_per_share,INR,
+2669,Income Statement,Earnings,Diluted EPS Qtr,quarterly,INR_per_share,INR,
+2670,Income Statement,Profit Margins,Operating Profit Margin Qtr %,quarterly,percentage,%,
+2671,Income Statement,Profit,Net Profit Qtr,quarterly,INR_Crores,INR Cr,profits after taxes
+2675,Income Statement,Taxes,Tax Qtr,quarterly,INR_Crores,INR Cr,Tax charges levied on business
+2676,Income Statement,Reserves,Reserves Plus Surplus Qtr,quarterly,INR_Crores,INR Cr,Reserves and surplus funds available to the company
+2677,Income Statement,Banking Parameters,Bank Provisions Made Qtr,quarterly,INR_Crores,INR Cr,"Funds set aside by banks as per law. This includes provisions made each time a bank makes a loan, to cover the eventuality of that loan going into default. These are generic provisions. Specific provisions are also set up to cover loan defaults. "
+2678,Income Statement,Income Statement Others,Income From Investment Qtr,quarterly,INR_Crores,INR Cr,"Income earned from interest payments, dividends, or capital gains collected upon the sale of a security or other assets, and any other profit made through an investment vehicle of any kind."
+2679,Income Statement,Income Statement Others,Other Interest Earned Qtr,quarterly,INR_Crores,INR Cr,Interest earned from other sources
+2680,Income Statement,Taxes,Tax 1Qtr Ago,quarterly,INR_Crores,INR Cr,Tax charges levied on business 1Qtr Ago
+2681,Income Statement,Taxes,Tax 2Qtr Ago,quarterly,INR_Crores,INR Cr,Tax charges levied on business 2Qtr Ago
+2682,Income Statement,Taxes,Tax 3Qtr Ago,quarterly,INR_Crores,INR Cr,Tax charges levied on business 3Qtr Ago
+2683,Income Statement,Taxes,Tax Qtr 1Yr ago,quarterly,INR_Crores,INR Cr,Tax charges levied on business 1Yr Ago
+2684,Income Statement,Taxes,Tax Annual,annual,INR_Crores,INR Cr,
+2685,Income Statement,Taxes,Tax Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2686,Income Statement,Taxes,TAX TTM,quarterly,INR_Crores,INR Cr,
+2687,Income Statement,Taxes,Tax On Dividend Annual,annual,INR_Crores,INR Cr,Tax imposed by the Indian Government on companies according to the dividend paid to a company's investors. This tax is paid out of the profits/reserves of the company declaring the dividend.
+2688,Income Statement,Taxes,Excise Qtr,quarterly,INR_Crores,INR Cr,Costs of excise taxes levied on goods and commodities produced or sold within the country and on licences.
+2689,Income Statement,Revenue,Operating Revenue Annual,annual,INR_Crores,INR Cr,The total interests earned on a loan
+2690,Income Statement,Revenue,Other Operating Income Qtr,quarterly,INR_Crores,INR Cr,Other operating income is income that is from activities not related to the regular sales of goods and services. Other revenue is generated in the course of non-regular business operations.
+2691,Income Statement,Income Statement Others,Other Interest Earned Annual,annual,INR_Crores,INR Cr,Other sources of interest
+2700,Income Statement,Banking Parameters,Net NPA % Annual %,annual,percentage,%,Percentage value for Net NPAs
+2701,Income Statement,Revenue,Other Income Qtr,quarterly,INR_Crores,INR Cr,Other recurring income is that part of recurring revenue (repeating revenue that is stable and can be expected to continue in the future) that comes from sources not related to usual business practices
+2702,Income Statement,Revenue,Other Income 1Qtr Ago,quarterly,INR_Crores,INR Cr,Other recurring income is that part of recurring revenue (repeating revenue that is stable and can be expected to continue in the future) that comes from sources not related to usual business practices 1Qtr Ago
+2703,Income Statement,Revenue,Other Income 2Qtr Ago,quarterly,INR_Crores,INR Cr,Other recurring income is that part of recurring revenue (repeating revenue that is stable and can be expected to continue in the future) that comes from sources not related to usual business practices 2Qtr Ago
+2704,Income Statement,Revenue,Other Income 3Qtr Ago,quarterly,INR_Crores,INR Cr,Other recurring income is that part of recurring revenue (repeating revenue that is stable and can be expected to continue in the future) that comes from sources not related to usual business practices 3Qtr Ago
+2705,Income Statement,Revenue,Other Income Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,Other recurring income is that part of recurring revenue (repeating revenue that is stable and can be expected to continue in the future) that comes from sources not related to usual business practices 1Yr Ago
+2706,Income Statement,Income Statement Others,Purchase Of Traded Goods Qtr,quarterly,INR_Crores,INR Cr,All the purchases of finished goods that the company buys towards conducting its business
+2707,Income Statement,Income Statement Others,Exceptional Items Qtr,quarterly,INR_Crores,INR Cr,One time or uncommon expenses incurred by the business that is an especially large transaction
+2708,Income Statement,Income Statement Others,Other Provisions Plus Contingencies Annual,annual,INR_Crores,INR Cr,Amount of money set aside for other provisions and any expected contingencies
+2709,Income Statement,Income Statement Others,Provisions Plus Contingencies Annual,annual,INR_Crores,INR Cr,The aggregate of all provisions and contingencies of a company.
+2710,Income Statement,Income Statement Others,Forex Gains Losses Annual,annual,INR_Crores,INR Cr,"The difference in value between the foreign currency assets and liabilities at the time they were recorded in the statement, and the value using the exchange rates at the time of the reporting of financial statements"
+2711,Income Statement,Expenses,Operating Expenses Excluding Employee Cost & Depreciation Annual,annual,INR_Crores,INR Cr,The operating expenses prior to accounting the employee costs and depreciation.Operating expenses are those expenditures that a business incurs to engage in any activities not directly associated with the production of goods or services
+2712,Income Statement,Income Statement Others,RoA Qtr %,quarterly,percentage,%,An indicator of how profitable a company is relative to its total assets. It shows how efficient a company is in using its assets to generate earnings. This is the ROA% ROA = Net Income / Total Assets
+2713,Income Statement,Income Statement Others,Stock Adjustments Qtr,quarterly,INR_Crores,INR Cr,"Stock or inventory adjustments are increases or decreases made in inventory to account for theft, loss, breakages, and errors in the amount or number of items received.The adjustments are made to match an item's actual on-hand quantity."
+2715,Income Statement,Earnings,Basic EPS 1Qtr Ago,quarterly,INR_per_share,INR,
+2716,Income Statement,Earnings,Basic EPS 2Qtr Ago,quarterly,INR_per_share,INR,
+2717,Income Statement,Earnings,Basic EPS 3Qtr Ago,quarterly,INR_per_share,INR,
+2718,Income Statement,Earnings,Basic EPS Qtr 1Yr Ago,quarterly,INR_per_share,INR,
+2719,Income Statement,Earnings,Basic EPS After ExtraOrdinary Qtr,quarterly,INR_per_share,INR,
+2720,Income Statement,Earnings,Diluted EPS After ExtraOrdinary Qtr,quarterly,INR_per_share,INR,
+2721,Income Statement,Income Statement Others,Encumbered Number of Shares Qtr,quarterly,count,count,
+2722,Income Statement,Income Statement Others,Minority Interest Qtr,quarterly,INR_Crores,INR Cr,
+2723,Income Statement,Income Statement Others,Share Of P&L From Associates Qtr,quarterly,INR_Crores,INR Cr,
+2724,Income Statement,Income Statement Others,Net P&L After MI Associates Qtr,quarterly,INR_Crores,INR Cr,
+2725,Income Statement,Profit,Reported PAT Qtr,quarterly,INR_Crores,INR Cr,
+2726,Income Statement,Income Statement Others,Purchase Of Traded Goods 1Qtr ago,quarterly,INR_Crores,INR Cr,All the purchases of finished goods that the company buys towards conducting its business
+2727,Income Statement,Profit,Net Profit Annual,annual,INR_Crores,INR Cr,Net profit or loss incurred for year after incorporating extraordinary income
+2728,Income Statement,Profit,Net Profit Annual 1Yr Ago,annual,INR_Crores,INR Cr,Net profit or loss incurred for year after incorporating extraordinary income  1Yr Ago
+2729,Income Statement,Profit,Net Profit Annual 2Yr ago,annual,INR_Crores,INR Cr,Net profit or loss incurred for year after incorporating extraordinary income  1Yr Ago
+2730,Income Statement,Profit,Net Profit Annual 3Yr Ago,annual,INR_Crores,INR Cr,Net profit or loss incurred for year after incorporating extraordinary income  1Yr Ago
+2731,Income Statement,Profit,Net Profit Annual 4Yr Ago,annual,INR_Crores,INR Cr,Net profit or loss incurred for year after incorporating extraordinary income  1Yr Ago
+2732,Income Statement,Profit,Net Profit Annual 5Yr Ago,annual,INR_Crores,INR Cr,Net profit or loss incurred for year after incorporating extraordinary income  1Yr Ago
+2733,Income Statement,Profit,Operating Profit Qtr,quarterly,INR_Crores,INR Cr,
+2734,Income Statement,Profit,Operating Profit 1Qtr Ago,quarterly,INR_Crores,INR Cr,
+2735,Income Statement,Profit,Operating Profit 2Qtr Ago,quarterly,INR_Crores,INR Cr,
+2736,Income Statement,Profit,Operating Profit 3Qtr Ago,quarterly,INR_Crores,INR Cr,
+2737,Income Statement,Profit,Operating Profit Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,
+2738,Income Statement,Expenses,Operating Expenses 1Qtr Ago,quarterly,INR_Crores,INR Cr,
+2739,Income Statement,Expenses,Operating Expenses 2Qtr Ago,quarterly,INR_Crores,INR Cr,
+2740,Income Statement,Expenses,Operating Expenses 3Qtr Ago,quarterly,INR_Crores,INR Cr,
+2741,Income Statement,Expenses,Operating Expenses Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,
+2742,Income Statement,Expenses,Operating Expenses 5Qtr Ago,quarterly,INR_Crores,INR Cr,
+2743,Income Statement,Expenses,Operating Expenses 6Qtr Ago,quarterly,INR_Crores,INR Cr,
+2744,Income Statement,Expenses,Operating Expenses 7Qtr Ago,quarterly,INR_Crores,INR Cr,
+2745,Income Statement,Expenses,Operating Expenses Qtr 2Yr Ago,quarterly,INR_Crores,INR Cr,
+2746,Income Statement,Income Statement Others,Face Value Qtr,quarterly,INR_Crores,INR Cr,
+2747,Income Statement,Income Statement Others,Working Capital Annual,annual,INR_Crores,INR Cr,
+2748,Income Statement,Profit,Operating Profit Growth Qtr YoY %,quarterly,percentage,%,
+2749,Income Statement,Profit,Operating Profit Annual,annual,INR_Crores,INR Cr,
+2750,Income Statement,Profit,Operating Profit Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2751,Income Statement,Profit,Operating Profit Annual 2Yr Ago,annual,INR_Crores,INR Cr,
+2752,Income Statement,Profit,Operating Profit TTM 1Yr Ago,quarterly,INR_Crores,INR Cr,
+2753,Income Statement,Income Statement Others,Cash Accruals Annual,annual,INR_Crores,INR Cr,
+2754,Income Statement,Income Statement Others,Cash Accruals Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2755,Income Statement,Revenue,Revenue Gross From Operations Annual,annual,INR_Crores,INR Cr,
+2756,Income Statement,Taxes,Excise Service Tax Other Levies Annual,annual,INR_Crores,INR Cr,
+2757,Income Statement,Revenue,Revenue Net From Operations Annual,annual,INR_Crores,INR Cr,
+2758,Income Statement,Revenue,Other Operating Revenue Annual,annual,INR_Crores,INR Cr,
+2759,Income Statement,Revenue,Income From Investments Annual,annual,INR_Crores,INR Cr,"Income earned from interest payments, dividends, or capital gains collected upon the sale of a security or other assets, and any other profit made through an investment vehicle of any kind."
+2760,Income Statement,Revenue,Other Income Annual,annual,INR_Crores,INR Cr,Income that is from activities not related to the regular sales of goods and services. Other revenue is generated in the course of non-regular business operations.
+2761,Income Statement,Revenue,Other Income Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2762,Income Statement,Revenue,Operating Income Qtr,quarterly,INR_Crores,INR Cr,"Operating Income is the earnings before interest and taxes (EBIT) and is also synonymous with ""operating profit"" or ""recurring profit."" Operating income is calculated as (grossincome - operating expenses - depreciation - amortization)."
+2763,Income Statement,Expenses,Operating Expenses Annual,annual,INR_Crores,INR Cr,"The total expenses incurred in carrying out an organization's day-to-day activities, but not directly associated with production.Operating expenses include such things as payroll, sales commissions, employee benefits and pension contributions, transportation and travel, amortization and depreciation, rent, repairs, and taxes."
+2764,Income Statement,Expenses,Interest Annual,annual,INR_Crores,INR Cr,Interest paid/payable on all types of deposits including deposits from banks and other institutions.
+2765,Income Statement,Expenses,Interest Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2766,Income Statement,Expenses,Interest Annual 2Yr Ago,annual,INR_Crores,INR Cr,
+2767,Income Statement,Expenses,Interest Annual 3Yr Ago,annual,INR_Crores,INR Cr,
+2768,Income Statement,Expenses,Interest Annual 4Yr Ago,annual,INR_Crores,INR Cr,
+2769,Income Statement,Expenses,Interest Annual 5Yr Ago,annual,INR_Crores,INR Cr,
+2770,Income Statement,Expenses,Interest TTM,quarterly,INR_Crores,INR Cr,
+2771,Income Statement,Expenses,Depreciation,annual,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear"
+2772,Income Statement,Expenses,Employee Expenses Annual,annual,INR_Crores,INR Cr,"Cost incurred for employee salaries and employee related costs, including costs for provisions made to employees. Employees include directors of the company."
+2773,Income Statement,Expenses,Depreciation Annual 1Yr Ago,annual,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Yr Ago"
+2774,Income Statement,Expenses,Depreciation Annual 2Yr Ago,annual,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Yr Ago"
+2775,Income Statement,Expenses,Depreciation Annual 3Yr Ago,annual,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Yr Ago"
+2776,Income Statement,Expenses,Depreciation Annual 4Yr Ago,annual,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Yr Ago"
+2777,Income Statement,Expenses,Depreciation Annual 5Yr Ago,annual,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Yr Ago"
+2778,Income Statement,Income Statement Others,Depreciation On Leased Assets Annual,annual,INR_Crores,INR Cr,"The reduction in value on leased assets over time. Since an asset recorded through a lease is essentially no different from any other fixed asset, it must be depreciated in the normal manner, where periodic depreciation is based on a combination of the recorded asset cost, any salvage value, and its useful life"
+2779,Income Statement,Expenses,Depreciation TTM,quarterly,INR_Crores,INR Cr,
+2780,Income Statement,Income Statement Others,Stock Adjustments 1Qtr ago,quarterly,INR_Crores,INR Cr,"Stock or inventory adjustments are increases or decreases made in inventory to account for theft, loss, breakages, and errors in the amount or number of items received.The adjustments are made to match an item's actual on-hand quantity."
+2781,Income Statement,Expenses,Operating Expenses Annual 1Yr Ago,annual,INR_Crores,INR Cr,"The total expenses incurred in carrying out an organization's day-to-day activities, but not directly associated with production.Operating expenses include such things as payroll, sales commissions, employee benefits and pension contributions, transportation and travel, amortization and depreciation, rent, repairs, and taxes  1Yr Ago."
+2782,Income Statement,Expenses,Operating Expenses Annual 2Yr Ago,annual,INR_Crores,INR Cr,"The total expenses incurred in carrying out an organization's day-to-day activities, but not directly associated with production.Operating expenses include such things as payroll, sales commissions, employee benefits and pension contributions, transportation and travel, amortization and depreciation, rent, repairs, and taxes  1Yr Ago."
+2783,Income Statement,Expenses,Operating Expenses Annual 3Yr Ago,annual,INR_Crores,INR Cr,"The total expenses incurred in carrying out an organization's day-to-day activities, but not directly associated with production.Operating expenses include such things as payroll, sales commissions, employee benefits and pension contributions, transportation and travel, amortization and depreciation, rent, repairs, and taxes  1Yr Ago."
+2784,Income Statement,Expenses,Operating Expenses Annual 4Yr Ago,annual,INR_Crores,INR Cr,"The total expenses incurred in carrying out an organization's day-to-day activities, but not directly associated with production.Operating expenses include such things as payroll, sales commissions, employee benefits and pension contributions, transportation and travel, amortization and depreciation, rent, repairs, and taxes  1Yr Ago."
+2785,Income Statement,Expenses,Operating Expenses Annual 5Yr Ago,annual,INR_Crores,INR Cr,"The total expenses incurred in carrying out an organization's day-to-day activities, but not directly associated with production.Operating expenses include such things as payroll, sales commissions, employee benefits and pension contributions, transportation and travel, amortization and depreciation, rent, repairs, and taxes  1Yr Ago."
+2786,Income Statement,Expenses,Operating Expense Qtr Growth QoQ %,quarterly,percentage,%,
+2787,Income Statement,Taxes,Current Tax Annual,annual,INR_Crores,INR Cr,It is the estimated amount that a business expects to pay in income taxes for the current year. This amount is derived by adjusting the reported net income of a business with a variety of permanent and temporary differences
+2788,Income Statement,Taxes,Deferred Tax Annual,annual,INR_Crores,INR Cr,It is the estimated amount that a business expects to pay under deferred tax for the current year.The deferred income tax is a liability recorded on a company's balance sheet resulting from a difference in income recognition between tax laws and the company's accounting methods.
+2789,Income Statement,Taxes,Other Direct Taxes Annual,annual,INR_Crores,INR Cr,"It is the estimated amount that a business expects to pay under other forms of tax, not including income tax and deferred tax for the current year."
+2790,Income Statement,Expenses,Misc Expended written Off Annual,annual,INR_Crores,INR Cr,
+2791,Income Statement,Expenses,Other Expenses Annual,annual,INR_Crores,INR Cr,
+2792,Income Statement,Income Statement Others,Less Inter Unit Segment Division Transfer Annual,annual,INR_Crores,INR Cr,
+2793,Income Statement,Income Statement Others,Less Transfer To From Investment Fixed Assets Others Annual,annual,INR_Crores,INR Cr,
+2794,Income Statement,Income Statement Others,Less Amounts Transfer To Capital Accounts Annual,annual,INR_Crores,INR Cr,
+2795,Income Statement,Income Statement Others,Less Share Of Loss From Partnership Firm Annual,annual,INR_Crores,INR Cr,
+2796,Income Statement,Expenses,Total Expenses Annual,annual,INR_Crores,INR Cr,All expenses incurred by the company in the defined time period
+2797,Income Statement,Profit,Operating Profit TTM,quarterly,INR_Crores,INR Cr,
+2798,Income Statement,Income Statement Others,Prior Period Items Annual,annual,INR_Crores,INR Cr,Prior period items are income or expenses which arise in the current period as a result of errors or omissions in the preparation of the financial statements of one or more prior periods. The objective behind prior period items is to indicate the effect of such items on the current profit or loss.
+2799,Income Statement,Income Statement Others,Extraordinary Items Annual,annual,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+2800,Income Statement,Income Statement Others,Extraordinary Items Annual 1Yr ago,annual,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+2801,Income Statement,Income Statement Others,Extraordinary Items Annual 2Yr ago,annual,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+2802,Income Statement,Income Statement Others,Extraordinary Items Annual 3Yr ago,annual,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+2803,Income Statement,Income Statement Others,Extraordinary Items Annual 4Yr ago,annual,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+2804,Income Statement,Income Statement Others,Extraordinary Items Annual 5Yr ago,annual,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+2805,Income Statement,Income Statement Others,Exceptional Items Annual,annual,INR_Crores,INR Cr,
+2806,Income Statement,Profit,Profit Before Tax Qtr,quarterly,INR_Crores,INR Cr,Profit or loss before taxes
+2807,Income Statement,Profit,Profit Before Tax 1Qtr Ago,quarterly,INR_Crores,INR Cr,Profit or loss before taxes 1Qtr Ago
+2808,Income Statement,Profit,Profit Before Tax Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,Profit or loss before taxes 1Yr Ago
+2809,Income Statement,Profit,Profit Before Tax Annual,annual,INR_Crores,INR Cr,
+2810,Income Statement,Profit,Profit Before Tax Annual 1Yr Ago,annual,INR_Crores,INR Cr,
+2811,Income Statement,Income Statement Others,PL Brought Forward Annual,annual,INR_Crores,INR Cr,The profit/loss a company has brought forward from the prior year to the current year's financial statements.
+2812,Income Statement,Expenses,Power Plus Fuel 1Qtr ago,quarterly,INR_Crores,INR Cr,Costs of power and fuel incurred by the company. This is a useful metric to track when the company shows production and revenue going up - power and fuel costs should also rise accordingly.
+2813,Income Statement,Profit,Total Profit Loss Annual,annual,INR_Crores,INR Cr,A common measure of the company's success and is equal to the net revenue remaining post deduction of all costs.
+2814,Income Statement,Reserves,Transfer To From Reserve Fund Annual,annual,INR_Crores,INR Cr,"The amount a company transfers, out of the balance of profit as disclosed in the profit and loss statement, to/from the reserve fund "
+2815,Income Statement,Taxes,Excise 1Qtr ago,quarterly,INR_Crores,INR Cr,Costs of excise taxes levied on goods and commodities produced or sold within the country and on licences.
+2816,Income Statement,Reserves,Transfer To From Capital Reserve Annual,annual,INR_Crores,INR Cr,"The amount the company has transferred to the capital reserve. A capital reserve is a type of account on a company's balance sheet that is reserved for long-term capital investment projects or other large and anticipated expenses that will be incurred in the future. For a bank or another financial institution, a capital reserve is set up to meet regulatory requirements and acts as a buffer during adverse economic times or financial hardship."
+2817,Income Statement,Reserves,Transfer To From Investment Reserve Annual,annual,INR_Crores,INR Cr,The amount the company has transferred to or from the investment reserve
+2818,Income Statement,Reserves,Transfer To From Revenue Plus Other Reserves Annual,annual,INR_Crores,INR Cr,The amount the company has transferred to or from revenue or other reserves
+2819,Income Statement,Reserves,Transfer To From Statutory Reserve Annual,annual,INR_Crores,INR Cr,"The amount a company transfers, out of the balance of profit as disclosed in the profit and loss statement, to the statutory reserve."
+2820,Income Statement,Reserves,Transfer To From Special Reserve Annual,annual,INR_Crores,INR Cr,"The amount a company transfers, out of the balance of profit as disclosed in the profit and loss statement, to/from the special reserve created and maintained by a specified entity. "
+2821,Income Statement,Taxes,Tax For Earlier Years Annual,annual,INR_Crores,INR Cr,
+2822,Income Statement,Income Statement Others,Preference Share Dividend Annual,annual,INR_Crores,INR Cr,The dividend amount paid to the holders of preferred stock.
+2823,Income Statement,Income Statement Others,Balance Carried Over Annual,annual,INR_Crores,INR Cr,
+2824,Income Statement,Income Statement Others,Total Appropriations Annual,annual,INR_Crores,INR Cr,"The total amount of money set aside by a company for a specific purpose. The money may be set aside for any of the functions of a business, including setting aside funds for employee salaries, research and development, dividends and all other uses of cash. This value give investors an idea of a company's future prospects."
+2840,Income Statement,Expenses,RnD Expenses 1Qtr ago,quarterly,INR_Crores,INR Cr,Costs incurred from research and development activities
+2889,Income Statement,Expenses,Expenses Capitalised 1Qtr ago,quarterly,INR_Crores,INR Cr,"Costs that have been delayed in being recognized as such, due to company recognizing this as a long-term asset"
+2893,Income Statement,Reserves,Reserves Written Back Qtr,quarterly,INR_Crores,INR Cr,Restoration or increase in the value of reserves after a previous write-off
+2924,Income Statement,Earnings,EPS Annual,annual,INR_per_share,INR,Basic EPS - Basic earnings per share represents the amount of a company's profit or loss for a reporting period that is available to the shares of its common stock that are outstanding during the reporting period. It is a useful measure of performance for companies with simplified capital structures.
+2925,Income Statement,Earnings,Diluted EPS Annual,annual,INR_per_share,INR,"A metric used in fundamental analysis to gauge a company's quality of earnings per share, assuming all convertible securities are exercised (including all outstanding convertible preferred shares, convertible debt, equity options and warrants)"
+2930,Income Statement,Income Statement Others,Cost Of Investment In Subsidiary Qtr,quarterly,INR_Crores,INR Cr,
+2934,Income Statement,Income Statement Others,Transferred On Amalgamation Annual,annual,INR_Crores,INR Cr,Shares transferred by a company on amalgamation of two firms
+2938,Income Statement,Profit,Profit For The Period Annual,annual,INR_Crores,INR Cr,P&L post P&L attributed to Minority Interests and Associates
+2939,Income Statement,Profit,ProfitLoss Before Exceptional ExtraOrdinary Items & Tax Annual,annual,INR_Crores,INR Cr,
+2940,Income Statement,Profit,PAT Before ExtraOrdinary Items Annual,annual,INR_Crores,INR Cr,The net profit or loss for the year.All items of income and expense which are recognised in a year are included in the determination of the net profit or loss for the year.This includes extraordinary items and the effects of changes in accounting estimates.
+2941,Income Statement,Profit,Net Profit For The Period After EI Annual,annual,INR_Crores,INR Cr,P&L post P&L attributed to Minority Interests and Associates
+2944,Income Statement,Reserves,Transfer To From General Reserve Annual,annual,INR_Crores,INR Cr,The amount the company has transferred to the general reserve. When any amount is kept separate by a company out of its profit for future purpose then that is called general reserves. In other words the general reserves are the retained earnings of a company which are kept aside out of company's profits to meet future (known or unknown) obligations
+2945,Income Statement,Banking Parameters,Interest Discount On Advances Bills Annual,annual,percentage,%,
+2950,Income Statement,Expenses,Aircraft Fuel Expenses Annual,annual,INR_Crores,INR Cr,
+2952,Income Statement,Expenses,Aircraft Lease Rentals Annual,annual,INR_Crores,INR Cr,
+2954,Income Statement,Expenses,Operating Plus Direct Expenses Annual,annual,INR_Crores,INR Cr,
+2965,Income Statement,Expenses,Aircraft Fuel Expenses Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2966,Income Statement,Expenses,Aircraft Lease Rentals Annual 1Yr ago,annual,INR_Crores,INR Cr,
+2987,Income Statement,Earnings,Cash EPS Annual,annual,INR_per_share,INR,A financial performance measure comparing cash flow to the number of shares outstanding. Also known as operating cash flow. Cash EPS = Operating Cash Flow/Diluted Shares Outstanding
+2988,Income Statement,Earnings,Cash EPS Annual 1Yr Ago,annual,INR_per_share,INR,
+3012,Income Statement,Banking Parameters,IntOrDiscOnAdvOrBills Qtr,quarterly,INR_Crores,INR Cr,
+3111,Income Statement,Profit Margins,Operating Profit Margin 1Qtr ago %,quarterly,percentage,%,
+3112,Income Statement,Profit Margins,Operating Profit Margin Qtr 1Yr ago %,quarterly,percentage,%,
+3124,Income Statement,Profit Margins,Operating Profit Qtr Margin% YoY Change,quarterly,percentage,%,This is YoY change ie difference between current qtr margin and the qtr margin last year
+3125,Income Statement,Profit Margins,Operating Profit Margin Annual %,annual,percentage,%,
+3126,Income Statement,Profit Margins,Operating Profit Margin Annual 1Yr ago %,annual,percentage,%,
+3127,Income Statement,Profit Margins,Net Profit Margin Qtr %,quarterly,percentage,%,
+3128,Income Statement,Profit Margins,Net Profit Margin 1Qtr ago %,quarterly,percentage,%,
+3129,Income Statement,Profit Margins,Net Profit Margin Qtr 1Yr ago %,quarterly,percentage,%,
+3130,Income Statement,Profit Margins,Net Profit Margin Annual 1Yr ago %,annual,percentage,%,
+3131,Income Statement,Profit Margins,Net Profit Margin TTM %,quarterly,percentage,%,
+3132,Income Statement,Expenses,Operating Expense Qtr Growth YoY %,quarterly,percentage,%,
+3133,Income Statement,Revenue,Other Income TTM,quarterly,INR_Crores,INR Cr,
+3157,Income Statement,Expenses,Interest 1Qtr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 1Qtr Ago
+3158,Income Statement,Expenses,Interest 2Qtr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 2Qtr Ago
+3159,Income Statement,Expenses,Interest 3Qtr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 3Qtr Ago
+3160,Income Statement,Expenses,Interest Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 1Yr Ago
+3161,Income Statement,Expenses,Interest 5Qtr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 1Qtr Ago
+3162,Income Statement,Expenses,Interest 6Qtr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 2Qtr Ago
+3163,Income Statement,Expenses,Interest 7Qtr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 3Qtr Ago
+3164,Income Statement,Expenses,Interest Qtr 2Yr Ago,quarterly,INR_Crores,INR Cr,Interest levied on business 1Yr Ago
+3165,Income Statement,Expenses,Depreciation Qtr,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear"
+3166,Income Statement,Expenses,Raw Material Consumed Qtr,quarterly,INR_Crores,INR Cr,The cost of raw material that the company requires to manufacture finished goods
+3167,Income Statement,Expenses,Raw Material Consumed 1Qtr ago,quarterly,INR_Crores,INR Cr,The cost of raw material that the company requires to manufacture finished goods
+3168,Income Statement,Expenses,Power Plus Fuel Qtr,quarterly,INR_Crores,INR Cr,Costs of power and fuel incurred by the company. This is a useful metric to track when the company shows production and revenue going up - power and fuel costs should also rise accordingly.
+3170,Income Statement,Expenses,Employee Expenses Qtr,quarterly,INR_Crores,INR Cr,Cost incurred for employee salaries and employee related costs. Employees include directors of the company.
+3171,Income Statement,Expenses,Employee Expenses 1Qtr ago,quarterly,INR_Crores,INR Cr,Cost incurred for employee salaries and employee related costs. Employees include directors of the company.
+3173,Income Statement,Expenses,Admin Plus Selling Expenses Qtr,quarterly,INR_Crores,INR Cr,Costs incurred from administrative and sales activities
+3174,Income Statement,Expenses,Admin Plus Selling Expenses 1Qtr ago,quarterly,INR_Crores,INR Cr,Costs incurred from administrative and sales activities
+3175,Income Statement,Expenses,RnD Expenses Qtr,quarterly,INR_Crores,INR Cr,Costs incurred from research and development activities
+3177,Income Statement,Expenses,Expenses Capitalised Qtr,quarterly,INR_Crores,INR Cr,"Costs that have been delayed in being recognized as such, due to company recognizing this as a long-term asset"
+3179,Income Statement,Expenses,Other Expenses Qtr,quarterly,INR_Crores,INR Cr,Costs that don't fall in above categories and unrelated to usual business
+3180,Income Statement,Expenses,Other Expenses 1Qtr ago,quarterly,INR_Crores,INR Cr,Costs that don't fall in above categories and unrelated to usual business
+3181,Income Statement,Expenses,Depreciation 1Qtr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Qtr Ago"
+3182,Income Statement,Expenses,Depreciation 2Qtr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 2Qtr Ago"
+3183,Income Statement,Expenses,Depreciation 3Qtr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 3Qtr Ago"
+3184,Income Statement,Expenses,Depreciation Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Yr Ago"
+3185,Income Statement,Expenses,Depreciation 5Qtr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Qtr Ago"
+3186,Income Statement,Expenses,Depreciation 6Qtr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 2Qtr Ago"
+3187,Income Statement,Expenses,Depreciation 7Qtr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 3Qtr Ago"
+3188,Income Statement,Expenses,Depreciation Qtr 2Yr Ago,quarterly,INR_Crores,INR Cr,"A reduction in the value of an asset over time, due in particular to wear and tear 1Yr Ago"
+3189,Income Statement,Banking Parameters,Bank Provisions Made 1Qtr ago,quarterly,INR_Crores,INR Cr,"Funds set aside by banks as per law. This includes provisions made each time a bank makes a loan, to cover the eventuality of that loan going into default. These are generic provisions. Specific provisions are also set up to cover loan defaults. "
+3190,Income Statement,Income Statement Others,PAT From Ordinary Activities Qtr,quarterly,INR_Crores,INR Cr,Profit or loss after taxes from ordinary activities
+3191,Income Statement,Income Statement Others,ExtraOrdinary Items Qtr,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3192,Income Statement,Income Statement Others,ExtraOrdinary Items 1Qtr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3193,Income Statement,Income Statement Others,ExtraOrdinary Items 2Qtr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3194,Income Statement,Income Statement Others,ExtraOrdinary Items 3Qtr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3195,Income Statement,Income Statement Others,ExtraOrdinary Items Qtr 1Yr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3196,Income Statement,Income Statement Others,ExtraOrdinary Items 5Qtr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3197,Income Statement,Income Statement Others,ExtraOrdinary Items 6Qtr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3198,Income Statement,Income Statement Others,ExtraOrdinary Items 7Qtr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3199,Income Statement,Income Statement Others,ExtraOrdinary Items Qtr 2Yr ago,quarterly,INR_Crores,INR Cr,An extraordinary item consists of the gains or losses included on a company's income statement from events that are unusual and infrequent in nature. This amount is typically clarified in the notes accompanying financial statements.
+3200,Income Statement,Profit,Net Profit 1Qtr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 1Qtr Ago
+3201,Income Statement,Profit,Net Profit 2Qtr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 2Qtr Ago
+3202,Income Statement,Profit,Net Profit 3Qtr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 3Qtr Ago
+3203,Income Statement,Profit,Net Profit Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 1Yr Ago
+3204,Income Statement,Profit,Net Profit 5Qtr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 1Qtr Ago
+3205,Income Statement,Profit,Net Profit 6Qtr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 2Qtr Ago
+3206,Income Statement,Profit,Net Profit 7Qtr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 3Qtr Ago
+3207,Income Statement,Profit,Net Profit Qtr 2Yr Ago,quarterly,INR_Crores,INR Cr,profits after taxes 1Yr Ago
+3208,Income Statement,Income Statement Others,Prior Year Adj Qtr,quarterly,INR_Crores,INR Cr,A prior year adjustment can be one of the following two items: 1. The correction of an error in the financial statements that were reported for a prior period 2. Adjustments caused by the realization of the income tax benefits arising from the operating losses of purchased subsidiaries before they were acquired.
+3209,Income Statement,Profit,Net profit TTM,quarterly,INR_Crores,INR Cr,
+3210,Income Statement,Income Statement Others,Equity Capital Qtr,quarterly,INR_Crores,INR Cr,"Invested money that, is not repaid to the investors in the normal course of business.It represents the capital staked by the owners through purchase of a company's common stock"
+3211,Income Statement,Income Statement Others,Equity Capital 1Qtr Ago,quarterly,INR_Crores,INR Cr,"Invested money that, is not repaid to the investors in the normal course of business.It represents the capital staked by the owners through purchase of a company's common stock 1Qtr Ago"
+3212,Income Statement,Income Statement Others,Equity Capital Qtr 1Yr Ago,quarterly,INR_Crores,INR Cr,"Invested money that, is not repaid to the investors in the normal course of business.It represents the capital staked by the owners through purchase of a company's common stock 1Yr Ago"
+3213,Income Statement,Reserves,Reserves Plus Surplus 1Qtr ago,quarterly,INR_Crores,INR Cr,Reserves and surplus funds available to the company
+3229,Income Statement,Banking Parameters,Gross NPA ratio % Qtr QoQ change,quarterly,percentage,%,
+3230,Income Statement,Banking Parameters,Net NPA ratio % Qtr QoQ change,quarterly,percentage,%,
+3231,Income Statement,Banking Parameters,Interest On Balance With RBI Plus Other InterBank Funds Annual,annual,INR_Crores,INR Cr,The interest earned on balances maintained with the Reserve Bank of India (RBI) and any other interbank transfer funds.
+3232,Income Statement,Banking Parameters,Int On Balances With RBI Qtr,quarterly,INR_Crores,INR Cr,"Income earned from interest payments, dividends, or capital gains collected upon the sale of a security or other assets, and any other profit made through an investment vehicle of any kind."
+3236,Income Statement,Profit,Net Profit TTM 1Qtr Ago,quarterly,INR_Crores,INR Cr,
+3237,Income Statement,Profit,Net Profit TTM 2Qtr Ago,quarterly,INR_Crores,INR Cr,
+3238,Income Statement,Profit,Net Profit TTM 3Qtr Ago,quarterly,INR_Crores,INR Cr,
+3239,Income Statement,Profit,Net Profit TTM 4Qtr Ago,quarterly,INR_Crores,INR Cr,
+3240,Income Statement,Profit,Net Profit TTM 5Qtr Ago,quarterly,INR_Crores,INR Cr,
+3241,Income Statement,Earnings,Earning Per Share Adjusted TTM,quarterly,INR_per_share,INR,
+3242,Income Statement,Earnings,Earning Per Share Adjusted TTM 1Qtr Ago,quarterly,INR_per_share,INR,
+3243,Income Statement,Earnings,Earning Per Share Adjusted TTM 2Qtr Ago,quarterly,INR_per_share,INR,
+3244,Income Statement,Earnings,Earning Per Share Adjusted TTM 3Qtr Ago,quarterly,INR_per_share,INR,
+3245,Income Statement,Earnings,Earning Per Share Adjusted TTM 4Qtr Ago,quarterly,INR_per_share,INR,
+3246,Income Statement,Earnings,Earning Per Share Adjusted TTM 5Qtr Ago,quarterly,INR_per_share,INR,
+3247,Income Statement,Earnings,Earning Per Share Adjusted latest Qtr,quarterly,INR_per_share,INR,
+3248,Income Statement,Earnings,Earning Per Share Adjusted 1Qtr Ago,quarterly,INR_per_share,INR,
+3249,Income Statement,Earnings,Earning Per Share Adjusted 2Qtr Ago,quarterly,INR_per_share,INR,
+3250,Income Statement,Earnings,Earning Per Share Adjusted 3Qtr Ago,quarterly,INR_per_share,INR,
+3251,Income Statement,Earnings,Earning Per Share Adjusted 4Qtr Ago,quarterly,INR_per_share,INR,
+3252,Income Statement,Earnings,Earning Per Share Adjusted 5Qtr Ago,quarterly,INR_per_share,INR,
+3253,Income Statement,Earnings,Earning Per Share Adjusted 6Qtr Ago,quarterly,INR_per_share,INR,
+3254,Income Statement,Earnings,Earning Per Share Adjusted 7Qtr Ago,quarterly,INR_per_share,INR,
+3255,Income Statement,Earnings,Earning Per Share Adjusted 8Qtr Ago,quarterly,INR_per_share,INR,
+3256,Income Statement,Earnings,Earning Per Share Adjusted Annual,annual,INR_per_share,INR,
+2257,Insider Trades,SAST,SAST Buys Today,event-based,count,count,Total shares bought via SAST trading Today. No Insider included.
+2258,Insider Trades,SAST,SAST Buys Last Week,event-based,count,count,Total shares bought via SAST Trades Last Week. No insider included.
+2259,Insider Trades,SAST,SAST Buys Last Month,event-based,count,count,Total shares bought via SAST Trades Last Month. No insider included.
+2260,Insider Trades,SAST,SAST Sells Today,event-based,count,count,Total shares sold via SAST trading Today. No insider included.
+2261,Insider Trades,SAST,SAST Sells Last Week,event-based,count,count,Total shares sold via SAST Trades Last Week. No insider included.
+2262,Insider Trades,SAST,SAST Sells Last Month,event-based,count,count,Total shares sold via SAST Trades Last Month. No insider included.
+2263,Insider Trades,SAST,SAST Buys as %Total Shares Today,event-based,percentage,%,Shares bought today via SAST trades as % total shares. No insider included.                                    Sample query: SAST Buys as %Total Shares Today > 1.
+2264,Insider Trades,SAST,SAST Buys as %Total Shares Last Week,event-based,percentage,%,Shares bought Last Week via SAST trades as % total shares. No insider included.                                    Sample query: SAST Buys as %Total Shares Last Week > 1.
+2265,Insider Trades,SAST,SAST Buys as %Total Shares Last Month,event-based,percentage,%,Shares bought Last Month via SAST trades as % total shares. No insider included.                                    Sample query: SAST Buys as %Total Shares Last Month > 1.
+2266,Insider Trades,SAST,SAST Sells as %Total Shares Today,event-based,percentage,%,Shares sold today via SAST trades as % total shares. No insider included.                                    Sample query: SAST Sells as %Total Shares Today > 1.
+2267,Insider Trades,SAST,SAST Sells as %Total Shares Last Week,event-based,percentage,%,Shares sold Last Week via SAST trades as % total shares. No insider included.                                     Sample query: SAST Sells as %Total Shares Last Week > 1.
+2268,Insider Trades,SAST,SAST Sells as %Total Shares Last Month,event-based,percentage,%,Shares sold Last Month via SAST trades as % total shares. No insider included.                                    Sample query: SAST Sells as %Total Shares Last Month > 1.
+2269,Insider Trades,SAST,SAST Buys Last Quarter,event-based,count,count,Total shares bought via SAST trading last Quarter. No Insider included.
+2270,Insider Trades,SAST,SAST Sells Last Quarter,event-based,count,count,Total shares sold via SAST trading last Quarter. No Insider included.
+2271,Insider Trades,SAST,SAST Buys as %Total Shares Last Quarter,event-based,percentage,%,Shares bought Last Quarter via SAST trades as % total shares. No insider included.                                    Sample query: SAST Buys as %Total Shares Last Quarter > 1.
+2272,Insider Trades,SAST,SAST Sells as %Total Shares Last Quarter,event-based,percentage,%,Shares sold Last Quarter via SAST trades as % total shares. No insider included.                                    Sample query: SAST Sells as %Total Shares Last Quarter > 1.
+3114,Others,Date,Latest Balance Sheet Date,event-based,date,YYYY-MM-DD,
+2274,Price & Volume,Price,Date of 52W High,daily,date,YYYY-MM-DD,
+2275,Price & Volume,Price,Date of 52W Low,daily,date,YYYY-MM-DD,
+3284,Price & Volume,Volume,Delivery volume 3Month Highest,daily,shares,count,
+3285,Price & Volume,Volume,Delivery volume 6Month Highest,daily,shares,count,
+3286,Price & Volume,Volume,Delivery volume end of day,daily,shares,count,NSE+BSE delivery volume EOD
+3287,Price & Volume,Volume,Delivery volume Prev end of day,daily,shares,count,NSE+BSE delivery volume EOD - 1day
+3288,Price & Volume,Volume,Delivery volume Avg Week,daily,shares,count,NSE+BSE 5 day average delivery volume
+3289,Price & Volume,Volume,Delivery volume Avg Month,daily,shares,count,NSE+BSE 1 month average delivery volume
+3290,Price & Volume,Volume,Delivery volume Avg 6Month,daily,shares,count,NSE+BSE 6 month average delivery volume
+3291,Price & Volume,Volume,Delivery% volume end of day,daily,percentage,%,NSE+BSE EOD delivery %
+3292,Price & Volume,Volume,Delivery% volume Prev end of day,daily,percentage,%,NSE+BSE EOD - 1 day delivery %
+3293,Price & Volume,Volume,Delivery% volume Avg Week,daily,percentage,%,NSE+BSE 1 week average delivery %
+3294,Price & Volume,Volume,Delivery% volume Avg Month,daily,percentage,%,NSE+BSE 1 month average delivery %
+3295,Price & Volume,Volume,Delivery% volume Avg 6Month,daily,percentage,%,NSE+BSE 6 month average delivery %
+3327,Price & Volume,Price,Current Price,daily,INR_per_share,INR,Last traded price on preferred exchange
+3328,Price & Volume,Price,Day Low,daily,INR_per_share,INR,
+3329,Price & Volume,Price,Day High,daily,INR_per_share,INR,
+3330,Price & Volume,Price,Week Low,daily,INR_per_share,INR,
+3331,Price & Volume,Price,Week High,daily,INR_per_share,INR,
+3332,Price & Volume,Price,Week Close,daily,INR_per_share,INR,
+3333,Price & Volume,Price,Prev Day Close,daily,INR_per_share,INR,
+3336,Price & Volume,Price,Month Low,daily,INR_per_share,INR,
+3337,Price & Volume,Price,Month High,daily,INR_per_share,INR,
+3338,Price & Volume,Price,Month Close,daily,INR_per_share,INR,
+3339,Price & Volume,Price,Qtr Low,daily,INR_per_share,INR,
+3340,Price & Volume,Price,Qtr High,daily,INR_per_share,INR,
+3341,Price & Volume,Price,Qtr Close,daily,INR_per_share,INR,
+3342,Price & Volume,Price,Half Yr Low,daily,INR_per_share,INR,
+3343,Price & Volume,Price,Half Yr High,daily,INR_per_share,INR,
+3344,Price & Volume,Price,Half Yr Close,daily,INR_per_share,INR,
+3345,Price & Volume,Price,1Yr Low,daily,INR_per_share,INR,
+3346,Price & Volume,Price,1Yr High,daily,INR_per_share,INR,
+3347,Price & Volume,Price,1Yr Close,daily,INR_per_share,INR,
+3359,Price & Volume,Price,Day Open,daily,INR_per_share,INR,
+3360,Price & Volume,Price,Two day previous close price,daily,INR_per_share,INR,
+3362,Price & Volume,Price,Spread 52Week High Low %,daily,percentage,%,
+3363,Price & Volume,Price,Discount to 52Week High %,daily,percentage,%,
+3364,Price & Volume,Price,Premium to 52Week Low %,daily,percentage,%,
+3365,Price & Volume,Price,% Distance from 52week high,daily,percentage,%,
+3366,Price & Volume,Price,% Distance from 52week low,daily,percentage,%,
+3367,Price & Volume,Price,% Distance from week high,daily,percentage,%,
+3386,Price & Volume,Price,% Distance from week low,daily,percentage,%,
+3389,Price & Volume,Price,Day change %,daily,percentage,%,
+3390,Price & Volume,Price,Week change %,daily,percentage,%,
+3391,Price & Volume,Price,Month Change %,daily,percentage,%,
+3392,Price & Volume,Price,Qtr Change %,daily,percentage,%,
+3393,Price & Volume,Price,Half Yr Change %,daily,percentage,%,
+3397,Price & Volume,Price,1Yr change %,daily,percentage,%,
+3398,Price & Volume,Price,Week change,daily,INR_per_share,INR,
+3399,Price & Volume,Price,Month change,daily,INR_per_share,INR,
+3400,Price & Volume,Price,Year change,daily,INR_per_share,INR,
+3402,Price & Volume,Price,Day Change,daily,INR_per_share,INR,
+3403,Price & Volume,Volume,Consolidated volume 3Month Highest,daily,date,YYYY-MM-DD,
+3404,Price & Volume,Volume,Consolidated volume 6Month Highest,daily,date,YYYY-MM-DD,
+3405,Price & Volume,Volume,Day Volume,daily,shares,count,Volume
+3406,Price & Volume,Volume,Week Volume Avg,daily,shares,count,Volume week average
+3407,Price & Volume,Volume,Month Volume Avg,daily,shares,count,Volume month average
+3408,Price & Volume,Volume,3Month Volume Avg,daily,shares,count,Volume 3 month average
+3409,Price & Volume,Volume,6Month Volume Avg,daily,shares,count,Volume 6 month average
+3410,Price & Volume,Volume,Year Volume Avg,daily,shares,count,Volume 1 Year average
+3411,Price & Volume,Volume,Consolidated end of day volume,daily,date,YYYY-MM-DD,NSE+BSE volume
+3412,Price & Volume,Volume,Consolidated previous end of day volume,daily,date,YYYY-MM-DD,NSE+BSE previous day volume
+3413,Price & Volume,Volume,Consolidated 5day average end of day volume,daily,date,YYYY-MM-DD,NSE+BSE 5 day average volume
+3414,Price & Volume,Volume,Consolidated 30day average end of day volume,daily,date,YYYY-MM-DD,NSE+BSE 30 day average volume
+3415,Price & Volume,Volume,Consolidated 6M average end of day volume,daily,date,YYYY-MM-DD,NSE+BSE 6 month average volume
+3416,Price & Volume,Volume,Day volume multiple of week,daily,shares,count,
+3418,Price & Volume,Volume,Day Week Volume Ratio,daily,shares,count,
+3374,Ratios,Dividend,Dividend payout ratio TTM %,quarterly,percentage,%,
+3375,Ratios,Dividend,Dividend payout ratio preceding TTM %,quarterly,percentage,%,
+3376,Ratios,Dividend,Dividend payout ratio 2Yr %,annual,percentage,%,
+3377,Ratios,Valuation,PE TTM Price to Earnings,quarterly,INR_per_share,INR,
+3378,Ratios,Valuation,PEG TTM PE to Growth,quarterly,ratio,N/A,
+3379,Ratios,Market Cap,Market Capitalization,annual,INR_Crores,INR Cr,
+3380,Ratios,Market Cap,Free Float Market Cap,annual,INR_Crores,INR Cr,
+3381,Ratios,Valuation,Price to Book Value,annual,INR_per_share,INR,
+3382,Ratios,Valuation,Graham Ratio,annual,ratio,N/A,
+3383,Ratios,Valuation,Price to Cashflow from Operations,annual,ratio,N/A,
+3384,Ratios,Valuation,Price to Sales TTM,quarterly,INR_per_share,INR,
+3106,Scores,Others,Piotroski Score,annual,score,points,
+3113,Scores,Others,Graham Number,annual,INR_per_share,INR,
+3075,Shareholding,Promoter Shareholding,Promoter holding latest %,quarterly,percentage,%,
+3076,Shareholding,Promoter Holding,Promoter holding change QoQ %,quarterly,percentage,%,
+3077,Shareholding,Promoter Holding,Promoter holding change 4Qtr %,quarterly,percentage,%,
+3078,Shareholding,Promoter Holding,Promoter holding change 8Qtr %,quarterly,percentage,%,
+3079,Shareholding,Public Holding,Public holding current Qtr %,quarterly,percentage,%,
+3080,Shareholding,Public Holding,Public holding change QoQ %,quarterly,percentage,%,
+3081,Shareholding,Public Holding,Public holding change 4Qtr %,quarterly,percentage,%,
+3082,Shareholding,Public Holding,Public holding change 8Qtr %,quarterly,percentage,%,
+3083,Shareholding,Promoter Holding Pledge Percentage,Promoter holding pledge percentage % Qtr,quarterly,percentage,%,
+3084,Shareholding,Promoter Holding Pledge Percentage,Promoter pledge change QoQ %,quarterly,percentage,%,
+3085,Shareholding,FII Holding,FII holding current Qtr %,quarterly,percentage,%,
+3086,Shareholding,FII Holding,FII holding change QoQ %,quarterly,percentage,%,
+3087,Shareholding,FII Holding,FII holding change 4Qtr %,quarterly,percentage,%,
+3088,Shareholding,FII Holding,FII holding change 8Qtr %,quarterly,percentage,%,
+3089,Shareholding,MF Holding,MF holding current Qtr %,quarterly,percentage,%,
+3090,Shareholding,MF Holding,MF holding change QoQ %,quarterly,percentage,%,
+3091,Shareholding,MF Holding,MF holding change 4Qtr %,quarterly,percentage,%,
+3092,Shareholding,MF Holding,MF holding change 8Qtr %,quarterly,percentage,%,
+3093,Shareholding,Institutional Holding,Institutional holding current Qtr %,quarterly,percentage,%,
+3094,Shareholding,Institutional Holding,Institutional holding change QoQ %,quarterly,percentage,%,
+3095,Shareholding,Institutional Holding,Institutional holding change 4Qtr %,quarterly,percentage,%,
+3096,Shareholding,Institutional Holding,Institutional holding change 8Qtr %,quarterly,percentage,%,
+3233,Shareholding,SAST Buy/Sells,SAST Buys Yesterday,event-based,count,count,Total shares bought via SAST trading Yesterday. No Insider included.
+3234,Shareholding,SAST Buy/Sells,SAST Sells Yesterday,event-based,count,count,Total shares sold via SAST trading Yesterday. No Insider included.
+1805,Technicals - Daily OHLC,Oscillators - Prev Day,Prev Day Commodity Channel Index,daily,oscillator,index,
+1811,Technicals - Daily OHLC,Oscillators - Prev Day,Prev Day MFI,daily,oscillator,index,
+1817,Technicals - Daily OHLC,Oscillators - Prev Day,Prev Day RSI,daily,oscillator,index,
+1861,Technicals - Daily OHLC,Momentum - Prev Day,Prev Day Williams %R,daily,percentage,%,
+2363,Technicals - Daily OHLC,Moving Averages - Day,% LTP Above 30D SMA,daily,percentage,%,
+2364,Technicals - Daily OHLC,Moving Averages - Day,% LTP Above 50D SMA,daily,percentage,%,
+2365,Technicals - Daily OHLC,Moving Averages - Day,% LTP Above 200D SMA,daily,percentage,%,
+2366,Technicals - Daily OHLC,Moving Averages - Day,% Distance 30D SMA over 200D SMA,daily,percentage,%,
+2367,Technicals - Daily OHLC,Moving Averages - Day,% Distance 50D SMA over 200D SMA,daily,percentage,%,
+2368,Technicals - Daily OHLC,Moving Averages - Day,Day SMA5,daily,INR_per_share,INR,
+2369,Technicals - Daily OHLC,Moving Averages - Day,Day SMA10,daily,INR_per_share,INR,
+2370,Technicals - Daily OHLC,Moving Averages - Day,Day SMA20,daily,INR_per_share,INR,
+2371,Technicals - Daily OHLC,Moving Averages - Day,Day SMA30,daily,INR_per_share,INR,
+2372,Technicals - Daily OHLC,Moving Averages - Day,Day SMA50,daily,INR_per_share,INR,
+2373,Technicals - Daily OHLC,Moving Averages - Day,Day SMA100,daily,INR_per_share,INR,
+2374,Technicals - Daily OHLC,Moving Averages - Day,Day SMA150,daily,INR_per_share,INR,
+2375,Technicals - Daily OHLC,Moving Averages - Day,Day SMA200,daily,INR_per_share,INR,
+2378,Technicals - Daily OHLC,Moving Averages - Day,Day EMA5,daily,INR_per_share,INR,
+2379,Technicals - Daily OHLC,Moving Averages - Day,Day EMA10,daily,INR_per_share,INR,
+2380,Technicals - Daily OHLC,Moving Averages - Day,Day EMA12,daily,INR_per_share,INR,
+2381,Technicals - Daily OHLC,Moving Averages - Day,Day EMA20,daily,INR_per_share,INR,
+2382,Technicals - Daily OHLC,Moving Averages - Day,Day EMA26,daily,INR_per_share,INR,
+2383,Technicals - Daily OHLC,Moving Averages - Day,Day EMA50,daily,INR_per_share,INR,
+2384,Technicals - Daily OHLC,Moving Averages - Day,Day EMA100,daily,INR_per_share,INR,
+2385,Technicals - Daily OHLC,Moving Averages - Day,Day EMA200,daily,INR_per_share,INR,
+2418,Technicals - Daily OHLC,Oscillators - Day,Day ADX,daily,oscillator,index,
+2421,Technicals - Daily OHLC,Oscillators - Day,Day ADXR,daily,oscillator,index,
+2422,Technicals - Daily OHLC,Oscillators - Day,Day ATR,daily,price_or_points,INR,
+2440,Technicals - Daily OHLC,Oscillators - Day,Day Commodity Channel Index,daily,oscillator,index,
+2446,Technicals - Daily OHLC,Oscillators - Day,Day MFI,daily,oscillator,index,
+2452,Technicals - Daily OHLC,Oscillators - Day,Day RSI,daily,oscillator,index,
+2473,Technicals - Daily OHLC,Momentum - Day,Day MACD,daily,price_or_points,INR,
+2474,Technicals - Daily OHLC,Momentum - Day,Day MACD Signal Line,daily,price_or_points,INR,
+2479,Technicals - Daily OHLC,Momentum - Day,Day ROC125,daily,oscillator,index,
+2480,Technicals - Daily OHLC,Momentum - Day,Day ROC21,daily,oscillator,index,
+2498,Technicals - Daily OHLC,Momentum - Day,Day Williams %R,daily,percentage,%,
+2499,Technicals - Daily OHLC,Candlesticks - Day,Day Abandoned Baby Bottom,daily,signal_flag,int (-1/0/1),
+2500,Technicals - Daily OHLC,Candlesticks - Day,Day Abandoned Baby Top,daily,signal_flag,int (-1/0/1),
+2506,Technicals - Daily OHLC,Candlesticks - Day,Day Bullish Kicking,daily,signal_flag,int (-1/0/1),
+2513,Technicals - Daily OHLC,Candlesticks - Day,Day Darkcloud cover,daily,signal_flag,int (-1/0/1),
+2514,Technicals - Daily OHLC,Candlesticks - Day,Day Doji,daily,signal_flag,int (-1/0/1),
+2517,Technicals - Daily OHLC,Candlesticks - Day,Day Downside Tasuki Gap,daily,signal_flag,int (-1/0/1),
+2518,Technicals - Daily OHLC,Candlesticks - Day,Day Dragonfly Doji,daily,signal_flag,int (-1/0/1),
+2519,Technicals - Daily OHLC,Candlesticks - Day,Day Bearish Engulfing,daily,signal_flag,int (-1/0/1),
+2520,Technicals - Daily OHLC,Candlesticks - Day,Day Bullish Engulfing,daily,signal_flag,int (-1/0/1),
+2527,Technicals - Daily OHLC,Candlesticks - Day,Day Hammer,daily,signal_flag,int (-1/0/1),
+2528,Technicals - Daily OHLC,Candlesticks - Day,Day Hanging Man,daily,signal_flag,int (-1/0/1),
+2529,Technicals - Daily OHLC,Candlesticks - Day,Day Bearish Harami,daily,signal_flag,int (-1/0/1),
+2530,Technicals - Daily OHLC,Candlesticks - Day,Day Bullish Harami,daily,signal_flag,int (-1/0/1),
+2531,Technicals - Daily OHLC,Candlesticks - Day,Day Bullish Harami Cross,daily,signal_flag,int (-1/0/1),
+2532,Technicals - Daily OHLC,Candlesticks - Day,Day Bearish Harami Cross,daily,signal_flag,int (-1/0/1),
+2533,Technicals - Daily OHLC,Candlesticks - Day,Day Identical Three Crows,daily,signal_flag,int (-1/0/1),
+2544,Technicals - Daily OHLC,Candlesticks - Day,Day Inverted Hammer,daily,signal_flag,int (-1/0/1),
+2554,Technicals - Daily OHLC,Candlesticks - Day,Day Black Marubozu,daily,signal_flag,int (-1/0/1),
+2555,Technicals - Daily OHLC,Candlesticks - Day,Day White Marubozu,daily,signal_flag,int (-1/0/1),
+2560,Technicals - Daily OHLC,Candlesticks - Day,Day Morning Star,daily,signal_flag,int (-1/0/1),
+2563,Technicals - Daily OHLC,Candlesticks - Day,Day Candlestick Strength [Bullish minus Bearish],daily,signal_flag,int (-1/0/1),
+2565,Technicals - Daily OHLC,Candlesticks - Day,Day Piercing Line,daily,signal_flag,int (-1/0/1),
+2572,Technicals - Daily OHLC,Candlesticks - Day,Day Shooting Star,daily,signal_flag,int (-1/0/1),
+2583,Technicals - Daily OHLC,Candlesticks - Day,Day Three White Soldiers,daily,signal_flag,int (-1/0/1),
+2596,Technicals - Daily OHLC,Candlesticks - Day,Day Upside Tasuki Gap,daily,signal_flag,int (-1/0/1),

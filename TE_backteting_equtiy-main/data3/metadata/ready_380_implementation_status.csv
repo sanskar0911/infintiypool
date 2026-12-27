@@ -1,0 +1,381 @@
+Parameter_Name,Category,Subcategory,Applicable_Stock_Types,READY_Stocks,PARTIAL_Stocks,UNAVAILABLE_Stocks,NOT_APPLICABLE_Stocks,NEEDS_VALIDATION_Stocks
+Total Debt Annual,Balance Sheet,Liabilities,All NSE EQ Stocks,1418,148,863,0,0
+Total Assets Annual,Balance Sheet,Assets,All NSE EQ Stocks,1528,197,704,0,0
+Total Current Assets Annual,Balance Sheet,Assets,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1398,146,679,206,0
+Total Non Current Assets Annual,Balance Sheet,Assets,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1398,146,679,206,0
+Fixed Assets Annual,Balance Sheet,Assets,All NSE EQ Stocks,1528,197,704,0,0
+Trade Receivables Annual,Balance Sheet,Assets,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1421,147,655,206,0
+Inventories Annual,Balance Sheet,Assets,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1424,147,652,206,0
+Intangible Assets Annual,Balance Sheet,Assets,All NSE EQ Stocks,1527,158,744,0,0
+Total Current Liabilities Annual,Balance Sheet,Liabilities,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1398,146,679,206,0
+Total Non Current Liabilities Annual,Balance Sheet,Liabilities,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1398,146,679,206,0
+Trade Payables Annual,Balance Sheet,Liabilities,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1395,149,679,206,0
+Long Term Debt Annual,Balance Sheet,Liabilities,All NSE EQ Stocks,1418,148,863,0,0
+Short Term Debt Annual,Balance Sheet,Liabilities,All NSE EQ Stocks,1418,148,863,0,0
+Total ShareHolders Funds Annual,Balance Sheet,Share Capital,All NSE EQ Stocks,1524,161,744,0,0
+Equity Share Capital Annual,Balance Sheet,Share Capital,All NSE EQ Stocks,1602,139,688,0,0
+Reserves Plus Surplus Annual,Balance Sheet,Reserves,All NSE EQ Stocks,1524,161,744,0,0
+Cash Plus Cash Equivalents Annual,Balance Sheet,Balance Sheet Others,All NSE EQ Stocks,1527,158,744,0,0
+Deferred Tax Liabilities Annual,Balance Sheet,Balance Sheet Others,All NSE EQ Stocks,1289,281,859,0,0
+Capital Work In Progress Annual,Balance Sheet,Balance Sheet Others,All NSE EQ Stocks,1377,252,800,0,0
+Total ShareHolders Funds Annual 1Yr ago,Balance Sheet,Share Capital,All NSE EQ Stocks,22,1503,904,0,0
+Total Current Liabilities Annual 1Yr Ago,Balance Sheet,Liabilities,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),21,1380,822,206,0
+Total Assets Annual 1Yr Ago,Balance Sheet,Assets,All NSE EQ Stocks,22,1506,901,0,0
+Total Non Current Liabilities Annual 1Yr ago,Balance Sheet,Liabilities,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),21,1380,822,206,0
+Short Term Debt Annual 1Yr ago,Balance Sheet,Liabilities,All NSE EQ Stocks,21,1401,1007,0,0
+Total Current Assets Annual 1Yr Ago,Balance Sheet,Assets,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),21,1380,822,206,0
+Free Cash Flow Annual Cr,Cash Flow,Free Cash Flow,All NSE EQ Stocks,2272,150,7,0,0
+Free Cash Flow Annual one Year Ago Cr,Cash Flow,Free Cash Flow,All NSE EQ Stocks,1416,142,871,0,0
+Free Cash Flow Annual two Years Ago Cr,Cash Flow,Free Cash Flow,All NSE EQ Stocks,302,1114,1013,0,0
+Free Cash Flow Annual three Years Ago Cr,Cash Flow,Free Cash Flow,All NSE EQ Stocks,6,296,2127,0,0
+Cash from Operating Activity Annual,Cash Flow,Cash Flow From Operating Activities,All NSE EQ Stocks,1594,147,688,0,0
+Cash from Operating Activity Annual 1Yr Ago,Cash Flow,Cash Flow From Operating Activities,All NSE EQ Stocks,1451,143,835,0,0
+Cash from Operating Activity Annual 2Yr Ago,Cash Flow,Cash Flow From Operating Activities,All NSE EQ Stocks,306,1145,978,0,0
+Cash from Operating Activity Annual 3Yr Ago,Cash Flow,Cash Flow From Operating Activities,All NSE EQ Stocks,6,300,2123,0,0
+Cash from Investing Activity Annual,Cash Flow,Cash Flow From Investing Activities,All NSE EQ Stocks,1594,147,688,0,0
+Cash from Investing Activity Annual 1Yr Ago,Cash Flow,Cash Flow From Investing Activities,All NSE EQ Stocks,1451,143,835,0,0
+Cash from Investing Activity Annual 2Yr Ago,Cash Flow,Cash Flow From Investing Activities,All NSE EQ Stocks,306,1145,978,0,0
+Cash from Investing Activity Annual 3Yr Ago,Cash Flow,Cash Flow From Investing Activities,All NSE EQ Stocks,6,300,2123,0,0
+Cash from Financing Annual Activity,Cash Flow,Cash Flow From Financing Activities,All NSE EQ Stocks,1594,147,688,0,0
+Cash from Financing Activity Annual 1Yr Ago,Cash Flow,Cash Flow From Financing Activities,All NSE EQ Stocks,1451,143,835,0,0
+Cash from Financing Activity Annual 2Yr Ago,Cash Flow,Cash Flow From Financing Activities,All NSE EQ Stocks,306,1145,978,0,0
+Cash Flow Financing Activity Annual 3Yr ago,Cash Flow,Cash Flow From Financing Activities,All NSE EQ Stocks,6,300,2123,0,0
+Net Cash Flow Annual,Cash Flow,Net Cash Flow,All NSE EQ Stocks,1594,147,688,0,0
+Net Cash Flow Annual 1Yr Ago,Cash Flow,Net Cash Flow,All NSE EQ Stocks,1451,143,835,0,0
+Net Cash Flow Annual 2Yr Ago,Cash Flow,Net Cash Flow,All NSE EQ Stocks,306,1145,978,0,0
+Net Cash Flow Annual 3Yr Ago,Cash Flow,Net Cash Flow,All NSE EQ Stocks,6,300,2123,0,0
+Operating Cash Flow YoY Growth %,Financial Ratios,Operating Cash Flow Growth,All NSE EQ Stocks,1450,144,835,0,0
+ROE Annual %,Financial Ratios,Return on Equity,All NSE EQ Stocks,2413,7,9,0,0
+ROCE Annual %,Financial Ratios,ROCE,All NSE EQ Stocks,2336,6,87,0,0
+RoA Annual %,Financial Ratios,Return on Assets,All NSE EQ Stocks,2412,7,10,0,0
+Long Term Debt To Equity Annual,Financial Ratios,Debt To Equity,All NSE EQ Stocks,2004,56,369,0,0
+Revenue QoQ Growth %,Financial Ratios,Revenue Growth,All NSE EQ Stocks,1983,102,344,0,0
+Operating Profit Annual YoY Growth %,Financial Ratios,Operating Profit Growth,All NSE EQ Stocks,1458,141,830,0,0
+Net Profit QoQ Growth %,Financial Ratios,Net Profit Growth,All NSE EQ Stocks,1945,100,384,0,0
+EBITDA Qtr YoY Growth %,Financial Ratios,EBITDA Growth,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),364,25,1834,206,0
+EBITDA Qtr growth YoY %,Financial Ratios,EBITDA Growth,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),364,25,1834,206,0
+Net Cash Flow YoY Growth %,Financial Ratios,Net Cash Flow Growth,All NSE EQ Stocks,1450,144,835,0,0
+EPS Qtr YoY Growth %,Financial Ratios,EPS,All NSE EQ Stocks,399,39,1991,0,0
+Basic EPS QoQ Growth %,Financial Ratios,EPS,All NSE EQ Stocks,1977,103,349,0,0
+Interest Coverage Ratio Annual,Financial Ratios,Interest Coverage Ratio,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),2171,17,35,206,0
+Asset Turnover Annual %,Financial Ratios,Asset Turnover %,All NSE EQ Stocks,2413,6,10,0,0
+Operting Profit Margin Annual %,Financial Ratios,Operating Profit Margin,All NSE EQ Stocks,2338,6,85,0,0
+EBITDA Annual Margin %,Financial Ratios,EBITDA Margin,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),2191,6,26,206,0
+Net Profit Margin Annual %,Financial Ratios,Net Profit Margin,All NSE EQ Stocks,2396,11,22,0,0
+PBT Annual Margin %,Financial Ratios,PBT Margin,All NSE EQ Stocks,2396,11,22,0,0
+EBIT Annual Margin %,Financial Ratios,EBIT Margin,All NSE EQ Stocks,2338,6,85,0,0
+Book Value Per Share Annual,Financial Ratios,Book Value,All NSE EQ Stocks,2400,15,14,0,0
+Total Debt to Total Equity Annual,Financial Ratios,Debt To Equity,All NSE EQ Stocks,2366,17,46,0,0
+Cash Flow Return on Assets Annual,Financial Ratios,Cash Flow Return on Assets,All NSE EQ Stocks,2402,7,20,0,0
+Net Profit 3Yr Growth %,Financial Ratios,Net Profit Growth,All NSE EQ Stocks,199,66,2164,0,0
+Net Profit Annual YoY Growth %,Financial Ratios,Net Profit Growth,All NSE EQ Stocks,1424,139,866,0,0
+Net Profit Qtr Growth YoY %,Financial Ratios,Net Profit Growth,All NSE EQ Stocks,390,30,2009,0,0
+Operating Cash Flow 3Yr Growth %,Financial Ratios,Operating Cash Flow Growth,All NSE EQ Stocks,4,206,2219,0,0
+Operating Profit Margin TTM %,Financial Ratios,Operating Profit Margin,All NSE EQ Stocks,398,1508,523,0,0
+Revenue Annual 2Yr Growth %,Financial Ratios,Revenue Growth,All NSE EQ Stocks,344,1111,974,0,0
+Revenue Growth Qtr YoY %,Financial Ratios,Revenue Growth,All NSE EQ Stocks,401,38,1990,0,0
+Revenue Growth Annual YoY %,Financial Ratios,Revenue Growth,All NSE EQ Stocks,1456,140,833,0,0
+Revenue Annual 3Yr Growth %,Financial Ratios,Revenue Growth,All NSE EQ Stocks,298,45,2086,0,0
+Revenue Annual 5Yr Growth %,Financial Ratios,Revenue Growth,All NSE EQ Stocks,15,212,2202,0,0
+Sloan Ratio,Financial Ratios,Sloan Ratio,All NSE EQ Stocks,2401,8,20,0,0
+Current Ratio Annual,Financial Ratios,Other Financial Ratios,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),2201,8,14,206,0
+Quick Ratio Annual,Financial Ratios,Other Financial Ratios,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),2201,8,14,206,0
+Operating Revenue Qtr,Income Statement,Revenue,All NSE EQ Stocks,2091,38,300,0,0
+Operating Revenue 1Qtr Ago,Income Statement,Revenue,All NSE EQ Stocks,1993,106,330,0,0
+Total Revenue Annual,Income Statement,Revenue,All NSE EQ Stocks,1602,139,688,0,0
+Total Revenue Annual 1Yr Ago,Income Statement,Revenue,All NSE EQ Stocks,1459,143,827,0,0
+Operating Revenue 2Qtrs ago,Income Statement,Revenue,All NSE EQ Stocks,1938,65,426,0,0
+Operating Revenue 3Qtrs ago,Income Statement,Revenue,All NSE EQ Stocks,441,1508,480,0,0
+Operating Revenue Qtr 1Yr ago,Income Statement,Revenue,All NSE EQ Stocks,424,31,1974,0,0
+Operating Revenue 5Qtrs ago,Income Statement,Revenue,All NSE EQ Stocks,365,76,1988,0,0
+Operating Revenue TTM,Income Statement,Revenue,All NSE EQ Stocks,398,1508,523,0,0
+Total Revenue Qtr,Income Statement,Revenue,All NSE EQ Stocks,2095,39,295,0,0
+Total Revenue Annual avg 5Yr,Income Statement,Revenue,All NSE EQ Stocks,239,65,2125,0,0
+Revenue Annual 2Yr ago,Income Statement,Revenue,All NSE EQ Stocks,345,1114,970,0,0
+Revenue Annual 3Yr ago,Income Statement,Revenue,All NSE EQ Stocks,304,41,2084,0,0
+Revenue Annual 4Yr ago,Income Statement,Revenue,All NSE EQ Stocks,239,65,2125,0,0
+Revenue Annual 5Yr ago,Income Statement,Revenue,All NSE EQ Stocks,24,215,2190,0,0
+Total Revenue 1Qtr ago,Income Statement,Revenue,All NSE EQ Stocks,1997,107,325,0,0
+Total Revenue 2Qtr ago,Income Statement,Revenue,All NSE EQ Stocks,1941,67,421,0,0
+Total Revenue 3Qtr ago,Income Statement,Revenue,All NSE EQ Stocks,443,1510,476,0,0
+Total Revenue 1Year ago,Income Statement,Revenue,All NSE EQ Stocks,425,33,1971,0,0
+Operating Profit 5Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,365,76,1988,0,0
+Operating Profit Annual 3Yr Ago,Income Statement,Profit,All NSE EQ Stocks,304,41,2084,0,0
+Operating Profit Annual 4Yr Ago,Income Statement,Profit,All NSE EQ Stocks,239,65,2125,0,0
+Operating Profit Annual 5Yr Ago,Income Statement,Profit,All NSE EQ Stocks,24,215,2190,0,0
+Operating Expenses Qtr,Income Statement,Expenses,All NSE EQ Stocks,2095,39,295,0,0
+Interest Qtr,Income Statement,Expenses,All NSE EQ Stocks,2091,38,300,0,0
+EBITDA Qtr,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1917,37,269,206,0
+EBITDA 1Qtr Ago,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1826,99,298,206,0
+EBITDA 2Qtr Ago,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1776,59,388,206,0
+EBITDA 3Qtr Ago,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),394,1391,438,206,0
+EBITDA Qtr 1Yr Ago,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),380,25,1818,206,0
+EBITDA Annual,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1463,123,637,206,0
+EBITDA Annual 1Yr Ago,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1332,131,760,206,0
+EBITDA TTM,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),360,1395,468,206,0
+EBITDA Annual margin %,Income Statement,Earnings,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1456,129,638,206,0
+Basic EPS Qtr,Income Statement,Earnings,All NSE EQ Stocks,2092,40,297,0,0
+Basic EPS TTM,Income Statement,Earnings,All NSE EQ Stocks,398,1508,523,0,0
+Basic EPS Annual,Income Statement,Earnings,All NSE EQ Stocks,1602,139,688,0,0
+Basic EPS Annual 1Yr Ago,Income Statement,Earnings,All NSE EQ Stocks,1459,143,827,0,0
+Basic EPS Annual 2Yr Ago,Income Statement,Earnings,All NSE EQ Stocks,345,1114,970,0,0
+Basic EPS Annual 3Yr Ago,Income Statement,Earnings,All NSE EQ Stocks,304,41,2084,0,0
+Basic EPS Annual 4Yr Ago,Income Statement,Earnings,All NSE EQ Stocks,239,65,2125,0,0
+Basic EPS Annual 5Yr Ago,Income Statement,Earnings,All NSE EQ Stocks,24,215,2190,0,0
+Diluted EPS Qtr,Income Statement,Earnings,All NSE EQ Stocks,2092,40,297,0,0
+Operating Profit Margin Qtr %,Income Statement,Profit Margins,All NSE EQ Stocks,2090,39,300,0,0
+Net Profit Qtr,Income Statement,Profit,All NSE EQ Stocks,2053,40,336,0,0
+Tax Qtr,Income Statement,Taxes,All NSE EQ Stocks,2091,38,300,0,0
+Tax 1Qtr Ago,Income Statement,Taxes,All NSE EQ Stocks,1993,106,330,0,0
+Tax 2Qtr Ago,Income Statement,Taxes,All NSE EQ Stocks,1938,65,426,0,0
+Tax 3Qtr Ago,Income Statement,Taxes,All NSE EQ Stocks,441,1508,480,0,0
+Tax Qtr 1Yr ago,Income Statement,Taxes,All NSE EQ Stocks,424,31,1974,0,0
+Tax Annual,Income Statement,Taxes,All NSE EQ Stocks,1602,139,688,0,0
+Tax Annual 1Yr Ago,Income Statement,Taxes,All NSE EQ Stocks,1459,143,827,0,0
+TAX TTM,Income Statement,Taxes,All NSE EQ Stocks,398,1508,523,0,0
+Operating Revenue Annual,Income Statement,Revenue,All NSE EQ Stocks,1602,139,688,0,0
+Other Income Qtr,Income Statement,Revenue,All NSE EQ Stocks,2099,40,290,0,0
+Other Income 1Qtr Ago,Income Statement,Revenue,All NSE EQ Stocks,2001,107,321,0,0
+Other Income 2Qtr Ago,Income Statement,Revenue,All NSE EQ Stocks,1945,67,417,0,0
+Other Income 3Qtr Ago,Income Statement,Revenue,All NSE EQ Stocks,445,1512,472,0,0
+Other Income Qtr 1Yr Ago,Income Statement,Revenue,All NSE EQ Stocks,427,33,1969,0,0
+Purchase Of Traded Goods Qtr,Income Statement,Income Statement Others,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1917,37,269,206,0
+Exceptional Items Qtr,Income Statement,Income Statement Others,All NSE EQ Stocks,2092,40,297,0,0
+Stock Adjustments Qtr,Income Statement,Income Statement Others,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1917,37,269,206,0
+Basic EPS 1Qtr Ago,Income Statement,Earnings,All NSE EQ Stocks,1993,107,329,0,0
+Basic EPS 2Qtr Ago,Income Statement,Earnings,All NSE EQ Stocks,1938,65,426,0,0
+Basic EPS 3Qtr Ago,Income Statement,Earnings,All NSE EQ Stocks,441,1508,480,0,0
+Basic EPS Qtr 1Yr Ago,Income Statement,Earnings,All NSE EQ Stocks,424,31,1974,0,0
+Minority Interest Qtr,Income Statement,Income Statement Others,All NSE EQ Stocks,1436,109,884,0,0
+Share Of P&L From Associates Qtr,Income Statement,Income Statement Others,All NSE EQ Stocks,2047,39,343,0,0
+Reported PAT Qtr,Income Statement,Profit,All NSE EQ Stocks,2053,40,336,0,0
+Purchase Of Traded Goods 1Qtr ago,Income Statement,Income Statement Others,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1826,99,298,206,0
+Net Profit Annual,Income Statement,Profit,All NSE EQ Stocks,1566,135,728,0,0
+Net Profit Annual 1Yr Ago,Income Statement,Profit,All NSE EQ Stocks,1425,142,862,0,0
+Net Profit Annual 2Yr ago,Income Statement,Profit,All NSE EQ Stocks,334,1091,1004,0,0
+Net Profit Annual 3Yr Ago,Income Statement,Profit,All NSE EQ Stocks,297,37,2095,0,0
+Net Profit Annual 4Yr Ago,Income Statement,Profit,All NSE EQ Stocks,234,63,2132,0,0
+Net Profit Annual 5Yr Ago,Income Statement,Profit,All NSE EQ Stocks,24,211,2194,0,0
+Operating Profit Qtr,Income Statement,Profit,All NSE EQ Stocks,2091,38,300,0,0
+Operating Profit 1Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,1993,106,330,0,0
+Operating Profit 2Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,1938,65,426,0,0
+Operating Profit 3Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,441,1508,480,0,0
+Operating Profit Qtr 1Yr Ago,Income Statement,Profit,All NSE EQ Stocks,424,31,1974,0,0
+Operating Expenses 1Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,1997,107,325,0,0
+Operating Expenses 2Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,1941,67,421,0,0
+Operating Expenses 3Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,443,1510,476,0,0
+Operating Expenses Qtr 1Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,425,33,1971,0,0
+Operating Expenses 5Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,366,76,1987,0,0
+Face Value Qtr,Income Statement,Income Statement Others,All NSE EQ Stocks,2091,38,300,0,0
+Working Capital Annual,Income Statement,Income Statement Others,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1398,146,679,206,0
+Operating Profit Growth Qtr YoY %,Income Statement,Profit,All NSE EQ Stocks,403,35,1991,0,0
+Operating Profit Annual,Income Statement,Profit,All NSE EQ Stocks,1602,139,688,0,0
+Operating Profit Annual 1Yr Ago,Income Statement,Profit,All NSE EQ Stocks,1459,143,827,0,0
+Operating Profit Annual 2Yr Ago,Income Statement,Profit,All NSE EQ Stocks,345,1114,970,0,0
+Other Income Annual,Income Statement,Revenue,All NSE EQ Stocks,1602,139,688,0,0
+Other Income Annual 1Yr Ago,Income Statement,Revenue,All NSE EQ Stocks,1459,143,827,0,0
+Operating Income Qtr,Income Statement,Revenue,All NSE EQ Stocks,2091,38,300,0,0
+Operating Expenses Annual,Income Statement,Expenses,All NSE EQ Stocks,1602,139,688,0,0
+Interest Annual,Income Statement,Expenses,All NSE EQ Stocks,1602,139,688,0,0
+Interest Annual 1Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,1459,143,827,0,0
+Interest Annual 2Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,345,1114,970,0,0
+Interest Annual 3Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,304,41,2084,0,0
+Interest Annual 4Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,239,65,2125,0,0
+Interest Annual 5Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,24,215,2190,0,0
+Interest TTM,Income Statement,Expenses,All NSE EQ Stocks,398,1508,523,0,0
+Depreciation,Income Statement,Expenses,All NSE EQ Stocks,1567,134,728,0,0
+Employee Expenses Annual,Income Statement,Expenses,All NSE EQ Stocks,1567,134,728,0,0
+Depreciation Annual 1Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,1428,139,862,0,0
+Depreciation Annual 2Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,334,1094,1001,0,0
+Depreciation Annual 3Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,297,37,2095,0,0
+Depreciation Annual 4Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,235,62,2132,0,0
+Depreciation Annual 5Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,24,211,2194,0,0
+Depreciation TTM,Income Statement,Expenses,All NSE EQ Stocks,386,1488,555,0,0
+Stock Adjustments 1Qtr ago,Income Statement,Income Statement Others,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1826,99,298,206,0
+Operating Expenses Annual 1Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,1459,143,827,0,0
+Operating Expenses Annual 2Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,345,1114,970,0,0
+Operating Expenses Annual 3Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,304,41,2084,0,0
+Operating Expenses Annual 4Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,239,65,2125,0,0
+Operating Expenses Annual 5Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,24,215,2190,0,0
+Operating Expense Qtr Growth QoQ %,Income Statement,Expenses,All NSE EQ Stocks,1985,100,344,0,0
+Current Tax Annual,Income Statement,Taxes,All NSE EQ Stocks,1567,134,728,0,0
+Deferred Tax Annual,Income Statement,Taxes,All NSE EQ Stocks,1567,134,728,0,0
+Other Expenses Annual,Income Statement,Expenses,All NSE EQ Stocks,1602,139,688,0,0
+Total Expenses Annual,Income Statement,Expenses,All NSE EQ Stocks,1602,139,688,0,0
+Operating Profit TTM,Income Statement,Profit,All NSE EQ Stocks,398,1508,523,0,0
+Exceptional Items Annual,Income Statement,Income Statement Others,All NSE EQ Stocks,1602,139,688,0,0
+Profit Before Tax Qtr,Income Statement,Profit,All NSE EQ Stocks,2091,38,300,0,0
+Profit Before Tax 1Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,1993,106,330,0,0
+Profit Before Tax Qtr 1Yr Ago,Income Statement,Profit,All NSE EQ Stocks,424,31,1974,0,0
+Profit Before Tax Annual,Income Statement,Profit,All NSE EQ Stocks,1602,139,688,0,0
+Profit Before Tax Annual 1Yr Ago,Income Statement,Profit,All NSE EQ Stocks,1459,143,827,0,0
+EPS Annual,Income Statement,Earnings,All NSE EQ Stocks,1602,139,688,0,0
+Diluted EPS Annual,Income Statement,Earnings,All NSE EQ Stocks,1602,139,688,0,0
+Cash EPS Annual,Income Statement,Earnings,All NSE EQ Stocks,2389,15,25,0,0
+Operating Profit Margin 1Qtr ago %,Income Statement,Profit Margins,All NSE EQ Stocks,1991,108,330,0,0
+Operating Profit Margin Qtr 1Yr ago %,Income Statement,Profit Margins,All NSE EQ Stocks,421,33,1975,0,0
+Operating Profit Qtr Margin% YoY Change,Income Statement,Profit Margins,All NSE EQ Stocks,398,39,1992,0,0
+Operating Profit Margin Annual %,Income Statement,Profit Margins,All NSE EQ Stocks,1595,145,689,0,0
+Operating Profit Margin Annual 1Yr ago %,Income Statement,Profit Margins,All NSE EQ Stocks,1456,140,833,0,0
+Net Profit Margin Qtr %,Income Statement,Profit Margins,All NSE EQ Stocks,2051,39,339,0,0
+Net Profit Margin 1Qtr ago %,Income Statement,Profit Margins,All NSE EQ Stocks,1953,107,369,0,0
+Net Profit Margin Qtr 1Yr ago %,Income Statement,Profit Margins,All NSE EQ Stocks,404,31,1994,0,0
+Net Profit Margin Annual 1Yr ago %,Income Statement,Profit Margins,All NSE EQ Stocks,1422,139,868,0,0
+Net Profit Margin TTM %,Income Statement,Profit Margins,All NSE EQ Stocks,386,1488,555,0,0
+Operating Expense Qtr Growth YoY %,Income Statement,Expenses,All NSE EQ Stocks,404,36,1989,0,0
+Other Income TTM,Income Statement,Revenue,All NSE EQ Stocks,402,1511,516,0,0
+Interest 1Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,1993,106,330,0,0
+Interest 2Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,1938,65,426,0,0
+Interest 3Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,441,1508,480,0,0
+Interest Qtr 1Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,424,31,1974,0,0
+Interest 5Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,365,76,1988,0,0
+Depreciation Qtr,Income Statement,Expenses,All NSE EQ Stocks,2052,38,339,0,0
+Raw Material Consumed Qtr,Income Statement,Expenses,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1917,37,269,206,0
+Raw Material Consumed 1Qtr ago,Income Statement,Expenses,Non-Financial Corporates Only (NOT_APPLICABLE for Banks/NBFCs),1826,99,298,206,0
+Employee Expenses Qtr,Income Statement,Expenses,All NSE EQ Stocks,2052,38,339,0,0
+Employee Expenses 1Qtr ago,Income Statement,Expenses,All NSE EQ Stocks,1955,105,369,0,0
+Other Expenses Qtr,Income Statement,Expenses,All NSE EQ Stocks,2098,40,291,0,0
+Other Expenses 1Qtr ago,Income Statement,Expenses,All NSE EQ Stocks,2000,108,321,0,0
+Depreciation 1Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,1955,105,369,0,0
+Depreciation 2Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,1900,64,465,0,0
+Depreciation 3Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,423,1487,519,0,0
+Depreciation Qtr 1Yr Ago,Income Statement,Expenses,All NSE EQ Stocks,407,29,1993,0,0
+Depreciation 5Qtr Ago,Income Statement,Expenses,All NSE EQ Stocks,353,69,2007,0,0
+Net Profit 1Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,1955,106,368,0,0
+Net Profit 2Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,1900,64,465,0,0
+Net Profit 3Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,423,1487,519,0,0
+Net Profit Qtr 1Yr Ago,Income Statement,Profit,All NSE EQ Stocks,407,29,1993,0,0
+Net Profit 5Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,353,69,2007,0,0
+Net profit TTM,Income Statement,Profit,All NSE EQ Stocks,386,1488,555,0,0
+Equity Capital Qtr,Income Statement,Income Statement Others,All NSE EQ Stocks,2091,41,297,0,0
+Equity Capital 1Qtr Ago,Income Statement,Income Statement Others,All NSE EQ Stocks,1993,106,330,0,0
+Equity Capital Qtr 1Yr Ago,Income Statement,Income Statement Others,All NSE EQ Stocks,424,31,1974,0,0
+Net Profit TTM 1Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,375,20,2034,0,0
+Net Profit TTM 2Qtr Ago,Income Statement,Profit,All NSE EQ Stocks,330,50,2049,0,0
+Latest Balance Sheet Date,Others,Date,All NSE EQ Stocks,2423,0,6,0,0
+Current Price,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Day Low,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Day High,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Week Low,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Week High,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Week Close,Price & Volume,Price,All NSE EQ Stocks,2175,1,0,0,253
+Prev Day Close,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Month Low,Price & Volume,Price,All NSE EQ Stocks,2167,3,6,0,253
+Month High,Price & Volume,Price,All NSE EQ Stocks,2167,3,6,0,253
+Month Close,Price & Volume,Price,All NSE EQ Stocks,2165,2,9,0,253
+Qtr Low,Price & Volume,Price,All NSE EQ Stocks,2112,1,63,0,253
+Qtr High,Price & Volume,Price,All NSE EQ Stocks,2112,1,63,0,253
+Qtr Close,Price & Volume,Price,All NSE EQ Stocks,2109,3,64,0,253
+Half Yr Low,Price & Volume,Price,All NSE EQ Stocks,1880,0,297,0,252
+Half Yr High,Price & Volume,Price,All NSE EQ Stocks,1880,0,297,0,252
+Half Yr Close,Price & Volume,Price,All NSE EQ Stocks,1880,0,297,0,252
+1Yr Low,Price & Volume,Price,All NSE EQ Stocks,1805,0,372,0,252
+1Yr High,Price & Volume,Price,All NSE EQ Stocks,1805,0,372,0,252
+1Yr Close,Price & Volume,Price,All NSE EQ Stocks,1804,1,372,0,252
+Day Open,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Two day previous close price,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Spread 52Week High Low %,Price & Volume,Price,All NSE EQ Stocks,1805,0,372,0,252
+Discount to 52Week High %,Price & Volume,Price,All NSE EQ Stocks,1805,0,372,0,252
+Premium to 52Week Low %,Price & Volume,Price,All NSE EQ Stocks,1805,0,372,0,252
+% Distance from 52week high,Price & Volume,Price,All NSE EQ Stocks,1805,0,372,0,252
+% Distance from 52week low,Price & Volume,Price,All NSE EQ Stocks,1805,0,372,0,252
+% Distance from week high,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+% Distance from week low,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Day change %,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Week change %,Price & Volume,Price,All NSE EQ Stocks,2175,1,0,0,253
+Month Change %,Price & Volume,Price,All NSE EQ Stocks,2165,2,9,0,253
+Qtr Change %,Price & Volume,Price,All NSE EQ Stocks,2109,3,64,0,253
+Half Yr Change %,Price & Volume,Price,All NSE EQ Stocks,1880,0,297,0,252
+1Yr change %,Price & Volume,Price,All NSE EQ Stocks,1804,1,372,0,252
+Week change,Price & Volume,Price,All NSE EQ Stocks,2175,1,0,0,253
+Month change,Price & Volume,Price,All NSE EQ Stocks,2165,2,9,0,253
+Year change,Price & Volume,Price,All NSE EQ Stocks,1804,1,372,0,252
+Day Change,Price & Volume,Price,All NSE EQ Stocks,2176,0,0,0,253
+Day Volume,Price & Volume,Volume,All NSE EQ Stocks,2176,0,0,0,253
+Week Volume Avg,Price & Volume,Volume,All NSE EQ Stocks,2176,0,0,0,253
+Month Volume Avg,Price & Volume,Volume,All NSE EQ Stocks,2167,3,6,0,253
+3Month Volume Avg,Price & Volume,Volume,All NSE EQ Stocks,2112,1,63,0,253
+6Month Volume Avg,Price & Volume,Volume,All NSE EQ Stocks,1880,0,297,0,252
+Year Volume Avg,Price & Volume,Volume,All NSE EQ Stocks,1805,0,372,0,252
+Day volume multiple of week,Price & Volume,Volume,All NSE EQ Stocks,2176,0,0,0,253
+Day Week Volume Ratio,Price & Volume,Volume,All NSE EQ Stocks,2176,0,0,0,253
+Piotroski Score,Scores,Others,All NSE EQ Stocks,2419,2,8,0,0
+Promoter holding latest %,Shareholding,Promoter Shareholding,All NSE EQ Stocks,2110,37,282,0,0
+Promoter holding change QoQ %,Shareholding,Promoter Holding,All NSE EQ Stocks,2047,63,319,0,0
+Promoter holding change 4Qtr %,Shareholding,Promoter Holding,All NSE EQ Stocks,1957,45,427,0,0
+Promoter holding change 8Qtr %,Shareholding,Promoter Holding,All NSE EQ Stocks,40,0,2389,0,0
+Public holding current Qtr %,Shareholding,Public Holding,All NSE EQ Stocks,2105,37,287,0,0
+Public holding change QoQ %,Shareholding,Public Holding,All NSE EQ Stocks,2042,63,324,0,0
+Public holding change 4Qtr %,Shareholding,Public Holding,All NSE EQ Stocks,1917,74,438,0,0
+Promoter holding pledge percentage % Qtr,Shareholding,Promoter Holding Pledge Percentage,All NSE EQ Stocks,2059,38,332,0,0
+Promoter pledge change QoQ %,Shareholding,Promoter Holding Pledge Percentage,All NSE EQ Stocks,1996,63,370,0,0
+FII holding current Qtr %,Shareholding,FII Holding,All NSE EQ Stocks,1954,82,393,0,0
+FII holding change QoQ %,Shareholding,FII Holding,All NSE EQ Stocks,1843,100,486,0,0
+FII holding change 4Qtr %,Shareholding,FII Holding,All NSE EQ Stocks,1661,120,648,0,0
+MF holding current Qtr %,Shareholding,MF Holding,All NSE EQ Stocks,1520,110,799,0,0
+MF holding change QoQ %,Shareholding,MF Holding,All NSE EQ Stocks,1413,99,917,0,0
+MF holding change 4Qtr %,Shareholding,MF Holding,All NSE EQ Stocks,1261,95,1073,0,0
+Institutional holding current Qtr %,Shareholding,Institutional Holding,All NSE EQ Stocks,2013,68,348,0,0
+Institutional holding change QoQ %,Shareholding,Institutional Holding,All NSE EQ Stocks,1928,80,421,0,0
+Institutional holding change 4Qtr %,Shareholding,Institutional Holding,All NSE EQ Stocks,1772,94,563,0,0
+Prev Day Commodity Channel Index,Technicals - Daily OHLC,Oscillators - Prev Day,All NSE EQ Stocks,2147,0,29,0,253
+Prev Day MFI,Technicals - Daily OHLC,Oscillators - Prev Day,All NSE EQ Stocks,2173,0,3,0,253
+Prev Day RSI,Technicals - Daily OHLC,Oscillators - Prev Day,All NSE EQ Stocks,2175,0,1,0,253
+Prev Day Williams %R,Technicals - Daily OHLC,Momentum - Prev Day,All NSE EQ Stocks,2173,0,3,0,253
+% LTP Above 30D SMA,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2152,2,22,0,253
+% LTP Above 50D SMA,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2130,0,46,0,253
+% LTP Above 200D SMA,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,1828,0,349,0,252
+% Distance 30D SMA over 200D SMA,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,1828,0,349,0,252
+% Distance 50D SMA over 200D SMA,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,1828,0,349,0,252
+Day SMA5,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day SMA10,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2173,0,3,0,253
+Day SMA20,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2170,1,5,0,253
+Day SMA30,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2152,2,22,0,253
+Day SMA50,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2130,0,46,0,253
+Day SMA100,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,1894,0,283,0,252
+Day SMA150,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,1878,0,299,0,252
+Day SMA200,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,1828,0,349,0,252
+Day EMA5,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day EMA10,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day EMA12,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day EMA20,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day EMA26,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day EMA50,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day EMA100,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day EMA200,Technicals - Daily OHLC,Moving Averages - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day ADX,Technicals - Daily OHLC,Oscillators - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day ADXR,Technicals - Daily OHLC,Oscillators - Day,All NSE EQ Stocks,2173,0,3,0,253
+Day ATR,Technicals - Daily OHLC,Oscillators - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Commodity Channel Index,Technicals - Daily OHLC,Oscillators - Day,All NSE EQ Stocks,2147,2,27,0,253
+Day MFI,Technicals - Daily OHLC,Oscillators - Day,All NSE EQ Stocks,2173,0,3,0,253
+Day RSI,Technicals - Daily OHLC,Oscillators - Day,All NSE EQ Stocks,2175,1,0,0,253
+Day MACD,Technicals - Daily OHLC,Momentum - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day MACD Signal Line,Technicals - Daily OHLC,Momentum - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day ROC125,Technicals - Daily OHLC,Momentum - Day,All NSE EQ Stocks,1880,0,297,0,252
+Day ROC21,Technicals - Daily OHLC,Momentum - Day,All NSE EQ Stocks,2165,2,9,0,253
+Day Williams %R,Technicals - Daily OHLC,Momentum - Day,All NSE EQ Stocks,2173,0,3,0,253
+Day Abandoned Baby Bottom,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Abandoned Baby Top,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Bullish Kicking,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Darkcloud cover,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Doji,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Downside Tasuki Gap,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Dragonfly Doji,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Bearish Engulfing,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Bullish Engulfing,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Hammer,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Hanging Man,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Bearish Harami,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Bullish Harami,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Bullish Harami Cross,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Bearish Harami Cross,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Identical Three Crows,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Inverted Hammer,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Black Marubozu,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day White Marubozu,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Morning Star,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Candlestick Strength [Bullish minus Bearish],Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Piercing Line,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Shooting Star,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Three White Soldiers,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253
+Day Upside Tasuki Gap,Technicals - Daily OHLC,Candlesticks - Day,All NSE EQ Stocks,2176,0,0,0,253

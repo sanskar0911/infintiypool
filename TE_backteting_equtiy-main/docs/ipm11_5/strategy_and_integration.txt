@@ -1,0 +1,27 @@
+...........Symbol DOESNOTEXIST999 not found in data2/raw/yfinance, /workspace/scratch/04ac14e91584/audit/ipm11_3/data/raw/Data NSE500 26Feb24 without outstanding shares, or /workspace/scratch/04ac14e91584/audit/ipm11_3/data/raw
+..[26/Dec/2026 19:06:12] 127.0.0.1 - "GET /strategy-builder HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "GET /static/strategy_builder.js HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "POST /api/signal/generate HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "GET /api/strategy-builder/runs/fd59bbae69b64650b8a8248ce0d4502d/download?file=signals.csv HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "GET /api/strategy-builder/runs/fd59bbae69b64650b8a8248ce0d4502d/chart?symbol=RELIANCE HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "GET /api/signal/chart?run_id=fd59bbae69b64650b8a8248ce0d4502d&symbol=RELIANCE HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "GET /api/signal/download?run_id=fd59bbae69b64650b8a8248ce0d4502d HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "POST /api/signal/generate HTTP/1.1" 400 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "POST /api/validate_signal HTTP/1.1" 400 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "POST /api/validate_signal HTTP/1.1" 200 -
+[26/Dec/2026 19:06:12] 127.0.0.1 - "POST /api/signal/generate HTTP/1.1" 200 -
+......
+----------------------------------------------------------------------
+Ran 19 tests in 1.004s
+
+OK
+[26/Dec/2026 19:06:12] 🌐 GET /strategy-builder from 127.0.0.1
+[26/Dec/2026 19:06:12] 🌐 GET /static/strategy_builder.js from 127.0.0.1
+[26/Dec/2026 19:06:12] 🚀 POST /api/signal/generate from 127.0.0.1
+[26/Dec/2026 19:06:12] 🌐 GET /api/signal/chart from 127.0.0.1
+[26/Dec/2026 19:06:12] 🌐 GET /api/signal/download from 127.0.0.1
+[26/Dec/2026 19:06:12] 🚀 POST /api/signal/generate from 127.0.0.1
+[26/Dec/2026 19:06:12] 🚀 POST /api/validate_signal from 127.0.0.1
+[26/Dec/2026 19:06:12] 🚀 POST /api/validate_signal from 127.0.0.1
+[26/Dec/2026 19:06:12] 🚀 POST /api/signal/generate from 127.0.0.1
+[26/Dec/2026 19:06:12] ⚡ [QUANTLAB] Generating signal export for 1 stocks...

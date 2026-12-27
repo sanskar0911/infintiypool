@@ -83,6 +83,9 @@ class BacktestConfig:
     initial_capital: float = 10000000.0
     position_size: float = 0.05
     sizing_basis: str = "cash"
+    sizing_mode: str = "legacy"
+    sizing_value: Optional[float] = None
+    respect_cash: bool = True
     slippage_bps: float = 5.0           # 0.05% adverse per side
     brokerage_bps: float = 3.0          # 0.03% baseline per side
     commission_bps: Optional[float] = None # Backward compatibility alias

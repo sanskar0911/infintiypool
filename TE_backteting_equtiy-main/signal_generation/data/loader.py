@@ -250,3 +250,103 @@ def get_data_status() -> dict:
         "nse500_dir": NSE500_DIR
     }
 
+
+
+# --- IPM11.5 Strategy Builder sector & NSE500 status helpers ---
+NSE500_CSV = os.path.join(BASE_DIR, "data3", "universe", "NSE500.csv")
+NIFTY500_CSV = os.path.join(BASE_DIR, "data3", "universe", "NIFTY500.csv")
+SECTOR_MAP_CSV = os.path.join(BASE_DIR, "data3", "universe", "sector_map.csv")
+SECTORS = [
+    "Banks", "Financial Services", "IT & Tech", "Auto & Ancillaries",
+    "Pharma & Healthcare", "FMCG & Consumer", "Oil, Gas & Power",
+    "Metals & Mining", "Capital Goods & Infra", "Chemicals",
+    "Cement & Realty", "Telecom & Media",
+]
+UNCLASSIFIED = "Other / Unclassified"
+_SECTOR_MAP: Optional[Dict[str, str]] = None
+
+
+def get_sector_map() -> Dict[str, str]:
+    global _SECTOR_MAP
+    if _SECTOR_MAP is not None:
+        return _SECTOR_MAP
+    mapping: Dict[str, str] = {}
+    if os.path.isfile(SECTOR_MAP_CSV):
+        try:
+            df = pd.read_csv(SECTOR_MAP_CSV)
+            col = next((c for c in ("FINAL_SECTOR", "SECTOR_GUESS", "SECTOR") if c in df.columns), None)
+            if col is None:
+                raise ValueError("no sector column in sector_map.csv")
+            for sym, sec in zip(df["SYMBOL"], df[col]):
+                sym_u = str(sym).strip().upper()
+                sec_s = str(sec).strip()
+                mapping[sym_u] = sec_s if sec_s in SECTORS else UNCLASSIFIED
+        except Exception as e:
+            logger.warning(f"Failed to load sector map {SECTOR_MAP_CSV}: {e}")
+    _SECTOR_MAP = mapping
+    return _SECTOR_MAP
+
+
+def filter_by_sector(symbols: List[str], sector: Optional[str]) -> List[str]:
+    if not sector or sector.strip().upper() in ("ALL", "ALL / CUSTOM"):
+        return list(symbols)
+    smap = get_sector_map()
+    return [s for s in symbols if smap.get(s, UNCLASSIFIED) == sector]
+
+
+def get_sector_counts(symbols: List[str]) -> List[Dict[str, object]]:
+    smap = get_sector_map()
+    counts: Dict[str, int] = {}
+    for s in symbols:
+        sec = smap.get(s, UNCLASSIFIED)
+        counts[sec] = counts.get(sec, 0) + 1
+    out = [{"sector": sec, "count": counts.get(sec, 0)} for sec in SECTORS]
+    if counts.get(UNCLASSIFIED):
+        out.append({"sector": UNCLASSIFIED, "count": counts[UNCLASSIFIED]})
+    return out
+
+
+def get_nse500_status() -> dict:
+    available = set(get_symbol_list())
+    for path in (NSE500_CSV, NIFTY500_CSV):
+        if not os.path.isfile(path):
+            continue
+        try:
+            frame = pd.read_csv(path)
+            column = next((c for c in frame.columns if str(c).strip().lower() == "symbol"), None)
+            if column is None:
+                raise ValueError("Missing Symbol column")
+            members = {str(v).strip().upper().removesuffix(".NS") for v in frame[column].dropna()}
+            members.discard("")
+            if not 450 <= len(members) <= 550:
+                raise ValueError(f"Expected approximately 500 distinct constituents, got {len(members)}")
+            symbols = sorted(members & available)
+            return {
+                "available": bool(symbols), "source": os.path.basename(path),
+                "constituent_count": len(members), "symbols": symbols,
+                "missing_count": len(members - available),
+                "reason": "" if symbols else "No constituents have local price data",
+                "membership_policy": "Supplied snapshot; not point-in-time",
+            }
+        except (ValueError, OSError, pd.errors.ParserError) as exc:
+            return {
+                "available": False, "source": os.path.basename(path),
+                "constituent_count": 0, "symbols": [], "missing_count": None,
+                "reason": f"Invalid NSE500 constituent file: {exc}",
+            }
+    if os.path.isdir(NSE500_DIR):
+        members = {os.path.basename(fp).removesuffix(".NS.csv").strip().upper()
+                   for fp in glob.glob(os.path.join(NSE500_DIR, "*.NS.csv"))}
+        if 450 <= len(members) <= 550:
+            symbols = sorted(members & available)
+            return {
+                "available": bool(symbols), "source": "Historical NSE500 folder",
+                "constituent_count": len(members), "symbols": symbols,
+                "missing_count": len(members - available),
+                "reason": "" if symbols else "No constituents have local price data",
+                "membership_policy": "Historical folder snapshot; not point-in-time",
+            }
+    return {
+        "available": False, "source": None, "constituent_count": 0, "symbols": [],
+        "missing_count": None, "reason": "Add a verified NSE500.csv or NIFTY500.csv with a Symbol column to data3/universe/.",
+    }

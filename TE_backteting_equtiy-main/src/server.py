@@ -43,6 +43,21 @@ try:
 except ImportError:
     pass
 
+try:
+    from uuid import uuid4
+    from strategy_builder.api import handle_strategy_builder_request, dispatch as strategy_dispatch, send_json as strategy_json
+    from strategy_builder.composer import StrategyComposer
+    from strategy_builder.schema import StrategyConfig
+    from strategy_builder.service import StrategyBuilderService
+except Exception:
+    def handle_strategy_builder_request(_handler, _method):
+        return False
+    strategy_dispatch = None
+    strategy_json = None
+    StrategyComposer = None
+    StrategyConfig = None
+    StrategyBuilderService = None
+
 from strategy import generate_signals
 from backtester import run_backtest
 from metrics import calculate_metrics
@@ -5897,6 +5912,9 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if handle_strategy_builder_request(self, "GET"):
+            return
+
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         query = urllib.parse.parse_qs(parsed.query)
@@ -5940,9 +5958,19 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"status": "success", "files": files}).encode("utf-8"))
             return
 
-        # 0. Local static ECharts asset
-        elif path in ("/static/echarts.min.js", "/echarts.min.js"):
-            local_echarts = os.path.join(BASE_DIR, "static", "echarts.min.js")
+        elif path == "/api/signal/chart" and "run_id" in query and StrategyBuilderService and strategy_json:
+            try:
+                result = StrategyBuilderService.run_chart(query["run_id"][0], query.get("symbol", [""])[0])
+                strategy_json(self, 200, result)
+            except FileNotFoundError as exc:
+                strategy_json(self, 404, {"error": str(exc)})
+            except (ValueError, KeyError) as exc:
+                strategy_json(self, 400, {"error": str(exc)})
+            return
+
+        # 0. Local static ECharts & Strategy Builder assets
+        elif path in ("/static/echarts.min.js", "/echarts.min.js", "/static/strategy_builder.js"):
+            local_echarts = os.path.join(BASE_DIR, "static", os.path.basename(path))
             if os.path.exists(local_echarts):
                 with open(local_echarts, "rb") as f:
                     js_data = f.read()
@@ -5955,7 +5983,7 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 return
 
         # 1. Main Dashboard UI (supports multi-page client routes)
-        elif path in ("/", "/index.html", "/screener", "/signal-generation", "/signal-generation/strategy-config", "/equity-backtesting", "/n8n-sync"):
+        elif path in ("/", "/index.html", "/screener", "/signal-generation", "/signal-generation/strategy-config", "/strategy-builder", "/equity-backtesting", "/n8n-sync"):
             encoded_html = load_terminal_html().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -6024,6 +6052,43 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
 
         # 7. Validation Signal Simulation API
         elif path == "/api/validate_signal":
+            if "run_id" in payload and StrategyBuilderService and StrategyComposer and StrategyConfig and strategy_json:
+                try:
+                    run_id = payload["run_id"]
+                    if any(k in payload for k in ("file", "file_content", "signal_file", "trade_rules", "allocation", "sizing_mode", "sizing_value")):
+                        raise ValueError("Run-ID handoff does not accept an alternate file or sizing rules")
+                    generated = StrategyBuilderService.load_run(run_id)
+                    if generated["status"] == "FAILED" or generated["completed_trades"].empty:
+                        strategy_json(self, 200, {"status": "NO_COMPLETED_TRADES", "message": "No completed trades in this strategy run"})
+                        return
+                    config = StrategyComposer.validate(StrategyConfig.from_dict(generated["strategy"]))
+                    cfg = StrategyBuilderService.create_backtest_config(config, payload.get("capital", 10000000), payload.get("risk_free", 0.06))
+                    artifact_dir = StrategyBuilderService.run_directory(run_id) / "dashboard_backtests" / uuid4().hex
+                    result = run_validation_simulation(
+                        file_path=str(StrategyBuilderService.run_file(run_id, "signals.csv")),
+                        initial_capital=cfg.initial_capital, allocation=config.trade_rules.sizing_value / 100,
+                        risk_free=cfg.risk_free_rate, strategy_mode="long_only",
+                    )
+                    bt_res = StrategyBuilderService.backtest_run(run_id, cfg.initial_capital, cfg.risk_free_rate)
+                    bm = (bt_res.get("backtest") or {}).get("benchmark_comparison") or {"status": "UNAVAILABLE", "equity": [], "metrics": {}}
+                    result.setdefault("series", {})["benchmark_equity"] = bm.get("equity", [])
+                    result.update(
+                        run_id=run_id, generation_status=generated["status"],
+                        execution_timing=f"{config.trade_rules.entry_price} / {config.trade_rules.exit_price}",
+                        active_trade_policy="EXCLUDE_FROM_BACKTEST",
+                        sizing_mode=config.trade_rules.sizing_mode,
+                        sizing_value=config.trade_rules.sizing_value,
+                        benchmark_comparison=bm,
+                        benchmark_metrics=bm.get("metrics", {}),
+                    )
+                    strategy_json(self, 200, result)
+                except FileNotFoundError as exc:
+                    strategy_json(self, 404, {"status": "ERROR", "message": str(exc)})
+                except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                    strategy_json(self, 400, {"status": "ERROR", "message": str(exc)})
+                except Exception as exc:
+                    strategy_json(self, 500, {"status": "ERROR", "message": str(exc)})
+                return
             try:
                 sig_file = query.get("file", ["finalsignal.csv"])[0]
                 print(f"[{self.log_date_time_string()}] 🤖 [QUANTLAB] Executing AI Validation for '{sig_file}'...")
@@ -6151,6 +6216,21 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
 
         # 13. Signal File & Audit Download API
         elif path == "/api/signal/download":
+            if "run_id" in query and StrategyBuilderService and strategy_json:
+                try:
+                    artifact = StrategyBuilderService.run_file(query["run_id"][0], query.get("file", ["signals.csv"])[0])
+                    body = artifact.read_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/csv; charset=utf-8" if artifact.suffix == ".csv" else "application/json")
+                    self.send_header("Content-Disposition", f'attachment; filename="{artifact.name}"')
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                except FileNotFoundError as exc:
+                    strategy_json(self, 404, {"error": str(exc)})
+                except ValueError as exc:
+                    strategy_json(self, 400, {"error": str(exc)})
+                return
             fname = query.get("file", [""])[0]
             clean_name = os.path.basename(fname)
             reports_dir = os.path.join(BASE_DIR, "reports")
@@ -6240,9 +6320,24 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
         # 404 Fallback
         self.send_response(404)
         self.end_headers()
+
+    def do_PUT(self):
+        if handle_strategy_builder_request(self, "PUT"):
+            return
+        self.send_response(404)
+        self.end_headers()
+
+    def do_DELETE(self):
+        if handle_strategy_builder_request(self, "DELETE"):
+            return
+        self.send_response(404)
+        self.end_headers()
         self.wfile.write(b"404 Not Found")
 
     def do_POST(self):
+        if handle_strategy_builder_request(self, "POST"):
+            return
+
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
 
@@ -6286,6 +6381,43 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/api/validate_signal":
+            if "run_id" in payload and StrategyBuilderService and StrategyComposer and StrategyConfig and strategy_json:
+                try:
+                    run_id = payload["run_id"]
+                    if any(k in payload for k in ("file", "file_content", "signal_file", "trade_rules", "allocation", "sizing_mode", "sizing_value")):
+                        raise ValueError("Run-ID handoff does not accept an alternate file or sizing rules")
+                    generated = StrategyBuilderService.load_run(run_id)
+                    if generated["status"] == "FAILED" or generated["completed_trades"].empty:
+                        strategy_json(self, 200, {"status": "NO_COMPLETED_TRADES", "message": "No completed trades in this strategy run"})
+                        return
+                    config = StrategyComposer.validate(StrategyConfig.from_dict(generated["strategy"]))
+                    cfg = StrategyBuilderService.create_backtest_config(config, payload.get("capital", 10000000), payload.get("risk_free", 0.06))
+                    artifact_dir = StrategyBuilderService.run_directory(run_id) / "dashboard_backtests" / uuid4().hex
+                    result = run_validation_simulation(
+                        file_path=str(StrategyBuilderService.run_file(run_id, "signals.csv")),
+                        initial_capital=cfg.initial_capital, allocation=config.trade_rules.sizing_value / 100,
+                        risk_free=cfg.risk_free_rate, strategy_mode="long_only",
+                    )
+                    bt_res = StrategyBuilderService.backtest_run(run_id, cfg.initial_capital, cfg.risk_free_rate)
+                    bm = (bt_res.get("backtest") or {}).get("benchmark_comparison") or {"status": "UNAVAILABLE", "equity": [], "metrics": {}}
+                    result.setdefault("series", {})["benchmark_equity"] = bm.get("equity", [])
+                    result.update(
+                        run_id=run_id, generation_status=generated["status"],
+                        execution_timing=f"{config.trade_rules.entry_price} / {config.trade_rules.exit_price}",
+                        active_trade_policy="EXCLUDE_FROM_BACKTEST",
+                        sizing_mode=config.trade_rules.sizing_mode,
+                        sizing_value=config.trade_rules.sizing_value,
+                        benchmark_comparison=bm,
+                        benchmark_metrics=bm.get("metrics", {}),
+                    )
+                    strategy_json(self, 200, result)
+                except FileNotFoundError as exc:
+                    strategy_json(self, 404, {"status": "ERROR", "message": str(exc)})
+                except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                    strategy_json(self, 400, {"status": "ERROR", "message": str(exc)})
+                except Exception as exc:
+                    strategy_json(self, 500, {"status": "ERROR", "message": str(exc)})
+                return
             try:
                 sig_file = payload.get("file") or payload.get("signal_file", "signalsmain2.py.csv")
                 file_content = payload.get("file_content")
@@ -6403,6 +6535,20 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/api/signal/generate":
+            mode = payload.get("mode", "criteria")
+            if mode == "strategy" and strategy_dispatch and strategy_json:
+                try:
+                    if any(k in payload for k in ("assignments", "entry_conditions", "trade_rules")):
+                        raise ValueError("Strategy mode uses its own config; do not mix criteria assignments/rules")
+                    status_code, result = strategy_dispatch("POST", "/generate", payload)
+                    strategy_json(self, status_code, result)
+                except FileNotFoundError as exc:
+                    strategy_json(self, 404, {"status": "ERROR", "message": str(exc)})
+                except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                    strategy_json(self, 400, {"status": "ERROR", "message": str(exc)})
+                except Exception as exc:
+                    strategy_json(self, 500, {"status": "ERROR", "message": str(exc)})
+                return
             assignments = payload.get("assignments", {})
             start_date = payload.get("start_date")
             end_date = payload.get("end_date")
@@ -6768,6 +6914,18 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"status": "ERROR", "stage": "preprocess", "message": str(e)}).encode("utf-8"))
             return
 
+        self.send_response(404)
+        self.end_headers()
+
+    def do_PUT(self):
+        if handle_strategy_builder_request(self, "PUT"):
+            return
+        self.send_response(404)
+        self.end_headers()
+
+    def do_DELETE(self):
+        if handle_strategy_builder_request(self, "DELETE"):
+            return
         self.send_response(404)
         self.end_headers()
 

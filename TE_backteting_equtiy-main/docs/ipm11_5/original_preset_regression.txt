@@ -1,0 +1,15 @@
+SMA_CROSSOVER: 78 completed / 4 active / 0 pending — PASS
+EMA_CROSSOVER: 105 completed / 4 active / 0 pending — PASS
+VWAP_CROSSOVER: 321 completed / 3 active / 0 pending — PASS
+SUPERTREND: 94 completed / 4 active / 0 pending — PASS
+MACD_CROSSOVER: 244 completed / 3 active / 0 pending — PASS
+EMA_RSI: 56 completed / 4 active / 0 pending — PASS
+STOCHASTIC_CROSSOVER: 1038 completed / 0 active / 4 pending — PASS
+ROC_MOMENTUM: 315 completed / 2 active / 0 pending — PASS
+RSI_MEAN_REVERSION: 27 completed / 1 active / 0 pending — PASS
+BOLLINGER_BANDS: 115 completed / 0 active / 0 pending — PASS
+ZSCORE_REVERSION: 115 completed / 0 active / 0 pending — PASS
+DONCHIAN_BREAKOUT: 78 completed / 4 active / 0 pending — PASS
+VOLUME_BREAKOUT: 101 completed / 2 active / 0 pending — PASS
+PRICE_RANGE_BREAKOUT: 158 completed / 2 active / 0 pending — PASS
+All 14 presets preserved their original regression counts.
