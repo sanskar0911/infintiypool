@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 60,
+  "batch_no": 64,
   "total_batches": 214,
-  "batch_pct": 28.1,
+  "batch_pct": 30.0,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 60/214] Yahoo OHLCV: 1500/5329 (28.1% done | ok=1500, fail=0)",
+  "last_message": "[BATCH 64/214] Yahoo OHLCV: 1600/5329 (30.0% done | ok=1600, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 63,
+      "total_batches": 214,
+      "pct": 29.6,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "MSPL.NS",
+        "MSTCLTD.NS",
+        "MSUMI.NS",
+        "MTARTECH.NS",
+        "MTEDUCARE.NS",
+        "MTNL.NS",
+        "MUFIN.NS",
+        "MUFTI.NS",
+        "MUKANDLTD.NS",
+        "MUKESHB.NS"
+      ],
+      "timestamp": "2026-12-27T05:04:07",
+      "github_status": "queued (#47 in FIFO)"
+    },
+    {
+      "batch_no": 62,
+      "total_batches": 214,
+      "pct": 29.1,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "MOLBIO.NS",
+        "MOLDTECH.NS",
+        "MOLDTKPAC.NS",
+        "MOMSBELIEF.NS",
+        "MONARCH.NS",
+        "MONEYBOXX.NS",
+        "MONEYVIEW.NS",
+        "MONOMARK.NS",
+        "MONTECARLO.NS",
+        "MONTEIL.NS"
+      ],
+      "timestamp": "2026-12-27T05:03:59",
+      "github_status": "queued (#46 in FIFO)"
+    },
+    {
+      "batch_no": 61,
+      "total_batches": 214,
+      "pct": 28.6,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "MINALIND.NS",
+        "MINDACORP.NS",
+        "MINDTECK.NS",
+        "MIRZAINT.NS",
+        "MITCON.NS",
+        "MITSU.NS",
+        "MKEXIM.NS",
+        "MKJEWELS.NS",
+        "MKPL.NS",
+        "MLKFOOD.NS"
+      ],
+      "timestamp": "2026-12-27T05:03:52",
+      "github_status": "queued (#46 in FIFO)"
+    },
+    {
+      "batch_no": 60,
+      "total_batches": 214,
+      "pct": 28.1,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "MEESHO.NS",
+        "MEGASTAR.NS",
+        "MEHTAHITEC.NS",
+        "MEIL.NS",
+        "MELSTAR.NS",
+        "MENNPIS.NS",
+        "MENONBE.NS",
+        "MEP.NS",
+        "MERCANTILE.NS",
+        "MERCURYEV.NS"
+      ],
+      "timestamp": "2026-12-27T05:03:45",
+      "github_status": "queued (#45 in FIFO)"
+    },
     {
       "batch_no": 59,
       "total_batches": 214,
@@ -472,102 +560,9 @@
       ],
       "timestamp": "2026-12-27T05:01:09",
       "github_status": "queued (#29 in FIFO)"
-    },
-    {
-      "batch_no": 38,
-      "total_batches": 214,
-      "pct": 17.8,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "GVT&D.NS",
-        "GYFTR.NS",
-        "HAL.NS",
-        "HALDER.NS",
-        "HALDYNGL.NS",
-        "HALEOSLABS.NS",
-        "HAMPTON.NS",
-        "HAPPSTMNDS.NS",
-        "HAPPYFORGE.NS",
-        "HARDWYN.NS"
-      ],
-      "timestamp": "2026-12-27T05:01:01",
-      "github_status": "queued (#28 in FIFO)"
-    },
-    {
-      "batch_no": 37,
-      "total_batches": 214,
-      "pct": 17.4,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "GRPLTD.NS",
-        "GRSE.NS",
-        "GRWRHITECH.NS",
-        "GSFC.NS",
-        "GSLSU.NS",
-        "GSPCROP.NS",
-        "GSPLTRANS.NS",
-        "GSS.NS",
-        "GTECJAINX.NS",
-        "GTL.NS"
-      ],
-      "timestamp": "2026-12-27T05:00:54",
-      "github_status": "queued (#28 in FIFO)"
-    },
-    {
-      "batch_no": 36,
-      "total_batches": 214,
-      "pct": 16.9,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "GOODYEAR.NS",
-        "GOPAL.NS",
-        "GOYALALUM.NS",
-        "GPIL.NS",
-        "GPPL.NS",
-        "GPTHEALTH.NS",
-        "GPTINFRA.NS",
-        "GRADIENTE.NS",
-        "GRANDOAK.NS",
-        "GRANULES.NS"
-      ],
-      "timestamp": "2026-12-27T05:00:47",
-      "github_status": "queued (#27 in FIFO)"
-    },
-    {
-      "batch_no": 35,
-      "total_batches": 214,
-      "pct": 16.4,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "GMBREW.NS",
-        "GMDCLTD.NS",
-        "GMMPFAUDLR.NS",
-        "GMRAIRPORT.NS",
-        "GMRP&UI.NS",
-        "GNA.NS",
-        "GNFC.NS",
-        "GNRL.NS",
-        "GOACARBON.NS",
-        "GOCLCORP.NS"
-      ],
-      "timestamp": "2026-12-27T05:00:40",
-      "github_status": "queued (#26 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[04:57:50] [BATCH 12/214] Yahoo OHLCV: 300/5329 (5.6% done | ok=300, fail=0)",
-    "[04:57:58] [BATCH 13/214] Yahoo OHLCV: 325/5329 (6.1% done | ok=325, fail=0)",
-    "[04:58:05] [BATCH 14/214] Yahoo OHLCV: 350/5329 (6.6% done | ok=350, fail=0)",
-    "[04:58:13] [BATCH 15/214] Yahoo OHLCV: 375/5329 (7.0% done | ok=375, fail=0)",
-    "[04:58:14] [GITHUB QUEUE #4] github_api: OK",
     "[04:58:20] [BATCH 16/214] Yahoo OHLCV: 400/5329 (7.5% done | ok=400, fail=0)",
     "[04:58:28] [BATCH 17/214] Yahoo OHLCV: 425/5329 (8.0% done | ok=425, fail=0)",
     "[04:58:35] [BATCH 18/214] Yahoo OHLCV: 450/5329 (8.4% done | ok=450, fail=0)",
@@ -622,7 +617,12 @@
     "[05:03:25] [GITHUB QUEUE #14] github_api: OK",
     "[05:03:31] [BATCH 58/214] Yahoo OHLCV: 1450/5329 (27.2% done | ok=1450, fail=0)",
     "[05:03:37] [BATCH 59/214] Yahoo OHLCV: 1475/5329 (27.7% done | ok=1475, fail=0)",
-    "[05:03:45] [BATCH 60/214] Yahoo OHLCV: 1500/5329 (28.1% done | ok=1500, fail=0)"
+    "[05:03:45] [BATCH 60/214] Yahoo OHLCV: 1500/5329 (28.1% done | ok=1500, fail=0)",
+    "[05:03:52] [BATCH 61/214] Yahoo OHLCV: 1525/5329 (28.6% done | ok=1525, fail=0)",
+    "[05:03:53] [GITHUB QUEUE #15] github_api: OK",
+    "[05:03:59] [BATCH 62/214] Yahoo OHLCV: 1550/5329 (29.1% done | ok=1550, fail=0)",
+    "[05:04:07] [BATCH 63/214] Yahoo OHLCV: 1575/5329 (29.6% done | ok=1575, fail=0)",
+    "[05:04:14] [BATCH 64/214] Yahoo OHLCV: 1600/5329 (30.0% done | ok=1600, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -630,101 +630,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:03:25"
+    "at": "2026-12-27T05:03:53"
   },
   "recent_batch_rows": [
     {
-      "symbol": "MEESHO.NS",
+      "symbol": "NAHARCAP.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 268.45,
+      "price_or_rev": 224.29,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MEGASTAR.NS",
+      "symbol": "NAHARINDUS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 300.0,
+      "price_or_rev": 124.74,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MEHTAHITEC.NS",
+      "symbol": "NAHARPOLY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 244.0,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "MEIL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 215.55,
+      "price_or_rev": 213.96,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MELSTAR.NS",
+      "symbol": "NAHARSPING.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 273.05,
+      "price_or_rev": 253.2,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MENNPIS.NS",
+      "symbol": "NAM-INDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 78.65,
+      "price_or_rev": 985.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MENONBE.NS",
+      "symbol": "NARMADA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 385.05,
+      "price_or_rev": 7.48,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MEP.NS",
+      "symbol": "NATCAPSUQ.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 0.53,
+      "price_or_rev": 144.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MERCANTILE.NS",
+      "symbol": "NATCOPHARM.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 20.0,
+      "price_or_rev": 864.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "MERCURYEV.NS",
+      "symbol": "NATHBIOGEN.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 30.59,
+      "price_or_rev": 124.77,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "NATIONALUM.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 292.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "MEESHO.NS",
-    "MEGASTAR.NS",
-    "MEHTAHITEC.NS",
-    "MEIL.NS",
-    "MELSTAR.NS",
-    "MENNPIS.NS",
-    "MENONBE.NS",
-    "MEP.NS",
-    "MERCANTILE.NS",
-    "MERCURYEV.NS"
+    "NAHARCAP.NS",
+    "NAHARINDUS.NS",
+    "NAHARPOLY.NS",
+    "NAHARSPING.NS",
+    "NAM-INDIA.NS",
+    "NARMADA.NS",
+    "NATCAPSUQ.NS",
+    "NATCOPHARM.NS",
+    "NATHBIOGEN.NS",
+    "NATIONALUM.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
