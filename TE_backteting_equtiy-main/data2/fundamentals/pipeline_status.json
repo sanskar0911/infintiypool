@@ -917,8 +917,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:04:30] [BATCH 169/214] Yahoo OHLCV: 4225/5329 (79.3% done | ok=4150, fail=75)",
-    "[15:04:38] [BATCH 170/214] Yahoo OHLCV: 4250/5329 (79.8% done | ok=4174, fail=76)",
     "[15:04:44] [BATCH 171/214] Yahoo OHLCV: 4275/5329 (80.2% done | ok=4198, fail=77)",
     "[15:04:52] [BATCH 172/214] Yahoo OHLCV: 4300/5329 (80.7% done | ok=4221, fail=79)",
     "[15:04:59] [GITHUB QUEUE #17] github_api: OK",
@@ -976,7 +974,9 @@
     "[15:11:20] [GITHUB QUEUE #22] github_api: OK",
     "[15:11:29] [MERGE QUEUE #22] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[15:12:36] [GITHUB QUEUE #23] github_api: OK",
-    "[15:12:45] [MERGE QUEUE #23] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:12:45] [MERGE QUEUE #23] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:13:39] [GITHUB QUEUE #24] github_api: OK",
+    "[15:13:46] [MERGE QUEUE #24] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -984,7 +984,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:12:35"
+    "at": "2026-12-27T15:13:39"
   },
   "recent_batch_rows": [
     {
@@ -1032,151 +1032,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "CUBEXTUB.NS",
+        "symbol": "DCBBANK.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CUMMINSIND.NS",
+        "symbol": "DCI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CUPID.NS",
+        "symbol": "DCM.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CURAA.NS",
+        "symbol": "DCMFINSERV.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CYBERMEDIA.NS",
+        "symbol": "DCMNVL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CYBERTECH.NS",
+        "symbol": "DCMSHRIRAM.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CYIENT.NS",
+        "symbol": "DCMSIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CYIENTDLM.NS",
+        "symbol": "DCMSRIND.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DABUR.NS",
-        "total_rows": 6077,
-        "start_date": "2002-01-07",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "DAICHI.NS",
+        "symbol": "DCW.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DALBHARAT.NS",
-        "total_rows": 1977,
-        "start_date": "2018-12-21",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "DALMIASUG.NS",
-        "total_rows": 6074,
-        "start_date": "2002-01-07",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "DAMCAPITAL.NS",
-        "total_rows": 492,
-        "start_date": "2024-12-27",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "DAMODARIND.NS",
-        "total_rows": 2585,
-        "start_date": "2016-01-08",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "DANGEE.NS",
+        "symbol": "DCXINDIA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DATAMATICS.NS",
+        "symbol": "DDEVPLSTIK.NS",
+        "total_rows": 478,
+        "start_date": "2025-01-02",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DECCANCE.NS",
+        "total_rows": 6047,
+        "start_date": "2002-01-10",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DECNGOLD.NS",
+        "total_rows": 87,
+        "start_date": "2026-01-09",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DEEDEV.NS",
+        "total_rows": 617,
+        "start_date": "2024-01-07",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DEEP.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DATAPATTNS.NS",
+        "symbol": "DEEPA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DAVANGERE.NS",
+        "symbol": "DEEPAKFERT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DBCORP.NS",
+        "symbol": "DEEPAKNTR.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DBEIL.NS",
+        "symbol": "DEEPINDS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DBL.NS",
+        "symbol": "DELHIVERY.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DBOL.NS",
+        "symbol": "DELPHIFX.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DBREALTY.NS",
+        "symbol": "DELTACORP.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DBSTOCKBRO.NS",
+        "symbol": "DELTAMAGNT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "DCAL.NS",
+        "symbol": "DEN.NS",
+        "total_rows": 6,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DENORA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
