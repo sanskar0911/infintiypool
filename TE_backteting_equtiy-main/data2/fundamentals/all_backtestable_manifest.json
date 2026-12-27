@@ -1,9 +1,11 @@
 {
-  "updated_at": "2026-12-16T09:01:55.624619",
+  "updated_at": "2026-12-27T15:16:00.632077",
   "summary": {
-    "technicals": {
-      "total_computed": 4904,
-      "csv_path": "C:\\Users\\sanskar jagdish\\OneDrive\\Desktop\\infinitypool\\TE_backteting_equtiy-main\\data2\\fundamentals\\all_backtestable_technicals.csv"
+    "fundamentals": {
+      "total_saved": 4951,
+      "newly_fetched": 0,
+      "csv_path": "/app/data2/fundamentals/all_backtestable_fundamentals.csv",
+      "history_dir": "/app/data2/fundamentals/history"
     }
   }
 }
