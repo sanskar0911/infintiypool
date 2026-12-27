@@ -1,47 +1,161 @@
 {
-  "running": false,
-  "source": "diag",
-  "stage": "scrape_done",
-  "batch_no": 1,
-  "total_batches": 1,
-  "batch_pct": 100.0,
-  "started_at": "2026-12-27T04:38:59",
-  "finished_at": "2026-12-27T04:39:15",
-  "last_message": "Yahoo Finance OHLCV scrape finished",
+  "running": true,
+  "source": "n8n_cloud_schedule",
+  "stage": "scrape_ohlcv",
+  "batch_no": 3,
+  "total_batches": 214,
+  "batch_pct": 1.4,
+  "started_at": "2026-12-27T04:49:52",
+  "finished_at": null,
+  "last_message": "[BATCH 3/214] Yahoo OHLCV: 75/5329 (1.4% done | ok=75, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
     {
-      "batch_no": 1,
-      "total_batches": 1,
-      "pct": 100.0,
+      "batch_no": 2,
+      "total_batches": 214,
+      "pct": 0.9,
       "stage": "scrape_ohlcv",
-      "source": "diag",
-      "count": 1,
+      "source": "n8n_cloud_schedule",
+      "count": 25,
       "sample_symbols": [
-        "20MICRONS.NS"
+        "ABANSENT.NS",
+        "ABB.NS",
+        "ABBOTINDIA.NS",
+        "ABCAPITAL.NS",
+        "ABCIND.NS",
+        "ABDL.NS",
+        "ABFRL.NS",
+        "ABINFRA.NS",
+        "ABLBL.NS",
+        "ABMINTLLTD.NS"
       ],
-      "timestamp": "2026-12-27T04:39:15",
+      "timestamp": "2026-12-27T04:50:09",
+      "github_status": "queued (#1 in FIFO)"
+    },
+    {
+      "batch_no": 1,
+      "total_batches": 214,
+      "pct": 0.5,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "20MICRONS.NS",
+        "21STCENMGM.NS",
+        "360ONE.NS",
+        "3BBLACKBIO.NS",
+        "3IINFOLTD.NS",
+        "3MINDIA.NS",
+        "3PLAND.NS",
+        "5PAISA.NS",
+        "63MOONS.NS",
+        "A2ZINFRA.NS"
+      ],
+      "timestamp": "2026-12-27T04:50:03",
       "github_status": "pushing to GitHub (FIFO queue)..."
     }
   ],
   "terminal_logs": [
-    "[04:38:59] [DIAG] Started Yahoo Finance OHLCV scrape...",
-    "[04:39:15] [BATCH 1/1] Yahoo OHLCV: 1/1 (100.0% done | ok=1, fail=0)"
+    "[04:49:52] [N8N_CLOUD_SCHEDULE] Started Yahoo Finance OHLCV scrape...",
+    "[04:50:03] [BATCH 1/214] Yahoo OHLCV: 25/5329 (0.5% done | ok=25, fail=0)",
+    "[04:50:09] [BATCH 2/214] Yahoo OHLCV: 50/5329 (0.9% done | ok=50, fail=0)",
+    "[04:50:16] [BATCH 3/214] Yahoo OHLCV: 75/5329 (1.4% done | ok=75, fail=0)"
   ],
   "last_github_sync": null,
   "recent_batch_rows": [
     {
-      "symbol": "20MICRONS.NS",
+      "symbol": "ADANIENSOL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 169.98,
+      "price_or_rev": 1226.0,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIENT.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 2264.0,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIGREEN.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 1065.4,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIPORTS.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 1820.6,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADANIPOWER.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 190.0,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADDIND.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 71.99,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADFFOODS.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 235.18,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 70.4,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADOR.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 1329.0,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "ADROITIND.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 155.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "20MICRONS.NS"
+    "ADANIENSOL.NS",
+    "ADANIENT.NS",
+    "ADANIGREEN.NS",
+    "ADANIPORTS.NS",
+    "ADANIPOWER.NS",
+    "ADDIND.NS",
+    "ADFFOODS.NS",
+    "ADL.NS",
+    "ADOR.NS",
+    "ADROITIND.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
