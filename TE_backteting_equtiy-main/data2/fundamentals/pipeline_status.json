@@ -917,8 +917,6 @@
     }
   ],
   "terminal_logs": [
-    "[15:04:17] [BATCH 167/214] Yahoo OHLCV: 4175/5329 (78.3% done | ok=4100, fail=75)",
-    "[15:04:23] [BATCH 168/214] Yahoo OHLCV: 4200/5329 (78.8% done | ok=4125, fail=75)",
     "[15:04:30] [BATCH 169/214] Yahoo OHLCV: 4225/5329 (79.3% done | ok=4150, fail=75)",
     "[15:04:38] [BATCH 170/214] Yahoo OHLCV: 4250/5329 (79.8% done | ok=4174, fail=76)",
     "[15:04:44] [BATCH 171/214] Yahoo OHLCV: 4275/5329 (80.2% done | ok=4198, fail=77)",
@@ -976,7 +974,9 @@
     "[15:10:23] [BATCH 213/214] Yahoo OHLCV: 5325/5329 (99.9% done | ok=5184, fail=141)",
     "[15:10:25] [BATCH 214/214] Yahoo OHLCV: 5329/5329 (100.0% done | ok=5188, fail=141)",
     "[15:11:20] [GITHUB QUEUE #22] github_api: OK",
-    "[15:11:29] [MERGE QUEUE #22] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[15:11:29] [MERGE QUEUE #22] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[15:12:36] [GITHUB QUEUE #23] github_api: OK",
+    "[15:12:45] [MERGE QUEUE #23] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -984,7 +984,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-27T15:11:20"
+    "at": "2026-12-27T15:12:35"
   },
   "recent_batch_rows": [
     {
@@ -1032,151 +1032,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "CORONA.NS",
+        "symbol": "CUBEXTUB.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "COSMOFIRST.NS",
+        "symbol": "CUMMINSIND.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "COUNCODOS.NS",
+        "symbol": "CUPID.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CPCAP.NS",
+        "symbol": "CURAA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CPEDU.NS",
+        "symbol": "CYBERMEDIA.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CPL.NS",
+        "symbol": "CYBERTECH.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CPPLUS.NS",
+        "symbol": "CYIENT.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CRAFTSMAN.NS",
+        "symbol": "CYIENTDLM.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CRAMC.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CRAVATEX.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-17",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CREATIVEYE.NS",
-        "total_rows": 6073,
+        "symbol": "DABUR.NS",
+        "total_rows": 6077,
         "start_date": "2002-01-07",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CREDITACC.NS",
-        "total_rows": 2058,
-        "start_date": "2018-01-10",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CREST.NS",
-        "total_rows": 4928,
-        "start_date": "2006-12-27",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CRESTO.NS",
-        "total_rows": 2201,
-        "start_date": "2018-01-02",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CRISIL.NS",
+        "symbol": "DAICHI.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CRIZAC.NS",
+        "symbol": "DALBHARAT.NS",
+        "total_rows": 1977,
+        "start_date": "2018-12-21",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DALMIASUG.NS",
+        "total_rows": 6074,
+        "start_date": "2002-01-07",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DAMCAPITAL.NS",
+        "total_rows": 492,
+        "start_date": "2024-12-27",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DAMODARIND.NS",
+        "total_rows": 2585,
+        "start_date": "2016-01-08",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DANGEE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CROMPTON.NS",
+        "symbol": "DATAMATICS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CROWN.NS",
+        "symbol": "DATAPATTNS.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CRSL.NS",
+        "symbol": "DAVANGERE.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CRYSTALCP.NS",
-        "total_rows": 1,
-        "start_date": "2026-12-24",
-        "end_date": "2026-12-24"
-      },
-      {
-        "symbol": "CSBBANK.NS",
+        "symbol": "DBCORP.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CSLFINANCE.NS",
+        "symbol": "DBEIL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CSM.NS",
+        "symbol": "DBL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CTE.NS",
+        "symbol": "DBOL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
       },
       {
-        "symbol": "CUB.NS",
+        "symbol": "DBREALTY.NS",
+        "total_rows": 6,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DBSTOCKBRO.NS",
+        "total_rows": 6,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-24"
+      },
+      {
+        "symbol": "DCAL.NS",
         "total_rows": 6,
         "start_date": "2026-12-17",
         "end_date": "2026-12-24"
