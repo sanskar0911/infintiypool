@@ -310,7 +310,7 @@ def _build_recent_batch_rows(stage: str, symbols: List[str]) -> List[Dict[str, A
     rows: List[Dict[str, Any]] = []
     if not symbols:
         return rows
-    syms_clean = [str(s).strip().upper() for s in symbols[:25]]
+    syms_clean = [s.strip().upper() for s in symbols[:25]]
     if stage == "scrape_ohlcv":
         raw_y_dir = os.path.join(BASE_DIR, "data", "raw", "yahoo_india")
         for sym in syms_clean[:25]:
@@ -597,7 +597,7 @@ def _run_pipeline_background(mode: str = "full", source: str = "ui_manual", exch
             _update_pipeline_state(stage="preprocess", last_message="Preprocessing raw OHLCV -> data/processed/yahoo_india...")
             from clean_data import clean_all
             stats["preprocess"] = clean_all(source="all", force=False, quiet=True)
-            _record_pipeline_batch("preprocess", source, int(stats["preprocess"].get("cleaned", 0) if isinstance(stats["preprocess"], dict) else 0), [])
+            _record_pipeline_batch("preprocess", source, stats["preprocess"].get("cleaned", 0) if isinstance(stats["preprocess"], dict) else 0, [])
 
         if mode in ("full", "technicals_only"):
             _update_pipeline_state(stage="technicals", batch_no=0, total_batches=0, batch_pct=0.0, last_message="Computing all backtestable daily technicals...")

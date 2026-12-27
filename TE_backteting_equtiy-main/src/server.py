@@ -369,12 +369,13 @@ def run_full_simulation(params: dict) -> dict:
     llm_audit = None
     try:
         val_engine = QuantitativeLLMValidator(risk_free_rate=0.06)
+        from pathlib import Path
         llm_audit = val_engine.run_audit(
             trades=trade_log_df,
             metrics=metrics,
             initial_capital=initial_capital,
             source_file_name=f"{ticker}_{strategy_name}",
-            out_dir=results_dir
+            out_dir=Path(results_dir)
         )
     except Exception as e:
         print(f"[Warning] Quantitative LLM Validator error: {e}")
@@ -5437,10 +5438,7 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps({"status": "ok", "series": series}, default=str).encode("utf-8"))
+            self.wfile.write(json.dumps(sanitize_json_obj(stocks_data)).encode("utf-8"))
             return
 
         # 5. RAG API (/api/rag and /api/rag/query)
@@ -5468,43 +5466,6 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
 
         # 7. Validation Signal Simulation API
         elif path == "/api/validate_signal":
-            if "run_id" in payload and StrategyBuilderService and StrategyComposer and StrategyConfig and strategy_json:
-                try:
-                    run_id = payload["run_id"]
-                    if any(k in payload for k in ("file", "file_content", "signal_file", "trade_rules", "allocation", "sizing_mode", "sizing_value")):
-                        raise ValueError("Run-ID handoff does not accept an alternate file or sizing rules")
-                    generated = StrategyBuilderService.load_run(run_id)
-                    if generated["status"] == "FAILED" or generated["completed_trades"].empty:
-                        strategy_json(self, 200, {"status": "NO_COMPLETED_TRADES", "message": "No completed trades in this strategy run"})
-                        return
-                    config = StrategyComposer.validate(StrategyConfig.from_dict(generated["strategy"]))
-                    cfg = StrategyBuilderService.create_backtest_config(config, payload.get("capital", 10000000), payload.get("risk_free", 0.06))
-                    artifact_dir = StrategyBuilderService.run_directory(run_id) / "dashboard_backtests" / uuid4().hex
-                    result = run_validation_simulation(
-                        file_path=str(StrategyBuilderService.run_file(run_id, "signals.csv")),
-                        initial_capital=cfg.initial_capital, allocation=config.trade_rules.sizing_value / 100,
-                        risk_free=cfg.risk_free_rate, strategy_mode="long_only",
-                    )
-                    bt_res = StrategyBuilderService.backtest_run(run_id, cfg.initial_capital, cfg.risk_free_rate)
-                    bm = (bt_res.get("backtest") or {}).get("benchmark_comparison") or {"status": "UNAVAILABLE", "equity": [], "metrics": {}}
-                    result.setdefault("series", {})["benchmark_equity"] = bm.get("equity", [])
-                    result.update(
-                        run_id=run_id, generation_status=generated["status"],
-                        execution_timing=f"{config.trade_rules.entry_price} / {config.trade_rules.exit_price}",
-                        active_trade_policy="EXCLUDE_FROM_BACKTEST",
-                        sizing_mode=config.trade_rules.sizing_mode,
-                        sizing_value=config.trade_rules.sizing_value,
-                        benchmark_comparison=bm,
-                        benchmark_metrics=bm.get("metrics", {}),
-                    )
-                    strategy_json(self, 200, result)
-                except FileNotFoundError as exc:
-                    strategy_json(self, 404, {"status": "ERROR", "message": str(exc)})
-                except (ValueError, TypeError, KeyError, AttributeError) as exc:
-                    strategy_json(self, 400, {"status": "ERROR", "message": str(exc)})
-                except Exception as exc:
-                    strategy_json(self, 500, {"status": "ERROR", "message": str(exc)})
-                return
             try:
                 sig_file = query.get("file", ["finalsignal.csv"])[0]
                 print(f"[{self.log_date_time_string()}] 🤖 [QUANTLAB] Executing AI Validation for '{sig_file}'...")
@@ -5803,7 +5764,7 @@ class QuantumServerHandler(BaseHTTPRequestHandler):
                     if any(k in payload for k in ("file", "file_content", "signal_file", "trade_rules", "allocation", "sizing_mode", "sizing_value")):
                         raise ValueError("Run-ID handoff does not accept an alternate file or sizing rules")
                     generated = StrategyBuilderService.load_run(run_id)
-                    if generated["status"] == "FAILED" or generated["completed_trades"].empty:
+                    if generated["status"] == "FAILED" or len(generated["completed_trades"]) == 0:
                         strategy_json(self, 200, {"status": "NO_COMPLETED_TRADES", "message": "No completed trades in this strategy run"})
                         return
                     config = StrategyComposer.validate(StrategyConfig.from_dict(generated["strategy"]))
