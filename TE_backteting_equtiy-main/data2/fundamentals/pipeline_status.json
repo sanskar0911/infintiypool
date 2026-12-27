@@ -2,15 +2,147 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 14,
+  "batch_no": 20,
   "total_batches": 214,
-  "batch_pct": 6.6,
+  "batch_pct": 9.4,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 14/214] Yahoo OHLCV: 350/5329 (6.6% done | ok=350, fail=0)",
+  "last_message": "[BATCH 20/214] Yahoo OHLCV: 500/5329 (9.4% done | ok=500, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 19,
+      "total_batches": 214,
+      "pct": 8.9,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "CARYSIL.NS",
+        "CASTROLIND.NS",
+        "CCAVENUE.NS",
+        "CCCL.NS",
+        "CCHHL.NS",
+        "CCL.NS",
+        "CDSL.NS",
+        "CEATLTD.NS",
+        "CEIGALL.NS",
+        "CEINSYS.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:42",
+      "github_status": "queued (#14 in FIFO)"
+    },
+    {
+      "batch_no": 18,
+      "total_batches": 214,
+      "pct": 8.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "BTML.NS",
+        "BTTL.NS",
+        "BUILDPRO.NS",
+        "BURNPUR.NS",
+        "BUTTERFLY.NS",
+        "BVCL.NS",
+        "BYKE.NS",
+        "CALSOFT.NS",
+        "CAMLINFINE.NS",
+        "CAMPUS.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:35",
+      "github_status": "queued (#13 in FIFO)"
+    },
+    {
+      "batch_no": 17,
+      "total_batches": 214,
+      "pct": 8.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "BONDADA.NS",
+        "BONFIG.NS",
+        "BONLON.NS",
+        "BORANA.NS",
+        "BOROLTD.NS",
+        "BORORENEW.NS",
+        "BOROSCI.NS",
+        "BOSCH-HCIL.NS",
+        "BOSCHLTD.NS",
+        "BPCL.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:28",
+      "github_status": "queued (#12 in FIFO)"
+    },
+    {
+      "batch_no": 16,
+      "total_batches": 214,
+      "pct": 7.5,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "BLACKBUCK.NS",
+        "BLACKROSE.NS",
+        "BLAL.NS",
+        "BLBLIMITED.NS",
+        "BLEL.NS",
+        "BLIL.NS",
+        "BLISSGVS.NS",
+        "BLKASHYAP.NS",
+        "BLS.NS",
+        "BLSE.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:20",
+      "github_status": "queued (#11 in FIFO)"
+    },
+    {
+      "batch_no": 15,
+      "total_batches": 214,
+      "pct": 7.0,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "BHAGERIA.NS",
+        "BHAGYANGR.NS",
+        "BHANDARI.NS",
+        "BHARATCOAL.NS",
+        "BHARATFORG.NS",
+        "BHARATGEAR.NS",
+        "BHARATRAS.NS",
+        "BHARATSE.NS",
+        "BHARATWIRE.NS",
+        "BHARTIARTL.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:13",
+      "github_status": "queued (#11 in FIFO)"
+    },
+    {
+      "batch_no": 14,
+      "total_batches": 214,
+      "pct": 6.6,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "BCG.NS",
+        "BCLIND.NS",
+        "BCONCEPTS.NS",
+        "BCPL.NS",
+        "BCSSL.NS",
+        "BDL.NS",
+        "BEARDSELL.NS",
+        "BECTORFOOD.NS",
+        "BEDMUTHA.NS",
+        "BEEKAY.NS"
+      ],
+      "timestamp": "2026-12-27T04:58:05",
+      "github_status": "queued (#10 in FIFO)"
+    },
     {
       "batch_no": 13,
       "total_batches": 214,
@@ -207,7 +339,7 @@
         "AKSHAR.NS"
       ],
       "timestamp": "2026-12-27T04:56:58",
-      "github_status": "queued (#3 in FIFO)"
+      "github_status": "pushing to GitHub (FIFO queue)..."
     },
     {
       "batch_no": 4,
@@ -229,7 +361,7 @@
         "AGASTYAEN.NS"
       ],
       "timestamp": "2026-12-27T04:56:50",
-      "github_status": "pushing to GitHub (FIFO queue)..."
+      "github_status": "github_api: OK"
     },
     {
       "batch_no": 3,
@@ -316,7 +448,14 @@
     "[04:57:45] [GITHUB QUEUE #3] github_api: OK",
     "[04:57:50] [BATCH 12/214] Yahoo OHLCV: 300/5329 (5.6% done | ok=300, fail=0)",
     "[04:57:58] [BATCH 13/214] Yahoo OHLCV: 325/5329 (6.1% done | ok=325, fail=0)",
-    "[04:58:05] [BATCH 14/214] Yahoo OHLCV: 350/5329 (6.6% done | ok=350, fail=0)"
+    "[04:58:05] [BATCH 14/214] Yahoo OHLCV: 350/5329 (6.6% done | ok=350, fail=0)",
+    "[04:58:13] [BATCH 15/214] Yahoo OHLCV: 375/5329 (7.0% done | ok=375, fail=0)",
+    "[04:58:14] [GITHUB QUEUE #4] github_api: OK",
+    "[04:58:20] [BATCH 16/214] Yahoo OHLCV: 400/5329 (7.5% done | ok=400, fail=0)",
+    "[04:58:28] [BATCH 17/214] Yahoo OHLCV: 425/5329 (8.0% done | ok=425, fail=0)",
+    "[04:58:35] [BATCH 18/214] Yahoo OHLCV: 450/5329 (8.4% done | ok=450, fail=0)",
+    "[04:58:42] [BATCH 19/214] Yahoo OHLCV: 475/5329 (8.9% done | ok=475, fail=0)",
+    "[04:58:49] [BATCH 20/214] Yahoo OHLCV: 500/5329 (9.4% done | ok=500, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -324,101 +463,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T04:57:45"
+    "at": "2026-12-27T04:58:14"
   },
   "recent_batch_rows": [
     {
-      "symbol": "BCG.NS",
+      "symbol": "CGVAK.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 8.05,
+      "price_or_rev": 151.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BCLIND.NS",
+      "symbol": "CHALET.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 26.11,
+      "price_or_rev": 940.15,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BCONCEPTS.NS",
+      "symbol": "CHAMBLFERT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 101.71,
+      "price_or_rev": 334.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BCPL.NS",
+      "symbol": "CHEMBOND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 62.07,
+      "price_or_rev": 206.3,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BCSSL.NS",
+      "symbol": "CHEMBONDCH.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 80.96,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BDL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 1124.0,
+      "price_or_rev": 242.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BEARDSELL.NS",
+      "symbol": "CHEMCON.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 30.8,
+      "price_or_rev": 168.3,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BECTORFOOD.NS",
+      "symbol": "CHEMCRUX.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 232.71,
+      "price_or_rev": 81.12,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BEDMUTHA.NS",
+      "symbol": "CHEMFAB.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 104.86,
+      "price_or_rev": 298.9,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "BEEKAY.NS",
+      "symbol": "CHEMPLASTS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 375.65,
+      "price_or_rev": 338.4,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CHENNPETRO.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 1169.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "BCG.NS",
-    "BCLIND.NS",
-    "BCONCEPTS.NS",
-    "BCPL.NS",
-    "BCSSL.NS",
-    "BDL.NS",
-    "BEARDSELL.NS",
-    "BECTORFOOD.NS",
-    "BEDMUTHA.NS",
-    "BEEKAY.NS"
+    "CGVAK.NS",
+    "CHALET.NS",
+    "CHAMBLFERT.NS",
+    "CHEMBOND.NS",
+    "CHEMBONDCH.NS",
+    "CHEMCON.NS",
+    "CHEMCRUX.NS",
+    "CHEMFAB.NS",
+    "CHEMPLASTS.NS",
+    "CHENNPETRO.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
