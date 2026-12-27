@@ -5467,7 +5467,7 @@ def _record_pipeline_batch(
 
     if github_files:
         _ensure_github_worker()
-        _GITHUB_QUEUE.put((entry, github_files, f"n8n batch #{b_id}/{entry['total_batches']} ({stage}, {entry['pct']}%)"))
+        _GITHUB_QUEUE.put((entry, github_files, f"n8n batch #{b_id}/{entry['total_batches']} ({stage}, {entry['pct']}%) [skip ci]"))
     else:
         _update_pipeline_state()
 
