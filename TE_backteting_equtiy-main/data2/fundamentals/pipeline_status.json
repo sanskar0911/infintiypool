@@ -2,15 +2,103 @@
   "running": true,
   "source": "n8n_cloud_schedule",
   "stage": "scrape_ohlcv",
-  "batch_no": 37,
+  "batch_no": 41,
   "total_batches": 214,
-  "batch_pct": 17.4,
+  "batch_pct": 19.2,
   "started_at": "2026-12-27T04:56:19",
   "finished_at": null,
-  "last_message": "[BATCH 37/214] Yahoo OHLCV: 925/5329 (17.4% done | ok=925, fail=0)",
+  "last_message": "[BATCH 41/214] Yahoo OHLCV: 1025/5329 (19.2% done | ok=1025, fail=0)",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 40,
+      "total_batches": 214,
+      "pct": 18.8,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "HGM.NS",
+        "HGS.NS",
+        "HIKAL.NS",
+        "HILINFRA.NS",
+        "HILTON.NS",
+        "HIMATSEIDE.NS",
+        "HINDADH.NS",
+        "HINDALCO.NS",
+        "HINDALUMI.NS",
+        "HINDCOMPOS.NS"
+      ],
+      "timestamp": "2026-12-27T05:01:17",
+      "github_status": "queued (#30 in FIFO)"
+    },
+    {
+      "batch_no": 39,
+      "total_batches": 214,
+      "pct": 18.3,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "HCL-INSYS.NS",
+        "HCLTECH.NS",
+        "HDBFS.NS",
+        "HDFCAMC.NS",
+        "HDFCBANK.NS",
+        "HDFCLIFE.NS",
+        "HDFIRE.NS",
+        "HDIL.NS",
+        "HEADSUP.NS",
+        "HEALTHX.NS"
+      ],
+      "timestamp": "2026-12-27T05:01:09",
+      "github_status": "queued (#29 in FIFO)"
+    },
+    {
+      "batch_no": 38,
+      "total_batches": 214,
+      "pct": 17.8,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "GVT&D.NS",
+        "GYFTR.NS",
+        "HAL.NS",
+        "HALDER.NS",
+        "HALDYNGL.NS",
+        "HALEOSLABS.NS",
+        "HAMPTON.NS",
+        "HAPPSTMNDS.NS",
+        "HAPPYFORGE.NS",
+        "HARDWYN.NS"
+      ],
+      "timestamp": "2026-12-27T05:01:01",
+      "github_status": "queued (#28 in FIFO)"
+    },
+    {
+      "batch_no": 37,
+      "total_batches": 214,
+      "pct": 17.4,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "GRPLTD.NS",
+        "GRSE.NS",
+        "GRWRHITECH.NS",
+        "GSFC.NS",
+        "GSLSU.NS",
+        "GSPCROP.NS",
+        "GSPLTRANS.NS",
+        "GSS.NS",
+        "GTECJAINX.NS",
+        "GTL.NS"
+      ],
+      "timestamp": "2026-12-27T05:00:54",
+      "github_status": "queued (#28 in FIFO)"
+    },
     {
       "batch_no": 36,
       "total_batches": 214,
@@ -472,94 +560,6 @@
       ],
       "timestamp": "2026-12-27T04:58:20",
       "github_status": "queued (#11 in FIFO)"
-    },
-    {
-      "batch_no": 15,
-      "total_batches": 214,
-      "pct": 7.0,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "BHAGERIA.NS",
-        "BHAGYANGR.NS",
-        "BHANDARI.NS",
-        "BHARATCOAL.NS",
-        "BHARATFORG.NS",
-        "BHARATGEAR.NS",
-        "BHARATRAS.NS",
-        "BHARATSE.NS",
-        "BHARATWIRE.NS",
-        "BHARTIARTL.NS"
-      ],
-      "timestamp": "2026-12-27T04:58:13",
-      "github_status": "queued (#11 in FIFO)"
-    },
-    {
-      "batch_no": 14,
-      "total_batches": 214,
-      "pct": 6.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "BCG.NS",
-        "BCLIND.NS",
-        "BCONCEPTS.NS",
-        "BCPL.NS",
-        "BCSSL.NS",
-        "BDL.NS",
-        "BEARDSELL.NS",
-        "BECTORFOOD.NS",
-        "BEDMUTHA.NS",
-        "BEEKAY.NS"
-      ],
-      "timestamp": "2026-12-27T04:58:05",
-      "github_status": "queued (#10 in FIFO)"
-    },
-    {
-      "batch_no": 13,
-      "total_batches": 214,
-      "pct": 6.1,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "BALKRISHNA.NS",
-        "BALKRISIND.NS",
-        "BALMLAWRIE.NS",
-        "BALPHARMA.NS",
-        "BALRAMCHIN.NS",
-        "BALUFORGE.NS",
-        "BANARBEADS.NS",
-        "BANARISUG.NS",
-        "BANCOINDIA.NS",
-        "BANDHANBNK.NS"
-      ],
-      "timestamp": "2026-12-27T04:57:58",
-      "github_status": "queued (#9 in FIFO)"
-    },
-    {
-      "batch_no": 12,
-      "total_batches": 214,
-      "pct": 5.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "AYE.NS",
-        "AYMSYNTEX.NS",
-        "AZAD.NS",
-        "AZADIND.NS",
-        "BAFNAPH.NS",
-        "BAGFILMS.NS",
-        "BAHETI.NS",
-        "BAIDFIN.NS",
-        "BAJAJ-AUTO.NS",
-        "BAJAJCON.NS"
-      ],
-      "timestamp": "2026-12-27T04:57:50",
-      "github_status": "queued (#8 in FIFO)"
     }
   ],
   "terminal_logs": [
@@ -608,7 +608,12 @@
     "[05:00:32] [BATCH 34/214] Yahoo OHLCV: 850/5329 (16.0% done | ok=850, fail=0)",
     "[05:00:40] [BATCH 35/214] Yahoo OHLCV: 875/5329 (16.4% done | ok=875, fail=0)",
     "[05:00:47] [BATCH 36/214] Yahoo OHLCV: 900/5329 (16.9% done | ok=900, fail=0)",
-    "[05:00:54] [BATCH 37/214] Yahoo OHLCV: 925/5329 (17.4% done | ok=925, fail=0)"
+    "[05:00:54] [BATCH 37/214] Yahoo OHLCV: 925/5329 (17.4% done | ok=925, fail=0)",
+    "[05:00:59] [GITHUB QUEUE #9] github_api: OK",
+    "[05:01:01] [BATCH 38/214] Yahoo OHLCV: 950/5329 (17.8% done | ok=950, fail=0)",
+    "[05:01:09] [BATCH 39/214] Yahoo OHLCV: 975/5329 (18.3% done | ok=975, fail=0)",
+    "[05:01:17] [BATCH 40/214] Yahoo OHLCV: 1000/5329 (18.8% done | ok=1000, fail=0)",
+    "[05:01:24] [BATCH 41/214] Yahoo OHLCV: 1025/5329 (19.2% done | ok=1025, fail=0)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -616,101 +621,101 @@
     "pushed": 11,
     "message": "pushed 11 file(s)",
     "errors": [],
-    "at": "2026-12-27T05:00:31"
+    "at": "2026-12-27T05:00:59"
   },
   "recent_batch_rows": [
     {
-      "symbol": "GRPLTD.NS",
+      "symbol": "HNDFDS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 1791.7,
+      "price_or_rev": 544.95,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRSE.NS",
+      "symbol": "HOMEFIRST.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 2169.0,
+      "price_or_rev": 905.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GRWRHITECH.NS",
+      "symbol": "HONASA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 7186.5,
+      "price_or_rev": 580.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GSFC.NS",
+      "symbol": "HONAUT.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 130.16,
+      "price_or_rev": 28020.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GSLSU.NS",
+      "symbol": "HONDAPOWER.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 19.55,
+      "price_or_rev": 1828.0,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GSPCROP.NS",
+      "symbol": "HORIZONIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 562.05,
+      "price_or_rev": 44.51,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GSPLTRANS.NS",
+      "symbol": "HOTELPOLO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 98.0,
+      "price_or_rev": 240.0,
+      "metric_1": 1,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "HPAL.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-24",
+      "price_or_rev": 28.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GSS.NS",
+      "symbol": "HPIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 8.71,
+      "price_or_rev": 115.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "GTECJAINX.NS",
+      "symbol": "HPL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-24",
-      "price_or_rev": 33.7,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GTL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 6.29,
+      "price_or_rev": 301.0,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "GRPLTD.NS",
-    "GRSE.NS",
-    "GRWRHITECH.NS",
-    "GSFC.NS",
-    "GSLSU.NS",
-    "GSPCROP.NS",
-    "GSPLTRANS.NS",
-    "GSS.NS",
-    "GTECJAINX.NS",
-    "GTL.NS"
+    "HNDFDS.NS",
+    "HOMEFIRST.NS",
+    "HONASA.NS",
+    "HONAUT.NS",
+    "HONDAPOWER.NS",
+    "HORIZONIND.NS",
+    "HOTELPOLO.NS",
+    "HPAL.NS",
+    "HPIL.NS",
+    "HPL.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv"
 }
