@@ -1,16 +1,90 @@
 {
-  "running": true,
+  "running": false,
   "source": "n8n_cloud_schedule",
-  "stage": "scrape_ohlcv",
-  "batch_no": 18,
+  "stage": "scrape_done",
+  "batch_no": 19,
   "total_batches": 219,
-  "batch_pct": 8.2,
+  "batch_pct": 8.7,
   "started_at": "2026-12-28T04:28:05",
-  "finished_at": "2026-12-28T04:27:59",
-  "last_message": "[BATCH 18/219] Yahoo OHLCV: 450/5469 (8.2% done | ok=450, fail=0)",
+  "finished_at": "2026-12-28T04:30:23",
+  "last_message": "Yahoo Finance OHLCV scrape finished",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 19,
+      "total_batches": 219,
+      "pct": 8.7,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "CARLINDIA.NS",
+        "CARRARO.NS",
+        "CARTRADE.NS",
+        "CARYSIL.NS",
+        "CASTROLIND.NS",
+        "CCAVENUE.NS",
+        "CCCL.NS",
+        "CCHHL.NS",
+        "CCL.NS",
+        "CDSL.NS",
+        "CEATLTD.NS",
+        "CEIGALL.NS",
+        "CEINSYS.NS",
+        "CELEBRITY.NS",
+        "CELLO.NS",
+        "CEMPRO.NS",
+        "CENTENKA.NS",
+        "CENTEXT.NS",
+        "CENTRALBK.NS",
+        "CENTRUM.NS",
+        "CENTUM.NS",
+        "CENTURYPLY.NS",
+        "CERA.NS",
+        "CEREBRAINT.NS",
+        "CESC.NS"
+      ],
+      "timestamp": "2026-12-28T04:30:21",
+      "github_status": "pushing to GitHub (FIFO queue)..."
+    },
+    {
+      "batch_no": 18,
+      "total_batches": 219,
+      "pct": 8.2,
+      "stage": "scrape_ohlcv",
+      "source": "n8n_cloud_schedule",
+      "count": 25,
+      "sample_symbols": [
+        "BSL.NS",
+        "BSOFT.NS",
+        "BTML.NS",
+        "BTTL.NS",
+        "BUILDPRO.NS",
+        "BURNPUR.NS",
+        "BUTTERFLY.NS",
+        "BVCL.NS",
+        "BYKE.NS",
+        "CALSOFT.NS",
+        "CAMLIN-RE1.NS",
+        "CAMLINFINE.NS",
+        "CAMPUS.NS",
+        "CAMS.NS",
+        "CANBK.NS",
+        "CANFINHOME.NS",
+        "CANHLIFE.NS",
+        "CANTABIL.NS",
+        "CAPACITE.NS",
+        "CAPILLARY.NS",
+        "CAPITALSFB.NS",
+        "CAPLIPOINT.NS",
+        "CAPTRUST.NS",
+        "CARBORUNIV.NS",
+        "CARERATING.NS"
+      ],
+      "timestamp": "2026-12-28T04:30:13",
+      "github_status": "queued (#17 in FIFO)"
+    },
     {
       "batch_no": 17,
       "total_batches": 219,
@@ -638,7 +712,8 @@
         "ABAN.NS"
       ],
       "timestamp": "2026-12-28T04:28:14",
-      "github_status": "pushing to GitHub (FIFO queue)..."
+      "github_status": "github_api: OK",
+      "merge_status": "merged 25"
     },
     {
       "batch_no": 1,
@@ -704,7 +779,11 @@
     "[04:29:53] [BATCH 15/219] Yahoo OHLCV: 375/5469 (6.9% done | ok=375, fail=0)",
     "[04:29:59] [BATCH 16/219] Yahoo OHLCV: 400/5469 (7.3% done | ok=400, fail=0)",
     "[04:30:06] [BATCH 17/219] Yahoo OHLCV: 425/5469 (7.8% done | ok=425, fail=0)",
-    "[04:30:13] [BATCH 18/219] Yahoo OHLCV: 450/5469 (8.2% done | ok=450, fail=0)"
+    "[04:30:13] [BATCH 18/219] Yahoo OHLCV: 450/5469 (8.2% done | ok=450, fail=0)",
+    "[04:30:15] [GITHUB QUEUE #1] github_api: OK",
+    "[04:30:17] [PIPELINE] Manual STOP requested (cleared 4 stage(s), 17 GitHub batch(es)).",
+    "[04:30:21] [BATCH 19/219] Yahoo OHLCV: 475/5469 (8.7% done | ok=475, fail=0)",
+    "[04:30:22] [MERGE QUEUE #1] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -712,236 +791,236 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-28T04:28:59"
+    "at": "2026-12-28T04:30:15"
   },
   "recent_batch_rows": [
     {
-      "symbol": "BSL.NS",
+      "symbol": "CARLINDIA.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 114.07,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BSOFT.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 265.25,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BTML.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 6.05,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BTTL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 37.74,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BUILDPRO.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 152.25,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BURNPUR.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 9.69,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BUTTERFLY.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 556.7,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BVCL.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 35.92,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "BYKE.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 25.85,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CALSOFT.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 20.01,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "CAMLIN-RE1.NS",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 0.02,
+      "price_or_rev": 504.0,
       "metric_1": 1,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAMLINFINE.NS",
+      "symbol": "CARRARO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 73.68,
+      "price_or_rev": 642.3,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAMPUS.NS",
+      "symbol": "CARTRADE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 220.0,
+      "price_or_rev": 2338.3,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAMS.NS",
+      "symbol": "CARYSIL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 717.9,
+      "price_or_rev": 852.65,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CANBK.NS",
+      "symbol": "CASTROLIND.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 122.5,
+      "price_or_rev": 189.21,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CANFINHOME.NS",
+      "symbol": "CCAVENUE.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 759.8,
+      "price_or_rev": 112.04,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CANHLIFE.NS",
+      "symbol": "CCCL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 120.49,
+      "price_or_rev": 10.55,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CANTABIL.NS",
+      "symbol": "CCHHL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 262.0,
+      "price_or_rev": 10.98,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAPACITE.NS",
+      "symbol": "CCL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 152.5,
+      "price_or_rev": 931.9,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAPILLARY.NS",
+      "symbol": "CDSL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 472.45,
+      "price_or_rev": 1371.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAPITALSFB.NS",
+      "symbol": "CEATLTD.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 261.0,
+      "price_or_rev": 3527.9,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAPLIPOINT.NS",
+      "symbol": "CEIGALL.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 1960.3,
+      "price_or_rev": 373.5,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CAPTRUST.NS",
+      "symbol": "CEINSYS.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 16.4,
+      "price_or_rev": 555.8,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CARBORUNIV.NS",
+      "symbol": "CELEBRITY.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 1012.5,
+      "price_or_rev": 6.1,
       "metric_1": 6,
       "metric_2": "Saved"
     },
     {
-      "symbol": "CARERATING.NS",
+      "symbol": "CELLO.NS",
       "stage": "OHLCV",
       "date_or_fy": "2026-12-28",
-      "price_or_rev": 1694.8,
+      "price_or_rev": 360.35,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CEMPRO.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 1375.1,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CENTENKA.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 461.4,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CENTEXT.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 15.99,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CENTRALBK.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 31.97,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CENTRUM.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 18.29,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CENTUM.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 5326.0,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CENTURYPLY.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 586.9,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CERA.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 4651.5,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CEREBRAINT.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 1.52,
+      "metric_1": 6,
+      "metric_2": "Saved"
+    },
+    {
+      "symbol": "CESC.NS",
+      "stage": "OHLCV",
+      "date_or_fy": "2026-12-28",
+      "price_or_rev": 127.26,
       "metric_1": 6,
       "metric_2": "Saved"
     }
   ],
   "recent_batch_symbols": [
-    "BSL.NS",
-    "BSOFT.NS",
-    "BTML.NS",
-    "BTTL.NS",
-    "BUILDPRO.NS",
-    "BURNPUR.NS",
-    "BUTTERFLY.NS",
-    "BVCL.NS",
-    "BYKE.NS",
-    "CALSOFT.NS",
-    "CAMLIN-RE1.NS",
-    "CAMLINFINE.NS",
-    "CAMPUS.NS",
-    "CAMS.NS",
-    "CANBK.NS",
-    "CANFINHOME.NS",
-    "CANHLIFE.NS",
-    "CANTABIL.NS",
-    "CAPACITE.NS",
-    "CAPILLARY.NS",
-    "CAPITALSFB.NS",
-    "CAPLIPOINT.NS",
-    "CAPTRUST.NS",
-    "CARBORUNIV.NS",
-    "CARERATING.NS"
+    "CARLINDIA.NS",
+    "CARRARO.NS",
+    "CARTRADE.NS",
+    "CARYSIL.NS",
+    "CASTROLIND.NS",
+    "CCAVENUE.NS",
+    "CCCL.NS",
+    "CCHHL.NS",
+    "CCL.NS",
+    "CDSL.NS",
+    "CEATLTD.NS",
+    "CEIGALL.NS",
+    "CEINSYS.NS",
+    "CELEBRITY.NS",
+    "CELLO.NS",
+    "CEMPRO.NS",
+    "CENTENKA.NS",
+    "CENTEXT.NS",
+    "CENTRALBK.NS",
+    "CENTRUM.NS",
+    "CENTUM.NS",
+    "CENTURYPLY.NS",
+    "CERA.NS",
+    "CEREBRAINT.NS",
+    "CESC.NS"
   ],
   "recent_batch_stage": "scrape_ohlcv",
   "last_merge_sync": {
@@ -963,7 +1042,7 @@
       {
         "symbol": "360ONE.NS",
         "total_rows": 1798,
-        "start_date": "2019-09-19",
+        "start_date": "2019-01-10",
         "end_date": "2026-12-28"
       },
       {
