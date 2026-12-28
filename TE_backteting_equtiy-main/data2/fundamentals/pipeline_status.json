@@ -860,7 +860,8 @@
         "AERONEU.NS"
       ],
       "timestamp": "2026-12-28T04:47:31",
-      "github_status": "pushing to GitHub (FIFO queue)..."
+      "github_status": "github_api: OK",
+      "merge_status": "merged 25"
     },
     {
       "batch_no": 2,
@@ -940,8 +941,6 @@
     }
   ],
   "terminal_logs": [
-    "[04:27:58] [PIPELINE] Manual STOP requested (cleared 4 stage(s), 0 GitHub batch(es)).",
-    "[04:28:05] [UI WEBHOOK] Triggered n8n workflow (200)",
     "[04:28:05] [N8N_CLOUD_SCHEDULE] Started Yahoo Finance OHLCV scrape...",
     "[04:28:14] [BATCH 1/219] Yahoo OHLCV: 25/5469 (0.5% done | ok=25, fail=0)",
     "[04:28:21] [BATCH 2/219] Yahoo OHLCV: 50/5469 (0.9% done | ok=50, fail=0)",
@@ -999,7 +998,9 @@
     "[04:50:12] [BATCH 23/219] Yahoo OHLCV: 575/5469 (10.5% done | ok=575, fail=0)",
     "[04:50:18] [BATCH 24/219] Yahoo OHLCV: 600/5469 (11.0% done | ok=600, fail=0)",
     "[04:50:25] [PIPELINE] Manual STOP requested (cleared 4 stage(s), 21 GitHub batch(es)).",
-    "[04:50:26] [BATCH 25/219] Yahoo OHLCV: 625/5469 (11.4% done | ok=625, fail=0)"
+    "[04:50:26] [BATCH 25/219] Yahoo OHLCV: 625/5469 (11.4% done | ok=625, fail=0)",
+    "[04:50:38] [GITHUB QUEUE #3] github_api: OK",
+    "[04:50:40] [MERGE QUEUE #3] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -1007,7 +1008,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-28T04:49:35"
+    "at": "2026-12-28T04:50:38"
   },
   "recent_batch_rows": [
     {
@@ -1244,151 +1245,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "ABANSENT.NS",
+        "symbol": "ADANIENSOL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABB.NS",
+        "symbol": "ADANIENT.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABBOTINDIA.NS",
+        "symbol": "ADANIGREEN.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABCAPITAL.NS",
+        "symbol": "ADANIPORTS.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABCIND.NS",
+        "symbol": "ADANIPOWER.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABDL.NS",
+        "symbol": "ADDIND.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABFRL.NS",
+        "symbol": "ADFFOODS.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABINFRA.NS",
+        "symbol": "ADL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABLBL.NS",
+        "symbol": "ADOR.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABMINTLLTD.NS",
+        "symbol": "ADROITIND.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABMKNO.NS",
+        "symbol": "ADROITINFO.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABREL.NS",
+        "symbol": "ADSL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ABSLAMC.NS",
+        "symbol": "ADVAIT.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACC.NS",
+        "symbol": "ADVANCE.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACCELYA.NS",
+        "symbol": "ADVANIHOTR.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACCURACY.NS",
+        "symbol": "ADVENTHTL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACE.NS",
+        "symbol": "ADVENZYMES.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACEINTEG.NS",
+        "symbol": "ADVIKCA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACEVECTOR.NS",
-        "total_rows": 2,
-        "start_date": "2026-12-24",
-        "end_date": "2026-12-28"
-      },
-      {
-        "symbol": "ACGL.NS",
+        "symbol": "AEGISLOG.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACI.NS",
+        "symbol": "AEGISVOPAK.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACL.NS",
+        "symbol": "AEPL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACMESOLAR.NS",
+        "symbol": "AEQUS.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACSTECH.NS",
+        "symbol": "AEROENTER.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ACUTAAS.NS",
+        "symbol": "AEROFLEX.NS",
+        "total_rows": 7,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-28"
+      },
+      {
+        "symbol": "AERONEU.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
