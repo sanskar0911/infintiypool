@@ -1,16 +1,64 @@
 {
-  "running": true,
-  "source": "all",
-  "stage": "preprocess",
-  "batch_no": 219,
-  "total_batches": 219,
+  "running": false,
+  "source": "n8n_cloud_schedule",
+  "stage": "completed",
+  "batch_no": 2,
+  "total_batches": 2,
   "batch_pct": 100.0,
-  "started_at": "2026-12-28T07:41:45",
-  "finished_at": "2026-12-28T08:10:15",
-  "last_message": "Preprocessing raw OHLCV -> data/processed...",
+  "started_at": "2026-12-28T08:15:53",
+  "finished_at": "2026-12-28T08:15:57",
+  "last_message": "Fundamentals updated",
   "last_error": null,
   "last_stats": {},
   "recent_batches": [
+    {
+      "batch_no": 2,
+      "total_batches": 2,
+      "pct": 100.0,
+      "stage": "technicals",
+      "source": "n8n_cloud_schedule",
+      "count": 0,
+      "sample_symbols": [],
+      "timestamp": "2026-12-28T08:15:53",
+      "github_status": "queued (#194 in FIFO)"
+    },
+    {
+      "batch_no": 1,
+      "total_batches": 2,
+      "pct": 99.8,
+      "stage": "technicals",
+      "source": "n8n_cloud_schedule",
+      "count": 45,
+      "sample_symbols": [
+        "CENTURYTEX",
+        "CHOLAFIN",
+        "CHOLAHLDNG",
+        "COLPAL",
+        "CREDITACC",
+        "DABUR",
+        "DALBHARAT",
+        "GLS",
+        "GMRINFRA",
+        "GUJGASLTD",
+        "IBULHSGFIN",
+        "IDFC",
+        "INFIBEAM",
+        "ISEC",
+        "L&TFH",
+        "LAXMIMACH",
+        "LTIM",
+        "MCDOWELL-N",
+        "PEL",
+        "SUVENPHAR",
+        "SWANENERGY",
+        "TATAMOTORS",
+        "TATAMTRDVR",
+        "TV18BRDCST",
+        "ZOMATO"
+      ],
+      "timestamp": "2026-12-28T08:15:53",
+      "github_status": "queued (#193 in FIFO)"
+    },
     {
       "batch_no": 219,
       "total_batches": 219,
@@ -855,87 +903,9 @@
       ],
       "timestamp": "2026-12-28T08:07:07",
       "github_status": "queued (#177 in FIFO)"
-    },
-    {
-      "batch_no": 196,
-      "total_batches": 219,
-      "pct": 89.6,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "RETINA.BO",
-        "INNOKAIZ.BO",
-        "SWATIPRO.BO",
-        "HSIL.BO",
-        "CFF.BO",
-        "COMRADE.BO",
-        "SONALIS.BO",
-        "BIZOTIC.BO",
-        "ASIAN.BO",
-        "COSMICCRF.BO",
-        "MACIND.BO",
-        "ITADD.BO",
-        "ALPHAIND.BO",
-        "ACCELERATE.BO",
-        "KAKA.BO",
-        "AHASOLAR.BO",
-        "ASARFI.BO",
-        "BANKETF.BO",
-        "SENSEXADD.BO",
-        "PSUBANKADD.BO",
-        "PVTBANKADD.BO",
-        "QUAL30IETF.BO",
-        "SHELTER.BO",
-        "SHOORA.BO",
-        "MIDCAPBETA.BO"
-      ],
-      "timestamp": "2026-12-28T08:07:00",
-      "github_status": "queued (#176 in FIFO)"
-    },
-    {
-      "batch_no": 195,
-      "total_batches": 219,
-      "pct": 89.1,
-      "stage": "scrape_ohlcv",
-      "source": "n8n_cloud_schedule",
-      "count": 25,
-      "sample_symbols": [
-        "DHARNI.BO",
-        "TRANSVOY.BO",
-        "EARTH.BO",
-        "INDONG.BO",
-        "HDFCBSE500.BO",
-        "HDFCSML250.BO",
-        "HDFCMID150.BO",
-        "SEALMATIC.BO",
-        "ROBU.BO",
-        "PATRON.BO",
-        "SVJ.BO",
-        "AMANAYA.BO",
-        "RESGEN.BO",
-        "ITCONS.BO",
-        "PCL.BO",
-        "PSUBNKIETF.BO",
-        "LABELKRAFT.BO",
-        "COMMAND.BO",
-        "DEVLAB.BO",
-        "SENSEXAXIS.BO",
-        "LOWVOL.BO",
-        "JAFINANCE.BO",
-        "MAIDEN.BO",
-        "EXHICON.BO",
-        "SANCODE.BO"
-      ],
-      "timestamp": "2026-12-28T08:06:54",
-      "github_status": "queued (#175 in FIFO)"
     }
   ],
   "terminal_logs": [
-    "[08:04:07] [BATCH 176/219] Yahoo OHLCV: 4400/5469 (80.5% done | ok=4322, fail=78)",
-    "[08:04:15] [BATCH 177/219] Yahoo OHLCV: 4425/5469 (80.9% done | ok=4345, fail=80)",
-    "[08:04:16] [GITHUB QUEUE #18] github_api: OK",
-    "[08:04:26] [BATCH 178/219] Yahoo OHLCV: 4450/5469 (81.4% done | ok=4369, fail=81)",
     "[08:04:26] [MERGE QUEUE #18] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[08:04:33] [BATCH 179/219] Yahoo OHLCV: 4475/5469 (81.8% done | ok=4393, fail=82)",
     "[08:04:40] [BATCH 180/219] Yahoo OHLCV: 4500/5469 (82.3% done | ok=4418, fail=82)",
@@ -991,7 +961,11 @@
     "[08:12:25] [GITHUB QUEUE #24] github_api: OK",
     "[08:12:32] [MERGE QUEUE #24] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[08:13:28] [GITHUB QUEUE #25] github_api: OK",
-    "[08:13:34] [MERGE QUEUE #25] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[08:13:34] [MERGE QUEUE #25] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[08:14:31] [GITHUB QUEUE #26] github_api: OK",
+    "[08:14:39] [MERGE QUEUE #26] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[08:15:52] [BATCH 1/2] Technicals: 500/501 stocks (99.8% done)",
+    "[08:15:53] [BATCH 2/2] Technicals: 501/501 stocks (100.0% done)"
   ],
   "last_github_sync": {
     "ok": true,
@@ -999,334 +973,161 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-28T08:13:28"
+    "at": "2026-12-28T08:14:31"
   },
-  "recent_batch_rows": [
-    {
-      "symbol": "QDLCCPS.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 51.0,
-      "metric_1": 5,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "DHAN-RE.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "INDERGR-RE.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 0.61,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "OMEAG-RE.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 0.19,
-      "metric_1": 1,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "JDL.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "CITYON.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "HASJUICE.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "WEBSL.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "ADHIRAJ.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "--",
-      "price_or_rev": null,
-      "metric_1": 0,
-      "metric_2": "Delisted/Empty"
-    },
-    {
-      "symbol": "APLABPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 45.9,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "SURAJINDPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 20.84,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "ATLPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 9.89,
-      "metric_1": 5,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "VERTEXPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 0.93,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "GSAILPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 9.99,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "JAYKAYPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 166.0,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "OLAPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 16.94,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "INDRAYANIPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-24",
-      "price_or_rev": 1.16,
-      "metric_1": 5,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "FRATELLIPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 56.8,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    },
-    {
-      "symbol": "EVONILEPP.BO",
-      "stage": "OHLCV",
-      "date_or_fy": "2026-12-28",
-      "price_or_rev": 1239.0,
-      "metric_1": 6,
-      "metric_2": "Saved"
-    }
-  ],
-  "recent_batch_symbols": [
-    "QDLCCPS.BO",
-    "DHAN-RE.BO",
-    "INDERGR-RE.BO",
-    "OMEAG-RE.BO",
-    "JDL.BO",
-    "CITYON.BO",
-    "HASJUICE.BO",
-    "WEBSL.BO",
-    "ADHIRAJ.BO",
-    "APLABPP.BO",
-    "SURAJINDPP.BO",
-    "ATLPP.BO",
-    "VERTEXPP.BO",
-    "GSAILPP.BO",
-    "JAYKAYPP.BO",
-    "OLAPP.BO",
-    "INDRAYANIPP.BO",
-    "FRATELLIPP.BO",
-    "EVONILEPP.BO"
-  ],
-  "recent_batch_stage": "scrape_ohlcv",
+  "recent_batch_rows": [],
+  "recent_batch_symbols": [],
+  "recent_batch_stage": "technicals",
   "last_merge_sync": {
     "status": "SUCCESS",
     "merged_count": 25,
     "details": [
       {
-        "symbol": "DELPHIFX.NS",
+        "symbol": "DIGIDRIVE.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DELTACORP.NS",
+        "symbol": "DIGISPICE.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DELTAMAGNT.NS",
+        "symbol": "DIGITIDE.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEN.NS",
+        "symbol": "DIGJAMLMTD.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DENORA.NS",
+        "symbol": "DISAQ.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DENTA.NS",
+        "symbol": "DISHTV.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEVIT.NS",
+        "symbol": "DIVGIITTS.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEVX.NS",
+        "symbol": "DIVISLAB.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEVYANI.NS",
+        "symbol": "DIXON.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DGCONTENT.NS",
+        "symbol": "DJML.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHABRIYA.NS",
+        "symbol": "DLF.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHAMPURSUG.NS",
+        "symbol": "DLINKINDIA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHANBANK.NS",
+        "symbol": "DMART.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHANUKA.NS",
+        "symbol": "DMCC.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHARAN.NS",
+        "symbol": "DNAMEDIA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHARMAJ.NS",
-        "total_rows": 998,
-        "start_date": "2022-08-12",
+        "symbol": "DODLA.NS",
+        "total_rows": 1357,
+        "start_date": "2021-06-28",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHATRE.NS",
-        "total_rows": 87,
-        "start_date": "2026-01-09",
+        "symbol": "DOLATALGO.NS",
+        "total_rows": 1818,
+        "start_date": "2019-08-19",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHOOTTRANS.NS",
-        "total_rows": 88,
-        "start_date": "2026-01-09",
+        "symbol": "DOLLAR.NS",
+        "total_rows": 2391,
+        "start_date": "2017-04-21",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHRUV.NS",
-        "total_rows": 1256,
-        "start_date": "2021-01-12",
+        "symbol": "DOLLEX.NS",
+        "total_rows": 982,
+        "start_date": "2022-12-28",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DHUNINV.NS",
+        "symbol": "DOLPHIN.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DIACABS.NS",
+        "symbol": "DOMS.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DIAMINESQ.NS",
+        "symbol": "DONEAR.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DIAMONDYD.NS",
+        "symbol": "DPABHUSHAN.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DICIND.NS",
+        "symbol": "DPSCLTD.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DIFFNKG.NS",
+        "symbol": "DPWIRES.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
