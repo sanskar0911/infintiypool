@@ -906,8 +906,6 @@
     }
   ],
   "terminal_logs": [
-    "[08:04:54] [BATCH 182/219] Yahoo OHLCV: 4550/5469 (83.2% done | ok=4467, fail=83)",
-    "[08:05:03] [BATCH 183/219] Yahoo OHLCV: 4575/5469 (83.7% done | ok=4492, fail=83)",
     "[08:05:15] [BATCH 184/219] Yahoo OHLCV: 4600/5469 (84.1% done | ok=4516, fail=84)",
     "[08:05:27] [BATCH 185/219] Yahoo OHLCV: 4625/5469 (84.6% done | ok=4540, fail=85)",
     "[08:05:34] [BATCH 186/219] Yahoo OHLCV: 4650/5469 (85.0% done | ok=4565, fail=85)",
@@ -965,7 +963,9 @@
     "[08:15:58] [GITHUB QUEUE #27] github_api: OK",
     "[08:16:03] [MERGE QUEUE #27] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[08:16:58] [GITHUB QUEUE #28] github_api: OK",
-    "[08:17:03] [MERGE QUEUE #28] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[08:17:03] [MERGE QUEUE #28] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[08:17:38] [GITHUB QUEUE #29] github_api: OK",
+    "[08:17:40] [MERGE QUEUE #29] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -973,7 +973,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-28T08:16:58"
+    "at": "2026-12-28T08:17:38"
   },
   "recent_batch_rows": [],
   "recent_batch_symbols": [],
@@ -983,151 +983,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "EDUCOMP.NS",
-        "total_rows": 6,
-        "start_date": "2026-12-18",
-        "end_date": "2026-12-28"
-      },
-      {
-        "symbol": "EFCIL.NS",
+        "symbol": "EMAMIREAL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EICHERMOT.NS",
+        "symbol": "EMBDL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EIDPARRY.NS",
+        "symbol": "EMCURE.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EIEL.NS",
+        "symbol": "EMIL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EIFFL.NS",
+        "symbol": "EMKAY.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EIHAHOTELS.NS",
+        "symbol": "EMMBI.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EIHOTEL.NS",
+        "symbol": "EMMVEE.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EIMCOELECO.NS",
+        "symbol": "EMPIND.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EKC.NS",
+        "symbol": "EMPOWER.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EKI.NS",
+        "symbol": "EMSLIMITED.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELANTAS.NS",
+        "symbol": "EMUDHRA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELCIDIN.NS",
-        "total_rows": 1,
-        "start_date": "2026-10-29",
-        "end_date": "2026-10-29"
+        "symbol": "ENCUBE.NS",
+        "total_rows": 2,
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELDEHSG.NS",
+        "symbol": "ENDURANCE.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELECON.NS",
+        "symbol": "ENERGYDEV.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELECTCAST.NS",
+        "symbol": "ENGINERSIN.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELECTHERM.NS",
-        "total_rows": 4771,
-        "start_date": "2007-08-20",
-        "end_date": "2026-12-28"
-      },
-      {
-        "symbol": "ELEVATE.NS",
-        "total_rows": 53,
-        "start_date": "2026-09-30",
-        "end_date": "2026-12-28"
-      },
-      {
-        "symbol": "ELGIEQUIP.NS",
-        "total_rows": 6076,
-        "start_date": "2002-07-01",
-        "end_date": "2026-12-28"
-      },
-      {
-        "symbol": "ELGIRUBCO.NS",
-        "total_rows": 4679,
-        "start_date": "2008-01-01",
-        "end_date": "2026-12-28"
-      },
-      {
-        "symbol": "ELIN.NS",
+        "symbol": "ENIL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELITECON.NS",
+        "symbol": "ENKEIWHEL.NS",
+        "total_rows": 86,
+        "start_date": "2026-08-18",
+        "end_date": "2026-12-28"
+      },
+      {
+        "symbol": "ENNATURE.NS",
+        "total_rows": 35,
+        "start_date": "2026-11-04",
+        "end_date": "2026-12-28"
+      },
+      {
+        "symbol": "ENRIN.NS",
+        "total_rows": 376,
+        "start_date": "2025-06-19",
+        "end_date": "2026-12-28"
+      },
+      {
+        "symbol": "ENTERO.NS",
+        "total_rows": 706,
+        "start_date": "2024-02-16",
+        "end_date": "2026-12-28"
+      },
+      {
+        "symbol": "EPACK.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "ELLEN.NS",
+        "symbol": "EPACKPEB.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EMAMILTD.NS",
+        "symbol": "EPIGRAL.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "EMAMIPAP.NS",
+        "symbol": "EPL.NS",
+        "total_rows": 7,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-28"
+      },
+      {
+        "symbol": "EQUIPPP.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
