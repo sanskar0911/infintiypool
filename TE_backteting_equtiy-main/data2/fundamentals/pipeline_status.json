@@ -932,8 +932,6 @@
     }
   ],
   "terminal_logs": [
-    "[08:03:52] [BATCH 174/219] Yahoo OHLCV: 4350/5469 (79.5% done | ok=4274, fail=76)",
-    "[08:03:59] [BATCH 175/219] Yahoo OHLCV: 4375/5469 (80.0% done | ok=4298, fail=77)",
     "[08:04:07] [BATCH 176/219] Yahoo OHLCV: 4400/5469 (80.5% done | ok=4322, fail=78)",
     "[08:04:15] [BATCH 177/219] Yahoo OHLCV: 4425/5469 (80.9% done | ok=4345, fail=80)",
     "[08:04:16] [GITHUB QUEUE #18] github_api: OK",
@@ -991,7 +989,9 @@
     "[08:11:14] [GITHUB QUEUE #23] github_api: OK",
     "[08:11:24] [MERGE QUEUE #23] merged 25 ticker(s) -> data/processed/yahoo_india",
     "[08:12:25] [GITHUB QUEUE #24] github_api: OK",
-    "[08:12:32] [MERGE QUEUE #24] merged 25 ticker(s) -> data/processed/yahoo_india"
+    "[08:12:32] [MERGE QUEUE #24] merged 25 ticker(s) -> data/processed/yahoo_india",
+    "[08:13:28] [GITHUB QUEUE #25] github_api: OK",
+    "[08:13:34] [MERGE QUEUE #25] merged 25 ticker(s) -> data/processed/yahoo_india"
   ],
   "last_github_sync": {
     "ok": true,
@@ -999,7 +999,7 @@
     "pushed": 26,
     "message": "pushed 26 file(s)",
     "errors": [],
-    "at": "2026-12-28T08:12:25"
+    "at": "2026-12-28T08:13:28"
   },
   "recent_batch_rows": [
     {
@@ -1182,151 +1182,151 @@
     "merged_count": 25,
     "details": [
       {
-        "symbol": "DBL.NS",
+        "symbol": "DELPHIFX.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DBOL.NS",
+        "symbol": "DELTACORP.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DBREALTY.NS",
+        "symbol": "DELTAMAGNT.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DBSTOCKBRO.NS",
+        "symbol": "DEN.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCAL.NS",
+        "symbol": "DENORA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCBBANK.NS",
+        "symbol": "DENTA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCI.NS",
+        "symbol": "DEVIT.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCM.NS",
+        "symbol": "DEVX.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCMFINSERV.NS",
+        "symbol": "DEVYANI.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCMNVL.NS",
+        "symbol": "DGCONTENT.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCMSHRIRAM.NS",
+        "symbol": "DHABRIYA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCMSIL.NS",
+        "symbol": "DHAMPURSUG.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCMSRIND.NS",
+        "symbol": "DHANBANK.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCW.NS",
+        "symbol": "DHANUKA.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DCXINDIA.NS",
+        "symbol": "DHARAN.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DDEVPLSTIK.NS",
-        "total_rows": 479,
-        "start_date": "2025-01-15",
+        "symbol": "DHARMAJ.NS",
+        "total_rows": 998,
+        "start_date": "2022-08-12",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DECCANCE.NS",
-        "total_rows": 6048,
-        "start_date": "2002-08-12",
+        "symbol": "DHATRE.NS",
+        "total_rows": 87,
+        "start_date": "2026-01-09",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DECNGOLD.NS",
+        "symbol": "DHOOTTRANS.NS",
         "total_rows": 88,
-        "start_date": "2026-08-18",
+        "start_date": "2026-01-09",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEEDEV.NS",
-        "total_rows": 618,
-        "start_date": "2024-06-26",
+        "symbol": "DHRUV.NS",
+        "total_rows": 1256,
+        "start_date": "2021-01-12",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEEP.NS",
+        "symbol": "DHUNINV.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEEPA.NS",
+        "symbol": "DIACABS.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEEPAKFERT.NS",
+        "symbol": "DIAMINESQ.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEEPAKNTR.NS",
+        "symbol": "DIAMONDYD.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DEEPINDS.NS",
+        "symbol": "DICIND.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
       },
       {
-        "symbol": "DELHIVERY.NS",
+        "symbol": "DIFFNKG.NS",
         "total_rows": 7,
         "start_date": "2026-12-17",
         "end_date": "2026-12-28"
